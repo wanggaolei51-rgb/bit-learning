@@ -53,7 +53,7 @@ const renderCA = new Function(
 
 let fail = 0;
 // V4.52.7 教训：新话题必须列入首测（perkenalan 结构事故漏网——当时只测 meet+旧话题）
-for (const t of ['meet', 'perkenalan']) {
+for (const t of ['meet', 'perkenalan', 'directions']) {
   for (const day of [1, 2, 3]) {
     try {
       const el = { innerHTML: '' };
