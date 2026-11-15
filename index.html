@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.53.1</title>
+<title>LEO-BIR V4.54.0</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">LEO-BIR V4.53.1 · 1116笔记19词 · UKBI C套Day1 + CA问路Day1</div>
+    <div class="ver">LEO-BIR V4.54.0 · 翻译三列 · 词组+句型+三合一BIT</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -5300,9 +5300,84 @@ function showDateStudyRecord(ds, container){
 }
 
 function renderTranslate(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>🌐 翻译 / Terjemahan</h2><span class="badge">本地词库 + 在线API</span></div><div class="trans-box"><div class="trans-row"><select id="tFrom"><option value="id">🇮🇩 印尼语 / Indonesia</option><option value="zh">🇨🇳 中文 / Tionghoa</option><option value="en">🇬🇧 英语 / Inggris</option></select><button id="swapLangBtn" title="交换语言" onclick="swapTrans()" style="background:var(--bg-elev);border:1px solid var(--border);border-radius:50%;width:32px;height:32px;cursor:pointer;color:var(--primary);font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s">⇄</button><select id="tTo"><option value="zh">🇨🇳 中文 / Tionghoa</option><option value="en">🇬🇧 英语 / Inggris</option><option value="id">🇮🇩 印尼语 / Indonesia</option></select></div><textarea class="trans-input" id="tInput" placeholder="输入单词... / Masukkan kata..."></textarea><div class="trans-row"><button class="trans-btn" onclick="doTranslate()">🔍 翻译 / Terjemahkan</button><button class="trans-btn" style="background:var(--bg-elev);color:var(--text);border:1px solid var(--border)" onclick="clearTrans()">🗑️ 清空 / Kosongkan</button><button class="trans-btn" style="background:linear-gradient(135deg,rgba(0,212,170,.3),rgba(59,130,246,.25));border:1px solid var(--primary);color:var(--primary)" onclick="oneClickBIT()" title="将搜索框单词生成BIT笔记任务">🚀 一键BIT</button></div><div class="trans-result" id="tResult"></div></div></div>`;
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>🌐 翻译中心 / Pusat Terjemahan</h2><span class="badge">三列:单词 · 词组 · 句型</span></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding:10px 12px;background:rgba(0,212,170,.06);border:1px solid var(--border);border-radius:10px">
+    <div style="font-size:12px;color:var(--text-dim)">🚀 一键BIT(三合一):将本页<b style="color:var(--primary)">单词 + 词组 + 句型</b>一键生成 BIT 笔记任务文本,粘贴发送给 Leo_kimi 触发每日笔记流程</div>
+    <button class="trans-btn" style="background:linear-gradient(135deg,rgba(0,212,170,.3),rgba(59,130,246,.25));border:1px solid var(--primary);color:var(--primary);white-space:nowrap" onclick="oneClickBIT()" title="将三列内容生成BIT笔记任务(单词+词组+句型)">🚀 一键BIT · 单词+词组+句型</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+  <!-- 第一列:单词翻译(功能保持不变) -->
+  <div class="trans-box" style="margin:0"><div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:8px">🔤 单词 / Kata</div><div class="trans-row"><select id="tFrom"><option value="id">🇮🇩 印尼语 / Indonesia</option><option value="zh">🇨🇳 中文 / Tionghoa</option><option value="en">🇬🇧 英语 / Inggris</option></select><button id="swapLangBtn" title="交换语言" onclick="swapTrans()" style="background:var(--bg-elev);border:1px solid var(--border);border-radius:50%;width:32px;height:32px;cursor:pointer;color:var(--primary);font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s">⇄</button><select id="tTo"><option value="zh">🇨🇳 中文 / Tionghoa</option><option value="en">🇬🇧 英语 / Inggris</option><option value="id">🇮🇩 印尼语 / Indonesia</option></select></div><textarea class="trans-input" id="tInput" placeholder="输入单词... / Masukkan kata..."></textarea><div class="trans-row"><button class="trans-btn" onclick="doTranslate()">🔍 翻译 / Terjemahkan</button><button class="trans-btn" style="background:var(--bg-elev);color:var(--text);border:1px solid var(--border)" onclick="clearTrans()">🗑️ 清空 / Kosongkan</button><button class="trans-btn" style="background:linear-gradient(135deg,rgba(0,212,170,.3),rgba(59,130,246,.25));border:1px solid var(--primary);color:var(--primary)" onclick="oneClickBIT()" title="将搜索框单词生成BIT笔记任务">🚀 一键BIT</button></div><div class="trans-result" id="tResult"></div></div>
+  <!-- 第二列:词组翻译(逐条录入) -->
+  <div class="trans-box" style="margin:0"><div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px">🔠 词组 / Frasa <span id="pCount" style="font-weight:400;color:var(--text-dim);font-size:11px"></span></div>
+  <div class="trans-row"><select id="pfFrom"><option value="id">🇮🇩 印尼语</option><option value="zh">🇨🇳 中文</option><option value="en">🇬🇧 英语</option></select><select id="pfTo"><option value="zh">🇨🇳 中文</option><option value="en">🇬🇧 英语</option><option value="id">🇮🇩 印尼语</option></select></div>
+  <textarea class="trans-input" id="pInput" placeholder="逐条输入词组,回车保存(如 terima kasih atas waktunya)..." style="min-height:64px"></textarea>
+  <div class="trans-row"><button class="trans-btn" onclick="doPhraseTrans()">🔍 翻译并存入 / Simpan</button><button class="trans-btn" style="background:var(--bg-elev);color:var(--text);border:1px solid var(--border)" onclick="clearT3Col('phrase')">🗑️ 清空列表</button></div>
+  <div id="pList" style="margin-top:10px;max-height:420px;overflow-y:auto"></div></div>
+  <!-- 第三列:句型·句子翻译(逐条录入) -->
+  <div class="trans-box" style="margin:0"><div style="font-size:13px;font-weight:700;color:var(--info);margin-bottom:8px">🗨️ 句型·句子 / Pola &amp; Kalimat <span id="sCount" style="font-weight:400;color:var(--text-dim);font-size:11px"></span></div>
+  <div class="trans-row"><select id="seFrom"><option value="id">🇮🇩 印尼语</option><option value="zh">🇨🇳 中文</option><option value="en">🇬🇧 英语</option></select><select id="seTo"><option value="zh">🇨🇳 中文</option><option value="en">🇬🇧 英语</option><option value="id">🇮🇩 印尼语</option></select></div>
+  <textarea class="trans-input" id="sInput" placeholder="逐条输入句型/句子,回车保存(如 Apakah Anda punya waktu sebentar?)..." style="min-height:64px"></textarea>
+  <div class="trans-row"><button class="trans-btn" onclick="doSentTrans()">🔍 翻译并存入 / Simpan</button><button class="trans-btn" style="background:var(--bg-elev);color:var(--text);border:1px solid var(--border)" onclick="clearT3Col('sent')">🗑️ 清空列表</button></div>
+  <div id="sList" style="margin-top:10px;max-height:420px;overflow-y:auto"></div></div>
+  </div></div>`;
   document.getElementById("tInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();doTranslate()}});
+  document.getElementById("pInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();doPhraseTrans()}});
+  document.getElementById("sInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();doSentTrans()}});
+  renderT3List("phrase");renderT3List("sent");t3Count();
 }
+// ===== V4.54.0 词组/句型存储与渲染(逐条录入,上限50,localStorage持久) =====
+function t3Load(k){try{const v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
+function t3Save(k,a){try{localStorage.setItem(k,JSON.stringify(a.slice(-50)))}catch(e){}}
+function getT3Store(type){return type==="phrase"?t3Load("bir_phrase_store"):t3Load("bir_sent_store")}
+function setT3Store(type,a){t3Save(type==="phrase"?"bir_phrase_store":"bir_sent_store",a)}
+function t3Count(){const p=getT3Store("phrase").length,s=getT3Store("sent").length;
+  const pc=document.getElementById("pCount");if(pc)pc.textContent="已存 "+p+"/50(下限20)";
+  const sc=document.getElementById("sCount");if(sc)sc.textContent="已存 "+s+"/50(下限20)";}
+function renderT3List(type){
+  const box=document.getElementById(type==="phrase"?"pList":"sList");if(!box)return;
+  const arr=getT3Store(type);if(!arr.length){box.innerHTML=`<div style="text-align:center;color:var(--text-dim);font-size:12px;padding:16px 6px;border:1px dashed var(--border);border-radius:8px">暂无记录,在上方输入第一条 / Belum ada catatan</div>`;return;}
+  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  box.innerHTML=arr.map((it,i)=>{
+    const src=esc(it.src),dst=esc(it.dst),from=it.from||"id";
+    const bitBtn=(type==="phrase"&&it.bit)?`<button class="btn-save" style="font-size:11px;padding:3px 8px" onclick="showBITInfo('${it.bit}')">📓 BIT</button>`:"";
+    return `<div style="padding:9px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;background:var(--bg-elev)"><div style="font-weight:700;font-size:13px;color:var(--text)">${src}</div><div style="font-size:12px;color:var(--text-dim);margin-top:3px"><span style="color:var(--primary-dim)">${it.from==="zh"?"🇨🇳":it.from==="en"?"🇬🇧":"🇮🇩"}→${it.to==="zh"?"🇨🇳":it.to==="en"?"🇬🇧":"🇮🇩"}</span> ${dst}</div><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${bitBtn}<button class="btn-speak" style="font-size:11px;padding:3px 8px" onclick="speak(decodeURIComponent('${encodeURIComponent(it.src)}'),'${from}')">🔊</button><button class="btn-save" style="font-size:11px;padding:3px 8px" onclick="copyT3Item(decodeURIComponent('${encodeURIComponent(it.src)}'),decodeURIComponent('${encodeURIComponent(it.dst)}'))">📋 复制</button><button style="background:none;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);font-size:11px;padding:3px 8px;cursor:pointer" onclick="delT3Item('${type}',${i})">✕</button></div></div>`;
+  }).reverse().join("");
+}
+async function doPhraseTrans(){if(!checkAccess("翻译"))return;
+  const inp=document.getElementById("pInput");if(!inp)return;
+  const text=inp.value.trim().replace(/\s+/g," ");if(!text){showToast("请输入词组 / Masukkan frasa");return;}
+  if(getT3Store("phrase").length>=50){showToast("词组已达50条上限,请先清理");return;}
+  const from=document.getElementById("pfFrom").value,to=document.getElementById("pfTo").value;
+  const key=text.toLowerCase().replace(/\s+/g,"-");
+  let dst=null,bitKey="";
+  const hit=(typeof bitVocabDB!=="undefined"&&bitVocabDB)?(bitVocabDB[key]||bitVocabDB[text.toLowerCase()]||null):null;
+  if(hit){const cand=to==="zh"?hit.cn:to==="en"?hit.en:null;if(cand){dst=cand;bitKey=key;}}
+  if(!dst){const gt=await gTrans(text,from,to);if(gt)dst=gt;}
+  if(!dst){showToast("翻译失败:本地词库无记录且在线服务不可用");return;}
+  const arr=getT3Store("phrase");
+  if(!arr.some(x=>x.src.toLowerCase()===text.toLowerCase())){arr.push({src:text,dst,from,to,ts:Date.now(),bit:bitKey});setT3Store("phrase",arr);}
+  inp.value="";renderT3List("phrase");t3Count();
+  const ds=new Date().toISOString().slice(0,10);if(!learningHistory[ds])learningHistory[ds]={vocabNew:[],vocabReview:[],translations:0,notes:""};learningHistory[ds].translations++;saveHistory();updateStats();
+}
+async function doSentTrans(){if(!checkAccess("翻译"))return;
+  const inp=document.getElementById("sInput");if(!inp)return;
+  const text=inp.value.trim();if(!text){showToast("请输入句型/句子 / Masukkan kalimat");return;}
+  if(getT3Store("sent").length>=50){showToast("句型已达50条上限,请先清理");return;}
+  const from=document.getElementById("seFrom").value,to=document.getElementById("seTo").value;
+  const dst=await gTrans(text,from,to);
+  if(!dst){showToast("翻译失败:在线服务不可用");return;}
+  const arr=getT3Store("sent");
+  if(!arr.some(x=>x.src.toLowerCase()===text.toLowerCase())){arr.push({src:text,dst,from,to,ts:Date.now()});setT3Store("sent",arr);}
+  inp.value="";renderT3List("sent");t3Count();
+  const ds=new Date().toISOString().slice(0,10);if(!learningHistory[ds])learningHistory[ds]={vocabNew:[],vocabReview:[],translations:0,notes:""};learningHistory[ds].translations++;saveHistory();updateStats();
+}
+function delT3Item(type,i){const arr=getT3Store(type);arr.splice(i,1);setT3Store(type,arr);renderT3List(type);t3Count();}
+function clearT3Col(type){setT3Store(type,[]);renderT3List(type);t3Count();showToast("已清空 / Dikosongkan");}
+function copyT3Item(src,dst){const t=src+" → "+dst;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>showToast("✅ 已复制 / Disalin")).catch(()=>{fallbackCopy(t);showToast("✅ 已复制 / Disalin");});}
+  else{fallbackCopy(t);showToast("✅ 已复制 / Disalin");}}
+
 function swapTrans(){
   const tFrom=document.getElementById("tFrom"),tTo=document.getElementById("tTo");
   const tInput=document.getElementById("tInput"),tResult=document.getElementById("tResult");
@@ -5362,15 +5437,22 @@ async function gTrans(text,sl,tl){
 function clearTrans(){document.getElementById("tInput").value="";document.getElementById("tResult").innerHTML="";document.getElementById("tResult").classList.remove("show")}
 
 function oneClickBIT(){
-  const input=document.getElementById("tInput").value.trim();
-  if(!input){showToast("请先输入单词 / Masukkan kata dulu");return;}
-  const words=input.split(/[\s,,.。!!??、;；]+/).filter(w=>w.length>0);
+  const input=(document.getElementById("tInput")?document.getElementById("tInput").value:"").trim();
+  const words=input?input.split(/[\s,,.。!!??、;；]+/).filter(w=>w.length>0):[];
   if(words.length>50){showToast("单词超过50个上限,请精简 / Maksimal 50 kata");return;}
+  const phrases=getT3Store("phrase").map(x=>x.src);
+  const sents=getT3Store("sent").map(x=>x.src);
+  if(!words.length&&!phrases.length&&!sents.length){showToast("请先输入单词、词组或句型 / Isi dulu kata, frasa, atau kalimat");return;}
   const today=new Date().toISOString().slice(0,10);
-  const taskText="按BIT V1.0策略更新 "+today+" 的笔记单词并更新上传,单词:"+words.join(" ");
+  let taskText="按BIT V1.0策略更新 "+today+" 的笔记并更新上传";
+  const parts=[];
+  if(words.length)parts.push("单词:"+words.join(" "));
+  if(phrases.length)parts.push("词组:"+phrases.join(" / "));
+  if(sents.length)parts.push("句型:"+sents.join(" / "));
+  taskText=taskText+"，"+parts.join("；");
   const done=()=>{
-    try{localStorage.setItem("bit_pending_task",JSON.stringify({date:today,words:words,task:taskText,ts:Date.now()}));}catch(e){}
-    showToast("✅ 任务已复制!请粘贴发送给 Leo_kimi 执行BIT流程");
+    try{localStorage.setItem("bit_pending_task",JSON.stringify({date:today,words:words,phrases:phrases,sents:sents,task:taskText,ts:Date.now()}));}catch(e){}
+    showToast("✅ 三合一任务已复制(单词"+words.length+"+词组"+phrases.length+"+句型"+sents.length+")!粘贴发送给 Leo_kimi 执行BIT流程");
   };
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(taskText).then(done).catch(()=>{fallbackCopy(taskText);done();});}
   else{fallbackCopy(taskText);done();}
@@ -246533,9 +246615,13 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.53.1 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.54.0 / Versi</span></div>
     <div style="padding:16px;">
       <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
+        <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.54.0 (2026-11-15)</div>
+        <div style="font-size:12px;color:var(--text-light);margin-bottom:12px">
+        • <strong>翻译中心三列升级</strong>(用户指令:翻译功能单一化→三合一): ①第一列单词翻译<b>功能原样保留</b>(doTranslate双库批量+词缀拆解+在线API) ②第二列词组/Frasa逐条录入(回车即存,bitVocabDB复合键优先命中带📓BIT详情,在线API兜底,去重存储,上限50≥下限20) ③第三列句型·句子/Pola&Kalimat逐条录入(在线API翻译+朗读+复制) · 词组/句型均localStorage持久(bir_phrase_store/bir_sent_store)跨会话保留 · 头部🚀一键BIT三合一:单词+词组+句型三段拼装任务文本(兼容原触发短语「按BIT V1.0策略更新」),剪贴板+localStorage双通道 · 每列带方向选择器(id/zh/en)与已存计数 · 翻译次数计入学习记录 · 响应式auto-fit三列移动端自动堆叠<br>
+        </div>
         <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.53.1 (2026-11-15)</div>
         <div style="font-size:12px;color:var(--text-light);margin-bottom:12px">
         • <strong>1116每日笔记19词</strong>(16新+3复习,挂ukbi_madya_c Day1+directions Day1): 新16(bila-sempat/jangan-terpaku-pada/menemukan-gagasan-utama/telusuri-kata-kunci/susun-rapi-runtut/buatlah-kerangka/berpidato/memuji/pengucapan/sebenarnya/secara-singkat/penundaan/keterlambatan/pembaruan/kenaifan/prasangka) · 复习覆盖3(bentuk/kalimat-pemantik/perilaku) · 归一: bila-sempat-sempat去重/Jangan·Buatlah·Penundaan小写归一/rutut→runtut勘误/sebenarnya-pengucapan拆分(pengucapan独立词条) · bitVocabDB 3289→3305 · RCO A3对账19/19 · 19词全量IPA+每词3例句(写作口语备考+园区商务语境)<br>
