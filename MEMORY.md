@@ -1,7 +1,7 @@
 # MEMORY.md - 长期记忆(任何会话重开必读)
 
 > 本文件是跨会话的核心记忆。每次启动优先读本文件。
-> 最后更新:2026-11-15(V4.53.0 1116-18双课 · 库3289词)
+> 最后更新：2026-11-15（V4.53.1 1116笔记19词 · 库3305词）
 
 ---
 
@@ -123,6 +123,7 @@ V4.48.2       1028笔记35词(20新+15覆盖,挂ukbi_diary_1 Day3): 114变形+10
 V4.48.5       1030笔记39词(20新+19覆盖,挂ukbi_diary_2 Day2口语模拟+表达): 42词元→39(去重3+versi-fina拼写勘误为versi-final) 137变形+117例句(全部对齐站内diary课文原句) RCO对账39/39 IPA保留恢复4条 库3015→3035 · BIV视频4集(--per-part 10: 242/254/274/235s lint10/10) 管线修复三坑(NO_ANTONYM动态化/破折号过滤/--per-part) · commit 83fa88b+719c233 · 线上MD5一致(2400a642)
 V4.48.6       悬停高亮+点击弹窗双修复(用户实测:25号后短文句子悬停中文不对/点击无BIT翻译): 1点击根因=V4.48.3 stopPropagation阻断#appContent委托(showWordPopup唯一入口)→点击双触发(高亮+弹窗) 2悬停根因=全局最长匹配+首次出现常错位→顺序对齐预计算(单调游标/重复词顺推/'的/了'尾缀容差),无匹配落tooltip零错高亮 3wrapClickableWords正则升级,连字符叠词(tetap-tenang)整体成词不再切断 · 冒烟16项(12PASS+4词汇缺口诚实tooltip非错显) · commit 99051b1
 V4.51.1       CA万能句型翻译:渲染器 patHtml 新增紫色「翻译」行 + caData 180 条句型 cn 全量补齐(meet/interview/biz_listen/biz_speak/negotiation 各36,按[占位符]直译) · 跑题话题改标「CA专题」(interview/biz_listen/biz_speak 去话题编号,CA话题对齐C序列任务二待重排) · 日历 11/7-9 还原 negotiation(昨夜误挂 shopping 无数据会白屏) · commit af25405 线上 MD5 7684e0f1 一致
+V4.53.1       1116每日笔记19词(16新+3复习,挂ukbi_madya_c Day1+directions Day1): 新16(bila-sempat/jangan-terpaku-pada/menemukan-gagasan-utama/telusuri-kata-kunci/susun-rapi-runtut/buatlah-kerangka/berpidato/memuji/pengucapan/sebenarnya/secara-singkat/penundaan/keterlambatan/pembaruan/kenaifan/prasangka) 复习3(bentuk/kalimat-pemantik/perilaku) · 归一: bila-sempat-sempat去重/rutut→runtut勘误/sebenarnya-pengucapan拆分 · bitVocabDB 3289→3305 · 新笔记管线: agents/BIT/notes/YYYY-MM-DD_entries.json + scripts/merge_note_1116.py(幂等双库合并) + smoke_note_1116.js(RCO A3数据断言) · commit 43dd437 · 线上MD5一致(a1c418c2)
 V4.53.0       1116-18双课上线: 🎓 C6「UKBI C套模拟」ukbi_madya_c(Day1听力题型精讲·butir/pilihan / Day2应用文阅读与写作·melengkapi/pengumuman / Day3报名放榜与证书规划·persyaratan/kartu-ujian · 10核心词+3场景15句+3演讲60词+6语法与A·B套零重叠+10题) · 🗺️ CA话题3「地图问路」directions 承接perkenalan顺延(Day1问路基础/Day2距离与交通/Day3看地图认地标 · 每天7词1-4-2+5词组+5句型含cn+5表达+5词缀第2轮循环no.1-15·coef 2+10题2-5-3) · bitVocabDB 3282→3289(+7: butir/menjodohkan/melengkapi/persyaratan/kartu-ujian/tugu/menyeberang) · 冒烟CA渲染新增directions首测+新建smoke_v4530_data.js(RCO A3+A6数据断言:trans全齐/双库解析/等级配比/quiz数) · commit 6b4717c · 线上MD5一致(a4833eba)
 V4.52.9       1115每日笔记33词(23新+10复习,挂ukbi_madya_b Day3+perkenalan Day3): 新23(memengaruhi/tangkap/petani/jagung/penanaman/latar-belakang/mengundurkan-diri/salam-kenal/masa-lalu/geser/patah-semangat/jangan-nyerah/jangan-insecure/gausah-dipikirin/rendah-diri/divisi-pemasaran/mudah-mudahan/berjalan-lancar/lawan-jenis/bekerja-sama/berdesakan/berebutan/bertengkaran) 复习10(lahan/tanaman/pendidikan/masa-depan/bidang/penasaran/sempat/berkecil-hati/yakin/cocok) 归一:整句拆词Mudah-mudahan...→mudah-mudahan+berjalan-lancar/整句Saya-yakin...→yakin+cocok+bekerja-sama/jangan-berkecil-hati重复合并 23新词全量IPA 复习5词补IPA+sempat补forms+4词补examples RCO A3对账33/33 PASS bitVocabDB 3259→3282 commit 94349b4 线上MD5一致(29a317ae)
 V4.52.8       1114每日笔记29词(挂ukbi_madya_b Day2+perkenalan Day2)(用户实测上报"CA和CATAT都没正确生成部署"): **根因链**--1caData.perkenalan误用嵌套days:{day1..3},renderCA取数t["day"+n]平铺路径→undefined.patterns TypeError→CA课程页三天全白屏 2日期页三tab(C5/CA/CATAT)forEach渲染,CA tab抛错中断循环→CATAT tab连带永不渲染(用户看到的"CATAT没生成"实为此连坐,1113日记数据20词条本身完整) · 修复4层:结构扁平化(day1/2/3平铺+days:3) · phrases id=P1编号→印尼语/cn=印尼语→中文翻译(15条) · expressions id=E1→印尼语/cn混排→纯中文+补scene · patterns ex字符串→数组(补二条例句)+补level · affixes补examples(15条×2,渲染器a.examples.map硬要求) · level规范化(vocab用中文基础/进阶/专业走caLvTag,其余用basic/adv/pro走caLvBadge) · **冒烟SOP防再发(同类渲染回归第4次!)**: smoke_ca_render.js首测加入perkenalan--V4.52.6漏网原因=当时只测meet+旧话题回归,新话题从未真渲染 · 线上MD5一致 · commit bc562de
@@ -184,8 +185,8 @@ word / cn / en / root / forms[] / formsNote / note / synonyms[] / antonyms[] / e
 0.5 **合并脚本覆盖函数定义**(V4.46.7 播报按钮消失)--md_to_dailynote.py 合并 dailynote 数据时覆盖整个 script 块, 把 V4.46.2/3 的四个函数定义一并删除, typeof 守卫静默失败无报错; 部署后必须 grep 验证函数定义仍在
 0.5.5 **BIT 例句格式铁律**(V4.48.2 事故):正确格式 `- 场景: *完整印尼句.*(中文句)`--星号紧跟场景冒号包裹**整句**,中文用全角括号;写成关键词行内斜体会被解析器静默跳过(只收12/66)或数据错位(id=单词,cn=残句)。部署后必须抽查 examples 总数==词条数×3
 0.6 **课程上线 SOP 补两条**(V4.48.3,RCO A6 清单落盘 strategies/):1短文/对话 trans 完整性--渲染 `${sp.trans||'翻译加载中...'}` 静默占位,上线前必须全量断言「每篇 speech 都有非空 trans」(本次 15 篇缺失,topic24/25 老课也中招);2范文语言校对--sub-agent 生成的印尼语短文必须人工通读校对拼写/借用词/事实一致性(分数段/等级名/流程数字以站内已上线课程数据为唯一基准,drill 短文总分600、madya bawah、7工作日三处事实错即此因)
-0.7 **JS 字面量注入防呆**(V4.48.3 注入事故):往 `content: "..."` 后插字段,插入点=闭引号**之后**(j+1)而非引号处；注入串自带闭引号会留 orphan 双引号；逗号落进字符串内。注入后必跑 check_syntax(此类错误它必拦)；修复两步走:逗号移出引号+删 orphan 引号
-0.8 **bitVocabDB 追加必须 keyed 格式** `"word": {...}`(V4.46.0 首犯,V4.53.0 注入器忘加键复发被 check_syntax 拦)——JSON.dump 裸对象再拼进库=unkeyed 语法错；注入器生成词条必须以词为键包一层
+0.7 **JS 字面量注入防呆**(V4.48.3 注入事故):往 `content: "..."` 后插字段,插入点=闭引号**之后**(j+1)而非引号处;注入串自带闭引号会留 orphan 双引号;逗号落进字符串内。注入后必跑 check_syntax(此类错误它必拦);修复两步走:逗号移出引号+删 orphan 引号
+0.8 **bitVocabDB 追加必须 keyed 格式** `"word": {...}`(V4.46.0 首犯,V4.53.0 注入器忘加键复发被 check_syntax 拦)--JSON.dump 裸对象再拼进库=unkeyed 语法错;注入器生成词条必须以词为键包一层
 0.9 **注入器内容文本禁用内嵌 ASCII 双引号**(V4.53.0):Python 源串里中文旁 ASCII `"` 会截断字符串致 SyntaxError,内容引号一律用「」
 1. **"页面显示代码"→ 先查 `</html>` 之后是否有残留代码块**(V4.39.4 教训)
 2. **BIT 弹窗路由查 bitVocabDB 而非 vocabDB**--两库字段名不一致:vocabDB 用五字段(ipa/cn/en/root/tag),bitVocabDB 用九字段(transform/example/synonym vs forms/examples/synonyms 命名不一致坑过一次)
