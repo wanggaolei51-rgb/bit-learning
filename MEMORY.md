@@ -1,7 +1,7 @@
 # MEMORY.md - 长期记忆(任何会话重开必读)
 
 > 本文件是跨会话的核心记忆。每次启动优先读本文件。
-> 最后更新：2026-11-15（V4.54.0 翻译三列 · 库3305词）
+> 最后更新：2026-11-16（V4.54.1 翻译中心对齐修复）
 
 ---
 
@@ -123,6 +123,7 @@ V4.48.2       1028笔记35词(20新+15覆盖,挂ukbi_diary_1 Day3): 114变形+10
 V4.48.5       1030笔记39词(20新+19覆盖,挂ukbi_diary_2 Day2口语模拟+表达): 42词元→39(去重3+versi-fina拼写勘误为versi-final) 137变形+117例句(全部对齐站内diary课文原句) RCO对账39/39 IPA保留恢复4条 库3015→3035 · BIV视频4集(--per-part 10: 242/254/274/235s lint10/10) 管线修复三坑(NO_ANTONYM动态化/破折号过滤/--per-part) · commit 83fa88b+719c233 · 线上MD5一致(2400a642)
 V4.48.6       悬停高亮+点击弹窗双修复(用户实测:25号后短文句子悬停中文不对/点击无BIT翻译): 1点击根因=V4.48.3 stopPropagation阻断#appContent委托(showWordPopup唯一入口)→点击双触发(高亮+弹窗) 2悬停根因=全局最长匹配+首次出现常错位→顺序对齐预计算(单调游标/重复词顺推/'的/了'尾缀容差),无匹配落tooltip零错高亮 3wrapClickableWords正则升级,连字符叠词(tetap-tenang)整体成词不再切断 · 冒烟16项(12PASS+4词汇缺口诚实tooltip非错显) · commit 99051b1
 V4.51.1       CA万能句型翻译:渲染器 patHtml 新增紫色「翻译」行 + caData 180 条句型 cn 全量补齐(meet/interview/biz_listen/biz_speak/negotiation 各36,按[占位符]直译) · 跑题话题改标「CA专题」(interview/biz_listen/biz_speak 去话题编号,CA话题对齐C序列任务二待重排) · 日历 11/7-9 还原 negotiation(昨夜误挂 shopping 无数据会白屏) · commit af25405 线上 MD5 7684e0f1 一致
+V4.54.1       翻译中心语言切换行对齐修复(用户实测反馈): 单词列select+⇄按钮+select三元素在列宽不足时flex-wrap:wrap换行→与词组/句型两列不对齐+textarea起始位置错位 · 修复: 三列语言行统一flex-wrap:nowrap+select flex:1 min-width:0等宽自适应+字号padding微调 · 根因: .trans-row默认flex-wrap:wrap,单词列多一个⇄按钮挤爆行宽 · commit db87647 · 线上MD5一致(0c2213ec)
 V4.54.0       翻译中心三列升级(用户指令23:55·备份先行): ①第一列单词功能原样保留 ②词组列doPhraseTrans逐条录入(回车即存·bitVocabDB复合键先命中带📓BIT·在线兜底·去重·上限50≥下限20·localStorage bir_phrase_store) ③句型列doSentTrans(bir_sent_store·真实gTrans实测通) · 一键BIT三合一(单词+词组+句型三段,保留原触发短语,bit_pending_task扩phrases/sents) · 冒烟scripts/smoke_trans_3col.js 10/10 · commit 3043b2b · 线上MD5一致(fb07cd28)
 V4.53.1       1116每日笔记19词(16新+3复习,挂ukbi_madya_c Day1+directions Day1): 新16(bila-sempat/jangan-terpaku-pada/menemukan-gagasan-utama/telusuri-kata-kunci/susun-rapi-runtut/buatlah-kerangka/berpidato/memuji/pengucapan/sebenarnya/secara-singkat/penundaan/keterlambatan/pembaruan/kenaifan/prasangka) 复习3(bentuk/kalimat-pemantik/perilaku) · 归一: bila-sempat-sempat去重/rutut→runtut勘误/sebenarnya-pengucapan拆分 · bitVocabDB 3289→3305 · 新笔记管线: agents/BIT/notes/YYYY-MM-DD_entries.json + scripts/merge_note_1116.py(幂等双库合并) + smoke_note_1116.js(RCO A3数据断言) · commit 43dd437 · 线上MD5一致(a1c418c2)
 V4.53.0       1116-18双课上线: 🎓 C6「UKBI C套模拟」ukbi_madya_c(Day1听力题型精讲·butir/pilihan / Day2应用文阅读与写作·melengkapi/pengumuman / Day3报名放榜与证书规划·persyaratan/kartu-ujian · 10核心词+3场景15句+3演讲60词+6语法与A·B套零重叠+10题) · 🗺️ CA话题3「地图问路」directions 承接perkenalan顺延(Day1问路基础/Day2距离与交通/Day3看地图认地标 · 每天7词1-4-2+5词组+5句型含cn+5表达+5词缀第2轮循环no.1-15·coef 2+10题2-5-3) · bitVocabDB 3282→3289(+7: butir/menjodohkan/melengkapi/persyaratan/kartu-ujian/tugu/menyeberang) · 冒烟CA渲染新增directions首测+新建smoke_v4530_data.js(RCO A3+A6数据断言:trans全齐/双库解析/等级配比/quiz数) · commit 6b4717c · 线上MD5一致(a4833eba)
