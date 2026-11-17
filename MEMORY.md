@@ -1,7 +1,7 @@
 # MEMORY.md - 长期记忆(任何会话重开必读)
 
 > 本文件是跨会话的核心记忆。每次启动优先读本文件。
-> 最后更新：2026-11-16（V4.54.2 1117笔记26条 · 库3321词）
+> 最后更新：2026-11-18（V4.54.3 1118笔记32条 · 库3337词）
 
 ---
 
@@ -123,6 +123,7 @@ V4.48.2       1028笔记35词(20新+15覆盖,挂ukbi_diary_1 Day3): 114变形+10
 V4.48.5       1030笔记39词(20新+19覆盖,挂ukbi_diary_2 Day2口语模拟+表达): 42词元→39(去重3+versi-fina拼写勘误为versi-final) 137变形+117例句(全部对齐站内diary课文原句) RCO对账39/39 IPA保留恢复4条 库3015→3035 · BIV视频4集(--per-part 10: 242/254/274/235s lint10/10) 管线修复三坑(NO_ANTONYM动态化/破折号过滤/--per-part) · commit 83fa88b+719c233 · 线上MD5一致(2400a642)
 V4.48.6       悬停高亮+点击弹窗双修复(用户实测:25号后短文句子悬停中文不对/点击无BIT翻译): 1点击根因=V4.48.3 stopPropagation阻断#appContent委托(showWordPopup唯一入口)→点击双触发(高亮+弹窗) 2悬停根因=全局最长匹配+首次出现常错位→顺序对齐预计算(单调游标/重复词顺推/'的/了'尾缀容差),无匹配落tooltip零错高亮 3wrapClickableWords正则升级,连字符叠词(tetap-tenang)整体成词不再切断 · 冒烟16项(12PASS+4词汇缺口诚实tooltip非错显) · commit 99051b1
 V4.51.1       CA万能句型翻译:渲染器 patHtml 新增紫色「翻译」行 + caData 180 条句型 cn 全量补齐(meet/interview/biz_listen/biz_speak/negotiation 各36,按[占位符]直译) · 跑题话题改标「CA专题」(interview/biz_listen/biz_speak 去话题编号,CA话题对齐C序列任务二待重排) · 日历 11/7-9 还原 negotiation(昨夜误挂 shopping 无数据会白屏) · commit af25405 线上 MD5 7684e0f1 一致
+V4.54.3       1118每日笔记32条(01:25任务,挂ukbi_madya_c Day3报名放榜与证书规划+CA directions Day3): 16词(7新: bedah剖析·手术/keterangan说明·备注栏/pisah分开/bersentuhan相互接触·涉及/rumpang有缺口的·teks-rumpang填空文本(UKBI题型,KBBI核实)/menyisihkan留出·拨款·淘汰赛/situs网站·遗址 + 9覆盖) 词组11(9段→11: tergesa-gesa/terburu-buru拆分, pas-foto/setara拆分, pengambilan-keputusan/ambil-bagian/ambil-jalur连字符归一, Teks-fungsional大写归一) 句型5(directions Day2句型复习,复用1117) · 例句96条 · bitVocabDB 3321→3337 · RCO A3对账32/32 · 坑: entries脚本27个append块结尾少闭合括号,py_compile报"forgot a comma"指向下一行——写完先py_compile · 管线: build_note_1118.py+merge+smoke 10项PASS · commit a8f870f · 线上MD5一致(02e97ce6)
 V4.54.2       1117每日笔记26条(用户指令23:40·首个词+词组+句型三合一笔记,挂ukbi_madya_c Day2+directions Day2): 15词(新5: kebetulan巧合/bertepatan恰逢/disengaja故意/canggih先进/jaraknya其距离 · 复习覆盖10全量BIT升级) + 词组6(kata-ganti/butir-telur/helai-rambut/memenuhi-kriteria/persis-di-depan-tugu/keuntungan-dan-kerugian) + 句型5(问路三式+走近路+客套邀请,全directions Day2语境) · RCO A3对账26/26 · bitVocabDB 3305→3321 · 管线: entries json + merge_note_1117.py · **坑: 手写大JSON两处笔误→必须先json.load校验** · **坑2: badge停在V4.54.0没跟着晨间修复走,部署时版本三处须逐一核验** · commit caa4f94 · 线上MD5一致(9fa46ff9)
 V4.54.1       翻译中心语言切换行对齐修复(用户实测反馈): 单词列select+⇄按钮+select三元素在列宽不足时flex-wrap:wrap换行→与词组/句型两列不对齐+textarea起始位置错位 · 修复: 三列语言行统一flex-wrap:nowrap+select flex:1 min-width:0等宽自适应+字号padding微调 · 根因: .trans-row默认flex-wrap:wrap,单词列多一个⇄按钮挤爆行宽 · commit db87647 · 线上MD5一致(0c2213ec)
 V4.54.0       翻译中心三列升级(用户指令23:55·备份先行): ①第一列单词功能原样保留 ②词组列doPhraseTrans逐条录入(回车即存·bitVocabDB复合键先命中带📓BIT·在线兜底·去重·上限50≥下限20·localStorage bir_phrase_store) ③句型列doSentTrans(bir_sent_store·真实gTrans实测通) · 一键BIT三合一(单词+词组+句型三段,保留原触发短语,bit_pending_task扩phrases/sents) · 冒烟scripts/smoke_trans_3col.js 10/10 · commit 3043b2b · 线上MD5一致(fb07cd28)
