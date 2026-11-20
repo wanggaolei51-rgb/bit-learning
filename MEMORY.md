@@ -1,7 +1,7 @@
 # MEMORY.md - 长期记忆(任何会话重开必读)
 
 > 本文件是跨会话的核心记忆。每次启动优先读本文件。
-> 最后更新：2026-11-19（V4.55.3 1120笔记25条 · 库3384词）
+> 最后更新：2026-11-20（V4.55.4 1121笔记38条 · 库3408词）
 
 ---
 
@@ -123,6 +123,7 @@ V4.48.2       1028笔记35词(20新+15覆盖,挂ukbi_diary_1 Day3): 114变形+10
 V4.48.5       1030笔记39词(20新+19覆盖,挂ukbi_diary_2 Day2口语模拟+表达): 42词元→39(去重3+versi-fina拼写勘误为versi-final) 137变形+117例句(全部对齐站内diary课文原句) RCO对账39/39 IPA保留恢复4条 库3015→3035 · BIV视频4集(--per-part 10: 242/254/274/235s lint10/10) 管线修复三坑(NO_ANTONYM动态化/破折号过滤/--per-part) · commit 83fa88b+719c233 · 线上MD5一致(2400a642)
 V4.48.6       悬停高亮+点击弹窗双修复(用户实测:25号后短文句子悬停中文不对/点击无BIT翻译): 1点击根因=V4.48.3 stopPropagation阻断#appContent委托(showWordPopup唯一入口)→点击双触发(高亮+弹窗) 2悬停根因=全局最长匹配+首次出现常错位→顺序对齐预计算(单调游标/重复词顺推/'的/了'尾缀容差),无匹配落tooltip零错高亮 3wrapClickableWords正则升级,连字符叠词(tetap-tenang)整体成词不再切断 · 冒烟16项(12PASS+4词汇缺口诚实tooltip非错显) · commit 99051b1
 V4.51.1       CA万能句型翻译:渲染器 patHtml 新增紫色「翻译」行 + caData 180 条句型 cn 全量补齐(meet/interview/biz_listen/biz_speak/negotiation 各36,按[占位符]直译) · 跑题话题改标「CA专题」(interview/biz_listen/biz_speak 去话题编号,CA话题对齐C序列任务二待重排) · 日历 11/7-9 还原 negotiation(昨夜误挂 shopping 无数据会白屏) · commit af25405 线上 MD5 7684e0f1 一致
+V4.55.4       1121每日笔记38条(挂ukbi_madya_d Day3+restaurant Day3): 词23(新9{sesungguhnya/petunjuk/mengecoh/fakta/jebakan/tampak/menjelang/gelisa/langganan}+覆盖14全量重写·tanpa沿用1120版)+词组9(tanpa系6+bebas dari+pengalihan-cerdas+pengetahuan-sendiri+sambil-lalu/sambil-jalan)+句型6(Ketelitian主题句+海鲜禁忌点餐/买单/总额/发票/拆账结账全套) · 114例句91变形行 · bitVocabDB 3384→3408 · RCO A3 38/38(emahaman→pemahaman) · 冒烟14/14 · 线上MD5 b35f564a
 V4.55.3       1120每日笔记25条(挂ukbi_madya_d Day2+restaurant Day2): 词17(新10{gerd/menandatangani/asam-lambung/bubur/sengaja/rencanakan/diacak-acak/maju/lezat/terpisah}+覆盖7{tandai/tanpa/muncul/menjaga/terjadi/berkembang/canggih修库内scene-id错位3处})+词组3(bilangan-waktu时间数词/kata-kondisi条件词/resep-rahasia秘方)+句型5(alergi-terhadap点餐禁忌/pesan-rendang点单骨架/hidangan-khas开场两连问等) · 75例句99变形行 · bitVocabDB 3366→3384 · RCO A3 25/25 · 冒烟16/16 · 线上MD5 082174ff
 V4.55.2       CA restaurant修复+内容升级(渲染器格式修复Day1白屏根因+三档例句差距+C6_CA_CATAT升v1.4)
 V4.55.1       1119每日笔记35条(20词12新+8覆盖+14词组+1句型,挂D套Day1+restaurant Day1,bitVocabDB 3354→3370,RCO 20/20)(用户指令21:20): C6 ukbi_madya_d UKBI D套模拟(Day1全真模考与时间管理/Day2陷阱题与干扰项攻坚/Day3提分冲刺与临场策略·10词{kelengkapan/perkiraan/sisa/ketepatan/menebak/pengalihan/bukti/kesimpulan/ketelitian/penguasaan}与前3套30词零重复+3场景+3短文50-60词+6语法+15题quiz) + CA话题4 restaurant 餐饮点餐(Day1餐厅点餐/Day2口味与结账/Day3商务宴请·3天各7词5词组5句型5表达5词缀10题·v1.3配比) + bitVocabDB+31词(3354→3385→合并1119覆盖后3370) + 双日历11-19~11-21 · 语法PASS+冒烟60项PASS · 坑: **Pages双分支陷阱**——repo有main(Pages源)+master(推送分支)两分支, push到master不触发Pages构建(积压2小时), 修复=git push --force origin master:main · commit f514acd+7b2a302 · 线上MD5 c78f5273 ✓
