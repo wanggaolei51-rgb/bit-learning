@@ -1,0 +1,1544 @@
+{
+ "title": "话题5: 购物消费",
+ "icon": "🛍️",
+ "level": "adv",
+ "days": 3,
+ "intro": "承接话题4餐饮点餐，本话题走进购物消费全场景：Day1 商场选购（尺码/试穿/材质），Day2 价格与议价（折扣/促销/传统市场砍价），Day3 退换与售后（换货/退款/保修/投诉）。镍冶炼园区商务采购视角，即学即用。",
+ "day1": {
+  "date": "2026-11-22",
+  "theme": "商场选购",
+  "vocab": [
+   {
+    "w": "ukuran",
+    "cn": "尺寸；尺码",
+    "ipa": "/ˈu.ku.ran/",
+    "level": "基础",
+    "note": "买衣服鞋第一问；ukuran 来自 ukur（量）+ -an"
+   },
+   {
+    "w": "pas",
+    "cn": "合身的；正好的",
+    "ipa": "/pas/",
+    "level": "基础",
+    "note": "sepatunya pas = 鞋合脚；pas juga = 正好也是"
+   },
+   {
+    "w": "mencoba",
+    "cn": "试穿；试用",
+    "ipa": "/mən.ˈtʃo.ba/",
+    "level": "进阶",
+    "note": "口语省 me- 说 coba；boleh dicoba = 能试吗"
+   },
+   {
+    "w": "motif",
+    "cn": "花纹；图案",
+    "ipa": "/mo.ˈtif/",
+    "level": "进阶",
+    "note": "与 corak 近义；motif batik 是固定搭配"
+   },
+   {
+    "w": "bahan",
+    "cn": "材质；布料",
+    "ipa": "/ˈba.han/",
+    "level": "进阶",
+    "note": "bahan katun（棉）/sutra（丝）/kulit（皮），挑礼品必问"
+   },
+   {
+    "w": "etalase",
+    "cn": "橱窗；陈列货架",
+    "ipa": "/e.ta.ˈla.sə/",
+    "level": "专业",
+    "note": "荷兰语借词 etalage；lihat-lihat etalase = 逛橱窗"
+   },
+   {
+    "w": "merek",
+    "cn": "品牌；商标",
+    "ipa": "/ˈmə.rək/",
+    "level": "基础",
+    "note": "merek terkenal 名牌；jangan tertipu merek palsu（假牌）"
+   }
+  ],
+  "phrases": [
+   {
+    "id": "ada ukuran lain?",
+    "cn": "还有别的尺码吗？",
+    "usage": "试衣不合身时",
+    "note": "可用 S/M/L 或 37/38/39（鞋）；也可问 ukuran lebih besar（大一码）",
+    "level": "basic"
+   },
+   {
+    "id": "boleh dicoba?",
+    "cn": "可以试穿吗？",
+    "usage": "拿起商品问店员",
+    "note": "被动式 dicoba 更礼貌；口语 Boleh coba? 也行",
+    "level": "basic"
+   },
+   {
+    "id": "pas di badan",
+    "cn": "（穿在）身上合身",
+    "usage": "照镜子评价",
+    "note": "di badan = 在身上；口语升级 pas banget（超合身）",
+    "level": "basic"
+   },
+   {
+    "id": "lihat-lihat dulu",
+    "cn": "先随便看看",
+    "usage": "婉拒店员的跟随",
+    "note": "完整句：Cuma lihat-lihat, terima kasih.",
+    "level": "intermediate"
+   },
+   {
+    "id": "warna lain ada?",
+    "cn": "有别的颜色吗？",
+    "usage": "选颜色时",
+    "note": "warna = 颜色；断货回答 habis stok，可订说 bisa dipesan",
+    "level": "professional"
+   }
+  ],
+  "patterns": [
+   {
+    "cat": "问尺码",
+    "level": "basic",
+    "formula": "Ada ukuran [尺码]?",
+    "cn": "有[尺码]吗？",
+    "structure": "Ada + ukuran + 尺码",
+    "grammar": "Ada 表示『有』；尺码可用 M/40/42 或 besar/kecil（大/小码）",
+    "scene": "服装店问码",
+    "ex": [
+     "Ada ukuran empat puluh dua?（有 42 码吗？）",
+     "Ada ukuran lebih besar?（有大一码的吗？）",
+     "Ada ukuran kecil untuk anak?（有儿童小码吗？）"
+    ],
+    "slots": [
+     "尺码"
+    ],
+    "reuse": "没有就说 habis / habis stok（断货）"
+   },
+   {
+    "cat": "试穿请求",
+    "level": "intermediate",
+    "formula": "Boleh saya coba [衣物]? Ruang ganti di mana?",
+    "cn": "我能试穿[衣物]吗？试衣间在哪？",
+    "structure": "Boleh saya coba + 名词；Ruang ganti + di mana",
+    "grammar": "boleh 征求许可；ruang ganti（试衣间）是固定词",
+    "scene": "商场试衣",
+    "ex": [
+     "Boleh saya coba kemeja ini? Ruang ganti di mana?（我能试这件衬衫吗？试衣间在哪？）",
+     "Boleh saya coba sepatunya?（我能试这双鞋吗？）",
+     "Boleh saya coba dulu sebelum beli?（买之前能先试试吗？）"
+    ],
+    "slots": [
+     "衣物"
+    ],
+    "reuse": "店员回应：Silakan, ruang ganti di sebelah sana（请，试衣间在那边）"
+   },
+   {
+    "cat": "材质询问",
+    "level": "professional",
+    "formula": "[衣物] ini bahannya apa? Katun atau sutra?",
+    "cn": "这件[衣物]是什么材质？棉还是丝？",
+    "structure": "指示词 + ini + bahannya apa",
+    "grammar": "bahan + -nya 定指『这料子的』；列两选项是礼貌问法",
+    "scene": "挑礼品",
+    "ex": [
+     "Kemeja ini bahannya apa? Katun atau sutra?（这件衬衫什么料？棉还是丝？）",
+     "Tas ini bahan kulit asli?（这包是真皮吗？）",
+     "Selendang ini bahannya tipis atau tebal?（这条围巾料薄还是厚？）"
+    ],
+    "slots": [
+     "衣物"
+    ],
+    "reuse": "常见材质：katun 棉/sutra 丝/kulit 皮/linen 麻/polyester 涤纶"
+   },
+   {
+    "cat": "闲逛婉拒",
+    "level": "basic",
+    "formula": "Cuma lihat-lihat dulu, terima kasih.",
+    "cn": "先随便看看，谢谢。",
+    "structure": "Cuma + 动词重叠 + dulu",
+    "grammar": "cuma = 只；动词重叠表随意尝试；dulu = 先",
+    "scene": "店员迎上来时",
+    "ex": [
+     "Cuma lihat-lihat dulu, terima kasih.（先随便看看，谢谢。）",
+     "Kita lihat-lihat dulu ya.（我们先逛逛哈。）",
+     "Cuma tanya harga dulu.（先问问价。）"
+    ],
+    "slots": [],
+    "reuse": "店员回应：Silakan, saya di sini saja（请便，我就在这边）"
+   },
+   {
+    "cat": "决定购买",
+    "level": "intermediate",
+    "formula": "Yang ini saja. Boleh dibungkus?",
+    "cn": "就这件了。能包起来吗？",
+    "structure": "Yang ini saja + Boleh di-动词",
+    "grammar": "yang ini = 这个；saja = 就；dibungkus 被动式更礼貌",
+    "scene": "柜台结账前",
+    "ex": [
+     "Yang ini saja. Boleh dibungkus?（就这件，能包起来吗？）",
+     "Yang biru saja, ukuran M.（就蓝色的，M 码。）",
+     "Saya ambil dua. Boleh dibungkus terpisah?（我拿两件，分开包行吗？）"
+    ],
+    "slots": [],
+    "reuse": "bungkus 是口语；正式用 dikemas（包装）"
+   }
+  ],
+  "expressions": [
+   {
+    "level": "basic",
+    "scene": "进鞋店问码",
+    "id": "Sepatu ini ukuran berapa yang tersedia?",
+    "cn": "这双鞋有哪些码？",
+    "note": "tersedia = 库存有；鞋码常用 39-44"
+   },
+   {
+    "level": "basic",
+    "scene": "礼貌问价",
+    "id": "Permisi, berapa harga yang ini?",
+    "cn": "打扰一下，这个多少钱？",
+    "note": "正式说法；口语 Berapaan ini? / Berapa ini?"
+   },
+   {
+    "level": "intermediate",
+    "scene": "夸商品质量",
+    "id": "Bahan katunnya adem dan tidak mudah kusut.",
+    "cn": "这棉料凉快而且不易皱。",
+    "note": "adem = 凉快；kusut = 皱；夸材质常用句式"
+   },
+   {
+    "level": "intermediate",
+    "scene": "试探折扣",
+    "id": "Kalau beli dua, bisa dapat potongan harga?",
+    "cn": "买两件能便宜点吗？",
+    "note": "商场固定价少还价；批发店/市场更能谈"
+   },
+   {
+    "level": "professional",
+    "scene": "批量采购",
+    "id": "Kami mau pesan seragam untuk seratus karyawan.",
+    "cn": "我们想订一百名员工的制服。",
+    "note": "seragam = 制服；批量采购找 toko grosir（批发店）"
+   }
+  ],
+  "affixes": [
+   {
+    "no": 1,
+    "affix": "meN- 及物前缀（同化）",
+    "type": "前缀",
+    "func": "名词/不及物 → 及物动词",
+    "rule": "c/t/d/j/z 前 N 同化为 n：coba→mencoba；t 前同化：tukar→menukar",
+    "derivs": [
+     {
+      "root": "coba",
+      "der": "mencoba",
+      "zh": "试穿"
+     },
+     {
+      "root": "ukur",
+      "der": "mengukur",
+      "zh": "测量"
+     },
+     {
+      "root": "tukar",
+      "der": "menukar",
+      "zh": "更换"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Saya mencoba sepatu itu.（我试了那双鞋。）",
+      "cn": ""
+     },
+     {
+      "id": "Pelayan mengukur kaki saya.（店员量了我的脚。）",
+      "cn": ""
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "affix": "di-...-kan 被动使役环缀",
+    "type": "环缀",
+    "func": "及物动词的礼貌被动式",
+    "rule": "比 di- 更强调『被使做』；购物请求常见",
+    "derivs": [
+     {
+      "root": "bungkus",
+      "der": "dibungkus",
+      "zh": "被打包"
+     },
+     {
+      "root": "kemas",
+      "der": "dikemas",
+      "zh": "被包装"
+     },
+     {
+      "root": "kirim",
+      "der": "dikirim",
+      "zh": "被寄送"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Barangnya boleh dicoba dulu.（商品可以先试。）",
+      "cn": ""
+     },
+     {
+      "id": "Pesanan akan dikirim besok.（订单明天寄出。）",
+      "cn": ""
+     }
+    ]
+   },
+   {
+    "no": 3,
+    "affix": "ber- 状态前缀",
+    "type": "前缀",
+    "func": "名词 → 处于/具有该状态的动词",
+    "rule": "直接加词根；描述商品性状",
+    "derivs": [
+     {
+      "root": "motif",
+      "der": "bermotif",
+      "zh": "带花纹"
+     },
+     {
+      "root": "warna",
+      "der": "berwarna",
+      "zh": "带颜色"
+     },
+     {
+      "root": "kualitas",
+      "der": "berkualitas",
+      "zh": "有品质的"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Kain ini bermotif khas Jawa.（这块布是爪哇特色花纹。）",
+      "cn": ""
+     },
+     {
+      "id": "Toko itu terkenal berkualitas.（那家店以品质著称。）",
+      "cn": ""
+     }
+    ]
+   },
+   {
+    "no": 4,
+    "affix": "pe-...-an 名物化环缀（变体 peng-）",
+    "type": "环缀",
+    "func": "动词 → 名词：动作或结果",
+    "rule": "ukur → pengukuran（测量/尺码）；ganti → penggantian",
+    "derivs": [
+     {
+      "root": "ukur",
+      "der": "pengukuran",
+      "zh": "测量"
+     },
+     {
+      "root": "ganti",
+      "der": "penggantian",
+      "zh": "更换"
+     },
+     {
+      "root": "pesan",
+      "der": "pemesanan",
+      "zh": "订购"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Pengukuran badan gratis di sini.（这里免费量体。）",
+      "cn": ""
+     },
+     {
+      "id": "Penggantian barang cacat wajib dilayani.（瑕疵品更换必须受理。）",
+      "cn": ""
+     }
+    ]
+   },
+   {
+    "no": 5,
+    "affix": "se- 相同/配对前缀",
+    "type": "前缀",
+    "func": "表『同一/相配』",
+    "rule": "seukuran（同尺寸）、sepasang（一双/一对）、sehangat（同样暖）",
+    "derivs": [
+     {
+      "root": "ukuran",
+      "der": "seukuran",
+      "zh": "同尺寸"
+     },
+     {
+      "root": "pasang",
+      "der": "sepasang",
+      "zh": "一双"
+     },
+     {
+      "root": "harga",
+      "der": "seharga",
+      "zh": "同价"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Kami seukuran, bisa pinjam baju.（我俩同尺码，可以互借衣服。）",
+      "cn": ""
+     },
+     {
+      "id": "Sepatu dijual sepasang.（鞋按双卖。）",
+      "cn": ""
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "ukuran 的动词词根是？",
+    "opts": [
+     "ukur（量）",
+     "ukuran",
+     "mengukur",
+     "pengukuran"
+    ],
+    "a": 0,
+    "exp": "ukur → ukuran（尺寸）；mengukur 及物动词；pengukuran 名词。",
+    "level": "basic"
+   },
+   {
+    "q": "「可以试穿吗？」最礼貌的说法是？",
+    "opts": [
+     "Boleh dicoba?",
+     "Coba!",
+     "Saya coba",
+     "Dicoba ya"
+    ],
+    "a": 0,
+    "exp": "被动式 + boleh 征求许可最礼貌。",
+    "level": "basic"
+   },
+   {
+    "q": "「pas di badan」的意思是？",
+    "opts": [
+     "穿在身上合身",
+     "放在柜台上",
+     "价格合适",
+     "颜色鲜艳"
+    ],
+    "a": 0,
+    "exp": "pas = 正好/合身；di badan = 在身上。",
+    "level": "basic"
+   },
+   {
+    "q": "bahan 在购物语境中指？",
+    "opts": [
+     "材质",
+     "价格",
+     "品牌",
+     "包装"
+    ],
+    "a": 0,
+    "exp": "bahan katun/sutra/kulit = 棉/丝/皮。",
+    "level": "basic"
+   },
+   {
+    "q": "想婉拒跟随的店员，应说？",
+    "opts": [
+     "Cuma lihat-lihat dulu, terima kasih.",
+     "Pergi!",
+     "Jangan lihat saya.",
+     "Mahal sekali!"
+    ],
+    "a": 0,
+    "exp": "cuma + 重叠动词 + dulu 是标准婉拒。",
+    "level": "intermediate"
+   },
+   {
+    "q": "mencoba 的构词是？",
+    "opts": [
+     "meN- + coba（N 同化）",
+     "di- + coba",
+     "ber- + coba",
+     "pe- + coba"
+    ],
+    "a": 0,
+    "exp": "c 前 N 同化为 n：meN- + coba → mencoba。",
+    "level": "intermediate"
+   },
+   {
+    "q": "「就这件了」印尼语常用？",
+    "opts": [
+     "Yang ini saja.",
+     "Ini saja tidak.",
+     "Yang itu bukan.",
+     "Saja ini."
+    ],
+    "a": 0,
+    "exp": "yang ini saja = 就这个。",
+    "level": "intermediate"
+   },
+   {
+    "q": "etalase 的词源与意思是？",
+    "opts": [
+     "荷兰语借词，橱窗/陈列货架",
+     "阿拉伯语，价格",
+     "英语，折扣",
+     "爪哇语，品牌"
+    ],
+    "a": 0,
+    "exp": "etalase ← 荷兰语 etalage，指临街陈列。",
+    "level": "professional"
+   },
+   {
+    "q": "bermotif 的构词与意思是？",
+    "opts": [
+     "ber- + motif = 带花纹的",
+     "be- + rmotif",
+     "motif 的被动式",
+     "motif 的使动式"
+    ],
+    "a": 0,
+    "exp": "ber- 状态前缀：具有该属性。",
+    "level": "professional"
+   },
+   {
+    "q": "批量订一百件制服，更高效的去处是？",
+    "opts": [
+     "toko grosir（批发店）",
+     "warung 小摊",
+     "pasar malam 夜市",
+     "kantor pos 邮局"
+    ],
+    "a": 0,
+    "exp": "grosir = 批发；批量采购谈价空间更大。",
+    "level": "professional"
+   }
+  ]
+ },
+ "day2": {
+  "date": "2026-11-23",
+  "theme": "价格与议价",
+  "vocab": [
+   {
+    "w": "harga",
+    "cn": "价格",
+    "ipa": "/ˈhar.ɡa/",
+    "level": "基础",
+    "note": "berapa harganya = 多少钱；naik/turun 搭配涨跌"
+   },
+   {
+    "w": "diskon",
+    "cn": "折扣",
+    "ipa": "/ˈdis.kon/",
+    "level": "基础",
+    "note": "diskon 20% = 八折；dapat diskon = 享受折扣"
+   },
+   {
+    "w": "promo",
+    "cn": "促销；优惠活动",
+    "ipa": "/ˈpro.mo/",
+    "level": "基础",
+    "note": "promosi 的缩略；promo bulan ini = 本月促销"
+   },
+   {
+    "w": "menawar",
+    "cn": "讨价还价",
+    "ipa": "/mə.ˈna.war/",
+    "level": "进阶",
+    "note": "在 pasar tradisional 是天经地义，商场固定价不必砍"
+   },
+   {
+    "w": "potongan",
+    "cn": "减价；折扣额",
+    "ipa": "/po.ˈtoŋ.an/",
+    "level": "进阶",
+    "note": "potong（切）+ -an；potongan harga 固定搭配"
+   },
+   {
+    "w": "pedagang",
+    "cn": "商贩；摊主",
+    "ipa": "/pə.ˈda.ɡaŋ/",
+    "level": "进阶",
+    "note": "dagang（经商）+ pe- 施事；与 pembeli（买家）相对"
+   },
+   {
+    "w": "pasar tradisional",
+    "cn": "传统市场",
+    "ipa": "/ˈpa.sar tra.di.si.ˈo.nal/",
+    "level": "专业",
+    "note": "可议价场景；与 toko/modern mall 相对；生鲜特产首选"
+   }
+  ],
+  "phrases": [
+   {
+    "id": "berapa harganya?",
+    "cn": "这个多少钱？",
+    "usage": "问价开场",
+    "note": "正式；口语 Berapaan? / Berapa ini?；回答 seratus ribu（十万盾）",
+    "level": "basic"
+   },
+   {
+    "id": "bisa kurang?",
+    "cn": "能便宜点吗？",
+    "usage": "传统市场砍价",
+    "note": "口语万能砍价句；礼貌版 Bisa kurang sedikit?（便宜一点点行吗）",
+    "level": "basic"
+   },
+   {
+    "id": "harga pas",
+    "cn": "实价；一口价",
+    "usage": "店家亮底牌",
+    "note": "pas = 固定不动；听完可决定去留，别硬砍",
+    "level": "intermediate"
+   },
+   {
+    "id": "dapat diskon",
+    "cn": "享受折扣",
+    "usage": "促销期间",
+    "note": "dapat = 获得；学生/会员常用 kartu member 换 diskon",
+    "level": "intermediate"
+   },
+   {
+    "id": "pasar tradisional",
+    "cn": "传统市场",
+    "usage": "说明采购地点",
+    "note": "与 minimarket/mall 相对；特产 batik、香料、水果首选",
+    "level": "professional"
+   }
+  ],
+  "patterns": [
+   {
+    "cat": "问价骨架",
+    "level": "basic",
+    "formula": "Berapa harga [商品]?",
+    "cn": "[商品]多少钱？",
+    "structure": "Berapa harga + 名词",
+    "grammar": "berapa 问数量/价格；harga 可省略成 Berapa [商品]nya?",
+    "scene": "柜台问价",
+    "ex": [
+     "Berapa harga batik ini?（这块巴迪多少钱？）",
+     "Berapa harga sepasang sepatu itu?（那双鞋多少钱？）",
+     "Berapa harga kopi Gayo sekilogram?（迦幼咖啡一公斤多少钱？）"
+    ],
+    "slots": [
+     "商品"
+    ],
+    "reuse": "回答模板：seratus lima puluh ribu rupiah（十五万盾）"
+   },
+   {
+    "cat": "砍价请求",
+    "level": "intermediate",
+    "formula": "Kalau beli [数量], bisa kurang?",
+    "cn": "买[数量]的话能便宜吗？",
+    "structure": "Kalau + 条件, bisa kurang",
+    "grammar": "kalau 引导条件；kurang 此处 = 少要点钱；量比单砍有效",
+    "scene": "传统市场议价",
+    "ex": [
+     "Kalau beli dua, bisa kurang?（买俩能便宜点吗？）",
+     "Kalau ambil lima, berapa satuannya?（拿五个，单价多少？）",
+     "Kalau langganan, ada harga khusus?（老客户有专门价吗？）"
+    ],
+    "slots": [
+     "数量"
+    ],
+    "reuse": "店家答 Bisa, untuk Anda（行，给您面子）或 Harga pas（一口价）"
+   },
+   {
+    "cat": "价格比较",
+    "level": "intermediate",
+    "formula": "Lebih murah di [地点] daripada di sini.",
+    "cn": "在[地点]比在这儿便宜。",
+    "structure": "Lebih + murah + di 地点 + daripada",
+    "grammar": "lebih...daripada 比较级；murah 便宜 / mahal 贵",
+    "scene": "货比三家",
+    "ex": [
+     "Lebih murah di pasar daripada di toko.（市场里比店里便宜。）",
+     "Di grosir lebih murah daripada di mall.（批发市场比商场便宜。）",
+     "Musim panen lebih murah daripada musim hujan.（收获季比雨季便宜。）"
+    ],
+    "slots": [
+     "地点"
+    ],
+    "reuse": "murah 反义 mahal；说太贵用 kemahalan（贵得离谱）"
+   },
+   {
+    "cat": "决定购买",
+    "level": "basic",
+    "formula": "Saya ambil [数量].",
+    "cn": "我要[数量]。",
+    "structure": "Saya ambil + 数量/商品",
+    "grammar": "ambil = 拿；购物决断句；也可说 Saya beli",
+    "scene": "敲定成交",
+    "ex": [
+     "Saya ambil dua.（我要两件。）",
+     "Saya ambil yang ini saja.（我就拿这件。）",
+     "Saya ambil sekilogram.（我要一公斤。）"
+    ],
+    "slots": [
+     "数量"
+    ],
+    "reuse": "店员接话：Baik, saya bungkus（好，给您包上）"
+   },
+   {
+    "cat": "嫌贵退场",
+    "level": "basic",
+    "formula": "Kemahalan, nanti saja deh.",
+    "cn": "太贵了，以后再说吧。",
+    "structure": "Ke-...-an 程度环缀 + nanti saja",
+    "grammar": "kemahalan = 贵过头；nanti saja = 以后再说；deh 语气词缓和",
+    "scene": "放弃购买",
+    "ex": [
+     "Kemahalan, nanti saja deh.（太贵了，以后再说。）",
+     "Masih kemahalan buat saya.（对我来说还是太贵。）",
+     "Kalau segitu, saya mikir dulu.（那价的话，我先想想。）"
+    ],
+    "slots": [],
+    "reuse": "礼貌退场不丢人；印尼砍价文化接受转身走人再被叫回"
+   }
+  ],
+  "expressions": [
+   {
+    "level": "basic",
+    "scene": "问折扣",
+    "id": "Ada diskon untuk pembelian pertama?",
+    "cn": "首单有折扣吗？",
+    "note": "pembelian pertama = 首次购买；e-commerce 高频"
+   },
+   {
+    "level": "intermediate",
+    "scene": "问促销期限",
+    "id": "Promo ini berlaku sampai kapan?",
+    "cn": "这个促销有效到什么时候？",
+    "note": "berlaku = 有效；sampai kapan = 到何时"
+   },
+   {
+    "level": "intermediate",
+    "scene": "说明行情",
+    "id": "Di pasar bisa ditawar, di toko tidak.",
+    "cn": "市场能砍价，店里不行。",
+    "note": "ditawar 是 menawar 的被动；行情常识句"
+   },
+   {
+    "level": "intermediate",
+    "scene": "一口价回应",
+    "id": "Itu harga pas, tidak bisa kurang.",
+    "cn": "那是一口价，不能再少。",
+    "note": "harga pas 固定搭配；听后可决定去留"
+   },
+   {
+    "level": "professional",
+    "scene": "扫码支付",
+    "id": "Boleh bayar dengan QRIS atau transfer?",
+    "cn": "能刷 QRIS 或转账吗？",
+    "note": "QRIS 是印尼统一扫码支付标准；市场摊主也常用"
+   }
+  ],
+  "affixes": [
+   {
+    "no": 1,
+    "affix": "-an 名词化后缀",
+    "type": "后缀",
+    "func": "动词 → 名词：动作/结果",
+    "rule": "potong → potongan（减价）；tawar → tawaran（报价）",
+    "derivs": [
+     {
+      "root": "potong",
+      "der": "potongan",
+      "zh": "折扣额"
+     },
+     {
+      "root": "tawar",
+      "der": "tawaran",
+      "zh": "报价"
+     },
+     {
+      "root": "bayar",
+      "der": "bayaran",
+      "zh": "款项"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Ada potongan harga lima persen.（有 5% 折扣。）",
+      "cn": ""
+     },
+     {
+      "id": "Tawarannya terlalu rendah.（他的报价太低。）",
+      "cn": ""
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "affix": "meN-i 及物化（施加于对象）",
+    "type": "环缀",
+    "func": "向…提出动作",
+    "rule": "menawar（砍价）→ menawari（向…报价）；tawar 词首 t 同化为 n",
+    "derivs": [
+     {
+      "root": "tawar",
+      "der": "menawar",
+      "zh": "讨价还价"
+     },
+     {
+      "root": "tawar",
+      "der": "menawari",
+      "zh": "向…报价"
+     },
+     {
+      "root": "harga",
+      "der": "menghargai",
+      "zh": "尊重·不同源"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Ia menawar hingga separuh harga.（他砍到半价。）",
+      "cn": ""
+     },
+     {
+      "id": "Penjual menawari kami harga khusus.（摊主给我们报了个特价。）",
+      "cn": ""
+     }
+    ]
+   },
+   {
+    "no": 3,
+    "affix": "ter- 最高级前缀",
+    "type": "前缀",
+    "func": "表『最…』",
+    "rule": "termurah 最便宜 / termahal 最贵；购物比较高频",
+    "derivs": [
+     {
+      "root": "murah",
+      "der": "termurah",
+      "zh": "最便宜"
+     },
+     {
+      "root": "mahal",
+      "der": "termahal",
+      "zh": "最贵"
+     },
+     {
+      "root": "baik",
+      "der": "terbaik",
+      "zh": "最好"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Toko ini termurah di kawasan ini.（这家店是本区最便宜的。）",
+      "cn": ""
+     },
+     {
+      "id": "Kualitas terbaik, harga termurah.（品质最好，价格最低。）",
+      "cn": ""
+     }
+    ]
+   },
+   {
+    "no": 4,
+    "affix": "ke-...-an 程度环缀（II）",
+    "type": "环缀",
+    "func": "表『过于…』",
+    "rule": "mahal → kemahalan（贵得离谱）；替代硬砍价的是礼貌退场",
+    "derivs": [
+     {
+      "root": "mahal",
+      "der": "kemahalan",
+      "zh": "太贵"
+     },
+     {
+      "root": "murah",
+      "der": "kemurahan",
+      "zh": "过于便宜·罕用"
+     },
+     {
+      "root": "jauh",
+      "der": "kejauhan",
+      "zh": "太远"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Barang bagus tapi kemahalan.（东西好但贵过头。）",
+      "cn": ""
+     },
+     {
+      "id": "Lokasinya kejauhan dari kantor.（位置离办公室太远。）",
+      "cn": ""
+     }
+    ]
+   },
+   {
+    "no": 5,
+    "affix": "pe- 施事前缀",
+    "type": "前缀",
+    "func": "动词 → 做该事的人",
+    "rule": "dagang → pedagang（商贩）；与 pembeli（买家）相对",
+    "derivs": [
+     {
+      "root": "dagang",
+      "der": "pedagang",
+      "zh": "商贩"
+     },
+     {
+      "root": "beli",
+      "der": "pembeli",
+      "zh": "买家"
+     },
+     {
+      "root": "jual",
+      "der": "penjual",
+      "zh": "卖家"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Pedagang pasar ramah-ramah.（市场摊主都很热情。）",
+      "cn": ""
+     },
+     {
+      "id": "Pembeli boleh menawar.（买家可以砍价。）",
+      "cn": ""
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "harga 对应的中文是？",
+    "opts": [
+     "价格",
+     "尺码",
+     "材质",
+     "品牌"
+    ],
+    "a": 0,
+    "exp": "harga naik/turun = 价格涨/跌。",
+    "level": "basic"
+   },
+   {
+    "q": "「能便宜点吗？」口语万能句是？",
+    "opts": [
+     "Bisa kurang?",
+     "Boleh mahal?",
+     "Harga apa?",
+     "Kurang jauh"
+    ],
+    "a": 0,
+    "exp": "bisa kurang = 能少点吗；市场砍价开场。",
+    "level": "basic"
+   },
+   {
+    "q": "diskon 20% 意味着付原价的？",
+    "opts": [
+     "80%",
+     "20%",
+     "120%",
+     "50%"
+    ],
+    "a": 0,
+    "exp": "印尼 diskon 说法与中文一致：20% 即减两成。",
+    "level": "basic"
+   },
+   {
+    "q": "potongan harga 中 potongan 的构词是？",
+    "opts": [
+     "potong（切）+ -an",
+     "po- + tongan",
+     "potong + -kan",
+     "me- + potongan"
+    ],
+    "a": 0,
+    "exp": "-an 名词化：切下的部分 → 减价/折扣额。",
+    "level": "intermediate"
+   },
+   {
+    "q": "menawar 与 menawari 的区别是？",
+    "opts": [
+     "砍价 vs 向…报价",
+     "完全同义",
+     "及物 vs 不及物",
+     "现在 vs 过去"
+    ],
+    "a": 0,
+    "exp": "-i 表示动作施加于对象：menawari pembeli = 向买家报价。",
+    "level": "intermediate"
+   },
+   {
+    "q": "harga pas 的意思是？",
+    "opts": [
+     "一口价；实价",
+     "高价",
+     "临时价",
+     "批发价"
+    ],
+    "a": 0,
+    "exp": "pas = 固定；harga pas 不接受再砍。",
+    "level": "intermediate"
+   },
+   {
+    "q": "termurah 的构词是？",
+    "opts": [
+     "ter- 最高级：最便宜",
+     "te- + rmurah",
+     "meN- 及物化",
+     "di- 被动"
+    ],
+    "a": 0,
+    "exp": "ter- + murah → termurah。",
+    "level": "intermediate"
+   },
+   {
+    "q": "kemahalan 表达的是？",
+    "opts": [
+     "贵得离谱（主观程度）",
+     "非常便宜",
+     "刚好合适",
+     "免费"
+    ],
+    "a": 0,
+    "exp": "ke-...-an(II) 表过度：mahal → kemahalan。",
+    "level": "professional"
+   },
+   {
+    "q": "pedagang 与 pembeli 的关系是？",
+    "opts": [
+     "商贩 vs 买家",
+     "老板 vs 品牌",
+     "店 vs 货架",
+     "价格 vs 折扣"
+    ],
+    "a": 0,
+    "exp": "pe- 施事前缀构词的一对反义角色。",
+    "level": "professional"
+   },
+   {
+    "q": "在传统市场想表示『买五件谈单价』，应说？",
+    "opts": [
+     "Kalau ambil lima, berapa satuannya?",
+     "Lima mahal tidak?",
+     "Satu lima bisa?",
+     "Ambil apa?"
+    ],
+    "a": 0,
+    "exp": "satuannya = 单价；以量换价是议价核心策略。",
+    "level": "professional"
+   }
+  ]
+ },
+ "day3": {
+  "date": "2026-11-24",
+  "theme": "退换与售后",
+  "vocab": [
+   {
+    "w": "menukar",
+    "cn": "更换；调换",
+    "ipa": "/mu.ˈna.kar/",
+    "level": "基础",
+    "note": "meN- + tukar（t 同化为 n）；tukar tambah = 以旧换新"
+   },
+   {
+    "w": "pengembalian",
+    "cn": "退货；退款",
+    "ipa": "/pəŋ.əm.ˈba.li.an/",
+    "level": "进阶",
+    "note": "kembali（回）→ peng-...-an；pengembalian uang = 退款"
+   },
+   {
+    "w": "garansi",
+    "cn": "保修；质保",
+    "ipa": "/ɡa.ˈran.si/",
+    "level": "基础",
+    "note": "英语借词 warranty；garansi resmi 官方保修；bergaransi 有保修"
+   },
+   {
+    "w": "keluhan",
+    "cn": "投诉；意见",
+    "ipa": "/kə.ˈlu.han/",
+    "level": "进阶",
+    "note": "keluh（叹苦）+ -an；menyampaikan keluhan = 提出投诉"
+   },
+   {
+    "w": "cacat",
+    "cn": "瑕疵；缺陷",
+    "ipa": "/ˈtʃa.tʃat/",
+    "level": "进阶",
+    "note": "barang cacat = 瑕疵品；视觉/功能缺陷均可用"
+   },
+   {
+    "w": "purna jual",
+    "cn": "售后（服务）",
+    "ipa": "/pur.na dʒu.ˈal/",
+    "level": "专业",
+    "note": "purna（后）+ jual（售）；layanan purna jual 固定搭配"
+   },
+   {
+    "w": "kemasan",
+    "cn": "包装",
+    "ipa": "/kə.ˈma.san/",
+    "level": "基础",
+    "note": "kemas（包装）+ -an；kemasan rusak = 包装破损，退换凭证之一"
+   }
+  ],
+  "phrases": [
+   {
+    "id": "bisa ditukar?",
+    "cn": "能换吗？",
+    "usage": "商品有问题时",
+    "note": "完整版 Barang ini bisa ditukar?；凭 nota（购物凭证）",
+    "level": "basic"
+   },
+   {
+    "id": "nota pembelian",
+    "cn": "购物小票/凭证",
+    "usage": "退换必备",
+    "note": "与 struk 同义；没有凭证多数店家拒绝退换",
+    "level": "basic"
+   },
+   {
+    "id": "garansi resmi",
+    "cn": "官方保修",
+    "usage": "电子/家电场景",
+    "note": "garansi toko（店保）vs garansi resmi（厂保）",
+    "level": "intermediate"
+   },
+   {
+    "id": "layanan purna jual",
+    "cn": "售后服务",
+    "usage": "咨询保障",
+    "note": "印尼客服开场常用：Layanan purna jual, ada yang bisa kami bantu?",
+    "level": "professional"
+   },
+   {
+    "id": "uang kembali",
+    "cn": "退款",
+    "usage": "退货诉求",
+    "note": "口语 refund 也通用；完整句 Saya minta uang kembali.（我要求退款）",
+    "level": "intermediate"
+   }
+  ],
+  "patterns": [
+   {
+    "cat": "换货陈述",
+    "level": "basic",
+    "formula": "Saya mau tukar [商品]. Ada cacat.",
+    "cn": "我要换[商品]。有瑕疵。",
+    "structure": "Saya mau + 动词 + 商品 + 原因",
+    "grammar": "mau 后接动词原形；先说诉求再给原因更礼貌",
+    "scene": "柜台换货",
+    "ex": [
+     "Saya mau tukar kemeja ini. Ada cacat di jahitannya.（我要换这件衬衫，缝线处有瑕疵。）",
+     "Saya mau tukar ukuran, terlalu kecil.（我要换尺码，太小了。）",
+     "Saya mau tukar barang yang rusak.（我要换损坏的商品。）"
+    ],
+    "slots": [
+     "商品"
+    ],
+    "reuse": "店员答：Bisa, bawa notanya（行，带上小票）"
+   },
+   {
+    "cat": "退款请求",
+    "level": "intermediate",
+    "formula": "Bisa [uang kembali/refund]? Saya kembalikan [商品].",
+    "cn": "能退款吗？我退回[商品]。",
+    "structure": "Bisa + 名词；Saya kembalikan + 商品",
+    "grammar": "uang kembali 官方说法，refund 口语通行；kembalikan 及物『退回』",
+    "scene": "协商退款",
+    "ex": [
+     "Bisa uang kembali? Saya kembalikan tas ini.（能退款吗？我退这个包。）",
+     "Bisa refund penuh, bukan voucher?（能全额退款吗，不要代金券？）",
+     "Kalau tidak bisa ditukar, saya minta uang kembali.（如果不能换，我要求退款。）"
+    ],
+    "slots": [
+     "商品"
+    ],
+    "reuse": "部分店只给 voucher（代金券），付款前问清政策"
+   },
+   {
+    "cat": "保修询问",
+    "level": "intermediate",
+    "formula": "Garansinya berlaku berapa lama?",
+    "cn": "保修期多久？",
+    "structure": "Garansi + -nya 定指 + berlaku（有效）+ 时长",
+    "grammar": "berlaku = 生效/有效；回答 dua tahun / satu tahun",
+    "scene": "买电子产品",
+    "ex": [
+     "Garansinya berlaku berapa lama?（保修期多久？）",
+     "Garansi berlaku sejak tanggal pembelian.（保修自购买日起算。）",
+     "Kalau rusak, di mana servis resminya?（坏了的话官方维修点在哪？）"
+    ],
+    "slots": [],
+    "reuse": "servis resmi 官方维修；toko tidak melayani garansi rusak（人为损坏不保）"
+   },
+   {
+    "cat": "提出投诉",
+    "level": "professional",
+    "formula": "Saya mau menyampaikan keluhan tentang [事项].",
+    "cn": "我想就[事项]提出投诉。",
+    "structure": "Saya mau + meN-动词 + keluhan + tentang",
+    "grammar": "menyampaikan（陈述）正式；keluhan tentang = 关于…的投诉",
+    "scene": "客服热线/柜台",
+    "ex": [
+     "Saya mau menyampaikan keluhan tentang kualitas barang.（我要就商品质量投诉。）",
+     "Keluhan saya tentang pengiriman yang terlambat.（我投诉的是配送延迟。）",
+     "Saya mau mengajukan komplain resmi.（我要提出正式投诉。）"
+    ],
+    "slots": [
+     "事项"
+    ],
+    "reuse": "印尼消协 YLKI；大型商场有 meja pengaduan（投诉台）"
+   },
+   {
+    "cat": "出示凭证",
+    "level": "basic",
+    "formula": "Ini notanya, saya beli [时间] di sini.",
+    "cn": "这是小票，我[时间]在这儿买的。",
+    "structure": "Ini + notanya + 主谓 + 时间/地点",
+    "grammar": "notanya 定指『那张小票』；beli 过去语境无需变位",
+    "scene": "柜台交涉开场",
+    "ex": [
+     "Ini notanya, saya beli kemarin di sini.（这是小票，我昨天在这儿买的。）",
+     "Ini struknya, belum seminggu.（这是小票，还不到一周。）",
+     "Saya beli online, ini bukti pesanannya.（我网购的，这是订单凭证。）"
+    ],
+    "slots": [
+     "时间"
+    ],
+    "reuse": "凭证三件套：nota + kartu garansi + kemasan（包装）"
+   }
+  ],
+  "expressions": [
+   {
+    "level": "basic",
+    "scene": "指出瑕疵",
+    "id": "Barang ini ada cacat, saya mau komplain.",
+    "cn": "这商品有瑕疵，我要投诉。",
+    "note": "ada cacat = 有瑕疵；komplain 名词/动词通用"
+   },
+   {
+    "level": "intermediate",
+    "scene": "换码请求",
+    "id": "Apakah bisa ditukar dengan ukuran lain?",
+    "cn": "能换成别的尺码吗？",
+    "note": "Apakah 正式疑问前缀；ditukar dengan = 换成"
+   },
+   {
+    "level": "intermediate",
+    "scene": "保修说明",
+    "id": "Garansi berlaku dua tahun untuk kerusakan mesin.",
+    "cn": "机器故障保修两年。",
+    "note": "kerusakan（损坏）来自 rusak；人为损坏不保"
+   },
+   {
+    "level": "professional",
+    "scene": "退款时效",
+    "id": "Pengembalian dana tujuh hari kerja.",
+    "cn": "七个工作日内退款。",
+    "note": "dana = 资金；hari kerja 工作日，比自然日严格"
+   },
+   {
+    "level": "professional",
+    "scene": "商家致歉",
+    "id": "Mohon maaf, kami ganti yang baru.",
+    "cn": "抱歉，我们给您换新的。",
+    "note": "ganti yang baru = 换新的；标准售后致歉句"
+   }
+  ],
+  "affixes": [
+   {
+    "no": 1,
+    "affix": "peng-...-an 名物化环缀（变体 pengem-）",
+    "type": "环缀",
+    "func": "动词 → 名词：动作/过程",
+    "rule": "kembali → pengembalian（退回）；em- 插入同化",
+    "derivs": [
+     {
+      "root": "kembali",
+      "der": "pengembalian",
+      "zh": "退货/退款"
+     },
+     {
+      "root": "embal",
+      "der": "pengembalian",
+      "zh": "退回"
+     },
+     {
+      "root": "ganti",
+      "der": "penggantian",
+      "zh": "更换"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Pengembalian dana diproses tujuh hari.（退款七个工作日到账。）",
+      "cn": ""
+     },
+     {
+      "id": "Biaya penggantian gratis.（更换免费。）",
+      "cn": ""
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "affix": "ber- 拥有状态前缀",
+    "type": "前缀",
+    "func": "具有某种保障",
+    "rule": "garansi → bergaransi（有保修的）；反义 tanpa garansi（无保修）",
+    "derivs": [
+     {
+      "root": "garansi",
+      "der": "bergaransi",
+      "zh": "有保修的"
+     },
+     {
+      "root": "nota",
+      "der": "bernota",
+      "zh": "带小票的·罕用"
+     },
+     {
+      "root": "kualitas",
+      "der": "berkualitas",
+      "zh": "有品质的"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Semua produk bergaransi resmi.（全部产品官方保修。）",
+      "cn": ""
+     },
+     {
+      "id": "Beli barang bergaransi saja.（只买有保修的货。）",
+      "cn": ""
+     }
+    ]
+   },
+   {
+    "no": 3,
+    "affix": "ke-...-an 名词化（I）",
+    "type": "环缀",
+    "func": "动词 → 抽象名词",
+    "rule": "rusak → kerusakan（损坏情况）；cacat → kecacatan（缺陷状态）",
+    "derivs": [
+     {
+      "root": "rusak",
+      "der": "kerusakan",
+      "zh": "损坏"
+     },
+     {
+      "root": "cacat",
+      "der": "kecacatan",
+      "zh": "瑕疵状态"
+     },
+     {
+      "root": "laku",
+      "der": "kelakuan",
+      "zh": "品行·罕用"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Kerusakan mesin ditanggung garansi.（机器故障属保修范围。）",
+      "cn": ""
+     },
+     {
+      "id": "Kecacatan produk diperiksa sebelum kirim.（发货前检查产品瑕疵。）",
+      "cn": ""
+     }
+    ]
+   },
+   {
+    "no": 4,
+    "affix": "meN- 及物化（t 同化 n）",
+    "type": "前缀",
+    "func": "t/d 开头词根同化为 n",
+    "rule": "tukar → menukar；kembali → mengembalikan（退回及物）",
+    "derivs": [
+     {
+      "root": "tukar",
+      "der": "menukar",
+      "zh": "更换"
+     },
+     {
+      "root": "kembali",
+      "der": "mengembalikan",
+      "zh": "退回"
+     },
+     {
+      "root": "kirim",
+      "der": "mengirimkan",
+      "zh": "寄出"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Saya menukar ukuran yang salah.（我换掉了错误的尺码。）",
+      "cn": ""
+     },
+     {
+      "id": "Toko mengembalikan uang saya.（店家退了我的钱。）",
+      "cn": ""
+     }
+    ]
+   },
+   {
+    "no": 5,
+    "affix": "se- 整体/同一前缀",
+    "type": "前缀",
+    "func": "表『整个/同一』",
+    "rule": "semua 全部；sekalian 顺带；segera? — 不同源",
+    "derivs": [
+     {
+      "root": "mua",
+      "der": "semua",
+      "zh": "全部"
+     },
+     {
+      "root": "kalian",
+      "der": "sekalian",
+      "zh": "顺便/一并"
+     },
+     {
+      "root": "orang",
+      "der": "seorang",
+      "zh": "一位"
+     }
+    ],
+    "examples": [
+     {
+      "id": "Semua barang cacat diganti.（所有瑕疵品都更换。）",
+      "cn": ""
+     },
+     {
+      "id": "Beli sekalian garansinya.（顺便把保修一起买了。）",
+      "cn": ""
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "menukar 的构词是？",
+    "opts": [
+     "meN- + tukar（t 同化为 n）",
+     "di- + tukar",
+     "ber- + tukar",
+     "pe- + tukar"
+    ],
+    "a": 0,
+    "exp": "t 开头词根加 meN- 同化为 menukar。",
+    "level": "basic"
+   },
+   {
+    "q": "pengembalian uang 的意思是？",
+    "opts": [
+     "退款",
+     "发货",
+     "涨价",
+     "保修"
+    ],
+    "a": 0,
+    "exp": "kembali（回）→ pengembalian；uang kembali 同义。",
+    "level": "basic"
+   },
+   {
+    "q": "退换商品最重要的凭证是？",
+    "opts": [
+     "nota pembelian（购物小票）",
+     "口头描述",
+     "店员记忆",
+     "包装盒颜色"
+    ],
+    "a": 0,
+    "exp": "无凭证多数店家拒绝退换。",
+    "level": "basic"
+   },
+   {
+    "q": "garansi 的同源状态形容词是？",
+    "opts": [
+     "bergaransi（有保修的）",
+     "megaransi",
+     "digaransi",
+     "tugaransi"
+    ],
+    "a": 0,
+    "exp": "ber- 状态前缀：bergarsi 表示『带保修』。",
+    "level": "intermediate"
+   },
+   {
+    "q": "「我要求退款」的完整表达是？",
+    "opts": [
+     "Saya minta uang kembali.",
+     "Saya kasih uang.",
+     "Uang saya bagus.",
+     "Kembali saya."
+    ],
+    "a": 0,
+    "exp": "minta = 要求；uang kembali = 退款。",
+    "level": "intermediate"
+   },
+   {
+    "q": "keluhan 来自哪个词根？",
+    "opts": [
+     "keluh（叹苦）+ -an",
+     "luh + ke-an",
+     "kelu + han",
+     "hilir（下游）"
+    ],
+    "a": 0,
+    "exp": "keluh → keluhan（投诉/苦衷）。",
+    "level": "intermediate"
+   },
+   {
+    "q": "kerusakan 与 rusak 的关系是？",
+    "opts": [
+     "ke-...-an(I) 抽象名词化：损坏情况",
+     "meN- 及物化",
+     "ter- 最高级",
+     "se- 同一"
+    ],
+    "a": 0,
+    "exp": "rusak → kerusakan，描述损坏状态/情况。",
+    "level": "professional"
+   },
+   {
+    "q": "purna jual 的含义是？",
+    "opts": [
+     "售后",
+     "预售",
+     "批发",
+     "拍卖"
+    ],
+    "a": 0,
+    "exp": "purna（后）+ jual（售）；layanan purna jual = 售后服务。",
+    "level": "professional"
+   },
+   {
+    "q": "「包装破损」印尼语是？",
+    "opts": [
+     "kemasan rusak",
+     "rusak kemas",
+     "kemasannya baik",
+     "packing hilang"
+    ],
+    "a": 0,
+    "exp": "kemasan（包装）+ rusak（损坏）。",
+    "level": "basic"
+   },
+   {
+    "q": "正式提出投诉的礼貌开场是？",
+    "opts": [
+     "Saya mau menyampaikan keluhan tentang…",
+     "Keluhan! Sekarang!",
+     "Anda salah!",
+     "Barang jelek!"
+    ],
+    "a": 0,
+    "exp": "menyampaikan keluhan tentang = 就…提出投诉，语体正式。",
+    "level": "professional"
+   }
+  ]
+ }
+}
