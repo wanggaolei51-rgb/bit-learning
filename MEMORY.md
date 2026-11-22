@@ -1,7 +1,7 @@
 # MEMORY.md - 长期记忆(任何会话重开必读)
 
 > 本文件是跨会话的核心记忆。每次启动优先读本文件。
-> 最后更新：2026-11-20（V4.55.4 1121笔记38条 · 库3408词）
+> 最后更新：2026-11-22（V4.55.7 1123笔记30条 · 库3471词）
 
 ---
 
@@ -123,6 +123,8 @@ V4.48.2       1028笔记35词(20新+15覆盖,挂ukbi_diary_1 Day3): 114变形+10
 V4.48.5       1030笔记39词(20新+19覆盖,挂ukbi_diary_2 Day2口语模拟+表达): 42词元→39(去重3+versi-fina拼写勘误为versi-final) 137变形+117例句(全部对齐站内diary课文原句) RCO对账39/39 IPA保留恢复4条 库3015→3035 · BIV视频4集(--per-part 10: 242/254/274/235s lint10/10) 管线修复三坑(NO_ANTONYM动态化/破折号过滤/--per-part) · commit 83fa88b+719c233 · 线上MD5一致(2400a642)
 V4.48.6       悬停高亮+点击弹窗双修复(用户实测:25号后短文句子悬停中文不对/点击无BIT翻译): 1点击根因=V4.48.3 stopPropagation阻断#appContent委托(showWordPopup唯一入口)→点击双触发(高亮+弹窗) 2悬停根因=全局最长匹配+首次出现常错位→顺序对齐预计算(单调游标/重复词顺推/'的/了'尾缀容差),无匹配落tooltip零错高亮 3wrapClickableWords正则升级,连字符叠词(tetap-tenang)整体成词不再切断 · 冒烟16项(12PASS+4词汇缺口诚实tooltip非错显) · commit 99051b1
 V4.51.1       CA万能句型翻译:渲染器 patHtml 新增紫色「翻译」行 + caData 180 条句型 cn 全量补齐(meet/interview/biz_listen/biz_speak/negotiation 各36,按[占位符]直译) · 跑题话题改标「CA专题」(interview/biz_listen/biz_speak 去话题编号,CA话题对齐C序列任务二待重排) · 日历 11/7-9 还原 negotiation(昨夜误挂 shopping 无数据会白屏) · commit af25405 线上 MD5 7684e0f1 一致
+V4.55.6       E套+CA话题5双课(11-22~24): C6 ukbi_madya_e UKBI E套模拟(题库E卷·与前3套零重复) Day1听力推断/Day2长难句与指代追踪/Day3写作风格 + CA话题5 shopping购物消费 · bitVocabDB 3431→3449
+V4.55.7       1123每日笔记30条(词15+词组13+句型2,挂E套Day2+shopping Day2): 新词8(misionaris/kalah/tumpah/mengali-KBBI核实ali词根/sulit/susah/tempel/sombong)+覆盖8 · 90例句103变形行 · bitVocabDB 3449→3471(+8新+14 phrases) · RCO A3 30/30 · 线上MD5 bb29c61b · **部署坑**: 漏cp主文件到bit-deploy→push了旧版index.html, 验证必须grep版本号不能只看MD5一致
 V4.55.4       1121每日笔记38条(挂ukbi_madya_d Day3+restaurant Day3): 词23(新9{sesungguhnya/petunjuk/mengecoh/fakta/jebakan/tampak/menjelang/gelisa/langganan}+覆盖14全量重写·tanpa沿用1120版)+词组9(tanpa系6+bebas dari+pengalihan-cerdas+pengetahuan-sendiri+sambil-lalu/sambil-jalan)+句型6(Ketelitian主题句+海鲜禁忌点餐/买单/总额/发票/拆账结账全套) · 114例句91变形行 · bitVocabDB 3384→3408 · RCO A3 38/38(emahaman→pemahaman) · 冒烟14/14 · 线上MD5 b35f564a
 V4.55.3       1120每日笔记25条(挂ukbi_madya_d Day2+restaurant Day2): 词17(新10{gerd/menandatangani/asam-lambung/bubur/sengaja/rencanakan/diacak-acak/maju/lezat/terpisah}+覆盖7{tandai/tanpa/muncul/menjaga/terjadi/berkembang/canggih修库内scene-id错位3处})+词组3(bilangan-waktu时间数词/kata-kondisi条件词/resep-rahasia秘方)+句型5(alergi-terhadap点餐禁忌/pesan-rendang点单骨架/hidangan-khas开场两连问等) · 75例句99变形行 · bitVocabDB 3366→3384 · RCO A3 25/25 · 冒烟16/16 · 线上MD5 082174ff
 V4.55.2       CA restaurant修复+内容升级(渲染器格式修复Day1白屏根因+三档例句差距+C6_CA_CATAT升v1.4)

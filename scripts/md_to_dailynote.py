@@ -40,13 +40,14 @@ def grab(rx, text, flags=0, group=1, default=""):
     return m.group(group).strip() if m else default
 
 def parse_entry(num, word, body):
-    e = {"word": word, "cn": "", "en": "", "root": "",
+    e = {"word": word, "cn": "", "en": "", "root": "", "ipa": "",
          "forms": [], "formsNote": "", "note": "",
          "synonyms": [], "antonyms": [], "examples": []}
 
     e["cn"] = grab(r'^\s*-\s*\*\*中文\*\*:[ \t]*(.+?)\s*$', body, re.M)
     e["en"] = grab(r'^\s*-\s*\*\*English\*\*:[ \t]*(.+?)\s*$', body, re.M)
     e["root"] = grab(r'^\s*-\s*\*\*词根\*\*:[ \t]*(.+?)\s*$', body, re.M)
+    e["ipa"] = grab(r'^\s*-\s*\*\*IPA\*\*:[ \t]*(.+?)\s*$', body, re.M)
 
     # 变形：表格式 or 文本式
     m_forms = re.search(r'^\s*-\s*\*\*变形\*\*[^:]*:[ \t]*(.*)$', body, re.M)
