@@ -1714,6 +1714,430 @@ const dailyNotesDB = {
             "cn": "成本数据与 Benny 团队共同分析。"
           }
         ]
+      },
+      {
+        "word": "sesuai",
+        "cn": "按照；符合；适合",
+        "en": "according to; in accordance with; suitable",
+        "root": "suai（适合）· 形容词/介词",
+        "forms": [
+          {
+            "form": "sesuai",
+            "pos": "形容词/介词",
+            "mean": "按照；符合"
+          },
+          {
+            "form": "kesesuaian",
+            "pos": "名词",
+            "mean": "适合性；一致性（ke--an 名词化）"
+          },
+          {
+            "form": "menyesuaikan",
+            "pos": "动词",
+            "mean": "使适应；调整（meN--kan）"
+          },
+          {
+            "form": "disesuaikan",
+            "pos": "被动动词",
+            "mean": "被调整（di- 被动）"
+          },
+          {
+            "form": "penyesuaian",
+            "pos": "名词",
+            "mean": "调整；适配（peN--an 名词化）"
+          }
+        ],
+        "formsNote": "",
+        "note": "ke--an 名词化 / meN--kan 使动 / di- 被动；高频搭配 sesuai dengan（按照…）、sesuai jadwal（按进度）",
+        "synonyms": [
+          "menurut",
+          "berdasarkan",
+          "cocok"
+        ],
+        "antonyms": [
+          "menyimpang",
+          "bertentangan"
+        ],
+        "examples": [
+          {
+            "scene": "月报",
+            "id": "Laporan bulanan disusun sesuai format perusahaan.",
+            "cn": "月报按公司格式编制。"
+          },
+          {
+            "scene": "园区",
+            "id": "Pekerjaan konstruksi berjalan sesuai jadwal.",
+            "cn": "施工按计划推进。"
+          },
+          {
+            "scene": "合规",
+            "id": "Tindakan kami sesuai dengan peraturan LH.",
+            "cn": "我们的措施符合环保法规。"
+          }
+        ]
+      },
+      {
+        "word": "pendapat",
+        "cn": "意见；看法；观点",
+        "en": "opinion; view",
+        "root": "pandang（看）· peN--an 名词化",
+        "forms": [
+          {
+            "form": "pendapat",
+            "pos": "名词",
+            "mean": "意见；观点"
+          },
+          {
+            "form": "berpendapat",
+            "pos": "动词",
+            "mean": "认为；持观点（ber- 拥有）"
+          },
+          {
+            "form": "memandang",
+            "pos": "动词",
+            "mean": "看待；认为（meN- 主动）"
+          },
+          {
+            "form": "pandangan",
+            "pos": "名词",
+            "mean": "看法；视野（pandang + -an）"
+          }
+        ],
+        "formsNote": "",
+        "note": "peN--an 名词化；berpendapat = 持有观点（ber- 缀）；与 memandang 同源近义",
+        "synonyms": [
+          "opini",
+          "anggapan"
+        ],
+        "antonyms": [
+          "fakta",
+          "kenyataan"
+        ],
+        "examples": [
+          {
+            "scene": "会议",
+            "id": "Saya berpendapat proyek perlu percepatan.",
+            "cn": "我认为项目需要提速。"
+          },
+          {
+            "scene": "月报",
+            "id": "Pendapat pemangku kepentingan dicatat dalam laporan.",
+            "cn": "相关方意见记录在报告中。"
+          },
+          {
+            "scene": "谈判",
+            "id": "Kami menghargai pendapat mitra kerja.",
+            "cn": "我们尊重合作伙伴的意见。"
+          }
+        ]
+      },
+      {
+        "word": "dengan",
+        "cn": "和；用；以；随着",
+        "en": "with; by; using",
+        "root": "基础介词（无派生词根）",
+        "forms": [],
+        "formsNote": "—（无派生形态；功能介词）",
+        "note": "印尼语最高频介词：dengan + 名词 = 用/与；固定短语 dengan demikian（因此）、dengan cara ini（以此方式）、dengan segera（立即）",
+        "synonyms": [
+          "serta",
+          "bersama"
+        ],
+        "antonyms": [
+          "tanpa"
+        ],
+        "examples": [
+          {
+            "scene": "商务",
+            "id": "Kami berkoordinasi dengan pemasok setiap minggu.",
+            "cn": "我们每周与供应商协调。"
+          },
+          {
+            "scene": "园区",
+            "id": "Inspeksi dilakukan dengan check list K3.",
+            "cn": "检查以安全清单进行。"
+          },
+          {
+            "scene": "月报",
+            "id": "Dengan demikian, target produksi tercapai.",
+            "cn": "因此产量目标达成。"
+          }
+        ]
+      },
+      {
+        "word": "diprioritaskan",
+        "cn": "被优先处理；列为优先",
+        "en": "to be prioritized",
+        "root": "prioritas（优先，荷兰语 prioriteit 借词）· di- 被动缀",
+        "forms": [
+          {
+            "form": "memprioritaskan",
+            "pos": "动词",
+            "mean": "优先考虑（meN--kan 主动）"
+          },
+          {
+            "form": "diprioritaskan",
+            "pos": "被动动词",
+            "mean": "被优先处理（di- 被动）"
+          },
+          {
+            "form": "prioritas",
+            "pos": "名词",
+            "mean": "优先事项"
+          },
+          {
+            "form": "prioritisasi",
+            "pos": "名词",
+            "mean": "优先化（peng--an）"
+          }
+        ],
+        "formsNote": "",
+        "note": "di- 被动 / meN--kan 主动；月报38词已有主动态 memprioritaskan，本词为其被动式",
+        "synonyms": [
+          "didahulukan",
+          "diutamakan"
+        ],
+        "antonyms": [
+          "ditunda",
+          "diabaikan"
+        ],
+        "examples": [
+          {
+            "scene": "月报",
+            "id": "Isu keselamatan diprioritaskan dalam rapat bulanan.",
+            "cn": "安全问题在月度会议中被优先处理。"
+          },
+          {
+            "scene": "项目",
+            "id": "Pengadaan material kritis diprioritaskan minggu ini.",
+            "cn": "关键材料采购本周优先办理。"
+          },
+          {
+            "scene": "园区",
+            "id": "Penanganan limbah B3 diprioritaskan manajemen.",
+            "cn": "危废处理被管理层列为优先。"
+          }
+        ]
+      },
+      {
+        "word": "susun",
+        "cn": "编写；整理；排列",
+        "en": "to arrange; to compile; to draft",
+        "root": "susun（排列，基础动词）",
+        "forms": [
+          {
+            "form": "susun",
+            "pos": "动词",
+            "mean": "排列；编写（原形）"
+          },
+          {
+            "form": "menyusun",
+            "pos": "动词",
+            "mean": "编写；整理（meN- 主动）"
+          },
+          {
+            "form": "disusun",
+            "pos": "被动动词",
+            "mean": "被编制（di- 被动）"
+          },
+          {
+            "form": "susunan",
+            "pos": "名词",
+            "mean": "结构；汇编（-an 名词化）"
+          },
+          {
+            "form": "penyusun",
+            "pos": "名词",
+            "mean": "编者；起草人（peN- 名词化）"
+          }
+        ],
+        "formsNote": "",
+        "note": "meN- 主动（s→sy 音变：susun→menyusun）；月报38词已有 menyusun，本词为词根原形",
+        "synonyms": [
+          "merangkai",
+          "mengatur"
+        ],
+        "antonyms": [
+          "membongkar",
+          "mengacaukan"
+        ],
+        "examples": [
+          {
+            "scene": "月报",
+            "id": "Silakan susun draf laporan sebelum Jumat.",
+            "cn": "请在周五前起草报告。"
+          },
+          {
+            "scene": "会议",
+            "id": "Kami susun agenda rapat mingguan bersama.",
+            "cn": "我们共同编列周会议程。"
+          },
+          {
+            "scene": "园区",
+            "id": "Susunan komisi keselamatan diperbarui.",
+            "cn": "安全委员会构成已更新。"
+          }
+        ]
+      },
+      {
+        "word": "penyusunan",
+        "cn": "编制；起草；编写",
+        "en": "compilation; drafting",
+        "root": "susun（排列）· peN--an 名词化",
+        "forms": [
+          {
+            "form": "penyusunan",
+            "pos": "名词",
+            "mean": "编制；起草"
+          },
+          {
+            "form": "penyusun",
+            "pos": "名词",
+            "mean": "编者；起草人（peN- 名词化）"
+          },
+          {
+            "form": "disusun",
+            "pos": "被动动词",
+            "mean": "被编制"
+          },
+          {
+            "form": "susunan",
+            "pos": "名词",
+            "mean": "结构；汇编"
+          }
+        ],
+        "formsNote": "",
+        "note": "peN--an 名词化；与 susun/menyusun 构成\"动—名\"词族",
+        "synonyms": [
+          "pengumpulan",
+          "pengolahan"
+        ],
+        "antonyms": [
+          "pembongkaran"
+        ],
+        "examples": [
+          {
+            "scene": "月报",
+            "id": "Penyusunan laporan bulanan memakan waktu dua hari.",
+            "cn": "月报编制耗时两天。"
+          },
+          {
+            "scene": "项目",
+            "id": "Penyusunan jadwal proyek melibatkan semua divisi.",
+            "cn": "项目进度编制涉及所有部门。"
+          },
+          {
+            "scene": "合规",
+            "id": "Penyusunan dokumen AMDAL wajib melibatkan konsultan.",
+            "cn": "AMDAL 文件编制必须聘请咨询机构。"
+          }
+        ]
+      },
+      {
+        "word": "mengakui",
+        "cn": "承认；认可",
+        "en": "to admit; to acknowledge; to recognize",
+        "root": "aku（承认，梵语 akui 借词）· meN- 主动缀",
+        "forms": [
+          {
+            "form": "mengakui",
+            "pos": "动词",
+            "mean": "承认；认可（meN- 主动）"
+          },
+          {
+            "form": "diakui",
+            "pos": "被动动词",
+            "mean": "被承认（di- 被动）"
+          },
+          {
+            "form": "pengakuan",
+            "pos": "名词",
+            "mean": "承认；认可（peN--an 名词化）"
+          },
+          {
+            "form": "pengakuan resmi",
+            "pos": "名词短语",
+            "mean": "官方承认"
+          }
+        ],
+        "formsNote": "",
+        "note": "meN- 主动 / di- 被动 / peN--an 名词化",
+        "synonyms": [
+          "menyetujui",
+          "mengiyakan"
+        ],
+        "antonyms": [
+          "menyangkal",
+          "menolak"
+        ],
+        "examples": [
+          {
+            "scene": "商务",
+            "id": "Kontraktor mengakui keterlambatan pengiriman.",
+            "cn": "承包商承认交货延迟。"
+          },
+          {
+            "scene": "月报",
+            "id": "Kami mengakui adanya deviasi anggaran.",
+            "cn": "我们承认存在预算偏差。"
+          },
+          {
+            "scene": "审计",
+            "id": "Hasil audit diakui oleh semua pihak.",
+            "cn": "审计结果获各方认可。"
+          }
+        ]
+      },
+      {
+        "word": "faktanya",
+        "cn": "事实上；实际上",
+        "en": "in fact; as a matter of fact",
+        "root": "fakta（事实，荷兰语 feit 借词）+ -nya（定语后缀）",
+        "forms": [
+          {
+            "form": "fakta",
+            "pos": "名词",
+            "mean": "事实"
+          },
+          {
+            "form": "faktanya",
+            "pos": "副词短语",
+            "mean": "事实上；-nya 附于名词副词化"
+          },
+          {
+            "form": "faktual",
+            "pos": "形容词",
+            "mean": "事实的（fakta + -ual）"
+          }
+        ],
+        "formsNote": "",
+        "note": "-nya 附于名词构成副词短语，常置句首表转折/强调（≈ sebenarnya）",
+        "synonyms": [
+          "sebenarnya",
+          "nyatanya",
+          "sesungguhnya"
+        ],
+        "antonyms": [
+          "seharusnya",
+          "kelihatannya"
+        ],
+        "examples": [
+          {
+            "scene": "月报",
+            "id": "Faktanya, produksi naik lima persen bulan ini.",
+            "cn": "事实上，本月产量上升5%。"
+          },
+          {
+            "scene": "谈判",
+            "id": "Faktanya kontrak belum ditandatangani.",
+            "cn": "实际上合同尚未签署。"
+          },
+          {
+            "scene": "复盘",
+            "id": "Faktanya keterlambatan bisa dihindari.",
+            "cn": "事实上延误本可避免。"
+          }
+        ]
       }
     ]
   }
