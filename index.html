@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.55.9</title>
+<title>LEO-BIR V4.55.10</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">LEO-BIR V4.55.9 · 1125笔记 · 11-25</div>
+    <div class="ver">LEO-BIR V4.55.10 · 1125笔记 · 11-25</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -270487,7 +270487,10 @@ function renderTopicDetail(c, ds, topicInfo) {
       const fb = {directions:["lurus","belok","kanan","kiri","depan","belakang","atas","bawah","jalan","peta","tunjuk","jauh","dekat","lokasi","posisi","arah","tujuan","dari","ke","di","sini","sana","situ","sebelah","perempatan","pertigaan","gerbang","pelabuhan","bandara","terminal","hotel"],meet:["bertemu","berkenalan","nama","saya","Bapak","Ibu","dari","industri","Morowali","perkenalkan","salam","pagi","siang","sore","malam","kabarmu","baik","terima kasih","sama-sama","senang","teman","kolega","rekan","kerja","perusahaan","pabrik","smelter"],introduce:["perkenalkan","nama","saya","asal","tinggal","bekerja","jabatan","perusahaan","bidang","industri","hobi","keluarga","istri","suami","anak","saudara","orang tua","alamat","telepon","email","lulusan","universitas","jurusan","tahun","pengalaman","spesialisasi","keahlian","sertifikasi"],nickel:["nikel","laterit","saprolit","HPAL","RKEF","MHP","MSP","cathode","ferronikel","blast","furnace","rotary kiln","electric","acid","leaching","CPL","IKABE","IWIP","Morowali","Sorowako","Pomalaa","cadangan","eksplorasi","tambang","smelter","refinery"],common_sentences:["tolong","terima kasih","maaf","permisi","ya","tidak","mungkin","nanti","sekarang","kemarin","besok","sudah","belum","bisa","suka","mau","ingin","butuh","ada","tidak ada","bagaimana","kenapa","berapa","dimana","kapan","siapa","apa","yang mana","seperti apa"],weather:["cuaca","panas","dingin","hujan","gerimis","lebat","petir","angin","badai","banjir","kekeringan","suhu","derajat","prediksi","musim","kemarau","penghujan","cuaca ekstrem","iklim","tropis","khatulistiwa","cuaca buruk","peringatan dini","evakuasi","siaga","waspada"],medical:["sakit","dokter","rumah sakit","obat","apotek","demam","flu","batuk","pusing","mual","diare","sesak napas","nyeri","luka","patah","darah","tekanan darah","gula darah","alergi","vaksin","imunisasi","rawat inap","rawat jalan","ugd","ambulans","bpjs","resep"],shopping:["belanja","toko","mall","pasar","harga","diskon","mahal","murah","bayar","tunai","kartu kredit","debit","transfer","qr","ovo","gopay","cashback","promo","member","poin","garansi","retur","ukuran","warna","model","stok","tersedia","habis","pesan","antar"],address:["alamat","jalan","gang","nomor","rt","rw","kelurahan","kecamatan","kota","provinsi","kode pos","patokan","depan","sebelah","belakang","dekat","jauh","lokasi","gps","koordinat","peta","petunjuk arah","belok kanan","belok kiri","lurus","putar balik","macet","alternatif","jalur"],supermarket:["supermarket","minimarket","gerobak","troli","rak","produk","merek","expired","tanggal kadaluarsa","kemasan","gram","kilogram","liter","mililiter","diskon","beli satu gratis satu","promo","katalog","member","kupon","struk","kembalian","plastik","kantong","hemat","boros"],ukbi:["kemahiran","berbahasa","ujian","materi","memahami","menyimak","berbicara","menulis","membaca","struktur","kosakata","tata bahasa","paragraf","kesimpulan","gagasan utama","topik","pendapat","argumen","alasan","bukti","contoh","perbandingan","perbedaan","persamaan","sebab akibat","urutan","prosedur","proses","saran","solusi"]};
       keyWords1 = fb[topicInfo.topic] || fb.meet;
     }
-    keyWords1.forEach(w => {
+    // V4.56.0 修复(用户实测上报):双库miss时词卡静默跳过→用topic.vocab自带释义兜底渲染;词元trim防前导空格miss
+    keyWords1.forEach(_raw => {
+      const w = String(_raw||"").trim();
+      if(!w)return;
       const key = Object.keys(vocabDB).find(k => k.toLowerCase() === w.toLowerCase());
       if (key) {
         const v = vocabDB[key];
@@ -270496,6 +270499,9 @@ function renderTopicDetail(c, ds, topicInfo) {
         const _be = bitVocabDB[w.toLowerCase()]||bitVocabDB[w]||bitVocabDB[w.charAt(0).toUpperCase()+w.slice(1)];
         if (_be) {
           html += `<div class="word-card" onclick="showBITInfo('${w.replace(/'/g,"\'")}')"><div class="w-word">${w} <span class="w-ipa">${_be.ipa||""}</span></div><div class="w-mean">🇨🇳 ${_be.cn||""}</div></div>`;
+        } else {
+          const _fv=(topic.vocab||[]).find(function(x){return Array.isArray(x)&&String(x[0]).trim().toLowerCase()===w.toLowerCase();});
+          if(_fv){html += `<div class="word-card" onclick="showTip('${w.replace(/'/g,"\'")}')"><div class="w-word">${w} <span class="w-ipa">${_fv[2]||""}</span></div><div class="w-mean">🇨🇳 ${_fv[1]||"-"}</div></div>`;}
         }
       }
     });
@@ -270555,7 +270561,10 @@ function renderTopicDetail(c, ds, topicInfo) {
       const fb = {directions:["lurus","belok","kanan","kiri","depan","belakang","atas","bawah","jalan","peta","tunjuk","jauh","dekat","lokasi","posisi","arah","tujuan","dari","ke","di","sini","sana","situ","sebelah","perempatan","pertigaan","gerbang","pelabuhan","bandara","terminal","hotel"],meet:["bertemu","berkenalan","nama","saya","Bapak","Ibu","dari","industri","Morowali","perkenalkan","salam","pagi","siang","sore","malam","kabarmu","baik","terima kasih","sama-sama","senang","teman","kolega","rekan","kerja","perusahaan","pabrik","smelter"],introduce:["perkenalkan","nama","saya","asal","tinggal","bekerja","jabatan","perusahaan","bidang","industri","hobi","keluarga","istri","suami","anak","saudara","orang tua","alamat","telepon","email","lulusan","universitas","jurusan","tahun","pengalaman","spesialisasi","keahlian","sertifikasi"],nickel:["nikel","laterit","saprolit","HPAL","RKEF","MHP","MSP","cathode","ferronikel","blast","furnace","rotary kiln","electric","acid","leaching","CPL","IKABE","IWIP","Morowali","Sorowako","Pomalaa","cadangan","eksplorasi","tambang","smelter","refinery"],common_sentences:["tolong","terima kasih","maaf","permisi","ya","tidak","mungkin","nanti","sekarang","kemarin","besok","sudah","belum","bisa","suka","mau","ingin","butuh","ada","tidak ada","bagaimana","kenapa","berapa","dimana","kapan","siapa","apa","yang mana","seperti apa"],weather:["cuaca","panas","dingin","hujan","gerimis","lebat","petir","angin","badai","banjir","kekeringan","suhu","derajat","prediksi","musim","kemarau","penghujan","cuaca ekstrem","iklim","tropis","khatulistiwa","cuaca buruk","peringatan dini","evakuasi","siaga","waspada"],medical:["sakit","dokter","rumah sakit","obat","apotek","demam","flu","batuk","pusing","mual","diare","sesak napas","nyeri","luka","patah","darah","tekanan darah","gula darah","alergi","vaksin","imunisasi","rawat inap","rawat jalan","ugd","ambulans","bpjs","resep"],shopping:["belanja","toko","mall","pasar","harga","diskon","mahal","murah","bayar","tunai","kartu kredit","debit","transfer","qr","ovo","gopay","cashback","promo","member","poin","garansi","retur","ukuran","warna","model","stok","tersedia","habis","pesan","antar"],address:["alamat","jalan","gang","nomor","rt","rw","kelurahan","kecamatan","kota","provinsi","kode pos","patokan","depan","sebelah","belakang","dekat","jauh","lokasi","gps","koordinat","peta","petunjuk arah","belok kanan","belok kiri","lurus","putar balik","macet","alternatif","jalur"],supermarket:["supermarket","minimarket","gerobak","troli","rak","produk","merek","expired","tanggal kadaluarsa","kemasan","gram","kilogram","liter","mililiter","diskon","beli satu gratis satu","promo","katalog","member","kupon","struk","kembalian","plastik","kantong","hemat","boros"],ukbi:["kemahiran","berbahasa","ujian","materi","memahami","menyimak","berbicara","menulis","membaca","struktur","kosakata","tata bahasa","paragraf","kesimpulan","gagasan utama","topik","pendapat","argumen","alasan","bukti","contoh","perbandingan","perbedaan","persamaan","sebab akibat","urutan","prosedur","proses","saran","solusi"]};
       keyWords = fb[topicInfo.topic] || fb.meet;
     }
-    keyWords.forEach(w => {
+    // V4.56.0 修复(用户实测上报):双库miss时词卡静默跳过→用topic.vocab自带释义兜底渲染;词元trim防前导空格miss
+    keyWords.forEach(_raw => {
+      const w = String(_raw||"").trim();
+      if(!w)return;
       const key = Object.keys(vocabDB).find(k => k.toLowerCase() === w.toLowerCase());
       if (key) {
         const v = vocabDB[key];
@@ -270564,6 +270573,9 @@ function renderTopicDetail(c, ds, topicInfo) {
         const _be = bitVocabDB[w.toLowerCase()]||bitVocabDB[w]||bitVocabDB[w.charAt(0).toUpperCase()+w.slice(1)];
         if (_be) {
           html += `<div class="word-card" onclick="showBITInfo('${w.replace(/'/g,"\'")}')"><div class="w-word">${w} <span class="w-ipa">${_be.ipa||""}</span></div><div class="w-mean">🇨🇳 ${_be.cn||""}</div></div>`;
+        } else {
+          const _fv=(topic.vocab||[]).find(function(x){return Array.isArray(x)&&String(x[0]).trim().toLowerCase()===w.toLowerCase();});
+          if(_fv){html += `<div class="word-card" onclick="showTip('${w.replace(/'/g,"\'")}')"><div class="w-word">${w} <span class="w-ipa">${_fv[2]||""}</span></div><div class="w-mean">🇨🇳 ${_fv[1]||"-"}</div></div>`;}
         }
       }
     });
@@ -270988,10 +271000,14 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.55.9 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.55.10 / Versi</span></div>
     <div style="padding:16px;">
       <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
-        <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.55.9 (2026-11-24)</div>
+        <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.55.10 (2026-11-25)</div>
+        <div style="font-size:12px;color:var(--text-light);margin-bottom:12px">
+        • <strong>紧急修复:课程页 BIT 词卡大面积缺卡/空白</strong>(用户实测上报,全量扫描 46 话题 1910 词卡 351 词中招): 根因=词卡渲染双库(vocabDB+bitVocabDB)都 miss 时静默跳过,不渲染任何卡片;最近话题 negotiation 28 词+shopping 7 词+ukbi_day1/2/3 16 词全灭,老话题(meet/weather/education/transport/site_work 等 290 词)自 C4 时代起隐性缺卡 · 修复=两处渲染点(renderTopicDetail 双分支)加兜底 else:双库 miss 时用 topic.vocab 自带三元组释义渲染,点击 showTip 在线翻译兜底;词元统一 trim(修脏数据" Ironi"/" destinasi"/" Charger"/" marketplace"前导空格致 miss) · 修复后全量冒烟 1910/1910 出卡 PASS · cn 空白词条扫描=0(数据层本就完好,纯渲染 bug) · 遗留:351 词尚无 BIT 完整词条(点词卡走在线翻译),补库清单已列,并入 pack1 批次管线<br>
+        </div>
+        <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.55.9 (2026-11-25)</div>
         <div style="font-size:12px;color:var(--text-light);margin-bottom:12px">
         • <strong>1125每日笔记17条</strong>(词11+词组6,自主复习日无日历课程挂review_1125·E套回顾+社交礼仪主题): 用户输入18项→17条(词组ilmu-pengetahuan与单词同词合并×1) · 新键11(menempel粘附·tempel的meN-形式/nomina名词·语法术语·E套指代追踪联动/wakili代表·mewakili常用/ilmu-pengetahuan知识总称·patah折断·patah-hati联动/jabat-tangan-yang-tegas坚定握手·berjabat联动/sopan-santun彬彬有礼·同义叠合/perilaku-sopan礼貌行为·K3-perilaku-aman联动/apa-makna-yang-tersirat言外之意问句·tersirat联动/tanpa-mengurangi-pemahaman不减理解·1121-tanpa-mengurangi完整式/patah-harapan希望破灭·vs-kecewa辨析) 覆盖升级6(mengali/sombong/sumber/tersirat/sederhana/parah全量重写例句) · 51例句73变形行 · bitVocabDB 3491→3502 · RCO A3对账17/17(合并×1映射) · BIO R1(A6借词替换:interview→wawancara/front-office→staf-resepsionis)<br>
         </div>
