@@ -1,7 +1,7 @@
 # MEMORY.md - 长期记忆(任何会话重开必读)
 
 > 本文件是跨会话的核心记忆。每次启动优先读本文件。
-> 最后更新：2026-11-24（V4.55.9 1125笔记17条 · 库3502词）
+> 最后更新：2026-11-29（V4.56.4 1128笔记28条 · 库3581词）
 
 ---
 
@@ -26,7 +26,7 @@
 ## 二、LEO-BIR 策略体系(核心认知,不得再说不认识)
 
 ### 产品本体
-**LEO-BIR** 印尼语学习平台--单文件 HTML + GitHub Pages,当前 **V4.53.0**。
+**LEO-BIR** 印尼语学习平台--单文件 HTML + GitHub Pages,当前 **V4.56.4**。
 为印尼 Morowali 冶炼工业园区总经理定制的个人学习工具。词库 3243 词条,主题课 topic22-29。
 
 ### 策略代号一览
@@ -124,6 +124,12 @@ V4.48.5       1030笔记39词(20新+19覆盖,挂ukbi_diary_2 Day2口语模拟+�
 V4.48.6       悬停高亮+点击弹窗双修复(用户实测:25号后短文句子悬停中文不对/点击无BIT翻译): 1点击根因=V4.48.3 stopPropagation阻断#appContent委托(showWordPopup唯一入口)→点击双触发(高亮+弹窗) 2悬停根因=全局最长匹配+首次出现常错位→顺序对齐预计算(单调游标/重复词顺推/'的/了'尾缀容差),无匹配落tooltip零错高亮 3wrapClickableWords正则升级,连字符叠词(tetap-tenang)整体成词不再切断 · 冒烟16项(12PASS+4词汇缺口诚实tooltip非错显) · commit 99051b1
 V4.51.1       CA万能句型翻译:渲染器 patHtml 新增紫色「翻译」行 + caData 180 条句型 cn 全量补齐(meet/interview/biz_listen/biz_speak/negotiation 各36,按[占位符]直译) · 跑题话题改标「CA专题」(interview/biz_listen/biz_speak 去话题编号,CA话题对齐C序列任务二待重排) · 日历 11/7-9 还原 negotiation(昨夜误挂 shopping 无数据会白屏) · commit af25405 线上 MD5 7684e0f1 一致
 V4.55.6       E套+CA话题5双课(11-22~24): C6 ukbi_madya_e UKBI E套模拟(题库E卷·与前3套零重复) Day1听力推断/Day2长难句与指代追踪/Day3写作风格 + CA话题5 shopping购物消费 · bitVocabDB 3431→3449
+V4.56.4       1128每日笔记28条(14词+11词组+3句型,挂ukbi_pack1+用户学习文本): 新键13(蔬菜族sawi芥菜/kangkung空心菜/bayam苋菜+bab章/siram浇/bertaruh打赌+hutan-hujan-tropis热带雨林/penggelapan-dana挪用资金★Percakapan3原词/terkena-dampak受到影响★Teks1 Q22原句/wajah-penu-rasa-jijik一脸厌恶(注记规范拼写penuh)/kampung-halaman家乡/aman-satwa注记自然式aman-bagi-satwa/saya-memiliki-selera-yang-bagus句型) bitVocabDB 3568→3581 · RCO归并: tani库内仅作form→pertanian词条补Pack1 Day3写作范文原句 · 6项昨日已收(binatang/menanam/satwa-langka/satwa-liar/致歉句/diorama句)按覆盖处理 · 三审✅冒烟24/24 · MD5 d04d53ad ✅
+V4.56.3       1127每日笔记28条(17词+9词组+2句型,挂ukbi_pack1 听力独白Teks1/3/4+Day3阅读): 新键18(nusantara/fakultas/memberantaki/menyuruh/silabus/terbentuknya/menanam独立词条+9词组含kegiatan-akreditasi/wilayah-tersebut/tanpa-terkecuali+2句型memohon-maaf-atas-ketidaknyamanan★★Teks1+Teks3双重原句/diorama-utama-yang-menampilkan-kondisi) bitVocabDB 3551→3568 · RCO归并: menanam/disebabkan/menampilkan库内仅作form无独立键→sebab/tampil补例句, menanam建独立词条 · 7覆盖词补Pack1原句(petani/segar/pemeliharaan/pemadaman/menanam+sebab/tampil) · cita-sejak-semula用户组合词组照收注记 · 例句源: Teks1 Kabar Pagi Nusantara停水广播/Teks3 Fakultas Teknik改期公告/Teks4 Museum Geologi导览/阅读4光谱+种植间距 · 三审✅冒烟33/33 · MD5 17c52bb8 ✅
+V4.56.2       1126每日笔记45条(23词+22词组,挂ukbi_pack1 Day1): 新键22(bor-sumur/buat-surat/kejadiannya/kronologi/kabari/korupsi/binatang+15词组含kasus-penggelapan/catatan-keuangan-perusahaan/menunjukkan-tren-positif/pelatihan-tambahan/taman-satwa/di-kantor-hukum等) bitVocabDB 3539→3551 · 覆盖更新22词组4(jabat-tangan-yang-tegas/sopan-santun/perilaku-sopan/apa-makna-yang-tersirat/tanpa-mengurangi-pemahaman已收)+18词 · 6覆盖词补Pack1原句例句(anggaran/hukum/transaksi/tinjau/wilayah/ringkasan) · RCO勘误2: kencenderungan→kecenderungan, ingkasan→ringkasan · 大小写归一: Hukum→hukum, Prediksi→prediksi · tes-kriuk-babi网络用语标注来源待确认 · dasar-binatang-kamu粗俗语标注语域 · 12条Pack1原句例句 · 三审TSO✅RCO✅BIO✅ · 冒烟36/36 · MD5 09ccc758 ✅
+V4.56.1       PACK1三修复(用户反馈16:37): 1日期改正11-26~30→11-25~29(topicCalendar+caCalendar+CA dayData三处15条) 2BIT点击接入: examQuiz渲染器5处(passage title/text+题干+选项+解析)包wrapClickableWords + renderCA quiz 3处(q/opts/exp)+readingPassage title包caClickWords(C5场景/演讲此前已接✅) 3补录12条MISS词BIT入库(akreditasi/direksi/konsultasi/transaksi/wariskan/redup/pencernaan/simbolisme/antiinflamasi/terurai/sembelit/presipitasi) bitVocabDB 3539→3551 · 冒烟31/31 · MD5 ddbc0a04 ✅
+V4.56.0       UKBI第1套5天课(11-26~11-30)双轨上线: C5 topicData.ukbi_pack1(5天×10词+3场景+1演讲+6语法+examQuiz10题·Day1听力对话/Day2听力独白/Day3语法25/Day4阅读W1-3带passage/Day5阅读W4-5+写作口语) + CA caData.ukbi_pack1(5天×7词+5词组+5句型+5表达+10词缀·quiz全量104题=105-1图题no.39·day4/5带readingPassage) · 新渲染器renderPackDay+renderExamQuizCard/eqPick · bitVocabDB+37条(3502→3539) · RCO 154/154原文对账 · 冒烟50/50 · MD5 b03b26e3 ✅
+V4.55.10      词卡BUG修复: renderTopicDetail词卡死数据渲染兜底(双库fallback链) · MD5一致
 V4.55.9       1125每日笔记17条(词11+词组6,自主复习日review_1125·E套回顾+社交礼仪主题): 输入18项→17条(词组ilmu-pengetahuan与单词合并×1) 新键11(menempel/nomina/wakili/ilmu-pengetahuan/patah+6词组含sopan-santun/jabat-tangan-yang-tegas/apa-makna-yang-tersirat/tanpa-mengurangi-pemahaman/patah-harapan) 覆盖升级6(mengali/sombong/sumber/tersirat/sederhana/parah) 51例句73变形行 · bitVocabDB 3491→3502 · RCO A3 17/17 · BIO R1(A6借词替换) · 线上MD5 7de7ef03
 V4.55.8       1124每日笔记23条(词12+词组9+句型2,挂E套Day3写作风格+shopping Day3退换售后): 用户输入24项→23条(词组gendut与单词合并×1) 新词20(含SPOK/klausa/persuasif/mengajak/pecah-menjadi复合学习键/9条写作术语词组/2句型) 覆盖更新3(pembicaraan/kesan/tersirat) 69例句98变形行 · bitVocabDB 3471→3491 · RCO A3 23/23 · BIO R2(语态/去中文裸词) · 线上MD5 c81cdd90
 V4.55.7       1123每日笔记30条(词15+词组13+句型2,挂E套Day2+shopping Day2): 新词8(misionaris/kalah/tumpah/mengali-KBBI核实ali词根/sulit/susah/tempel/sombong)+覆盖8 · 90例句103变形行 · bitVocabDB 3449→3471(+8新+14 phrases) · RCO A3 30/30 · 线上MD5 bb29c61b · **部署坑**: 漏cp主文件到bit-deploy→push了旧版index.html, 验证必须grep版本号不能只看MD5一致

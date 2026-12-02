@@ -1,0 +1,3287 @@
+{
+ "topicKey": "ukbi_pack1",
+ "title": "UKBI真题·第1套 / UKBI Paket Soal 1",
+ "icon": "🅿️1",
+ "days": 5,
+ "day1": {
+  "vocab": [
+   [
+    "pesan",
+    "点餐；订购",
+    "/pə.ˈsan/"
+   ],
+   [
+    "dokumenter",
+    "纪录片",
+    "/do.ku.men.ˈtɛr/"
+   ],
+   [
+    "mempresentasikan",
+    "展示；演示",
+    "/məm.pre.sen.ˈta.si.kan/"
+   ],
+   [
+    "berkonsultasi",
+    "咨询；商量",
+    "/bər.kon.sul.ˈta.si/"
+   ],
+   [
+    "kasus",
+    "案例；案件",
+    "/ˈka.sus/"
+   ],
+   [
+    "penggelapan",
+    "挪用；侵吞",
+    "/pəŋ.ɡə.ˈla.pan/"
+   ],
+   [
+    "transfer",
+    "转账",
+    "/ˈtrans.fɛr/"
+   ],
+   [
+    "pelatihan",
+    "培训",
+    "/pə.la.ti.ˈhan/"
+   ],
+   [
+    "penjualan",
+    "销售；销量",
+    "/pən.dʒu.a.ˈlan/"
+   ],
+   [
+    "uang",
+    "钱",
+    "/u.ˈaŋ/"
+   ]
+  ],
+  "scenes": [
+   {
+    "title": "食堂点餐 · Pesan Makanan di Kantin",
+    "icon": "🍽️",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Selamat siang, Pak. Saya mau pesan ayam goreng dan segelas es teh manis.",
+      "trans": "中午好，先生。我要点炸鸡和一杯甜冰茶。"
+     },
+     {
+      "speaker": "B",
+      "text": "Silakan duduk dulu, Bu. Ini nomor pesanannya.",
+      "trans": "请先坐，女士。这是您的取餐号。"
+     },
+     {
+      "speaker": "A",
+      "text": "Terima kasih, Pak. Berapa totalnya?",
+      "trans": "谢谢，先生。一共多少钱？"
+     },
+     {
+      "speaker": "B",
+      "text": "Total dua puluh lima ribu rupiah.",
+      "trans": "总共两万五千印尼盾。"
+     },
+     {
+      "speaker": "A",
+      "text": "Baik, ini uangnya. Samaan saja, ya, Pak.",
+      "trans": "好的，给您钱。不用找了，先生。"
+     }
+    ]
+   },
+   {
+    "title": "法律咨询 · Konsultasi Hukum",
+    "icon": "⚖️",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Pak, saya ingin berkonsultasi tentang kasus penggelapan dana perusahaan.",
+      "trans": "先生，我想咨询关于公司资金挪用的案件。"
+     },
+     {
+      "speaker": "B",
+      "text": "Baik, silakan dijelaskan detail kejadiannya.",
+      "trans": "好的，请详细说明事情经过。"
+     },
+     {
+      "speaker": "A",
+      "text": "Kejadiannya sekitar tiga bulan lalu. Dananya mencapai lima ratus juta rupiah.",
+      "trans": "事情大约发生在三个月前。涉案金额达五亿印尼盾。"
+     },
+     {
+      "speaker": "B",
+      "text": "Apakah ada bukti transaksi yang bisa kami tinjau?",
+      "trans": "有没有可以查看的交易证据？"
+     },
+     {
+      "speaker": "A",
+      "text": "Ada, saya membawa fotokopi bukti transfer dan catatan keuangan perusahaan.",
+      "trans": "有的，我带了转账凭证复印件和公司财务记录。"
+     }
+    ]
+   },
+   {
+    "title": "商务会议 · Rapat Kantor",
+    "icon": "📊",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Kita perlu membahas rencana ekspansi pasar ke wilayah timur Indonesia tahun depan.",
+      "trans": "我们需要讨论明年向印尼东部市场扩张的计划。"
+     },
+     {
+      "speaker": "B",
+      "text": "Setuju, Pak. Data penjualan kita di wilayah barat sudah menunjukkan tren positif.",
+      "trans": "同意，先生。我们在西部地区的销售数据已显示积极趋势。"
+     },
+     {
+      "speaker": "A",
+      "text": "Bagaimana dengan kesiapan tim pemasaran kita?",
+      "trans": "我们的营销团队准备得怎么样了？"
+     },
+     {
+      "speaker": "B",
+      "text": "Tim sudah siap, tapi kita perlu pelatihan tambahan tentang budaya lokal.",
+      "trans": "团队已准备好，但我们需要关于当地文化的额外培训。"
+     },
+     {
+      "speaker": "A",
+      "text": "Baik, saya akan mengatur jadwal pelatihan minggu depan. Pastikan anggaran disiapkan.",
+      "trans": "好的，我下周会安排培训时间表。请确保预算已准备好。"
+     }
+    ]
+   }
+  ],
+  "speeches": [
+   {
+    "day": 1,
+    "title": "听力对话精要",
+    "icon": "🎧",
+    "words": 50,
+    "time": 30,
+    "content": "Percakapan hari ini mencakup empat situasi: pesan makanan di kantin, diskusi kelas tentang film dokumenter, konsultasi hukum tentang kasus penggelapan dana, dan rapat kantor tentang ekspansi pasar.\n\nPerhatikan kata kunci seperti total, transfer, dan pelatihan. Setiap percakapan punya detail penting yang sering jadi soal: harga, waktu, bukti, dan langkah selanjutnya.",
+    "trans": "今天的对话涵盖四个场景：在食堂点餐、课堂讨论纪录片、法律咨询资金挪用案件、以及办公室市场扩张会议。注意关键词如总额、转账、培训。每段对话都有常考的重要细节：价格、时间、证据和后续步骤。"
+   }
+  ],
+  "grammar": [
+   {
+    "name": "数字表达 · Bilangan",
+    "detail": "印尼语数字：ribu（千）、juta（百万）、ratus（百）。例：dua puluh lima ribu（25,000）、lima ratus juta（500,000,000）。听力中数字是高频考点，注意区分 puluh（十）和 ribu（千）。"
+   },
+   {
+    "name": "点餐句型 · Saya mau pesan…",
+    "detail": "在餐厅/食堂点餐：Saya mau pesan + 食物（我要点…）。更礼貌：Saya ingin memesan…。回答价格用 Total + 金额。"
+   },
+   {
+    "name": "敬语 Pak/Bu",
+    "detail": "对男性长辈/尊称用 Pak（先生），女性用 Bu（女士/太太）。在服务业、商务场合必用。例：Selamat siang, Pak. / Silakan duduk dulu, Bu."
+   },
+   {
+    "name": "被动语态 · di- 前缀",
+    "detail": "akan diantar = 将被送来；dijadwalkan = 被安排。印尼语被动用 di- + 动词词根。例：Pesanan akan diantar ke meja.（餐点会被送到桌上。）"
+   },
+   {
+    "name": "时间表达 · pukul vs jam",
+    "detail": "正式时间用 pukul + 数字（pukul 09.00），口语可用 jam。区间：mulai pukul… hingga…（从…点到…）。minggu depan = 下周，tahun depan = 明年。"
+   },
+   {
+    "name": "建议与请求 · Silakan / Pastikan",
+    "detail": "Silakan + 动词 = 请…（礼貌邀请）。Pastikan + 从句 = 确保…。例：Silakan duduk dulu.（请先坐。）Pastikan anggaran disiapkan.（确保预算准备好。）"
+   }
+  ],
+  "examQuiz": {
+   "title": "Day 1 · 听力对话测验 (Percakapan 1-4)",
+   "passage": {
+    "title": "Percakapan 1-4 · Kantin, Kelas, Kantor Hukum & Ruang Rapat",
+    "text": "Percakapan 1\nDi kantin kampus\n\nPutri : Selamat siang, Pak. Saya mau pesan ayam goreng\n        dan segelas es teh manis.\nPenjual : Silakan duduk dulu, Bu. Ini nomor pesanannya.\nPutri : Terima kasih, Pak. Berapa totalnya?\nPenjual : Total dua puluh lima ribu rupiah.\nPutri : Baik, ini uangnya. Samaan saja, ya, Pak.\nPenjual : Baik, Bu. Pesanan akan diantar ke meja sebentar\n        lagi.\n\n---\n\nPercakapan 2\nDi ruang kelas\n\nIbu Guru : Anak-anak, kita akan menonton film dokumenter\n          tentang kehidupan satwa di hutan Kalimantan.\nSiswa   : Baik, Bu. Kapan kita mulai?\nIbu Guru : Setelah saya selesai menjelaskan materi tentang\n          ekosistem hutan. Kalian perlu memahami kondisi\n          lingkungannya terlebih dahulu.\nSiswa   : Apakah kita akan menulis laporan setelah\n          menontonnya, Bu?\nIbu Guru : Ya, kalian akan membuat ringkasan dan mempresentasikannya\n          di depan kelas minggu depan.\n\n---\n\nPercakapan 3\nDi kantor hukum\n\nKlien    : Pak, saya ingin berkonsultasi tentang kasus\n           penggelapan dana perusahaan tempat saya bekerja.\nPengacara: Baik, silakan dijelaskan detail kejadiannya.\nKlien    : Kejadiannya sekitar tiga bulan lalu. Dana yang\n           digelapkan mencapai lima ratus juta rupiah.\nPengacara : Apakah ada bukti transaksi yang bisa kami tinjau?\nKlien    : Ada, saya membawa fotokopi bukti transfer dan\n           catatan keuangan perusahaan.\nPengacara : Baik, kami akan menganalisis dulu. Besok saya\n           akan kabari langkah hukum yang bisa diambil.\n\n---\n\nPercakapan 4\nDi ruang rapat kantor\n\nManajer   : Kita perlu membahas rencana ekspansi pasar ke\n            wilayah timur Indonesia tahun depan.\nStaf      : Setuju, Pak. Data penjualan kita di wilayah barat\n            sudah menunjukkan tren positif.\nManajer   : Bagaimana dengan kesiapan tim pemasaran kita?\nStaf      : Tim sudah siap, tapi kita perlu pelatihan tambahan\n            tentang budaya lokal di wilayah target.\nManajer   : Baik, saya akan mengatur jadwal pelatihan minggu depan.\n            Pastikan anggaran disiapkan."
+   },
+   "questions": [
+    {
+     "no": 1,
+     "q": "Apa yang dipesan Putri di kantin?",
+     "opts": [
+      "Nasi goreng dan es jeruk",
+      "Ayam goreng dan es teh manis",
+      "Ayam bakar dan teh hangat",
+      "Nasi ayam dan jus alpukat"
+     ],
+     "a": 1,
+     "explain": "Pada percakapan, Putri berkata: “Saya mau pesan ayam goreng dan segelas es teh manis.”"
+    },
+    {
+     "no": 2,
+     "q": "Berapa total pesanan yang harus dibayar Putri?",
+     "opts": [
+      "Dua puluh ribu rupiah",
+      "Dua puluh lima ribu rupiah",
+      "Tiga puluh ribu rupiah",
+      "Lima puluh ribu rupiah"
+     ],
+     "a": 1,
+     "explain": "Penjual menyebutkan: “Total dua puluh lima ribu rupiah.”"
+    },
+    {
+     "no": 3,
+     "q": "Apa maksud pernyataan “Samaan saja, ya, Pak”?",
+     "opts": [
+      "Putri meminta uang kembaliannya",
+      "Putri menyuruh penjual menyamakan pesanan",
+      "Putri meminta menunggu pesanannya",
+      "Putri meminta menambah pesanan"
+     ],
+     "a": 0,
+     "explain": "Setelah penjual menyebut total harga, Putri memberikan uang dan berkata “Samaan saja”, yang berarti uangnya pas / tidak perlu kembalian, sehingga maknanya adalah bahwa ia meminta uang kembaliannya disamakan dengan harga pesanan (atau dianggap pas). Dalam konteks ini, pilihan yang paling tepat adalah A."
+    },
+    {
+     "no": 6,
+     "q": "Apa yang akan ditonton oleh siswa?",
+     "opts": [
+      "Film dokumenter tentang kehidupan satwa",
+      "Film kartun",
+      "Film komedi",
+      "Film horor"
+     ],
+     "a": 0,
+     "explain": "Ibu Guru menyebutkan: “kita akan menonton film dokumenter tentang kehidupan satwa di hutan Kalimantan.”"
+    },
+    {
+     "no": 8,
+     "q": "Apa tugas siswa setelah menonton film?",
+     "opts": [
+      "Membuat ringkasan dan mempresentasikannya",
+      "Menulis soal ulangan",
+      "Membuat video dokumenter sendiri",
+      "Menggambar satwa"
+     ],
+     "a": 0,
+     "explain": "Ibu Guru menyebutkan: “kalian akan membuat ringkasan dan mempresentasikannya di depan kelas minggu depan.”"
+    },
+    {
+     "no": 11,
+     "q": "Apa masalah yang dibahas dalam percakapan tersebut?",
+     "opts": [
+      "Kasus penggelapan dana perusahaan",
+      "Perceraian",
+      "Pembagian warisan",
+      "Pemecatan pegawai"
+     ],
+     "a": 0,
+     "explain": "Klien berkata: “saya ingin berkonsultasi tentang kasus penggelapan dana perusahaan tempat saya bekerja.”"
+    },
+    {
+     "no": 13,
+     "q": "Apa bukti yang dibawa oleh klien?",
+     "opts": [
+      "Fotokopi bukti transfer dan catatan keuangan",
+      "Video rekaman",
+      "Surat wasiat",
+      "Kontrak kerja"
+     ],
+     "a": 0,
+     "explain": "Klien berkata: “saya membawa fotokopi bukti transfer dan catatan keuangan perusahaan.”"
+    },
+    {
+     "no": 16,
+     "q": "Apa topik pembahasan dalam rapat tersebut?",
+     "opts": [
+      "Rencana ekspansi pasar ke wilayah timur Indonesia",
+      "Penutupan cabang",
+      "Pemotongan gaji karyawan",
+      "Pengadaan komputer baru"
+     ],
+     "a": 0,
+     "explain": "Manajer berkata: “Kita perlu membahas rencana ekspansi pasar ke wilayah timur Indonesia tahun depan.”"
+    },
+    {
+     "no": 18,
+     "q": "Apa yang dibutuhkan oleh tim pemasaran?",
+     "opts": [
+      "Pelatihan tambahan tentang budaya lokal",
+      "Kenaikan gaji",
+      "Perangkat komputer baru",
+      "Liburan"
+     ],
+     "a": 0,
+     "explain": "Staf berkata: “kita perlu pelatihan tambahan tentang budaya lokal di wilayah target.”"
+    },
+    {
+     "no": 20,
+     "q": "Apa yang diminta manajer untuk disiapkan selain jadwal?",
+     "opts": [
+      "Anggaran",
+      "Tiket perjalanan",
+      "Makanan",
+      "Dokumen kontrak"
+     ],
+     "a": 0,
+     "explain": "Manajer berkata: “Pastikan anggaran disiapkan.”"
+    }
+   ]
+  }
+ },
+ "day2": {
+  "vocab": [
+   [
+    "pemadaman",
+    "断供；中断",
+    "/pə.ma.da.ˈman/"
+   ],
+   [
+    "pengumuman",
+    "公告；通知",
+    "/pə.ŋu.ˈmu.man/"
+   ],
+   [
+    "tradisi",
+    "传统",
+    "/tra.ˈdi.si/"
+   ],
+   [
+    "adat",
+    "习俗；惯例",
+    "/ˈa.dat/"
+   ],
+   [
+    "larangan",
+    "禁令；禁止",
+    "/la.ˈra.ŋan/"
+   ],
+   [
+    "polusi",
+    "污染",
+    "/po.ˈlu.si/"
+   ],
+   [
+    "pertanian",
+    "农业",
+    "/pər.ta.ni.ˈan/"
+   ],
+   [
+    "pupuk",
+    "肥料",
+    "/ˈpu.puk/"
+   ],
+   [
+    "mahasiswa",
+    "大学生",
+    "/ma.has.ˈsi.wa/"
+   ],
+   [
+    "fosil",
+    "化石",
+    "/ˈfo.sil/"
+   ]
+  ],
+  "scenes": [
+   {
+    "title": "广播通知 · Pengumuman Radio",
+    "icon": "📻",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Selamat pagi pendengar. Kembali lagi dalam program Kabar Pagi Nusantara.",
+      "trans": "听众朋友们早上好。欢迎回到《群岛早间新闻》节目。"
+     },
+     {
+      "speaker": "B",
+      "text": "Kami akan memberikan informasi tentang jadwal pemeliharaan sistem pasokan air bersih.",
+      "trans": "我们将提供关于清洁供水系统维护时间表的信息。"
+     },
+     {
+      "speaker": "A",
+      "text": "Mulai tanggal 15 hingga 20 Juni, akan dilakukan pemadaman pipa utama di beberapa titik.",
+      "trans": "从6月15日至20日，将在多个点位进行主管道停水。"
+     },
+     {
+      "speaker": "B",
+      "text": "Kepada warga di wilayah tersebut, kami menyarankan untuk mengisi cadangan air bersih.",
+      "trans": "建议该区域的居民储备清洁用水。"
+     },
+     {
+      "speaker": "A",
+      "text": "Kami memohon maaf atas ketidaknyamanan ini dan terima kasih atas pengertiannya.",
+      "trans": "对由此带来的不便我们深表歉意，感谢您的理解。"
+     }
+    ]
+   },
+   {
+    "title": "校园公告 · Pengumuman Kampus",
+    "icon": "📋",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Kepada seluruh mahasiswa Fakultas Teknik, kami sampaikan pengumuman tentang perubahan jadwal ujian.",
+      "trans": "致全体工程学院学生，我们发布关于考试时间表变更的通知。"
+     },
+     {
+      "speaker": "B",
+      "text": "Ujian yang semula dijadwalkan tanggal 25 Juni ditunda menjadi 2 Juli.",
+      "trans": "原定于6月25日的考试推迟至7月2日。"
+     },
+     {
+      "speaker": "A",
+      "text": "Penundaan ini disebabkan oleh kegiatan akreditasi program studi yang harus diikuti seluruh dosen.",
+      "trans": "此次推迟是由于全体教师必须参加的专业认证活动。"
+     },
+     {
+      "speaker": "B",
+      "text": "Mahasiswa diminta tetap mempersiapkan diri dengan baik sesuai silabus mata kuliah.",
+      "trans": "要求学生按照课程大纲继续认真备考。"
+     },
+     {
+      "speaker": "A",
+      "text": "Perubahan ini berlaku untuk semua program studi tanpa terkecuali. Terima kasih atas kerja samanya.",
+      "trans": "此变更适用于所有专业，无一例外。感谢您的配合。"
+     }
+    ]
+   },
+   {
+    "title": "博物馆导览 · Tur Museum",
+    "icon": "🏛️",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Selamat datang di Museum Geologi Bandung. Silakan ikuti saya ke bagian depan museum.",
+      "trans": "欢迎来到万隆地质博物馆。请随我来到博物馆前厅。"
+     },
+     {
+      "speaker": "B",
+      "text": "Anda akan melihat dua diorama utama yang menampilkan kondisi geologi Indonesia.",
+      "trans": "您将看到展示印尼地质状况的两个主要透视模型。"
+     },
+     {
+      "speaker": "A",
+      "text": "Diorama pertama menjelaskan proses terbentuknya gunung api.",
+      "trans": "第一个透视模型解释火山的形成过程。"
+     },
+     {
+      "speaker": "B",
+      "text": "Di ruang utama, Anda akan menemukan koleksi fosil hewan purba seperti fosil gajah dan badak.",
+      "trans": "在主展厅，您将发现远古动物化石藏品，如大象和犀牛化石。"
+     },
+     {
+      "speaker": "A",
+      "text": "Museum buka setiap hari Selasa sampai Minggu, mulai pukul 09.00 hingga 15.30 WIB.",
+      "trans": "博物馆每周二至周日开放，时间从上午9点到下午3点30分。"
+     }
+    ]
+   }
+  ],
+  "speeches": [
+   {
+    "day": 2,
+    "title": "听力独白精要",
+    "icon": "📢",
+    "words": 55,
+    "time": 30,
+    "content": "Teks hari ini terdiri atas empat monolog: pengumuman pemadaman air, tradisi masyarakat Baduy, pengumuman penundaan ujian, dan deskripsi Museum Geologi Bandung.\n\nPerhatikan struktur setiap teks: pembuka, isi utama, dan penutup. Kata kunci seperti tradisi, larangan, fosil, dan pengumuman sering muncul dalam soal. Latih telinga Anda untuk menangkap tanggal, nama tempat, dan urutan peristiwa dengan baik.",
+    "trans": "今天的文本由四篇独白组成：停水通知、巴杜依族传统、考试延期公告和万隆地质博物馆介绍。注意每篇文本的结构：开头、主体和结尾。tradisi、larangan、fosil、pengumuman 等关键词常在考题中出现。训练耳朵捕捉日期、地点名称和事件顺序。"
+   }
+  ],
+  "grammar": [
+   {
+    "name": "日期表达 · Tanggal & Waktu",
+    "detail": "日期：tanggal 15 (Juni) = 6月15日。区间：mulai tanggal… hingga…（从…日至…日）。时刻：pukul 09.00 hingga 16.00 WIB。注意 dari… sampai… 和 mulai… hingga… 都可以表示范围。"
+   },
+   {
+    "name": "正式被动 · di- + 动词",
+    "detail": "公告中大量使用被动语态：akan dilakukan（将进行）、ditunda（被推迟）、disebabkan（由…引起）、diperbolehkan（被允许）。这是正式印尼语的标志。"
+   },
+   {
+    "name": "建议句型 · menyarankan untuk",
+    "detail": "kami menyarankan untuk + 动词 = 我们建议…。更正式：disarankan agar + 从句。例：Kami menyarankan untuk mengisi cadangan air.（我们建议储备水。）"
+   },
+   {
+    "name": "道歉表达 · memohon maaf",
+    "detail": "Kami memohon maaf atas + 名词 = 我们为…深表歉意。常见搭配：memohon maaf atas ketidaknyamanan / kesalahan。回答：Tidak apa-apa. / Terima kasih。"
+   },
+   {
+    "name": "方位表达 · bagian depan / belakang",
+    "detail": "di bagian depan = 在前部，di ruang utama = 在主厅，di bagian belakang = 在后部，ke dalam = 进入。方位词是博物馆/导览类听力常考点。"
+   },
+   {
+    "name": "因果连词 · disebabkan oleh",
+    "detail": "Penundaan disebabkan oleh + 名词 = 推迟是由…引起的。同义：karena + 从句。例：Penundaan ini disebabkan oleh kegiatan akreditasi.（推迟是由认证活动引起的。）"
+   }
+  ],
+  "examQuiz": {
+   "title": "Day 2 · 听力独白测验 (Teks 1-4)",
+   "passage": {
+    "title": "Teks 1-4 · Kabar Pagi, Masyarakat Baduy, Pengumuman Ujian & Museum Geologi",
+    "text": "Teks 1\n\nSelamat pagi pendengar. Kembali lagi dalam program\nKabar Pagi Nusantara. Pada pagi hari ini kami akan\nmemberikan informasi tentang jadwal pemeliharaan sistem\npasokan air bersih di wilayah Jakarta Timur. Berdasarkan\nsurat edaran resmi dari Dinas Bina Marga dan Sumber Daya\nAir, mulai tanggal 15 hingga 20 Juni 2026, akan dilakukan\npemadaman pipa utama di beberapa titik strategis. Wilayah\nyang terkena dampak meliputi Kecamatan Cakung, Cilincing,\ndan Marunda. Kepada warga di wilayah tersebut, kami\nmenyarankan untuk mengisi cadangan air bersih untuk\nkebutuhan selama pemadaman. Pemadaman direncanakan\nberlangsung setiap hari mulai pukul 09.00 hingga 16.00 WIB.\nKami memohon maaf atas ketidaknyamanan ini dan mengucapkan\nterima kasih atas pengertiannya.\n\n---\n\nTeks 2\n\nMasyarakat Baduy yang tinggal di pedalaman Banten\nmemiliki tradisi unik dalam menjaga kelestarian alam.\nMereka memiliki aturan adat yang ketat tentang pengelolaan\nsumber daya alam. Salah satu aturan yang paling dikenal\nadalah larangan menggunakan kendaraan bermotor di dalam\nkawasan adat. Aturan ini bertujuan untuk menjaga kesucian\ndan kelestarian lingkungan serta mengurangi dampak\npolusi udara. Selain itu, masyarakat Baduy juga menerapkan\nsistem pertanian tradisional yang ramah lingkungan,\nmenggunakan pupuk alami dari daun kering dan kotoran hewan.\nMereka percaya bahwa alam akan memberikan hasil yang\nberkelimpahan jika diperlakukan dengan baik dan tidak\nserakah. Tradisi ini telah mereka wariskan turun-temurun\nselama ratusan tahun.\n\n---\n\nTeks 3\n\nKepada seluruh mahasiswa Fakultas Teknik, dengan ini kami\nsampaikan pengumuman tentang perubahan jadwal ujian akhir\nsemester genap. Berdasarkan hasil rapat koordinasi\nfakultas pada tanggal 10 Juni 2026, ujian yang semula\ndijadwalkan pada tanggal 25 Juni ditunda menjadi 2 Juli\n2026. Penundaan ini disebabkan oleh adanya kegiatan\nakreditasi program studi yang harus diikuti seluruh dosen.\nMahasiswa diminta untuk tetap mempersiapkan diri dengan\nbaik sesuai dengan silabus mata kuliah masing-masing.\nPerubahan jadwal ini berlaku untuk semua program studi\ndi Fakultas Teknik tanpa terkecuali. Kami mohon maaf atas\nketidaknyamanan ini dan mengucapkan terima kasih atas\npengertian serta kerja samanya.\n\n---\n\nTeks 4\n\nSelamat datang di Museum Geologi Bandung. Pada bagian\ndepan museum, Anda akan melihat dua diorama utama yang\nmenampilkan kondisi geologi Indonesia. Diorama pertama\nmenjelaskan proses terbentuknya gunung api, sedangkan\ndiorama kedua menunjukkan proses sedimentasi dan\npelapukan batuan. Ketika Anda masuk ke ruang utama,\nAnda akan menemukan koleksi fosil hewan purba seperti\nfosil gajah, fosil badak, dan fosil ikan purba. Di bagian\nbelakang museum, terdapat pameran interaktif tentang\nberbagai jenis mineral dan batu mulia yang ditemukan di\nwilayah Indonesia. Pengunjung diperbolehkan mengambil foto\ntanpa menggunakan flash demi menjaga kondisi koleksi.\nMuseum buka setiap hari Selasa sampai Minggu, mulai pukul\n09.00 hingga 15.30 WIB."
+   },
+   "questions": [
+    {
+     "no": 21,
+     "q": "Apa tujuan utama teks tersebut disampaikan?",
+     "opts": [
+      "Mengumumkan jadwal pemeliharaan sistem pasokan air bersih",
+      "Mengumumkan pemadaman listrik",
+      "Menginformasikan banjir",
+      "Menyampaikan hasil pemilihan umum"
+     ],
+     "a": 0,
+     "explain": "Teks menyebutkan: “informasi tentang jadwal pemeliharaan sistem pasokan air bersih di wilayah Jakarta Timur.”"
+    },
+    {
+     "no": 23,
+     "q": "Wilayah mana yang terkena dampak pemadaman?",
+     "opts": [
+      "Kecamatan Cakung, Cilincing, dan Marunda",
+      "Kecamatan Menteng, Gambir, dan Senen",
+      "Kecamatan Tanah Abang, Kebayoran, dan Cibubur",
+      "Kecamatan Depok, Bogor, dan Tangerang"
+     ],
+     "a": 0,
+     "explain": "Disebutkan dalam teks bahwa “Wilayah yang terkena dampak meliputi Kecamatan Cakung, Cilincing, dan Marunda.”"
+    },
+    {
+     "no": 24,
+     "q": "Kapan pemadaman pipa utama akan dilakukan?",
+     "opts": [
+      "1 hingga 5 Juni 2026",
+      "15 hingga 20 Juni 2026",
+      "25 hingga 30 Juni 2026",
+      "1 hingga 5 Juli 2026"
+     ],
+     "a": 1,
+     "explain": "Teks menyebutkan: “mulai tanggal 15 hingga 20 Juni 2026.”"
+    },
+    {
+     "no": 26,
+     "q": "Apa yang menjadi ciri khas masyarakat Baduy dalam menjaga alam?",
+     "opts": [
+      "Larangan menggunakan kendaraan bermotor di kawasan adat",
+      "Pembangunan pabrik ramah lingkungan",
+      "Penggunaan listrik tenaga surya",
+      "Pembangunan jalan tol"
+     ],
+     "a": 0,
+     "explain": "Teks menyebutkan: “larangan menggunakan kendaraan bermotor di dalam kawasan adat” sebagai salah satu aturan yang paling dikenal."
+    },
+    {
+     "no": 28,
+     "q": "Apa jenis pupuk yang digunakan oleh masyarakat Baduy?",
+     "opts": [
+      "Pupuk alami dari daun kering dan kotoran hewan",
+      "Pupuk kimia buatan",
+      "Pupuk buatan pabrik dari luar negeri",
+      "Tidak menggunakan pupuk sama sekali"
+     ],
+     "a": 0,
+     "explain": "Teks menyebutkan: “menggunakan pupuk alami dari daun kering dan kotoran hewan.”"
+    },
+    {
+     "no": 30,
+     "q": "Berapa lama tradisi tersebut telah diwariskan?",
+     "opts": [
+      "Selama puluhan tahun",
+      "Selama ratusan tahun",
+      "Selama beberapa tahun terakhir",
+      "Baru diperkenalkan"
+     ],
+     "a": 1,
+     "explain": "Teks menyebutkan: “Tradisi ini telah mereka wariskan turun-temurun selama ratusan tahun.”"
+    },
+    {
+     "no": 32,
+     "q": "Apa yang menyebabkan perubahan jadwal ujian?",
+     "opts": [
+      "Kegiatan akreditasi program studi",
+      "Banjir besar",
+      "Pemogokan dosen",
+      "Renovasi gedung"
+     ],
+     "a": 0,
+     "explain": "Teks menyebutkan: “Penundaan ini disebabkan oleh adanya kegiatan akreditasi program studi yang harus diikuti seluruh dosen.”"
+    },
+    {
+     "no": 33,
+     "q": "Kapan ujian akhirnya akan dilaksanakan?",
+     "opts": [
+      "25 Juni 2026",
+      "2 Juli 2026",
+      "10 Juli 2026",
+      "15 Juli 2026"
+     ],
+     "a": 1,
+     "explain": "Teks menyebutkan: “ditunda menjadi 2 Juli 2026.”"
+    },
+    {
+     "no": 36,
+     "q": "Apa yang ditampilkan pada diorama pertama di museum?",
+     "opts": [
+      "Proses terbentuknya gunung api",
+      "Proses sedimentasi dan pelapukan batuan",
+      "Koleksi fosil hewan purba",
+      "Berbagai jenis mineral dan batu mulia"
+     ],
+     "a": 0,
+     "explain": "Teks menyebutkan: “Diorama pertama menjelaskan proses terbentuknya gunung api.”"
+    },
+    {
+     "no": 40,
+     "q": "Kapan museum buka?",
+     "opts": [
+      "Setiap hari",
+      "Hanya hari Senin",
+      "Selasa sampai Minggu, 09.00–15.30 WIB",
+      "Hanya akhir pekan"
+     ],
+     "a": 2,
+     "explain": "Teks menyebutkan: “Museum buka setiap hari Selasa sampai Minggu, mulai pukul 09.00 hingga 15.30 WIB.”"
+    }
+   ]
+  }
+ },
+ "day3": {
+  "vocab": [
+   [
+    "ketika",
+    "当…时",
+    "/kə.ˈti.ka/"
+   ],
+   [
+    "walaupun",
+    "尽管；虽然",
+    "/wa.ˈla.pun/"
+   ],
+   [
+    "sebab",
+    "原因；因为",
+    "/sə.ˈbab/"
+   ],
+   [
+    "akibat",
+    "后果；结果",
+    "/a.ˈki.bat/"
+   ],
+   [
+    "jarang",
+    "很少；不常",
+    "/dʒa.ˈraŋ/"
+   ],
+   [
+    "kadang-kadang",
+    "有时",
+    "/ka.ˈdaŋ.ka.ˈdaŋ/"
+   ],
+   [
+    "berprestasi",
+    "取得成绩；表现优秀",
+    "/bər.pre.ˈsta.si/"
+   ],
+   [
+    "diterbitkan",
+    "被出版；被发行",
+    "/di.tər.ˈbit.kan/"
+   ],
+   [
+    "menjadikan",
+    "使成为；使变成",
+    "/mən.dʒa.ˈdi.kan/"
+   ],
+   [
+    "menjuarai",
+    "夺冠；赢得冠军",
+    "/mən.dʒu.a.ˈrai/"
+   ]
+  ],
+  "scenes": [
+   {
+    "title": "语法课堂 · Kelas Tata Bahasa",
+    "icon": "📐",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Anak-anak, ingat ya, 'sementara' itu artinya 'selama', bukan 'ketika'.",
+      "trans": "同学们记住，'sementara' 的意思是'在…期间'，不是'当…时'。"
+     },
+     {
+      "speaker": "B",
+      "text": "Betul, Bu. Jadi 'Dia datang sementara saya makan' itu salah kaidah.",
+      "trans": "对的老师。所以'Dia datang sementara saya makan'不符合语法。"
+     },
+     {
+      "speaker": "A",
+      "text": "Ya, yang benar: 'Dia datang ketika saya sedang makan malam.'",
+      "trans": "对，正确的说法是：'他来的时候我正在吃晚饭。'"
+     },
+     {
+      "speaker": "B",
+      "text": "Dan kata 'sebab' tidak bisa dipakai di sini, karena bukan sebab-akibat.",
+      "trans": "还有'sebab'（因为）不能用在这里，因为不是因果关系。"
+     },
+     {
+      "speaker": "A",
+      "text": "Bagus! 'Anak-anak bermain di taman sementara orang tuanya menonton.' — itu baru benar.",
+      "trans": "很好！'孩子们在公园玩，而他们的父母在旁边看。'——这才是正确的。"
+     }
+    ]
+   },
+   {
+    "title": "考试策略 · Strategi Ujian",
+    "icon": "🎯",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Soal tata bahasa UKBI itu tricky — semua pilihan kelihatan benar.",
+      "trans": "UKBI语法题很刁钻——所有选项看起来都对。"
+     },
+     {
+      "speaker": "B",
+      "text": "Iya, triknya: cari satu unsur yang benar-benar tidak sesuai kaidah.",
+      "trans": "是的，诀窍是：找出那个唯一真正不符合语法规范的选项。"
+     },
+     {
+      "speaker": "A",
+      "text": "Contohnya 'sebuku' — itu bukan bentuk baku bahasa Indonesia.",
+      "trans": "比如'sebuku'——那不是印尼语的标准形式。"
+     },
+     {
+      "speaker": "B",
+      "text": "Betul. Yang benar 'sebuah buku'. 'Sebuku' itu bahasa Melayu formal.",
+      "trans": "对。正确说法是'sebuah buku'。'sebuku'是马来语的正式说法。"
+     },
+     {
+      "speaker": "A",
+      "text": "Dan hati-hati sama 'terhadap' — sering jadi distraktor yang salah.",
+      "trans": "还要小心'terhadap'——它经常是错误的干扰项。"
+     }
+    ]
+   },
+   {
+    "title": "语伴练习 · Latihan Bersama",
+    "icon": "🤝",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Coba lengkapi: 'Buku itu … oleh penerbit terkenal di Jakarta.'",
+      "trans": "试着填空：'那本书被雅加达的著名出版社____。'"
+     },
+     {
+      "speaker": "B",
+      "text": "Hmm… 'menerbitkan' atau 'diterbitkan'?",
+      "trans": "嗯…用'menerbitkan'还是'diterbitkan'？"
+     },
+     {
+      "speaker": "A",
+      "text": "'Oleh' itu tanda kalimat pasif, jadi harus 'diterbitkan'.",
+      "trans": "'oleh'是被动句的标志，所以必须用'diterbitkan'。"
+     },
+     {
+      "speaker": "B",
+      "text": "Oh iya! 'Buku itu diterbitkan oleh penerbit terkenal.'",
+      "trans": "哦对！'那本书由著名出版社出版。'"
+     },
+     {
+      "speaker": "A",
+      "text": "Tepat! Ingat: di- + 动词 + oleh = 被动语态。",
+      "trans": "正确！记住：di- + 动词 + oleh = 被动语态。"
+     }
+    ]
+   }
+  ],
+  "speeches": [
+   {
+    "day": 3,
+    "title": "语法考点精要",
+    "icon": "⚡",
+    "words": 51,
+    "time": 30,
+    "content": "Seksi tata bahasa UKBI menguji kemampuan memilih unsur yang tidak sesuai kaidah. Fokus pada: konjungsi waktu, kata depan, bentuk pasif, dan bentuk baku kata.\n\nIngat juga bahwa akibat punya konotasi negatif, jadi tidak cocok untuk kalimat positif. Latih diri membedakan nuansa antar kata seperti ketika dan sementara secara teliti dan konsisten.",
+    "trans": "UKBI语法部分考查选择不符合语法规范元素的能力。重点：时间连词、介词、被动形式和词的规范形式。还要记住akibat有负面含义，不适合用在肯定句中。训练自己区分 ketika 和 sementara 等近义词的细微差别。"
+   }
+  ],
+  "grammar": [
+   {
+    "name": "连词对比 · ketika vs sementara",
+    "detail": "ketika = 当…时（点），sementara = 在…期间（段）/而（对比）。考题陷阱：Dia datang ___ saya sedang makan. 正确：ketika。sementara 表示两个动作同时进行或对比。"
+   },
+   {
+    "name": "副词频率 · selalu/jarang/pernah",
+    "detail": "selalu（总是）、kadang-kadang（有时）、jarang（很少）用于习惯性动作；pernah（曾经）用于过去经历，不能与 setiap hari 连用。Mereka pernah main bola setiap hari Minggu. ❌"
+   },
+   {
+    "name": "名词vs动词 · makan vs makanan",
+    "detail": "sudah + 动词（makan），不能接名词（makanan）。Apakah kamu sudah makan? ✅ / Apakah kamu sudah makanan? ❌。动词前可加 me-、di-、ber- 等词缀。"
+   },
+   {
+    "name": "量词规范 · sebuah buku",
+    "detail": "印尼语量词：sebuah（一般物品）、seorang（人）、seekor（动物）、sebuah buku ✅。sebuku ❌（非标准印尼语，属马来语正式用法）。"
+   },
+   {
+    "name": "介词搭配 · terhadap",
+    "detail": "terhadap 不与 membahas/memberikan 搭配。正确：membahas tentang/mengenai、memberikan berdasarkan/atas。terhadap 用于：sikap terhadap、pengaruh terhadap。"
+   },
+   {
+    "name": "因果连词 · karena vs akibat vs lantaran",
+    "detail": "karena（中性因果）、sebab（口语）、akibat（负面结果，多用于不好的事）、lantaran（非正式）。'Mereka senang akibat mendapat hadiah' ❌（应用 karena/sebab）。"
+   }
+  ],
+  "examQuiz": {
+   "title": "Day 3 · 语法测验 (Seksi II)",
+   "passage": {
+    "title": "Seksi II · Memahami Tata Bahasa dan Kosakata",
+    "text": "Pilihlah salah satu kata/frasa/kalimat yang tidak sesuai kaidah dengan mengklik bulatan pada huruf A, B, C, atau D."
+   },
+   "questions": [
+    {
+     "no": 2,
+     "q": "Dia datang … saya sedang makan malam.",
+     "opts": [
+      "ketika",
+      "ketika itu",
+      "sementara",
+      "sambil"
+     ],
+     "a": 2,
+     "explain": "Pilihan yang tidak tepat digunakan dalam konteks ini adalah (C) “sementara”, karena “sementara” berarti “selama” dalam konteks durasi, bukan “ketika”. Kalimat: “Dia datang ketika saya sedang makan malam.” Jadi yang keluar / tidak sesuai kaidah adalah (C)."
+    },
+    {
+     "no": 4,
+     "q": "Apakah kamu sudah … makan siang?",
+     "opts": [
+      "makan",
+      "makanan",
+      "memakan",
+      "dimakan"
+     ],
+     "a": 1,
+     "explain": "Kata yang tepat untuk melengkapi kalimat tersebut adalah “makan” (A) atau bentuk lain yang sesuai kaidah. “Makanan” (B) adalah nomina dan tidak sesuai dalam pola “sudah + verba”."
+    },
+    {
+     "no": 8,
+     "q": "Ia mengambil … di laci meja kerjanya.",
+     "opts": [
+      "buku",
+      "buku-buku",
+      "sebuku",
+      "pembuku"
+     ],
+     "a": 2,
+     "explain": "Kata yang tepat untuk konteks ini adalah “sebuah buku” atau “buku”. Bentuk “sebuku” tidak lazim dalam kaidah bahasa Indonesia (meskipun kadang muncul dalam bahasa Melayu formal). Pilihan yang tidak sesuai kaidah adalah (C)."
+    },
+    {
+     "no": 9,
+     "q": "Kami sedang membahas … proyek pembangunan jembatan.",
+     "opts": [
+      "tentang",
+      "mengenai",
+      "perihal",
+      "terhadap"
+     ],
+     "a": 3,
+     "explain": "Preposisi “terhadap” tidak cocok dengan verba “membahas”. Pola yang benar: “membahas tentang/mengenai/perihal sesuatu”. Jadi yang tidak sesuai kaidah adalah (D)."
+    },
+    {
+     "no": 10,
+     "q": "… dia datang terlambat, dia tetap bisa mengikuti pelajaran.",
+     "opts": [
+      "Karena",
+      "Walaupun",
+      "Jika",
+      "Setelah"
+     ],
+     "a": 0,
+     "explain": "Kalimat: “Walaupun dia datang terlambat, dia tetap bisa mengikuti pelajaran.” Kata “karena” tidak sesuai kaidah karena logikanya bertentangan dengan kata “tetap”. Jadi yang keluar / tidak sesuai adalah (A)."
+    },
+    {
+     "no": 12,
+     "q": "Pekerjaan itu harus … tepat waktu agar tidak ada keterlambatan.",
+     "opts": [
+      "diselesaikan",
+      "diselesaikannya",
+      "menyelesaikan",
+      "diselesaikanlah"
+     ],
+     "a": 3,
+     "explain": "Kata “diselesaikanlah” tidak sesuai kaidah karena partikel “-lah” tidak lazim dalam kalimat pasif seperti ini. Pilihan yang benar: (A) diselesaikan."
+    },
+    {
+     "no": 19,
+     "q": "Anak-anak bermain di taman … orang tuanya sedang menonton mereka.",
+     "opts": [
+      "sementara",
+      "ketika",
+      "sedangkan",
+      "sebab"
+     ],
+     "a": 3,
+     "explain": "Kata “sebab” menyatakan sebab-akibat dan tidak cocok dalam konteks ini. “Anak-anak bermain di taman sementara/sedangkan orang tuanya menonton.” Pilihan yang tidak sesuai kaidah: (D)."
+    },
+    {
+     "no": 20,
+     "q": "Perusahaan itu memberikan bonus … kinerja karyawannya.",
+     "opts": [
+      "berdasarkan",
+      "dengan",
+      "terhadap",
+      "atas"
+     ],
+     "a": 2,
+     "explain": "Preposisi “terhadap” tidak lazim digunakan dengan verba “memberikan”. Pola yang benar: “memberikan bonus berdasarkan/atas kinerja”. Pilihan yang tidak sesuai: (C)."
+    },
+    {
+     "no": 23,
+     "q": "Buku itu … oleh penerbit terkenal di Jakarta.",
+     "opts": [
+      "diterbitkan",
+      "terbit",
+      "menerbitkan",
+      "penerbitan"
+     ],
+     "a": 2,
+     "explain": "Kalimat tersebut membutuhkan bentuk pasif “diterbitkan”. Bentuk aktif “menerbitkan” tidak sesuai kaidah dalam struktur kalimat pasif ini. Pilihan yang tidak sesuai: (C)."
+    },
+    {
+     "no": 24,
+     "q": "Mereka sangat senang … mendapatkan hadiah itu.",
+     "opts": [
+      "karena",
+      "sebab",
+      "akibat",
+      "lantaran"
+     ],
+     "a": 2,
+     "explain": "Kata “akibat” menunjukkan sebab yang menghasilkan dampak negatif (konotasi buruk), sehingga tidak cocok dengan konteks senang. “Lantaran” juga kurang formal. Pilihan yang paling tidak sesuai: (C)."
+    }
+   ]
+  }
+ },
+ "day4": {
+  "vocab": [
+   [
+    "melambangkan",
+    "象征；代表",
+    "/mə.lam.ˈbaŋ.kan/"
+   ],
+   [
+    "merangsang",
+    "刺激；激发",
+    "/mə.ˈraŋ.saŋ/"
+   ],
+   [
+    "kemakmuran",
+    "繁荣；富足",
+    "/kə.mak.ˈmu.ran/"
+   ],
+   [
+    "meredakan",
+    "缓解；减轻",
+    "/mə.ˈrə.da.kan/"
+   ],
+   [
+    "kekebalan",
+    "免疫力",
+    "/kə.kə.ba.ˈlan/"
+   ],
+   [
+    "memungkinkan",
+    "使可能",
+    "/mə.mʊ.ˈŋiŋ.kan/"
+   ],
+   [
+    "alami",
+    "天然的；自然的",
+    "/a.ˈla.mi/"
+   ],
+   [
+    "spektrum",
+    "光谱；范围",
+    "/ˈspek.trum/"
+   ],
+   [
+    "manfaat",
+    "益处；好处",
+    "/man.ˈfa.at/"
+   ],
+   [
+    "hasil",
+    "结果；成果",
+    "/ˈha.sil/"
+   ]
+  ],
+  "scenes": [
+   {
+    "title": "色彩与品牌 · Warna & Merek",
+    "icon": "🎨",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Tahu nggak, warna merah itu merangsang nafsu makan? Makanya restoran cepat saji pakai merah.",
+      "trans": "你知道吗，红色能刺激食欲？所以快餐店都用红色。"
+     },
+     {
+      "speaker": "B",
+      "text": "Menarik! Terus warna biru melambangkan apa?",
+      "trans": "有意思！那蓝色象征什么呢？"
+     },
+     {
+      "speaker": "A",
+      "text": "Biru melambangkan ketenangan dan kepercayaan. Perusahaan teknologi suka pakai biru.",
+      "trans": "蓝色象征平静和信任。科技公司喜欢用蓝色。"
+     },
+     {
+      "speaker": "B",
+      "text": "Dan kuning keemasan itu warna kerajaan ya? Melambangkan kemakmuran.",
+      "trans": "而金黄色是王室的颜色？象征繁荣。"
+     },
+     {
+      "speaker": "A",
+      "text": "Betul! Batik sogan yang cokelat keemasan itu ciri khas batik keraton Jawa.",
+      "trans": "对！棕金色的梭甘蜡染是爪哇宫廷蜡染的特色。"
+     }
+    ]
+   },
+   {
+    "title": "传统药材 · Jamu Tradisional",
+    "icon": "🌿",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Kamu tahu kencur nggak? Itu rempah-rempah yang punya banyak manfaat.",
+      "trans": "你知道高良姜吗？那是一种有很多益处的香料。"
+     },
+     {
+      "speaker": "B",
+      "text": "Tahu! Jamu beras kencur kan? Enak dan menghangatkan badan.",
+      "trans": "知道！高良姜黄米草药对吧？好喝又暖身。"
+     },
+     {
+      "speaker": "A",
+      "text": "Iya, selain itu kencur bisa meredakan batuk dan pilek juga lho.",
+      "trans": "是的，而且高良姜还能缓解咳嗽和感冒呢。"
+     },
+     {
+      "speaker": "B",
+      "text": "Penelitian modern bilang ekstrak kencur itu antiinflamasi dan antibakteri.",
+      "trans": "现代研究表明高良姜提取物有抗炎和抗菌作用。"
+     },
+     {
+      "speaker": "A",
+      "text": "Tapi ibu hamil harus berhati-hati, sebaiknya konsultasi dulu sama dokter.",
+      "trans": "但孕妇要小心，最好先咨询医生。"
+     }
+    ]
+   },
+   {
+    "title": "健康饮食 · Makanan Sehat",
+    "icon": "🥗",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Kurma itu buah kering yang kaya gula alami, serat, dan vitamin.",
+      "trans": "椰枣是富含天然糖分、纤维和维生素的干果。"
+     },
+     {
+      "speaker": "B",
+      "text": "Makanya orang sering makan kurma saat berbuka puasa — cepat ngasih energi.",
+      "trans": "所以人们开斋时常吃椰枣——能快速提供能量。"
+     },
+     {
+      "speaker": "A",
+      "text": "Serat dalam kurma juga melancarkan pencernaan lho.",
+      "trans": "椰枣里的纤维还能促进消化呢。"
+     },
+     {
+      "speaker": "B",
+      "text": "Tapi penderita diabetes harus hati-hati, gulanya tinggi kan?",
+      "trans": "但糖尿病患者要小心，糖分很高对吧？"
+     },
+     {
+      "speaker": "A",
+      "text": "Betul. Makan secukupnya aja, pilih yang segar dan tidak terlalu manis.",
+      "trans": "对。适量吃就行，选新鲜的、不太甜的。"
+     }
+    ]
+   }
+  ],
+  "speeches": [
+   {
+    "day": 4,
+    "title": "阅读策略精要",
+    "icon": "📖",
+    "words": 50,
+    "time": 30,
+    "content": "Wacana UKBI adalah teks ilmiah populer yang padat kosakata. Strateginya: baca dulu pertanyaan sebelum membaca teks, lalu cari jawaban dengan memindai kata kunci.\n\nPerhatikan kata penghubung seperti selain itu, sebaliknya, dan dengan demikian — mereka menandai struktur teks. Jangan lupa tentukan topik utama tiap paragraf dan hubungan antarparagraf dengan cermat.",
+    "trans": "UKBI语篇是词汇密集的大众科普文本。策略：先读问题再读文章，然后扫描关键词找答案。注意连接词如 selain itu、sebaliknya、dengan demikian——它们标示文章结构。别忘了确定每段主旨和段间关系。"
+   }
+  ],
+  "grammar": [
+   {
+    "name": "连接词 · selain itu",
+    "detail": "selain itu = 此外、另外。用于添加新信息。同义：di samping itu。阅读中标志补充论点。例：Selain itu, kencur juga dipercaya dapat melancarkan pencernaan."
+   },
+   {
+    "name": "转折 · sebaliknya",
+    "detail": "sebaliknya = 相反、反之。表示对比。同义：di sisi lain、namun。例：Sebaliknya, warna dingin memberikan kesan menenangkan."
+   },
+   {
+    "name": "因果 · dengan demikian",
+    "detail": "dengan demikian = 因此、从而。总结因果。同义：oleh karena itu、jadi。常用于段末结论。例：Dengan demikian, spektrum cahaya memiliki aplikasi praktis."
+   },
+   {
+    "name": "指代 · -nya 后缀",
+    "detail": "kandungannya = 它的含量、kaliumnya = 它的钾。阅读中指代题常考 -nya 回指前文什么。例：Kencur memiliki kandungan minyak atsiri. Kandungannya bermanfaat bagi kesehatan."
+   },
+   {
+    "name": "目的 · agar / untuk",
+    "detail": "agar + 从句 = 为了…（目的）。digunakan untuk + 动词 = 被用来…。例：petani menanam dengan jarak tertentu agar setiap tanaman mendapat cahaya optimal."
+   },
+   {
+    "name": "让步 · meskipun",
+    "detail": "meskipun + 从句 = 尽管…。主句常有 tetapi/tetap。阅读中标志让步转折。例：Meskipun memiliki banyak manfaat, penggunaan kencur tetap perlu diperhatikan."
+   }
+  ],
+  "examQuiz": {
+   "title": "Day 4 · 阅读测验 (Seksi III)",
+   "passage": {
+    "title": "Warna dalam Berbagai Konteks & Kencur: Rempah Kaya Manfaat",
+    "text": "Warna memainkan peran penting dalam berbagai aspek kehidupan manusia, mulai dari seni, desain, komunikasi, hingga psikologi. Setiap warna memiliki makna dan simbolisme yang berbeda-beda tergantung pada budaya dan konteks penggunaannya. Misalnya, warna merah sering dikaitkan dengan keberanian, cinta, atau bahaya, sedangkan warna biru melambangkan ketenangan, kepercayaan, dan kesetiaan.\nDalam dunia pemasaran, warna digunakan untuk menarik perhatian konsumen dan menciptakan identitas merek. Restoran cepat saji sering menggunakan warna merah dan kuning karena kedua warna tersebut dapat merangsang nafsu makan. Di sisi lain, perusahaan teknologi cenderung menggunakan warna biru untuk memberikan kesan profesional dan tepercaya.\nDi bidang psikologi, warna dapat memengaruhi suasana hati dan perilaku seseorang. Ruangan dengan cat berwarna hangat seperti oranye dan kuning dapat menciptakan kesan yang hangat dan ramah. Sebaliknya, warna dingin seperti hijau dan biru muda sering digunakan di rumah sakit untuk memberikan kesan menenangkan dan menyegarkan.\nDalam budaya Indonesia, warna juga memiliki makna khusus. Warna kuning keemasan, misalnya, merupakan warna kerajaan dan melambangkan kemakmuran. Batik dengan warna sogan (cokelat keemasan) telah menjadi ciri khas batik keraton di Jawa. Pemahaman terhadap makna warna dalam berbagai konteks ini penting bagi siapa saja yang ingin berkomunikasi secara efektif, baik dalam desain, bisnis, maupun kehidupan sehari-hari.\n\n---\n\nKencur (Kaempferia galanga) adalah salah satu jenis rempah-rempah yang telah lama digunakan dalam pengobatan tradisional di Asia Tenggara, termasuk Indonesia. Tanaman ini memiliki rimpang yang kaya akan senyawa minyak atsiri, flavonoid, dan alkaloid yang bermanfaat bagi kesehatan.\nSalah satu manfaat paling dikenal dari kencur adalah kemampuannya meredakan batuk dan pilek. Di Indonesia, jamu beras kencur merupakan minuman tradisional yang populer untuk menghangatkan badan dan meningkatkan nafsu makan. Selain itu, kencur juga dipercaya dapat membantu melancarkan pencernaan dan mengurangi perut kembung.\nPenelitian modern menunjukkan bahwa ekstrak kencur memiliki sifat antiinflamasi dan antibakteri. Senyawa yang terkandung dalam kencur dapat membantu mengurangi nyeri sendi dan otot setelah aktivitas fisik yang berat. Beberapa penelitian juga menunjukkan potensi kencur dalam meningkatkan sistem kekebalan tubuh.\nMeskipun memiliki banyak manfaat, penggunaan kencur tetap perlu diperhatikan. Ibu hamil disarankan untuk berkonsultasi dengan dokter sebelum mengonsumsi kencur dalam jumlah besar, karena dapat memengaruhi kondisi kehamilan. Selain itu, konsumsi berlebihan dapat menyebabkan efek samping seperti mual atau gangguan pencernaan."
+   },
+   "questions": [
+    {
+     "no": 1,
+     "q": "Apa topik utama teks tersebut?",
+     "opts": [
+      "Pengaruh warna dalam kehidupan manusia",
+      "Sejarah warna di Indonesia",
+      "Jenis-jenis warna primer",
+      "Teknik membuat cat warna"
+     ],
+     "a": 0,
+     "explain": "Teks membahas berbagai peran warna dalam kehidupan manusia, mulai dari seni, pemasaran, psikologi, hingga budaya."
+    },
+    {
+     "no": 3,
+     "q": "Mengapa restoran cepat saji sering menggunakan warna merah dan kuning?",
+     "opts": [
+      "Karena kedua warna tersebut dapat merangsang nafsu makan",
+      "Karena kedua warna tersebut murah",
+      "Karena kedua warna tersebut merupakan warna kebangsaan",
+      "Karena kedua warna tersebut melambangkan kesetiaan"
+     ],
+     "a": 0,
+     "explain": "Teks menyebutkan bahwa warna merah dan kuning dapat merangsang nafsu makan."
+    },
+    {
+     "no": 5,
+     "q": "Apa yang dimaksud dengan warna sogan?",
+     "opts": [
+      "Warna kuning keemasan yang merupakan warna kerajaan",
+      "Warna cokelat keemasan yang menjadi ciri khas batik keraton Jawa",
+      "Warna biru yang digunakan rumah sakit",
+      "Warna merah yang menunjukkan bahaya"
+     ],
+     "a": 1,
+     "explain": "Teks menyebutkan bahwa “Batik dengan warna sogan (cokelat keemasan) telah menjadi ciri khas batik keraton di Jawa.”"
+    },
+    {
+     "no": 7,
+     "q": "Apa yang melambangkan warna kuning keemasan dalam budaya Indonesia?",
+     "opts": [
+      "Kemakmuran",
+      "Kesedihan",
+      "Keberanian",
+      "Ketenangan"
+     ],
+     "a": 0,
+     "explain": "Teks menyebutkan bahwa warna kuning keemasan merupakan warna kerajaan dan melambangkan kemakmuran."
+    },
+    {
+     "no": 8,
+     "q": "Apa tujuan akhir dari pemahaman terhadap makna warna menurut teks?",
+     "opts": [
+      "Agar dapat berkomunikasi secara efektif",
+      "Agar bisa membuat cat sendiri",
+      "Agar bisa menjadi desainer terkenal",
+      "Agar bisa menghasilkan banyak uang"
+     ],
+     "a": 0,
+     "explain": "Kalimat terakhir teks menyebutkan bahwa pemahaman terhadap makna warna penting bagi siapa saja yang ingin berkomunikasi secara efektif."
+    },
+    {
+     "no": 10,
+     "q": "Apa kandungan utama yang terdapat dalam rimpang kencur?",
+     "opts": [
+      "Senyawa minyak atsiri, flavonoid, dan alkaloid",
+      "Protein dan lemak",
+      "Vitamin C dan zat besi",
+      "Karbohidrat dan gula"
+     ],
+     "a": 0,
+     "explain": "Paragraf pertama teks menyebutkan bahwa rimpang kencur kaya akan senyawa minyak atsiri, flavonoid, dan alkaloid."
+    },
+    {
+     "no": 11,
+     "q": "Apa manfaat paling dikenal dari kencur menurut teks?",
+     "opts": [
+      "Meredakan batuk dan pilek",
+      "Menurunkan berat badan",
+      "Menghilangkan jerawat",
+      "Meningkatkan kecerdasan"
+     ],
+     "a": 0,
+     "explain": "Paragraf kedua teks menyebutkan bahwa salah satu manfaat paling dikenal dari kencur adalah kemampuannya meredakan batuk dan pilek."
+    },
+    {
+     "no": 13,
+     "q": "Apa sifat ekstrak kencur berdasarkan penelitian modern?",
+     "opts": [
+      "Antiinflamasi dan antibakteri",
+      "Antivirus dan antijamur",
+      "Anestesi dan antiseptik",
+      "Antioksidan dan antikanker"
+     ],
+     "a": 0,
+     "explain": "Paragraf ketiga teks menyebutkan bahwa ekstrak kencur memiliki sifat antiinflamasi dan antibakteri."
+    },
+    {
+     "no": 14,
+     "q": "Siapa yang disarankan berkonsultasi dengan dokter sebelum mengonsumsi kencur dalam jumlah besar?",
+     "opts": [
+      "Ibu hamil",
+      "Anak-anak",
+      "Lansia",
+      "Atlet"
+     ],
+     "a": 0,
+     "explain": "Paragraf terakhir teks menyebutkan bahwa ibu hamil disarankan untuk berkonsultasi dengan dokter sebelum mengonsumsi kencur dalam jumlah besar."
+    },
+    {
+     "no": 16,
+     "q": "Apa manfaat kencur bagi orang yang baru selesai aktivitas fisik berat?",
+     "opts": [
+      "Mengurangi nyeri sendi dan otot",
+      "Menambah tenaga secara instan",
+      "Mencegah dehidrasi",
+      "Menurunkan detak jantung"
+     ],
+     "a": 0,
+     "explain": "Paragraf ketiga teks menyebutkan bahwa senyawa dalam kencur dapat membantu mengurangi nyeri sendi dan otot setelah aktivitas fisik yang berat."
+    }
+   ]
+  }
+ },
+ "day5": {
+  "vocab": [
+   [
+    "karangan",
+    "文章；作文",
+    "/ka.ˈra.ŋan/"
+   ],
+   [
+    "ilmiah",
+    "科学的",
+    "/il.ˈmi.ah/"
+   ],
+   [
+    "simpulan",
+    "结论",
+    "/sim.ˈpu.lan/"
+   ],
+   [
+    "kekeringan",
+    "干旱",
+    "/kə.kə.ˈri.ŋan/"
+   ],
+   [
+    "modifikasi",
+    "改良；改造",
+    "/mo.di.fi.ˈka.si/"
+   ],
+   [
+    "penting",
+    "重要的",
+    "/pən.ˈtiŋ/"
+   ],
+   [
+    "hujan",
+    "雨；下雨",
+    "/ˈhu.dʒan/"
+   ],
+   [
+    "banyak",
+    "许多",
+    "/ˈba.ŋaɪ/"
+   ],
+   [
+    "manfaat",
+    "益处；好处",
+    "/man.ˈfa.at/"
+   ],
+   [
+    "dengan demikian",
+    "因此",
+    "/də.ˈŋan də.mi.ˈki.an/"
+   ]
+  ],
+  "scenes": [
+   {
+    "title": "写作课堂 · Kelas Menulis",
+    "icon": "✍️",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Tugas kita menulis karangan ilmiah populer tentang hujan buatan. Tiga paragraf ya.",
+      "trans": "我们的任务是写一篇关于人工降雨的科普文章。三段式。"
+     },
+     {
+      "speaker": "B",
+      "text": "Paragraf pertama pendahuluan, kedua manfaat, ketiga simpulan dan harapan kan?",
+      "trans": "第一段引言，第二段益处，第三段结论和希望对吧？"
+     },
+     {
+      "speaker": "A",
+      "text": "Betul! Jumlah katanya 200 sampai 250 kata. Jangan lupa kaidah bahasa.",
+      "trans": "对！字数200到250。别忘了语法规范。"
+     },
+     {
+      "speaker": "B",
+      "text": "Untuk manfaat, aku pakai pertama, kedua, ketiga biar rapi.",
+      "trans": "写益处时，我会用首先、其次、第三让结构清晰。"
+     },
+     {
+      "speaker": "A",
+      "text": "Bagus! Terakhir tutup dengan dengan demikian dan harapan ke depan.",
+      "trans": "很好！最后用 dengan demikian 收尾，再加对未来的期望。"
+     }
+    ]
+   },
+   {
+    "title": "口语考试准备 · Persiapan Presentasi",
+    "icon": "🎤",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Presentasiku tentang perbandingan BBG dan BBM. Kamu mau latihan bareng?",
+      "trans": "我的演讲是关于压缩天然气和汽油的比较。要一起练习吗？"
+     },
+     {
+      "speaker": "B",
+      "text": "Boleh! Aku pengen tahu perbedaannya dari segi penggunaan.",
+      "trans": "可以！我想知道在使用方面的区别。"
+     },
+     {
+      "speaker": "A",
+      "text": "BBM lebih umum karena infrastrukturnya luas, sedangkan BBG lebih terbatas.",
+      "trans": "汽油更普及因为基础设施完善，而压缩天然气比较受限。"
+     },
+     {
+      "speaker": "B",
+      "text": "Terus dari segi dampak lingkungan?",
+      "trans": "那从环境影响方面呢？"
+     },
+     {
+      "speaker": "A",
+      "text": "BBG menghasilkan emisi lebih rendah, jadi lebih ramah lingkungan dibanding BBM.",
+      "trans": "天然气排放更低，所以比汽油更环保。"
+     }
+    ]
+   },
+   {
+    "title": "复盘讨论 · Diskusi Review",
+    "icon": "🔍",
+    "dialogue": [
+     {
+      "speaker": "A",
+      "text": "Kita sudah selesai semua seksi UKBI. Menurutmu bagian mana yang paling sulit?",
+      "trans": "我们完成了UKBI所有部分。你觉得哪部分最难？"
+     },
+     {
+      "speaker": "B",
+      "text": "Bagian tata bahasa sih. Soalnya banyak distraktor yang mirip.",
+      "trans": "语法部分吧。题目里很多相似的干扰项。"
+     },
+     {
+      "speaker": "A",
+      "text": "Iya, apalagi yang ngetes kata depan kayak terhadap. Sering ketuker.",
+      "trans": "是的，特别是考介词如 terhadap 的题。经常搞混。"
+     },
+     {
+      "speaker": "B",
+      "text": "Kalau aku, bagian dengar yang nomor hitungan lama itu bikin bingung.",
+      "trans": "对我来说，听力里那个计算时长的题让人困惑。"
+     },
+     {
+      "speaker": "A",
+      "text": "Oh iya, dari jam 09.00 sampai 16.00 itu tujuh jam tapi jawabannya delapan jam.",
+      "trans": "哦对，从9点到16点是七个小时但答案是八个小时。"
+     }
+    ]
+   }
+  ],
+  "speeches": [
+   {
+    "day": 5,
+    "title": "写作口语总复盘",
+    "icon": "📝",
+    "words": 54,
+    "time": 30,
+    "content": "Hari terakhir kita menyusun karangan tentang hujan buatan dan latihan presentasi lisan. Untuk karangan, penting sekali mengikuti struktur: pendahuluan, isi, dan simpulan.\n\nGunakan kata penghubung yang sudah dipelajari seperti pertama dan dengan demikian. Untuk presentasi, siapkan poin-poin utama di kertas dan bandingkan dua hal secara objektif. Dengan demikian, kamu siap menghadapi semua seksi UKBI.",
+    "trans": "最后一天我们完成人工降雨作文和演讲练习。写作文最重要的是遵循结构：引言、正文、结论。使用已学的连接词如 pertama 和 dengan demikian。演讲时，在纸上准备好要点并客观地比较两方面。这样一来，你就准备好应对UKBI的所有部分了。"
+   }
+  ],
+  "grammar": [
+   {
+    "name": "三段式结构",
+    "detail": "印尼语作文三段式：Paragraf 1 = pendahuluan（引入主题），Paragraf 2 = isi/manfaat（正文/益处），Paragraf 3 = simpulan & harapan（结论与期望）。每段一个中心思想。"
+   },
+   {
+    "name": "列举 · pertama/kedua/ketiga",
+    "detail": "列举论点：Pertama, … Kedua, … Ketiga, …（首先、其次、第三）。也可用于列举原因或方法。写作中让结构更清晰。"
+   },
+   {
+    "name": "结论 · dengan demikian",
+    "detail": "段末结论信号：Dengan demikian, …（因此…）总结前文。同义：Oleh karena itu、Jadi。例：Dengan demikian, hujan buatan sangat penting bagi kehidupan."
+   },
+   {
+    "name": "因果 · oleh karena itu",
+    "detail": "Oleh karena itu = 因此（正式）。用于从论据推出结论。比 jadi 更正式。写作和口语都适用。例：Oleh karena itu, teknologi ini perlu dikembangkan."
+   },
+   {
+    "name": "建议 · sebaiknya",
+    "detail": "Sebaiknya + 动词 = 最好…（建议）。例：Sebaiknya konsumsi kurma dalam porsi yang sesuai.（最好适量食用椰枣。）同义：disarankan untuk。"
+   },
+   {
+    "name": "期望 · harapan",
+    "detail": "表达期望：Harapan ke depan, … / Semoga …（希望…）。用于结尾段展望未来。例：Harapan ke depan, lebih banyak daerah yang dapat memanfaatkan teknologi ini."
+   }
+  ],
+  "examQuiz": {
+   "title": "Day 5 · 写作口语+总复盘测验",
+   "passage": {
+    "title": "Seksi IV & V · Menyunting Teks Karangan & Teks Lisan",
+    "text": "Tulislah sebuah karangan ilmiah populer tentang hujan buatan (curah hujan buatan). Perhatikan kaidah kebahasaan dan ejaan yang tepat! Tulisan harus terdiri atas tiga paragraf: paragraf pertama berisi pendahuluan tentang hujan buatan, paragraf kedua berisi manfaat hujan buatan, dan paragraf ketiga berisi penutup yang berisi simpulan dan harapan. Jumlah kata: 200—250 kata.\n\n---\n\nPresentasikan pendapat Anda tentang perbandingan penggunaan Bahan Bakar Gas (BBG) dan Bahan Bakar Minyak (BBM) sebagai sumber energi. Bandingkan kedua bahan bakar tersebut dari segi penggunaan, dampak lingkungan, dan efisiensi biaya. Tuliskan ringkasan poin-poin utama presentasi Anda pada selembar kertas. Anda akan diberi waktu 5 menit untuk mempersiapkan dan kurang lebih 10 menit untuk berbicara."
+   },
+   "questions": [
+    {
+     "no": 5,
+     "q": "Di mana percakapan tersebut terjadi?",
+     "opts": [
+      "Di kantin kampus",
+      "Di warung makan pinggir jalan",
+      "Di rumah makan keluarga",
+      "Di restoran mahal"
+     ],
+     "a": 0,
+     "explain": "Narasi pembuka percakapan menyebutkan: “Di kantin kampus”."
+    },
+    {
+     "no": 15,
+     "q": "Di mana percakapan tersebut terjadi?",
+     "opts": [
+      "Di kantor hukum",
+      "Di ruang pengadilan",
+      "Di kantor polisi",
+      "Di bank"
+     ],
+     "a": 0,
+     "explain": "Narasi pembuka percakapan menyebutkan: “Di kantor hukum”."
+    },
+    {
+     "no": 3,
+     "q": "Mereka … main bola setiap hari Minggu.",
+     "opts": [
+      "selalu",
+      "kadang-kadang",
+      "jarang",
+      "pernah"
+     ],
+     "a": 3,
+     "explain": "Kata “pernah” menunjukkan pengalaman di masa lalu, tidak cocok untuk kegiatan rutin “setiap hari Minggu”. Pilihan yang tidak sesuai adalah (D)."
+    },
+    {
+     "no": 14,
+     "q": "Rapat besar itu diadakan … pukul 09.00 pagi.",
+     "opts": [
+      "pada",
+      "jam",
+      "pukul",
+      "tepat"
+     ],
+     "a": 1,
+     "explain": "Kata “jam” dapat digunakan untuk menyatakan waktu, tetapi dalam register formal kaidah, “pada pukul 09.00 pagi” yang benar. Namun, pilihan yang tidak sesuai kaidah adalah (B) karena tidak lazim menggunakan “jam” setelah kata kerja tanpa preposisi “pada”."
+    },
+    {
+     "no": 18,
+     "q": "Ketika saya tiba di kantor, rapat … sudah dimulai.",
+     "opts": [
+      "itu",
+      "ini",
+      "tersebut",
+      "yang"
+     ],
+     "a": 1,
+     "explain": "Kata “ini” digunakan untuk sesuatu yang dekat dengan pembicara. Dalam konteks rapat yang sudah disebutkan sebelumnya, kata yang tepat adalah “itu” atau “tersebut”. Pilihan yang tidak sesuai adalah (B) “ini”."
+    },
+    {
+     "no": 19,
+     "q": "Apa yang terjadi jika kecepatan rana terlalu lambat?",
+     "opts": [
+      "Bintang tampak bergerak membentuk garis di foto",
+      "Foto menjadi gelap",
+      "Warna menjadi pudar",
+      "Foto menjadi buram"
+     ],
+     "a": 0,
+     "explain": "Paragraf kedua teks menyebutkan bahwa kecepatan rana yang terlalu lambat dapat menyebabkan bintang tampak bergerak membentuk garis di foto."
+    },
+    {
+     "no": 28,
+     "q": "Mengapa kurma sering dikonsumsi saat berbuka puasa?",
+     "opts": [
+      "Karena dapat memberikan energi cepat",
+      "Karena dapat menurunkan berat badan",
+      "Karena dapat membuat kenyang lebih lama",
+      "Karena dapat menggantikan makan malam"
+     ],
+     "a": 0,
+     "explain": "Paragraf kedua teks menyebutkan bahwa kurma memberikan energi cepat, sehingga sering dikonsumsi saat berbuka puasa."
+    },
+    {
+     "no": 35,
+     "q": "Mengapa daun tampak hijau?",
+     "opts": [
+      "Karena cahaya hijau dipantulkan kembali ke mata kita",
+      "Karena klorofil menyerap cahaya hijau",
+      "Karena daun mengandung cat hijau",
+      "Karena sinar matahari berwarna hijau"
+     ],
+     "a": 0,
+     "explain": "Paragraf kedua teks menyebutkan bahwa cahaya hijau tidak diserap, melainkan dipantulkan kembali ke mata kita, sehingga daun tampak hijau."
+    },
+    {
+     "no": 38,
+     "q": "Mengapa petani menanam tanaman dengan jarak tertentu?",
+     "opts": [
+      "Agar setiap tanaman mendapatkan paparan cahaya yang optimal",
+      "Agar tanaman tidak saling bersaing mendapatkan air",
+      "Agar mudah saat memanen",
+      "Agar ladang terlihat rapi"
+     ],
+     "a": 0,
+     "explain": "Paragraf ketiga teks menyebutkan bahwa petani menanam tanaman dengan jarak tertentu agar setiap tanaman mendapatkan paparan cahaya yang optimal."
+    },
+    {
+     "no": 25,
+     "q": "Pembangunan jalan tol … untuk memperlancar arus barang.",
+     "opts": [
+      "diperlukan",
+      "diadakan",
+      "dibuat",
+      "diperuntukkan"
+     ],
+     "a": 1,
+     "explain": "Kata “diadakan” berarti “dilaksanakan/diselenggarakan” dan tidak lazim untuk pembangunan jalan tol. “Diperlukan” dan “diperuntukkan” dapat diterima. Pilihan yang tidak sesuai kaidah: (B)."
+    }
+   ]
+  }
+ },
+ "writingModel": {
+  "paragraphs": [
+   "Hujan buatan adalah salah satu teknologi yang digunakan untuk membuat turun hujan secara buatan. Caranya, zat tertentu disebar ke awan dengan pesawat khusus agar awan menghasilkan hujan. Teknologi ini mulai banyak digunakan di Indonesia ketika musim kemarau berlangsung lama dan banyak daerah mengalami kekeringan. Air sangat penting bagi kehidupan manusia, baik untuk minum, memasak, maupun menanam tanaman. Oleh karena itu, ketika hujan tidak turun dalam waktu lama, hujan buatan menjadi salah satu solusi yang baik.",
+   "Hujan buatan mempunyai banyak manfaat penting bagi kehidupan. Pertama, hujan buatan dapat membantu mengatasi kekeringan sehingga petani tetap bisa menanam tanaman dan hasil panen tetap baik. Kedua, hujan buatan dapat membersihkan udara dari debu dan asap sehingga udara terasa lebih bersih dan segar. Ketiga, hujan buatan dapat mencegah kebakaran hutan dan lahan yang sering terjadi saat musim kemarau panjang. Selain itu, hujan buatan juga dapat meningkatkan ketersediaan air bersih untuk kebutuhan masyarakat sehari-hari.",
+   "Dengan demikian, hujan buatan merupakan teknologi yang sangat penting dan bermanfaat bagi kehidupan. Teknologi ini dapat membantu mengatasi berbagai masalah yang disebabkan oleh kekeringan. Oleh karena itu, hujan buatan perlu terus dikembangkan agar lebih efektif dan ramah lingkungan. Harapan ke depan, lebih banyak daerah di Indonesia yang dapat memanfaatkan hujan buatan untuk mengatasi masalah kekeringan dan meningkatkan kesejahteraan masyarakat."
+  ],
+  "wordCount": 207
+ },
+ "bitEntries": [
+  {
+   "word": "dokumenter",
+   "ipa": "/do.ku.men.ˈtɛr/",
+   "pos": "n",
+   "root": "dokumen",
+   "cn": "纪录片",
+   "en": "documentary",
+   "forms": [
+    {
+     "form": "dokumenter",
+     "pos": "n",
+     "mean": "纪录片"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "课堂",
+     "id": "Kita akan menonton film dokumenter tentang kehidupan satwa.",
+     "cn": "（我们将观看关于野生动物生活的纪录片。）"
+    },
+    {
+     "scene": "日常",
+     "id": "Dokumenter itu sangat menarik dan informatif.",
+     "cn": "（那部纪录片非常有趣且信息量大。）"
+    }
+   ],
+   "synonyms": [
+    "film nonfiksi"
+   ],
+   "antonyms": [
+    "film fiksi"
+   ]
+  },
+  {
+   "word": "mempresentasikan",
+   "ipa": "/məm.pre.sen.ˈta.si.kan/",
+   "pos": "v",
+   "root": "presentasi",
+   "cn": "展示；演示",
+   "en": "to present",
+   "forms": [
+    {
+     "form": "presentasi",
+     "pos": "n",
+     "mean": "展示；演示"
+    },
+    {
+     "form": "mempresentasikan",
+     "pos": "v",
+     "mean": "展示；演示"
+    },
+    {
+     "form": "dipresentasikan",
+     "pos": "v",
+     "mean": "被展示"
+    },
+    {
+     "form": "presenter",
+     "pos": "n",
+     "mean": "主持人；演示者"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "课堂",
+     "id": "Kalian akan mempresentasikan ringkasan di depan kelas minggu depan.",
+     "cn": "（你们下周将在全班面前展示摘要。）"
+    },
+    {
+     "scene": "商务",
+     "id": "Dia akan mempresentasikan hasil penelitian di konferensi.",
+     "cn": "（她将在会议上展示研究成果。）"
+    }
+   ],
+   "synonyms": [
+    "menampilkan",
+    "memperkenalkan"
+   ],
+   "antonyms": [
+    "menyembunyikan"
+   ]
+  },
+  {
+   "word": "berkonsultasi",
+   "ipa": "/bər.kon.sul.ˈta.si/",
+   "pos": "v",
+   "root": "konsultasi",
+   "cn": "咨询；商量",
+   "en": "to consult",
+   "forms": [
+    {
+     "form": "konsultasi",
+     "pos": "n",
+     "mean": "咨询"
+    },
+    {
+     "form": "berkonsultasi",
+     "pos": "v",
+     "mean": "咨询；商量"
+    },
+    {
+     "form": "konsultan",
+     "pos": "n",
+     "mean": "顾问"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "律所",
+     "id": "Saya ingin berkonsultasi tentang kasus penggelapan dana perusahaan.",
+     "cn": "（我想咨询关于公司资金挪用的案件。）"
+    },
+    {
+     "scene": "医院",
+     "id": "Ibu hamil disarankan berkonsultasi dengan dokter dulu.",
+     "cn": "（建议孕妇先咨询医生。）"
+    }
+   ],
+   "synonyms": [
+    "berdiskusi",
+    "bertanya"
+   ],
+   "antonyms": [
+    ""
+   ]
+  },
+  {
+   "word": "kasus",
+   "ipa": "/ˈka.sus/",
+   "pos": "n",
+   "root": "kasus",
+   "cn": "案例；案件",
+   "en": "case",
+   "forms": [
+    {
+     "form": "kasus",
+     "pos": "n",
+     "mean": "案例；案件"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "法律",
+     "id": "Kasus penggelapan dana itu masih diselidiki oleh kepolisian.",
+     "cn": "（资金挪用案件仍在警方调查中。）"
+    },
+    {
+     "scene": "新闻",
+     "id": "Kasus kebakaran hutan sering terjadi saat musim kemarau.",
+     "cn": "（森林火灾案件经常发生在旱季。）"
+    }
+   ],
+   "synonyms": [
+    "perkara",
+    "persoalan"
+   ],
+   "antonyms": [
+    ""
+   ]
+  },
+  {
+   "word": "penggelapan",
+   "ipa": "/pəŋ.ɡə.ˈla.pan/",
+   "pos": "n",
+   "root": "gelap",
+   "cn": "挪用；侵吞",
+   "en": "embezzlement",
+   "forms": [
+    {
+     "form": "gelap",
+     "pos": "adj",
+     "mean": "黑暗；暗中"
+    },
+    {
+     "form": "menggelapkan",
+     "pos": "v",
+     "mean": "挪用；侵吞"
+    },
+    {
+     "form": "penggelapan",
+     "pos": "n",
+     "mean": "挪用；侵吞"
+    },
+    {
+     "form": "digelapkan",
+     "pos": "v",
+     "mean": "被挪用"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "法律",
+     "id": "Dana perusahaan digelapkan oleh oknum yang tidak bertanggung jawab.",
+     "cn": "（公司资金被不负责任的人挪用了。）"
+    },
+    {
+     "scene": "新闻",
+     "id": "Kasus penggelapan dana itu melibatkan jumlah yang sangat besar.",
+     "cn": "（那起资金挪用案涉及金额巨大。）"
+    }
+   ],
+   "synonyms": [
+    "penyalahgunaan",
+    "penipuan"
+   ],
+   "antonyms": [
+    "kepedulian"
+   ]
+  },
+  {
+   "word": "transfer",
+   "ipa": "/ˈtrans.fɛr/",
+   "pos": "v/n",
+   "root": "transfer",
+   "cn": "转账；转移",
+   "en": "transfer",
+   "forms": [
+    {
+     "form": "transfer",
+     "pos": "v/n",
+     "mean": "转账；转移"
+    },
+    {
+     "form": "mentransfer",
+     "pos": "v",
+     "mean": "转账"
+    },
+    {
+     "form": "ditransfer",
+     "pos": "v",
+     "mean": "被转账"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "银行",
+     "id": "Saya membawa fotokopi bukti transfer untuk konsultasi hukum.",
+     "cn": "（我带了转账凭证复印件来做法律咨询。）"
+    },
+    {
+     "scene": "商务",
+     "id": "Silakan transfer uangnya ke rekening perusahaan.",
+     "cn": "（请将款项转到公司账户。）"
+    }
+   ],
+   "synonyms": [
+    "mengirim",
+    "pindah"
+   ],
+   "antonyms": [
+    ""
+   ]
+  },
+  {
+   "word": "pelatihan",
+   "ipa": "/pə.la.ti.ˈhan/",
+   "pos": "n",
+   "root": "latih",
+   "cn": "培训",
+   "en": "training",
+   "forms": [
+    {
+     "form": "latih",
+     "pos": "v",
+     "mean": "训练"
+    },
+    {
+     "form": "melatih",
+     "pos": "v",
+     "mean": "训练；培训"
+    },
+    {
+     "form": "pelatihan",
+     "pos": "n",
+     "mean": "培训"
+    },
+    {
+     "form": "pelatih",
+     "pos": "n",
+     "mean": "教练"
+    },
+    {
+     "form": "terlatih",
+     "pos": "adj",
+     "mean": "训练有素的"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "商务",
+     "id": "Kita perlu pelatihan tambahan tentang budaya lokal.",
+     "cn": "（我们需要关于当地文化的额外培训。）"
+    },
+    {
+     "scene": "公司",
+     "id": "Perusahaan mengadakan pelatihan keamanan kerja setiap tahun.",
+     "cn": "（公司每年举办工作安全培训。）"
+    }
+   ],
+   "synonyms": [
+    "training",
+    "latihan"
+   ],
+   "antonyms": [
+    ""
+   ]
+  },
+  {
+   "word": "penjualan",
+   "ipa": "/pən.dʒu.a.ˈlan/",
+   "pos": "n",
+   "root": "jual",
+   "cn": "销售；销量",
+   "en": "sales",
+   "forms": [
+    {
+     "form": "jual",
+     "pos": "v",
+     "mean": "卖"
+    },
+    {
+     "form": "menjual",
+     "pos": "v",
+     "mean": "出售"
+    },
+    {
+     "form": "penjualan",
+     "pos": "n",
+     "mean": "销售；销量"
+    },
+    {
+     "form": "penjual",
+     "pos": "n",
+     "mean": "卖家"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "商务",
+     "id": "Data penjualan kita di wilayah barat menunjukkan tren positif.",
+     "cn": "（我们在西部地区的销售数据显示积极趋势。）"
+    },
+    {
+     "scene": "日常",
+     "id": "Penjualan produk itu meningkat pesat bulan ini.",
+     "cn": "（那个产品本月销量大幅增长。）"
+    }
+   ],
+   "synonyms": [
+    "penjualan",
+    "omzet"
+   ],
+   "antonyms": [
+    "pembelian"
+   ]
+  },
+  {
+   "word": "pemadaman",
+   "ipa": "/pə.ma.da.ˈman/",
+   "pos": "n",
+   "root": "padam",
+   "cn": "断供；中断；熄灭",
+   "en": "shutdown; blackout",
+   "forms": [
+    {
+     "form": "padam",
+     "pos": "v/adj",
+     "mean": "熄灭；中断"
+    },
+    {
+     "form": "memadamkan",
+     "pos": "v",
+     "mean": "熄灭"
+    },
+    {
+     "form": "pemadaman",
+     "pos": "n",
+     "mean": "断供；中断"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "通知",
+     "id": "Akan dilakukan pemadaman pipa utama dari tanggal 15 hingga 20 Juni.",
+     "cn": "（将于6月15日至20日进行主管道停水。）"
+    },
+    {
+     "scene": "新闻",
+     "id": "Pemadaman listrik itu berlangsung selama enam jam.",
+     "cn": "（停电持续了六个小时。）"
+    }
+   ],
+   "synonyms": [
+    "penghentian",
+    "pemutusan"
+   ],
+   "antonyms": [
+    "pengoperasian"
+   ]
+  },
+  {
+   "word": "tradisi",
+   "ipa": "/tra.ˈdi.si/",
+   "pos": "n",
+   "root": "tradisi",
+   "cn": "传统",
+   "en": "tradition",
+   "forms": [
+    {
+     "form": "tradisi",
+     "pos": "n",
+     "mean": "传统"
+    },
+    {
+     "form": "tradisional",
+     "pos": "adj",
+     "mean": "传统的"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "文化",
+     "id": "Masyarakat Baduy memiliki tradisi unik dalam menjaga kelestarian alam.",
+     "cn": "（巴杜依族在保护自然方面有着独特的传统。）"
+    },
+    {
+     "scene": "日常",
+     "id": "Tradisi ini telah diwariskan turun-temurun selama ratusan tahun.",
+     "cn": "（这一传统已世代相传数百年。）"
+    }
+   ],
+   "synonyms": [
+    "adat",
+    "kebiasaan"
+   ],
+   "antonyms": [
+    "inovasi"
+   ]
+  },
+  {
+   "word": "adat",
+   "ipa": "/ˈa.dat/",
+   "pos": "n",
+   "root": "adat",
+   "cn": "习俗；惯例",
+   "en": "custom; tradition",
+   "forms": [
+    {
+     "form": "adat",
+     "pos": "n",
+     "mean": "习俗"
+    },
+    {
+     "form": "beradat",
+     "pos": "v",
+     "mean": "遵守习俗"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "文化",
+     "id": "Mereka memiliki aturan adat yang ketat tentang pengelolaan sumber daya alam.",
+     "cn": "（他们关于自然资源管理有着严格的习俗规定。）"
+    },
+    {
+     "scene": "对话",
+     "id": "Di kampung itu, adat istiadat masih dijaga dengan baik.",
+     "cn": "（在那个村庄，风俗习惯仍被完好保留。）"
+    }
+   ],
+   "synonyms": [
+    "tradisi",
+    "kebiasaan"
+   ],
+   "antonyms": [
+    ""
+   ]
+  },
+  {
+   "word": "larangan",
+   "ipa": "/la.ˈra.ŋan/",
+   "pos": "n",
+   "root": "larang",
+   "cn": "禁令；禁止",
+   "en": "prohibition; ban",
+   "forms": [
+    {
+     "form": "larang",
+     "pos": "v",
+     "mean": "禁止"
+    },
+    {
+     "form": "melarang",
+     "pos": "v",
+     "mean": "禁止"
+    },
+    {
+     "form": "larangan",
+     "pos": "n",
+     "mean": "禁令"
+    },
+    {
+     "form": "terlarang",
+     "pos": "adj",
+     "mean": "被禁止的"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "文化",
+     "id": "Salah satu aturan yang paling dikenal adalah larangan menggunakan kendaraan bermotor.",
+     "cn": "（最著名的规定之一是禁止使用机动车辆。）"
+    },
+    {
+     "scene": "日常",
+     "id": "Ada larangan merokok di area ini.",
+     "cn": "（此区域有禁烟令。）"
+    }
+   ],
+   "synonyms": [
+    "larangan",
+    "pantangan"
+   ],
+   "antonyms": [
+    "izin",
+    "kewajiban"
+   ]
+  },
+  {
+   "word": "polusi",
+   "ipa": "/po.ˈlu.si/",
+   "pos": "n",
+   "root": "polusi",
+   "cn": "污染",
+   "en": "pollution",
+   "forms": [
+    {
+     "form": "polusi",
+     "pos": "n",
+     "mean": "污染"
+    },
+    {
+     "form": "mencemari",
+     "pos": "v",
+     "mean": "污染"
+    },
+    {
+     "form": "tercemar",
+     "pos": "adj",
+     "mean": "被污染的"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "环保",
+     "id": "Larangan itu bertujuan mengurangi dampak polusi udara.",
+     "cn": "（该禁令旨在减少空气污染的影响。）"
+    },
+    {
+     "scene": "新闻",
+     "id": "Polusi udara di kota besar semakin parah.",
+     "cn": "（大城市的空气污染日益严重。）"
+    }
+   ],
+   "synonyms": [
+    "pencemaran",
+    "kontaminasi"
+   ],
+   "antonyms": [
+    "kebersihan"
+   ]
+  },
+  {
+   "word": "pertanian",
+   "ipa": "/pər.ta.ni.ˈan/",
+   "pos": "n",
+   "root": "tani",
+   "cn": "农业",
+   "en": "agriculture; farming",
+   "forms": [
+    {
+     "form": "tani",
+     "pos": "n/v",
+     "mean": "农夫；务农"
+    },
+    {
+     "form": "petani",
+     "pos": "n",
+     "mean": "农民"
+    },
+    {
+     "form": "pertanian",
+     "pos": "n",
+     "mean": "农业"
+    },
+    {
+     "form": "menanam",
+     "pos": "v",
+     "mean": "种植"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "农业",
+     "id": "Mereka menerapkan sistem pertanian tradisional yang ramah lingkungan.",
+     "cn": "（他们采用环保的传统农业系统。）"
+    },
+    {
+     "scene": "商务",
+     "id": "Pertanian adalah sektor penting bagi ekonomi Indonesia.",
+     "cn": "（农业是印尼经济的重要部门。）"
+    }
+   ],
+   "synonyms": [
+    "perkebunan",
+    "agrikultur"
+   ],
+   "antonyms": [
+    "industri"
+   ]
+  },
+  {
+   "word": "pupuk",
+   "ipa": "/ˈpu.puk/",
+   "pos": "n",
+   "root": "pupuk",
+   "cn": "肥料",
+   "en": "fertilizer",
+   "forms": [
+    {
+     "form": "pupuk",
+     "pos": "n",
+     "mean": "肥料"
+    },
+    {
+     "form": "memupuk",
+     "pos": "v",
+     "mean": "施肥"
+    },
+    {
+     "form": "berpupuk",
+     "pos": "v",
+     "mean": "施了肥"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "农业",
+     "id": "Mereka menggunakan pupuk alami dari daun kering dan kotoran hewan.",
+     "cn": "（他们使用来自枯叶和动物粪便的天然肥料。）"
+    },
+    {
+     "scene": "日常",
+     "id": "Tanaman itu tumbuh subur karena dipupuk secara rutin.",
+     "cn": "（那株植物因定期施肥而长得茂盛。）"
+    }
+   ],
+   "synonyms": [
+    "pupuk"
+   ],
+   "antonyms": [
+    ""
+   ]
+  },
+  {
+   "word": "mahasiswa",
+   "ipa": "/ma.has.ˈsi.wa/",
+   "pos": "n",
+   "root": "siswa",
+   "cn": "大学生",
+   "en": "university student",
+   "forms": [
+    {
+     "form": "siswa",
+     "pos": "n",
+     "mean": "学生"
+    },
+    {
+     "form": "mahasiswa",
+     "pos": "n",
+     "mean": "大学生"
+    },
+    {
+     "form": "mahasiswi",
+     "pos": "n",
+     "mean": "女大学生"
+    },
+    {
+     "form": "belajar",
+     "pos": "v",
+     "mean": "学习"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "校园",
+     "id": "Kepada seluruh mahasiswa Fakultas Teknik, kami sampaikan pengumuman.",
+     "cn": "（致全体工程学院学生，我们发布通知。）"
+    },
+    {
+     "scene": "日常",
+     "id": "Mahasiswa itu sedang mempersiapkan ujian akhir semester.",
+     "cn": "（那个大学生正在准备期末考试。）"
+    }
+   ],
+   "synonyms": [
+    "pelajar",
+    "siswa"
+   ],
+   "antonyms": [
+    "dosen",
+    "guru"
+   ]
+  },
+  {
+   "word": "fosil",
+   "ipa": "/ˈfo.sil/",
+   "pos": "n",
+   "root": "fosil",
+   "cn": "化石",
+   "en": "fossil",
+   "forms": [
+    {
+     "form": "fosil",
+     "pos": "n",
+     "mean": "化石"
+    },
+    {
+     "form": "mengfosilkan",
+     "pos": "v",
+     "mean": "使化石化"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "博物馆",
+     "id": "Di ruang utama, Anda akan menemukan koleksi fosil hewan purba.",
+     "cn": "（在主展厅，您将发现远古动物化石藏品。）"
+    },
+    {
+     "scene": "科学",
+     "id": "Fosil gajah purba itu menarik perhatian pengunjung museum.",
+     "cn": "（远古大象化石吸引了博物馆参观者的注意。）"
+    }
+   ],
+   "synonyms": [
+    "sisa purba"
+   ],
+   "antonyms": [
+    ""
+   ]
+  },
+  {
+   "word": "jarang",
+   "ipa": "/dʒa.ˈraŋ/",
+   "pos": "adv/adj",
+   "root": "jarang",
+   "cn": "很少；不常；稀疏",
+   "en": "rarely; seldom",
+   "forms": [
+    {
+     "form": "jarang",
+     "pos": "adv/adj",
+     "mean": "很少；稀疏"
+    },
+    {
+     "form": "kejarangjangan",
+     "pos": "n",
+     "mean": "稀有性"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "日常",
+     "id": "Mereka jarang main bola setiap hari Minggu.",
+     "cn": "（他们不常在每个星期天踢球。）"
+    },
+    {
+     "scene": "描述",
+     "id": "Rambutnya jarang dan tipis.",
+     "cn": "（他的头发稀疏而细。）"
+    }
+   ],
+   "synonyms": [
+    "kadang",
+    "tidak sering"
+   ],
+   "antonyms": [
+    "sering",
+    "selalu"
+   ]
+  },
+  {
+   "word": "kadang-kadang",
+   "ipa": "/ka.ˈdaŋ.ka.ˈdaŋ/",
+   "pos": "adv",
+   "root": "kadang",
+   "cn": "有时；偶尔",
+   "en": "sometimes; occasionally",
+   "forms": [
+    {
+     "form": "kadang",
+     "pos": "adv",
+     "mean": "有时"
+    },
+    {
+     "form": "kadang-kadang",
+     "pos": "adv",
+     "mean": "有时；偶尔"
+    },
+    {
+     "form": "sekali-sekali",
+     "pos": "adv",
+     "mean": "偶尔"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "日常",
+     "id": "Mereka kadang-kadang main bola setiap hari Minggu.",
+     "cn": "（他们有时在每个星期天踢球。）"
+    },
+    {
+     "scene": "对话",
+     "id": "Saya kadang-kadang pergi ke kantor dengan berjalan kaki.",
+     "cn": "（我有时步行去上班。）"
+    }
+   ],
+   "synonyms": [
+    "kadang",
+    "sekali-sekali"
+   ],
+   "antonyms": [
+    "selalu",
+    "sering"
+   ]
+  },
+  {
+   "word": "berprestasi",
+   "ipa": "/bər.pre.ˈsta.si/",
+   "pos": "v",
+   "root": "prestasi",
+   "cn": "取得成绩；表现优秀",
+   "en": "to achieve; excel",
+   "forms": [
+    {
+     "form": "prestasi",
+     "pos": "n",
+     "mean": "成绩；成就"
+    },
+    {
+     "form": "berprestasi",
+     "pos": "v",
+     "mean": "取得成绩"
+    },
+    {
+     "form": "berprestasi tinggi",
+     "pos": "短语",
+     "mean": "取得优异成绩"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "教育",
+     "id": "Kami berharap dia bisa berprestasi dengan baik dalam ujian ini.",
+     "cn": "（我们希望他能在这次考试中取得好成绩。）"
+    },
+    {
+     "scene": "工作",
+     "id": "Dia adalah karyawan yang berprestasi tinggi.",
+     "cn": "（他是一名表现优异的员工。）"
+    }
+   ],
+   "synonyms": [
+    "berhasil",
+    "sukses"
+   ],
+   "antonyms": [
+    "gagal"
+   ]
+  },
+  {
+   "word": "diterbitkan",
+   "ipa": "/di.tər.ˈbit.kan/",
+   "pos": "v",
+   "root": "terbit",
+   "cn": "被出版；被发行",
+   "en": "to be published",
+   "forms": [
+    {
+     "form": "terbit",
+     "pos": "v",
+     "mean": "升起；出版"
+    },
+    {
+     "form": "menerbitkan",
+     "pos": "v",
+     "mean": "出版"
+    },
+    {
+     "form": "diterbitkan",
+     "pos": "v",
+     "mean": "被出版"
+    },
+    {
+     "form": "penerbit",
+     "pos": "n",
+     "mean": "出版商"
+    },
+    {
+     "form": "penerbitan",
+     "pos": "n",
+     "mean": "出版业"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "出版",
+     "id": "Buku itu diterbitkan oleh penerbit terkenal di Jakarta.",
+     "cn": "（那本书由雅加达著名出版社出版。）"
+    },
+    {
+     "scene": "新闻",
+     "id": "Majalah ini diterbitkan setiap bulan.",
+     "cn": "（这本杂志每月出版。）"
+    }
+   ],
+   "synonyms": [
+    "dikeluarkan",
+    "dicetak"
+   ],
+   "antonyms": [
+    "ditarik"
+   ]
+  },
+  {
+   "word": "menjadikan",
+   "ipa": "/mən.dʒa.ˈdi.kan/",
+   "pos": "v",
+   "root": "jadi",
+   "cn": "使成为；使变成",
+   "en": "to make; to turn into",
+   "forms": [
+    {
+     "form": "jadi",
+     "pos": "v/adj",
+     "mean": "变成；成为"
+    },
+    {
+     "form": "menjadi",
+     "pos": "v",
+     "mean": "成为"
+    },
+    {
+     "form": "menjadikan",
+     "pos": "v",
+     "mean": "使成为"
+    },
+    {
+     "form": "dijadikan",
+     "pos": "v",
+     "mean": "被变成"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "教育",
+     "id": "Latihan yang rutin menjadikan dia mahir berbahasa Indonesia.",
+     "cn": "（规律练习使他精通印尼语。）"
+    },
+    {
+     "scene": "商务",
+     "id": "Kami ingin menjadikan perusahaan ini lebih efisien.",
+     "cn": "（我们想让这家公司更高效。）"
+    }
+   ],
+   "synonyms": [
+    "membuat",
+    "mengubah"
+   ],
+   "antonyms": [
+    "membatalkan"
+   ]
+  },
+  {
+   "word": "menjuarai",
+   "ipa": "/mən.dʒu.a.ˈrai/",
+   "pos": "v",
+   "root": "juara",
+   "cn": "夺冠；赢得冠军",
+   "en": "to win (championship)",
+   "forms": [
+    {
+     "form": "juara",
+     "pos": "n",
+     "mean": "冠军"
+    },
+    {
+     "form": "menjuarai",
+     "pos": "v",
+     "mean": "夺冠；赢得"
+    },
+    {
+     "form": "dijuarai",
+     "pos": "v",
+     "mean": "被赢得"
+    },
+    {
+     "form": "kejuaraan",
+     "pos": "n",
+     "mean": "锦标赛"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "体育",
+     "id": "Tim kita berhasil menjuarai kompetisi itu.",
+     "cn": "（我们队成功赢得了那场比赛的冠军。）"
+    },
+    {
+     "scene": "学校",
+     "id": "Dia menjuarai lomba pidato tingkat nasional.",
+     "cn": "（她赢得了全国演讲比赛冠军。）"
+    }
+   ],
+   "synonyms": [
+    "memenangkan",
+    "menang"
+   ],
+   "antonyms": [
+    "kalah"
+   ]
+  },
+  {
+   "word": "melambangkan",
+   "ipa": "/mə.lam.ˈbaŋ.kan/",
+   "pos": "v",
+   "root": "lambang",
+   "cn": "象征；代表",
+   "en": "to symbolize; represent",
+   "forms": [
+    {
+     "form": "lambang",
+     "pos": "n",
+     "mean": "象征；标志"
+    },
+    {
+     "form": "melambangkan",
+     "pos": "v",
+     "mean": "象征"
+    },
+    {
+     "form": "dilambangkan",
+     "pos": "v",
+     "mean": "被象征"
+    },
+    {
+     "form": "lambangnya",
+     "pos": "n",
+     "mean": "它的象征"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "文化",
+     "id": "Warna biru melambangkan ketenangan dan kepercayaan.",
+     "cn": "（蓝色象征平静和信任。）"
+    },
+    {
+     "scene": "设计",
+     "id": "Batik sogan melambangkan kemakmuran dalam budaya Jawa.",
+     "cn": "（梭甘蜡染在爪哇文化中象征繁荣。）"
+    }
+   ],
+   "synonyms": [
+    "mewakili",
+    "menandakan"
+   ],
+   "antonyms": [
+    ""
+   ]
+  },
+  {
+   "word": "merangsang",
+   "ipa": "/mə.ˈraŋ.saŋ/",
+   "pos": "v",
+   "root": "rangsang",
+   "cn": "刺激；激发",
+   "en": "to stimulate",
+   "forms": [
+    {
+     "form": "rangsang",
+     "pos": "n/v",
+     "mean": "刺激"
+    },
+    {
+     "form": "merangsang",
+     "pos": "v",
+     "mean": "刺激；激发"
+    },
+    {
+     "form": "dirangsang",
+     "pos": "v",
+     "mean": "被刺激"
+    },
+    {
+     "form": "rangsangan",
+     "pos": "n",
+     "mean": "刺激物"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "营销",
+     "id": "Warna merah dan kuning dapat merangsang nafsu makan.",
+     "cn": "（红色和黄色能刺激食欲。）"
+    },
+    {
+     "scene": "商业",
+     "id": "Iklan itu dirancang untuk merangsang minat konsumen.",
+     "cn": "（那个广告旨在激发消费者兴趣。）"
+    }
+   ],
+   "synonyms": [
+    "memicu",
+    "menggerakkan"
+   ],
+   "antonyms": [
+    "menenangkan",
+    "mematikan"
+   ]
+  },
+  {
+   "word": "kemakmuran",
+   "ipa": "/kə.mak.ˈmu.ran/",
+   "pos": "n",
+   "root": "makmur",
+   "cn": "繁荣；富足",
+   "en": "prosperity",
+   "forms": [
+    {
+     "form": "makmur",
+     "pos": "adj",
+     "mean": "繁荣的"
+    },
+    {
+     "form": "kemakmuran",
+     "pos": "n",
+     "mean": "繁荣"
+    },
+    {
+     "form": "memakmurkan",
+     "pos": "v",
+     "mean": "使繁荣"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "文化",
+     "id": "Warna kuning keemasan melambangkan kemakmuran.",
+     "cn": "（金黄色象征繁荣。）"
+    },
+    {
+     "scene": "社会",
+     "id": "Kemakmuran negara tergantung pada kesejahteraan rakyatnya.",
+     "cn": "（国家的繁荣取决于人民的福祉。）"
+    }
+   ],
+   "synonyms": [
+    "kesejahteraan",
+    "keberhasilan"
+   ],
+   "antonyms": [
+    "kemiskinan",
+    "keterpurukan"
+   ]
+  },
+  {
+   "word": "meredakan",
+   "ipa": "/mə.ˈrə.da.kan/",
+   "pos": "v",
+   "root": "reda",
+   "cn": "缓解；减轻；平息",
+   "en": "to relieve; alleviate",
+   "forms": [
+    {
+     "form": "reda",
+     "pos": "v/adj",
+     "mean": "平息；减弱"
+    },
+    {
+     "form": "meredakan",
+     "pos": "v",
+     "mean": "缓解"
+    },
+    {
+     "form": "diredakan",
+     "pos": "v",
+     "mean": "被缓解"
+    },
+    {
+     "form": "mereda",
+     "pos": "v",
+     "mean": "自行平息"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "健康",
+     "id": "Kencur dapat meredakan batuk dan pilek.",
+     "cn": "（高良姜能缓解咳嗽和感冒。）"
+    },
+    {
+     "scene": "社会",
+     "id": "Pemerintah berusaha meredakan ketegangan di wilayah itu.",
+     "cn": "（政府努力缓解该地区的紧张局势。）"
+    }
+   ],
+   "synonyms": [
+    "mengurangi",
+    "mengobati"
+   ],
+   "antonyms": [
+    "memperparah",
+    "memperberat"
+   ]
+  },
+  {
+   "word": "kekebalan",
+   "ipa": "/kə.kə.ba.ˈlan/",
+   "pos": "n",
+   "root": "kebal",
+   "cn": "免疫力；防御力",
+   "en": "immunity",
+   "forms": [
+    {
+     "form": "kebal",
+     "pos": "adj",
+     "mean": "免疫的"
+    },
+    {
+     "form": "kekebalan",
+     "pos": "n",
+     "mean": "免疫力"
+    },
+    {
+     "form": "dikebalikan",
+     "pos": "v",
+     "mean": "被免疫"
+    },
+    {
+     "form": "mengkebal",
+     "pos": "v",
+     "mean": "使免疫"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "健康",
+     "id": "Kencur berpotensi meningkatkan sistem kekebalan tubuh.",
+     "cn": "（高良姜有可能增强人体免疫系统。）"
+    },
+    {
+     "scene": "日常",
+     "id": "Olahraga teratur dapat meningkatkan kekebalan tubuh.",
+     "cn": "（规律运动能增强免疫力。）"
+    }
+   ],
+   "synonyms": [
+    "imunitas",
+    "pertahanan"
+   ],
+   "antonyms": [
+    "kerentanan"
+   ]
+  },
+  {
+   "word": "memungkinkan",
+   "ipa": "/mə.mʊ.ˈŋiŋ.kan/",
+   "pos": "v",
+   "root": "mungkin",
+   "cn": "使可能；使能够",
+   "en": "to enable; make possible",
+   "forms": [
+    {
+     "form": "mungkin",
+     "pos": "adj",
+     "mean": "可能"
+    },
+    {
+     "form": "memungkinkan",
+     "pos": "v",
+     "mean": "使可能"
+    },
+    {
+     "form": "kemungkinan",
+     "pos": "n",
+     "mean": "可能性"
+    },
+    {
+     "form": "mungkinkah",
+     "pos": "adv",
+     "mean": "可能吗"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "技术",
+     "id": "Bukaan lebar memungkinkan lebih banyak cahaya masuk.",
+     "cn": "（大光圈使更多光线进入。）"
+    },
+    {
+     "scene": "日常",
+     "id": "Cuaca cerah memungkinkan kita untuk piknik.",
+     "cn": "（晴朗的天气使我们能去野餐。）"
+    }
+   ],
+   "synonyms": [
+    "membolehkan",
+    "mengizinkan"
+   ],
+   "antonyms": [
+    "melarang",
+    "mencegah"
+   ]
+  },
+  {
+   "word": "alami",
+   "ipa": "/a.ˈla.mi/",
+   "pos": "adj",
+   "root": "alam",
+   "cn": "天然的；自然的",
+   "en": "natural",
+   "forms": [
+    {
+     "form": "alam",
+     "pos": "n",
+     "mean": "自然"
+    },
+    {
+     "form": "alami",
+     "pos": "adj",
+     "mean": "天然的"
+    },
+    {
+     "form": "kealaman",
+     "pos": "n",
+     "mean": "自然性"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "健康",
+     "id": "Mereka menggunakan pupuk alami dari daun kering.",
+     "cn": "（他们使用来自枯叶的天然肥料。）"
+    },
+    {
+     "scene": "食品",
+     "id": "Kurma mengandung gula alami yang tinggi.",
+     "cn": "（椰枣含有高浓度的天然糖分。）"
+    }
+   ],
+   "synonyms": [
+    "asli",
+    "naturil"
+   ],
+   "antonyms": [
+    "buatan",
+    "artifisial"
+   ]
+  },
+  {
+   "word": "spektrum",
+   "ipa": "/ˈspek.trum/",
+   "pos": "n",
+   "root": "spektrum",
+   "cn": "光谱；范围",
+   "en": "spectrum",
+   "forms": [
+    {
+     "form": "spektrum",
+     "pos": "n",
+     "mean": "光谱"
+    },
+    {
+     "form": "ber-spektrum",
+     "pos": "adj",
+     "mean": "有光谱的"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "科学",
+     "id": "Cahaya putih melewati prisma dan terurai menjadi spektrum warna.",
+     "cn": "（白光穿过棱镜并色散成光谱。）"
+    },
+    {
+     "scene": "农业",
+     "id": "Pemahaman tentang spektrum cahaya dimanfaatkan dalam pertanian modern.",
+     "cn": "（对光谱的理解被应用于现代农业。）"
+    }
+   ],
+   "synonyms": [
+    "rentang",
+    "jangkauan"
+   ],
+   "antonyms": [
+    ""
+   ]
+  },
+  {
+   "word": "karangan",
+   "ipa": "/ka.ˈra.ŋan/",
+   "pos": "n",
+   "root": "karangan",
+   "cn": "文章；作文",
+   "en": "essay; composition",
+   "forms": [
+    {
+     "form": "karangan",
+     "pos": "n",
+     "mean": "文章"
+    },
+    {
+     "form": "mengarang",
+     "pos": "v",
+     "mean": "写作"
+    },
+    {
+     "form": "pengarang",
+     "pos": "n",
+     "mean": "作者"
+    },
+    {
+     "form": "karangan ilmiah",
+     "pos": "短语",
+     "mean": "科学文章"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "写作",
+     "id": "Tugas kita adalah menulis karangan ilmiah tentang hujan buatan.",
+     "cn": "（我们的任务是写一篇关于人工降雨的科普文章。）"
+    },
+    {
+     "scene": "学校",
+     "id": "Karangan itu terdiri atas tiga paragraf.",
+     "cn": "（那篇文章由三段组成。）"
+    }
+   ],
+   "synonyms": [
+    "tulisan",
+    "esai"
+   ],
+   "antonyms": [
+    ""
+   ]
+  },
+  {
+   "word": "ilmiah",
+   "ipa": "/il.ˈmi.ah/",
+   "pos": "adj",
+   "root": "ilmu",
+   "cn": "科学的",
+   "en": "scientific",
+   "forms": [
+    {
+     "form": "ilmu",
+     "pos": "n",
+     "mean": "知识；科学"
+    },
+    {
+     "form": "ilmiah",
+     "pos": "adj",
+     "mean": "科学的"
+    },
+    {
+     "form": "keilmiahan",
+     "pos": "n",
+     "mean": "科学性"
+    },
+    {
+     "form": "ilmuwan",
+     "pos": "n",
+     "mean": "科学家"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "写作",
+     "id": "Karangan ilmiah populer harus mudah dipahami masyarakat.",
+     "cn": "（科普文章必须易于大众理解。）"
+    },
+    {
+     "scene": "研究",
+     "id": "Jurnal ilmiah itu diterbitkan oleh universitas terkemuka.",
+     "cn": "（那本学术期刊由著名大学出版。）"
+    }
+   ],
+   "synonyms": [
+    "saintifik",
+    "akademis"
+   ],
+   "antonyms": [
+    "populer",
+    "nonilmiah"
+   ]
+  },
+  {
+   "word": "simpulan",
+   "ipa": "/sim.ˈpu.lan/",
+   "pos": "n",
+   "root": "simpul",
+   "cn": "结论",
+   "en": "conclusion",
+   "forms": [
+    {
+     "form": "simpul",
+     "pos": "n",
+     "mean": "结"
+    },
+    {
+     "form": "menyimpulkan",
+     "pos": "v",
+     "mean": "总结"
+    },
+    {
+     "form": "simpulan",
+     "pos": "n",
+     "mean": "结论"
+    },
+    {
+     "form": "disimpulkan",
+     "pos": "v",
+     "mean": "被总结"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "写作",
+     "id": "Paragraf ketiga berisi simpulan dan harapan.",
+     "cn": "（第三段包含结论和期望。）"
+    },
+    {
+     "scene": "讨论",
+     "id": "Dari hasil rapat, kita dapat membuat simpulan bahwa proyek itu layak.",
+     "cn": "（从会议结果，我们可以得出结论：该项目可行。）"
+    }
+   ],
+   "synonyms": [
+    "kesimpulan",
+    "konklusi"
+   ],
+   "antonyms": [
+    "pendahuluan"
+   ]
+  },
+  {
+   "word": "kekeringan",
+   "ipa": "/kə.kə.ˈri.ŋan/",
+   "pos": "n",
+   "root": "kering",
+   "cn": "干旱",
+   "en": "drought",
+   "forms": [
+    {
+     "form": "kering",
+     "pos": "adj",
+     "mean": "干燥"
+    },
+    {
+     "form": "kekeringan",
+     "pos": "n",
+     "mean": "干旱"
+    },
+    {
+     "form": "mengeringkan",
+     "pos": "v",
+     "mean": "使干燥"
+    },
+    {
+     "form": "kemarau",
+     "pos": "n",
+     "mean": "旱季"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "环境",
+     "id": "Hujan buatan dikembangkan untuk mengatasi masalah kekeringan.",
+     "cn": "（人工降雨是为解决干旱问题而开发的。）"
+    },
+    {
+     "scene": "新闻",
+     "id": "Kekeringan panjang mengakibatkan gagal panen.",
+     "cn": "（长期干旱导致歉收。）"
+    }
+   ],
+   "synonyms": [
+    "kemarau",
+    "kehausan"
+   ],
+   "antonyms": [
+    "kebanjiran",
+    "kelancaran"
+   ]
+  },
+  {
+   "word": "modifikasi",
+   "ipa": "/mo.di.fi.ˈka.si/",
+   "pos": "n",
+   "root": "modifikasi",
+   "cn": "改良；改造；修改",
+   "en": "modification",
+   "forms": [
+    {
+     "form": "modifikasi",
+     "pos": "n",
+     "mean": "改良"
+    },
+    {
+     "form": "memodifikasi",
+     "pos": "v",
+     "mean": "改良"
+    },
+    {
+     "form": "dimodifikasi",
+     "pos": "v",
+     "mean": "被改良"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "技术",
+     "id": "Hujan buatan adalah salah satu teknologi modifikasi cuaca.",
+     "cn": "（人工降雨是天气改良技术之一。）"
+    },
+    {
+     "scene": "工程",
+     "id": "Mesin itu telah dimodifikasi untuk meningkatkan efisiensi.",
+     "cn": "（那台机器已被改良以提高效率。）"
+    }
+   ],
+   "synonyms": [
+    "perubahan",
+    "penyesuaian"
+   ],
+   "antonyms": [
+    ""
+   ]
+  },
+  {
+   "word": "dengan demikian",
+   "ipa": "/də.ˈŋan də.mi.ˈki.an/",
+   "pos": "konj",
+   "root": "demikian",
+   "cn": "因此；从而",
+   "en": "thus; therefore",
+   "forms": [
+    {
+     "form": "demikian",
+     "pos": "adv",
+     "mean": "如此；这样"
+    },
+    {
+     "form": "dengan demikian",
+     "pos": "konj",
+     "mean": "因此"
+    },
+    {
+     "form": "demikianlah",
+     "pos": "adv",
+     "mean": "就这样"
+    }
+   ],
+   "examples": [
+    {
+     "scene": "写作",
+     "id": "Dengan demikian, hujan buatan sangat penting bagi kehidupan.",
+     "cn": "（因此，人工降雨对生活非常重要。）"
+    },
+    {
+     "scene": "论证",
+     "id": "Biayanya murah dan efektif. Dengan demikian, kita bisa menggunakannya.",
+     "cn": "（成本低廉且高效。因此，我们可以使用它。）"
+    }
+   ],
+   "synonyms": [
+    "oleh karena itu",
+    "maka"
+   ],
+   "antonyms": [
+    ""
+   ]
+  }
+ ]
+}
