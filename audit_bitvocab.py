@@ -9,8 +9,10 @@ audit_bitvocab.py — bitVocabDB 全库质量审计（部署前必跑，RCO 防�
   FATAL 1: forms 内任何 mean 为空 → 部署阻断
   FATAL 2: forms 内 pos == "变形"（占位符未填） → 部署阻断
   FATAL 3: form 字段含编辑残留（"?" 或 "—" 或 "无/少用" 类备注） → 部署阻断
+  FATAL 6: 日历指向的课程 day 在数据包中不存在（钳制回退事故，2026-12-11 CA Day11-16 立规） → 部署阻断
   WARN  4: note 为空（允许但提示）
   WARN  5: examples < 3（允许但提示）
+  WARN  8: 包 days 声明计数与实际 dayN 内容数不符（允许但提示，可能藏钳制风险）
 """
 import json, re, sys
 
@@ -28,6 +30,62 @@ def extract_db(html):
             if depth == 0: break
         i += 1
     return html[start:i+1], start, i+1
+
+def extract_const(html, name):
+    """字符串感知的平衡花括号提取（const NAME = {...}）"""
+    p = html.find('const ' + name + ' = {')
+    if p < 0: return None
+    start = html.index('{', p)
+    depth, i = 0, start
+    in_str, q, esc = False, None, False
+    while i < len(html):
+        c = html[i]
+        if in_str:
+            if esc: esc = False
+            elif c == '\\': esc = True
+            elif c == q: in_str = False
+        else:
+            if c in '"\'': in_str, q = True, c
+            elif c == '{': depth += 1
+            elif c == '}':
+                depth -= 1
+                if depth == 0: return html[start:i+1]
+        i += 1
+    return None
+
+def extract_subobj(seg, key):
+    """在对象段内提取 键:{...} 的子段（键可有/无引号）"""
+    m = re.search(r'(?<![\w"])"?' + re.escape(key) + r'"?\s*:\s*\{', seg)
+    if not m: return None
+    start = seg.index('{', m.start())
+    depth, i = 0, start
+    in_str, q, esc = False, None, False
+    while i < len(seg):
+        c = seg[i]
+        if in_str:
+            if esc: esc = False
+            elif c == '\\': esc = True
+            elif c == q: in_str = False
+        else:
+            if c in '"\'': in_str, q = True, c
+            elif c == '{': depth += 1
+            elif c == '}':
+                depth -= 1
+                if depth == 0: return seg[start:i+1]
+        i += 1
+    return None
+
+def audit_calendar(html):
+    """FATAL-6: 日历 ↔ 数据一致性（钳制回退防线）
+    由 audit_calendar.js 执行（JS 解析器与原渲染器同构，杜绝解析歧义）"""
+    import subprocess, os
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audit_calendar.js')
+    path = sys.argv[1] if len(sys.argv) > 1 else 'index.html'
+    r = subprocess.run(['node', script, path], capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        return [f'audit_calendar.js 执行失败: {r.stderr.strip()[:200]}'], []
+    out = json.loads(r.stdout)
+    return out.get('fatal6', []), out.get('warn8', [])
 
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else 'index.html'
@@ -73,6 +131,17 @@ def main():
         for w, fm in fatal3: print(f'   - {w} :: {fm}')
     print(f'\n[WARN-4] note 空: {len(warn4)} 词')
     print(f'[WARN-5] 例句<3: {len(warn5)} 词')
+
+    # FATAL-6 日历↔数据一致性（钳制回退防线）
+    fatal6, warn8 = audit_calendar(html)
+    if fatal6:
+        ok = False
+        print(f'\n[FATAL-6] 日历指向无内容 day（钳制回退）({len(fatal6)}处):')
+        for line in fatal6: print('   -', line)
+    if warn8:
+        print(f'\n[WARN-8] days 声明≠实际内容数 ({len(warn8)}处):')
+        for line in warn8: print('   -', line)
+
     print('\n=== 结果:', 'PASS ✅' if ok else 'FAIL ❌ 部署阻断 ===')
     sys.exit(0 if ok else 1)
 

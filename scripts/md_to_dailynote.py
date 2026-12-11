@@ -20,19 +20,59 @@ md_to_dailynote.py — BIT 每日单词笔记 → BIR dailyNotesDB 转换器（�
 """
 import json, re, sys, io
 
+def extract_const(html, name):
+    """字符串感知平衡花括号定位 const NAME = {...} 的确切区间（V4.57.5 修复）
+    旧正则依赖「库尾恰为换行+右括号+分号」假设，bitVocabDB 热修残留双分号(;;)
+    会使匹配一路吞穿 topicData（6.8MB wiped 事故仅差一步，2026-12-11 实录）。
+    与 audit_bitvocab.py extract_const 同源。返回 (seg, start, end_after_brace)。"""
+    p = html.find('const ' + name + ' = {')
+    if p < 0: return None, -1, -1
+    start = html.index('{', p)
+    depth, i = 0, start
+    in_str, q, esc = False, None, False
+    while i < len(html):
+        c = html[i]
+        if in_str:
+            if esc: esc = False
+            elif c == '\\': esc = True
+            elif c == q: in_str = False
+        else:
+            if c in '"\'': in_str, q = True, c
+            elif c == '{': depth += 1
+            elif c == '}':
+                depth -= 1
+                if depth == 0: return html[start:i+1], start, i+1
+        i += 1
+    return None, -1, -1
+
+def remove_const_block(html, name):
+    """按配对定位删除整个 const 块（含块尾悬空的 ; 和空行），删除失败原样返回。"""
+    seg, start, end = extract_const(html, name)
+    if seg is None: return html, False
+    # 向后吞掉尾随分号/空白/换行（不吃注释行——下一行若是注释则停）
+    j = end
+    while j < len(html) and html[j] in '; \t\r\n': j += 1
+    return html[:start - len('const ' + name + ' = ')] + html[j:], True
+
 def parse_entries(md_text):
-    """按 `### N. word` 切分词条"""
-    # 词条起点
+    """按 `### N. word` 切分词条（V4.57.5：标题带 BIO 审查标注时须清洗）
+    ① 去〔...〕库状态标注 ② 去圆括号标注，但（标准: X）捕获为标准形键覆盖
+    返回 (num, word, body, key_override)——key_override 非空时库键用它（BIO R4 裁定）"""
     pat = re.compile(r'^###\s+(\d+)\.\s+(.+?)\s*$', re.M)
     matches = list(pat.finditer(md_text))
     entries = []
     for idx, m in enumerate(matches):
         num = int(m.group(1))
-        word = m.group(2).strip()
+        raw = m.group(2).strip()
+        std_m = re.search(r'[（(]标准:\s*([^）)]+)[）)]', raw)
+        key_override = std_m.group(1).strip().lower() if std_m else None
+        word = re.sub(r'〔[^〕]*〕', '', raw)
+        word = re.sub(r'[（(][^）)]*[）)]', '', word)
+        word = re.sub(r'\s+', ' ', word).strip()
         start = m.end()
         end = matches[idx + 1].start() if idx + 1 < len(matches) else len(md_text)
         body = md_text[start:end]
-        entries.append((num, word, body))
+        entries.append((num, word, body, key_override))
     return entries
 
 def grab(rx, text, flags=0, group=1, default=""):
@@ -207,8 +247,18 @@ def main():
         md = f.read()
 
     raw = parse_entries(md)
-    # 按原词条编号保序
-    entries = [parse_entry(n, w, b) for n, w, b in sorted(raw, key=lambda t: t[0])]
+    # V4.57.5: 清洗后标题可能变空（整行都是标注）→ 跳过并告警；标准形键覆盖入库
+    _skipped = [n for n, w, b, k in raw if not w]
+    if _skipped:
+        print("WARN: 跳过空标题词条 #%s（标题整行为审查标注）" % ','.join(map(str, _skipped)))
+    _key_override = {}
+    entries = []
+    for n, w, b, ko in sorted(raw, key=lambda t: t[0]):
+        if not w: continue
+        e = parse_entry(n, w, b)
+        if ko:
+            _key_override[w.lower()] = ko
+        entries.append(e)
 
     js_data = build_js(date, topic_key, "BIT V1.0 + BIO 审查", entries)
 
@@ -224,47 +274,40 @@ def main():
         html = f.read()
 
     # 多日期合并（V4.27.0）：保留既有 dailyNotesDB 中其他日期键（如 2026-09-16），仅覆盖同日期键
-    m_db = re.search(r'const dailyNotesDB = (\{.*?\n\});\n', html, flags=re.S)
+    # V4.57.5 修复：改用配对定位提取（旧正则 \{.*?\n\}; 遇库尾双分号热修残留会吞穿 6.8MB）
+    seg_db, _, _ = extract_const(html, 'dailyNotesDB')
     existing = {}
-    if m_db:
-        try:
-            existing = json.loads(m_db.group(1))
-        except Exception as ex:
-            print("WARN: parse existing dailyNotesDB failed:", ex)
-            existing = {}
+    if seg_db:
+        existing = json.loads(seg_db)  # 解析失败直接抛异常——绝不用空库静默续跑（wiped 防线）
     new_payload = json.loads(js_data[len("const dailyNotesDB = "):-2])
     existing.update(new_payload)
     js_data = "const dailyNotesDB = " + json.dumps(existing, ensure_ascii=False, indent=2) + ";\n"
 
     # V4.31.0: 同步并入 bitVocabDB（按词组织的常驻详解库，键=词小写，同词覆盖更新为最新版详解）
-    # 注意:空库为单行 `const bitVocabDB = {};`,多行块根闭合为列首 `\n};`,两种形态分别处理,
-    # 若直接用多行正则解析空库,会跨匹到下游第一个列首 `}` 造成 json 解析失败。
-    m_bv_empty = re.search(r'const bitVocabDB = \{\};', html)
-    m_bv = re.search(r'const bitVocabDB = (\{.*?\n\});', html, flags=re.S)
-    bv_existing = {}
-    if m_bv_empty:
-        pass  # 空库,无需解析
-    elif m_bv:
-        try:
-            bv_existing = json.loads(m_bv.group(1))
-        except Exception as ex:
-            print("WARN: parse existing bitVocabDB failed:", ex)
-            bv_existing = {}
+    # V4.57.5 修复：同上改用配对定位；解析失败抛异常，杜绝 WARN 静默 + 空库覆盖全库
+    seg_bv, _, _ = extract_const(html, 'bitVocabDB')
+    bv_existing = json.loads(seg_bv) if seg_bv else {}
     for _e in new_payload[date]["entries"]:
-        bv_existing[_e["word"].lower()] = _e
+        _k = _e["word"].lower()
+        _k = _key_override.get(_k, _k)  # V4.57.5: 标准形键覆盖（kerola waktu → kelola waktu）
+        bv_existing[_k] = _e
     bv_js = ("// ===== BIT 详解库 bitVocabDB V4.31.0 新增:按词组织的累积详解库,"
              "转换器 scripts/md_to_dailynote.py 在写入每日笔记时自动并入新词条;"
              "批量生成由 BIT→BIO 流程灌入 =====\n"
              "const bitVocabDB = " + json.dumps(bv_existing, ensure_ascii=False, indent=2) + ";\n")
 
-    # 幂等：移除旧 dailyNotesDB 块（如果重跑）
-    html = re.sub(r'\n?const dailyNotesDB = \{.*?\n\};\n', '\n', html, flags=re.S)
-    # 幂等：移除旧 bitVocabDB 块（顺序敏感：先删空库单行块,再删多行块;
-    # 若顺序颠倒,多行正则会从空块 { 一路误配到下游第一个列首 \n}; 造成大片误删）
-    html = re.sub(r'\n?// ===== BIT 详解库 bitVocabDB[^\n]*\n', '\n', html)
-    html = re.sub(r'\n?const bitVocabDB = \{\};\n', '\n', html)
-    html = re.sub(r'\n?const bitVocabDB = \{.*?\n\};\n', '\n', html, flags=re.S)
-    # 幂等：移除旧渲染函数块
+    # 幂等：按配对定位移除旧块（V4.57.5 修复：替换旧正则方案——旧方案在库尾双分号残留下
+    # 会从 dailyNotesDB 一路吞穿 bitVocabDB/topicCalendar/topicData 至 topicData 尾 \n};，
+    # 6.8MB 数据差一步被 wiped，仅因 anchor 断言崩溃才未落盘）
+    html, _ = remove_const_block(html, 'dailyNotesDB')
+    html, _rm_bv = remove_const_block(html, 'bitVocabDB')
+    if not _rm_bv:
+        # 空库单行形态 const bitVocabDB = {};（首跑场景）
+        html = re.sub(r'\n?const bitVocabDB = \{\};\n', '\n', html)
+    else:
+        # 库注释头行随块一起清（配对段不含其前的注释行）
+        html = re.sub(r'\n?// ===== BIT 详解库 bitVocabDB[^\n]*\n', '\n', html)
+    # 幂等：移除旧渲染函数块（该块结构稳定，保留原正则；失配仅意味着无需移除，无害）
     html = re.sub(r'\n?// ===== 每日笔记模块（BIT V1\.0 生产 → BIO 审查定稿） V4\.26\.0 新增 =====\n.*?\n\}\n(?=\nfunction startTopicQuiz)', '\n', html, flags=re.S)
 
     # 1) 插入 dailyNotesDB + bitVocabDB：topicCalendar 结束后（getTopicForDate 之前）
