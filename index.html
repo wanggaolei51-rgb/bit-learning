@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.57.5</title>
+<title>LEO-BIR V4.57.6</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.57.5 · CA_UKBI Day11-16钳制回退修复 · 12-11</div>
+    <div class="ver">V4.57.6 · 翻译中心单词列列表化 · 12-12</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -5307,7 +5307,7 @@ function renderTranslate(c){
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
   <!-- 第一列:单词翻译(功能保持不变) -->
-  <div class="trans-box" style="margin:0"><div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:8px">🔤 单词 / Kata</div><div class="trans-row" style="flex-wrap:nowrap"><select id="tFrom" style="flex:1;min-width:0;padding:8px 8px;font-size:12px"><option value="id">🇮🇩 印尼语 / Indonesia</option><option value="zh">🇨🇳 中文 / Tionghoa</option><option value="en">🇬🇧 英语 / Inggris</option></select><button id="swapLangBtn" title="交换语言" onclick="swapTrans()" style="background:var(--bg-elev);border:1px solid var(--border);border-radius:50%;width:32px;height:32px;cursor:pointer;color:var(--primary);font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s">⇄</button><select id="tTo" style="flex:1;min-width:0;padding:8px 8px;font-size:12px"><option value="zh">🇨🇳 中文 / Tionghoa</option><option value="en">🇬🇧 英语 / Inggris</option><option value="id">🇮🇩 印尼语 / Indonesia</option></select></div><textarea class="trans-input" id="tInput" placeholder="输入单词... / Masukkan kata..."></textarea><div class="trans-row"><button class="trans-btn" onclick="doTranslate()">🔍 翻译 / Terjemahkan</button><button class="trans-btn" style="background:var(--bg-elev);color:var(--text);border:1px solid var(--border)" onclick="clearTrans()">🗑️ 清空 / Kosongkan</button><button class="trans-btn" style="background:linear-gradient(135deg,rgba(0,212,170,.3),rgba(59,130,246,.25));border:1px solid var(--primary);color:var(--primary)" onclick="oneClickBIT()" title="将搜索框单词生成BIT笔记任务">🚀 一键BIT</button></div><div class="trans-result" id="tResult"></div></div>
+  <div class="trans-box" style="margin:0"><div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:8px">🔤 单词 / Kata <span id="wCount" style="font-weight:400;color:var(--text-dim);font-size:11px"></span></div><div class="trans-row" style="flex-wrap:nowrap"><select id="tFrom" style="flex:1;min-width:0;padding:8px 8px;font-size:12px"><option value="id">🇮🇩 印尼语 / Indonesia</option><option value="zh">🇨🇳 中文 / Tionghoa</option><option value="en">🇬🇧 英语 / Inggris</option></select><button id="swapLangBtn" title="交换语言" onclick="swapTrans()" style="background:var(--bg-elev);border:1px solid var(--border);border-radius:50%;width:32px;height:32px;cursor:pointer;color:var(--primary);font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s">⇄</button><select id="tTo" style="flex:1;min-width:0;padding:8px 8px;font-size:12px"><option value="zh">🇨🇳 中文 / Tionghoa</option><option value="en">🇬🇧 英语 / Inggris</option><option value="id">🇮🇩 印尼语 / Indonesia</option></select></div><textarea class="trans-input" id="tInput" placeholder="输入单词... / Masukkan kata..."></textarea><div class="trans-row"><button class="trans-btn" onclick="doTranslate()">🔍 翻译 / Terjemahkan</button><button class="trans-btn" style="background:var(--bg-elev);color:var(--text);border:1px solid var(--border)" onclick="clearTrans()">🗑️ 清空列表</button><button class="trans-btn" style="background:linear-gradient(135deg,rgba(0,212,170,.3),rgba(59,130,246,.25));border:1px solid var(--primary);color:var(--primary)" onclick="oneClickBIT()" title="将搜索框单词生成BIT笔记任务">🚀 一键BIT</button></div><div id="wList" style="margin-top:10px;max-height:420px;overflow-y:auto"></div></div>
   <!-- 第二列:词组翻译(逐条录入) -->
   <div class="trans-box" style="margin:0"><div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px">🔠 词组 / Frasa <span id="pCount" style="font-weight:400;color:var(--text-dim);font-size:11px"></span></div>
   <div class="trans-row" style="flex-wrap:nowrap"><select id="pfFrom" style="flex:1;min-width:0;padding:8px 8px;font-size:12px"><option value="id">🇮🇩 印尼语</option><option value="zh">🇨🇳 中文</option><option value="en">🇬🇧 英语</option></select><select id="pfTo" style="flex:1;min-width:0;padding:8px 8px;font-size:12px"><option value="zh">🇨🇳 中文</option><option value="en">🇬🇧 英语</option><option value="id">🇮🇩 印尼语</option></select></div>
@@ -5324,15 +5324,7 @@ function renderTranslate(c){
   document.getElementById("tInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();doTranslate()}});
   document.getElementById("pInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();doPhraseTrans()}});
   document.getElementById("sInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();doSentTrans()}});
-  renderT3List("phrase");renderT3List("sent");t3Count();
-  // V4.56.8: 单词翻译结果持久化恢复(bir_word_result,不清空就一直存在)
-  try{const _wr=JSON.parse(localStorage.getItem("bir_word_result")||"null");
-    if(_wr&&_wr.html){
-      const _tR=document.getElementById("tResult");if(_tR){_tR.innerHTML=_wr.html;_tR.classList.add("show");}
-      const _tI=document.getElementById("tInput");if(_tI&&_wr.input)_tI.value=_wr.input;
-      const _tF=document.getElementById("tFrom");if(_tF&&_wr.from)_tF.value=_wr.from;
-      const _tT=document.getElementById("tTo");if(_tT&&_wr.to)_tT.value=_wr.to;
-    }}catch(e){}
+  renderT3List("phrase");renderT3List("sent");t3Count();renderWordList();wCount();
 }
 // ===== V4.54.0 词组/句型存储与渲染(逐条录入,上限50,localStorage持久) =====
 function t3Load(k){try{const v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
@@ -5382,60 +5374,74 @@ async function doSentTrans(){if(!checkAccess("翻译"))return;
 }
 function delT3Item(type,i){const arr=getT3Store(type);arr.splice(i,1);setT3Store(type,arr);renderT3List(type);t3Count();}
 function clearT3Col(type){setT3Store(type,[]);renderT3List(type);t3Count();showToast("已清空 / Dikosongkan");}
+// ===== V4.57.6 翻译中心单词列列表化(用户点名bug修复) =====
+function getWordStore(){return t3Load("bir_word_store")}
+function setWordStore(a){t3Save("bir_word_store",a)}
+function wCount(){const n=getWordStore().length;const el=document.getElementById("wCount");if(el)el.textContent="已存 "+n+"/50";}
+function renderWordList(){
+  const box=document.getElementById("wList");if(!box)return;
+  const arr=getWordStore();if(!arr.length){box.innerHTML=`<div style="text-align:center;color:var(--text-dim);font-size:12px;padding:16px 6px;border:1px dashed var(--border);border-radius:8px">暂无记录,在上方输入后点翻译 / Belum ada catatan</div>`;return;}
+  const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  box.innerHTML=arr.map((it,i)=>{
+    const src=esc(it.src),from=it.from||"id",to=it.to||"zh";
+    const flag=l=>l==="zh"?"🇨🇳":l==="en"?"🇬🇧":"🇮🇩";
+    let mean="";
+    if(it.cn)mean+=`<span style="color:var(--primary-dim)">🇨🇳</span> ${esc(it.cn)}`;
+    if(it.en)mean+=(mean?" · ":"")+`<span style="color:var(--primary-dim)">🇬🇧</span> ${esc(it.en)}`;
+    if(!mean&&it.dst)mean+=`<span style="color:var(--primary-dim)">${flag(to)}</span> ${esc(it.dst)}`;
+    if(!mean)mean=`<span style="color:var(--text-dim)">未找到翻译</span>`;
+    const ipa=it.ipa?`<div style="font-size:11px;color:var(--text-dim);margin-top:2px">${esc(it.ipa)}</div>`:"";
+    const aff=it.affix?`<div style="font-size:12px;color:var(--accent);margin-top:3px">🔧 词缀:${esc(it.affix)}</div>`:"";
+    const bitBtn=it.bit?`<button class="btn-save" style="font-size:11px;padding:3px 8px" onclick="showBITInfo(decodeURIComponent('${encodeURIComponent(it.bit)}'))">📓 BIT</button>`:"";
+    const wbBtn=(it.src2!=="未找到")?`<button class="btn-save" style="font-size:11px;padding:3px 8px" onclick="addWB(decodeURIComponent('${encodeURIComponent(it.src)}'),decodeURIComponent('${encodeURIComponent(it.ipa||"-")}'),decodeURIComponent('${encodeURIComponent(it.cn||it.dst||"-")}'),decodeURIComponent('${encodeURIComponent(it.en||"-")}'),decodeURIComponent('${encodeURIComponent(it.root||"-")}'),decodeURIComponent('${encodeURIComponent(it.tag||(it.bit?"BIT":"-"))}'))">💾 生词本</button>`:"";
+    return `<div style="padding:9px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;background:var(--bg-elev)"><div style="font-weight:700;font-size:13px;color:var(--text)">${src}</div>${ipa}<div style="font-size:12px;color:var(--text-dim);margin-top:3px">${mean}</div>${aff}<div style="font-size:11px;color:var(--text-dim);margin-top:3px">来源:${esc(it.src2||"-")} · ${flag(from)}→${flag(to)}</div><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${bitBtn}${wbBtn}<button class="btn-speak" style="font-size:11px;padding:3px 8px" onclick="speak(decodeURIComponent('${encodeURIComponent(it.src)}'),'${from}')">🔊</button><button class="btn-save" style="font-size:11px;padding:3px 8px" onclick="copyT3Item(decodeURIComponent('${encodeURIComponent(it.src)}'),decodeURIComponent('${encodeURIComponent(it.dst||it.cn||"")}'))">📋 复制</button><button style="background:none;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);font-size:11px;padding:3px 8px;cursor:pointer" onclick="delWordItem(${i})">✕</button></div></div>`;
+  }).reverse().join("");
+}
+function delWordItem(i){const arr=getWordStore();arr.splice(i,1);setWordStore(arr);renderWordList();wCount();}
 function copyT3Item(src,dst){const t=src+" → "+dst;
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>showToast("✅ 已复制 / Disalin")).catch(()=>{fallbackCopy(t);showToast("✅ 已复制 / Disalin");});}
   else{fallbackCopy(t);showToast("✅ 已复制 / Disalin");}}
 
 function swapTrans(){
   const tFrom=document.getElementById("tFrom"),tTo=document.getElementById("tTo");
-  const tInput=document.getElementById("tInput"),tResult=document.getElementById("tResult");
   if(!tFrom||!tTo)return;
   const temp=tFrom.value;tFrom.value=tTo.value;tTo.value=temp;
-  // V4.56.8: 交换方向时同步持久化记录里的 from/to(保持恢复一致性)
-  try{const _wr=JSON.parse(localStorage.getItem("bir_word_result")||"null");
-    if(_wr&&_wr.input&&tInput&&tInput.value.trim()===_wr.input){_wr.from=tFrom.value;_wr.to=tTo.value;localStorage.setItem("bir_word_result",JSON.stringify(_wr));}}catch(e){}
-  if(tInput&&tResult&&tResult.classList.contains("show")&&tResult.innerHTML.trim()){
-    const translatedText=tResult.innerText.replace(/^\n+|\n+$/g,"").replace(/来源:.*/g,"").replace(/词根:.*/g,"").replace(/标签:.*/g,"").trim();
-    if(translatedText&&translatedText!=="翻译中..."&&translatedText!=="未找到翻译"){
-      const originalText=tInput.value;
-      tInput.value=originalText;
-    }
-  }
 }
 
 async function doTranslate(){if(!checkAccess("翻译"))return;
-  const input=document.getElementById("tInput").value.trim();if(!input)return;
-  const resultDiv=document.getElementById("tResult");resultDiv.innerHTML=`<div style="color:var(--text-dim);padding:20px;text-align:center">翻译中...</div>`;resultDiv.classList.add("show");
+  const inputEl=document.getElementById("tInput");if(!inputEl)return;
+  const input=inputEl.value.trim();if(!input)return;
   const fromLang=document.getElementById("tFrom").value,toLang=document.getElementById("tTo").value;
+  const store=getWordStore();
   const words=input.split(/[\s,,.。!!??、;；]+/).filter(w=>w.length>0);
-  let html="",tc=0;
-  for(const word of words.slice(0,50)){
+  // V4.57.6: 大小写不敏感去重 — 对 store 已有 + 本批重复词,只翻新增
+  const seen={};store.forEach(x=>{seen[String(x.src).toLowerCase()]=1;});
+  const fresh=[];for(const w of words){const k=w.toLowerCase();if(!seen[k]){seen[k]=1;fresh.push(w);}}
+  if(!fresh.length){showToast("这些单词都已在下方列表中,无需重复翻译");return;}
+  if(store.length>=50){showToast("单词已达50条上限,请先清理");return;}
+  showToast("翻译中,请稍候...");
+  let tc=0;
+  const room=50-store.length,overflow=fresh.length-room;
+  for(const word of fresh){
+    if(store.length>=50)break;
     const w=word.toLowerCase();
     const v=vocabDB[w]||vocabDB[w.charAt(0).toUpperCase()+w.slice(1)];
-    if(v){
-      html+=`<div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)"><div class="r-word">${word}</div><div class="r-ipa">${v.ipa||"-"}</div><div class="r-mean"><span style="color:var(--primary-dim)">🇨🇳</span> ${v.cn||"-"}<br><span style="color:var(--primary-dim)">🇬🇧</span> ${v.en||"-"}</div><div class="r-tag">词根:${v.root||"-"} | 标签:${v.tag||"-"}</div><div class="r-source">来源: BIT词库</div><div class="r-action"><button class="btn-save" onclick="addWB('${word.replace(/'/g,"\'")}','${(v.ipa||"").replace(/'/g,"\'")}','${(v.cn||"").replace(/'/g,"\'")}','${(v.en||"").replace(/'/g,"\'")}','${(v.root||"").replace(/'/g,"\'")}','${(v.tag||"").replace(/'/g,"\'")}')">💾 加入生词本</button><button class="btn-speak" onclick="speak('${word.replace(/'/g,"\'")}','id')">🔊 朗读</button></div></div>`;
-      tc++;
-    }else{
-      // V4.44.0: bitVocabDB 双库查询 — BIT 词条优先于词缀拆解和在线翻译
-      const _bv=(typeof bitVocabDB!=="undefined"&&bitVocabDB)?(bitVocabDB[w]||bitVocabDB[w.charAt(0).toUpperCase()+w.slice(1)]||null):null;
-      if(_bv){
-        html+=`<div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)"><div class="r-word">${word}</div><div class="r-ipa">${_bv.ipa||"-"}</div><div class="r-mean"><span style="color:var(--primary-dim)">🇨🇳</span> ${_bv.cn||"-"}<br><span style="color:var(--primary-dim)">🇬🇧</span> ${_bv.en||"-"}</div><div class="r-tag">词根:${_bv.root||"-"} | BIT V1.0 九字段词条</div><div class="r-source">来源: BIT词库(双库)</div><div class="r-action"><button class="btn-save" onclick="showBITInfo('${word.replace(/'/g,"\\'")}')">📓 BIT详情</button><button class="btn-save" onclick="addWB('${word.replace(/'/g,"\\'")}','${(_bv.ipa||"").replace(/'/g,"\\'")}','${(_bv.cn||"").replace(/'/g,"\\'")}','${(_bv.en||"").replace(/'/g,"\\'")}','${(_bv.root||"").replace(/'/g,"\\'")}','BIT')">💾 加入生词本</button><button class="btn-speak" onclick="speak('${word.replace(/'/g,"\\'")}','id')">🔊 朗读</button></div></div>`;
-        tc++;continue;
-      }
-      const aff=stripAffixes(w);let found=false;
-      for(const a of aff){const rv=vocabDB[a.root]||vocabDB[a.root.charAt(0).toUpperCase()+a.root.slice(1)];if(rv){html+=`<div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)"><div class="r-word">${word}</div><div class="r-ipa">${rv.ipa||"-"}</div><div class="r-mean"><span style="color:var(--primary-dim)">🇨🇳</span> ${rv.cn||"-"}</div><div style="font-size:12px;color:var(--accent);margin-top:6px">🔧 词缀:${a.affix}+${a.root}(${a.type})</div><div class="r-source">来源:词缀拆解</div><div class="r-action"><button class="btn-save" onclick="addWB('${word.replace(/'/g,"\'")}','${(rv.ipa||"").replace(/'/g,"\'")}','${(rv.cn||"").replace(/'/g,"\'")}','${(rv.en||"").replace(/'/g,"\'")}','${(rv.root||"").replace(/'/g,"\'")}','${(rv.tag||"").replace(/'/g,"\'")}')">💾 加入生词本</button><button class="btn-speak" onclick="speak('${word.replace(/'/g,"\'")}','id')">🔊 朗读</button></div></div>`;found=true;tc++;break;}}
-      if(!found){
-        const gt=await gTrans(word,fromLang,toLang);
-        if(gt){html+=`<div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)"><div class="r-word">${word}</div><div style="font-size:14px;color:var(--text);margin-top:6px"><span style="color:var(--primary-dim)">🇨🇳</span> ${gt}</div><div class="r-source">来源:在线翻译API</div><div class="r-action"><button class="btn-save" onclick="addWB('${word.replace(/'/g,"\'")}','-','${gt.replace(/'/g,"\'")}','-','-','在线翻译')">💾 加入生词本</button><button class="btn-speak" onclick="speak('${word.replace(/'/g,"\'")}','id')">🔊 朗读</button></div></div>`;tc++;}
-        else html+=`<div style="padding:12px;background:rgba(239,68,68,.08);border-radius:8px;margin-bottom:10px"><div style="font-weight:700">${word}</div><div style="color:var(--text-dim);font-size:13px;margin-top:4px">未找到翻译(本地词库无记录,在线翻译服务暂不可用)</div></div>`;
-      }
-    }
+    if(v){store.push({src:word,cn:v.cn||"",en:v.en||"",ipa:v.ipa||"",root:v.root||"",tag:v.tag||"",dst:"",affix:"",bit:"",src2:"BIT词库",from:fromLang,to:toLang,ts:Date.now()});tc++;continue;}
+    // V4.44.0: bitVocabDB 双库查询 — BIT 词条优先于词缀拆解和在线翻译
+    const _bv=(typeof bitVocabDB!=="undefined"&&bitVocabDB)?(bitVocabDB[w]||bitVocabDB[w.charAt(0).toUpperCase()+w.slice(1)]||null):null;
+    if(_bv){store.push({src:word,cn:_bv.cn||"",en:_bv.en||"",ipa:_bv.ipa||"",root:_bv.root||"",tag:"",dst:"",affix:"",bit:w,src2:"BIT词库(双库)",from:fromLang,to:toLang,ts:Date.now()});tc++;continue;}
+    const aff=stripAffixes(w);let hitAff=null;
+    for(const a of aff){const rv=vocabDB[a.root]||vocabDB[a.root.charAt(0).toUpperCase()+a.root.slice(1)];if(rv){hitAff={a,rv};break;}}
+    if(hitAff){store.push({src:word,cn:hitAff.rv.cn||"",en:hitAff.rv.en||"",ipa:hitAff.rv.ipa||"",root:hitAff.rv.root||"",tag:hitAff.rv.tag||"",dst:"",affix:hitAff.a.affix+"+"+hitAff.a.root+"("+hitAff.a.type+")",bit:"",src2:"词缀拆解",from:fromLang,to:toLang,ts:Date.now()});tc++;continue;}
+    const gt=await gTrans(word,fromLang,toLang);
+    if(gt){store.push({src:word,cn:"",en:"",ipa:"",root:"",tag:"",dst:gt,affix:"",bit:"",src2:"在线翻译API",from:fromLang,to:toLang,ts:Date.now()});tc++;}
+    else{store.push({src:word,cn:"",en:"",ipa:"",root:"",tag:"",dst:"",affix:"",bit:"",src2:"未找到",from:fromLang,to:toLang,ts:Date.now()});}
   }
-  if(words.length>50){html+=`<div style="text-align:center;color:var(--text-dim);font-size:12px;margin-top:8px">还有 ${words.length-50} 个词未显示,建议分批查询</div>`;}
-  resultDiv.innerHTML=html;resultDiv.classList.add("show");
-  // V4.56.8: 单词翻译结果持久化(单条,与词组/句型一样不清空就一直存在)
-  try{localStorage.setItem("bir_word_result",JSON.stringify({input:input,from:fromLang,to:toLang,html:html,ts:Date.now()}));}catch(e){}
-  const ds=new Date().toISOString().slice(0,10);if(!learningHistory[ds])learningHistory[ds]={vocabNew:[],vocabReview:[],translations:0,notes:""};learningHistory[ds].translations+=tc;saveHistory();updateStats();
+  setWordStore(store);
+  inputEl.value="";
+  renderWordList();wCount();
+  if(overflow>0)showToast("已达50条上限,"+overflow+" 个词未录入,请先清理列表");
+  if(tc>0){const ds=new Date().toISOString().slice(0,10);if(!learningHistory[ds])learningHistory[ds]={vocabNew:[],vocabReview:[],translations:0,notes:""};learningHistory[ds].translations+=tc;saveHistory();updateStats();}
 }
 
 async function gTrans(text,sl,tl){
@@ -5447,11 +5453,12 @@ async function gTrans(text,sl,tl){
   try{const url="https://libretranslate.de/translate";const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:text,source:sl,target:tl,format:"text"})});const data=await res.json();if(data&&data.translatedText&&data.translatedText!==text)return data.translatedText;}catch(e){}
   return null;
 }
-function clearTrans(){try{localStorage.removeItem("bir_word_result")}catch(e){}document.getElementById("tInput").value="";document.getElementById("tResult").innerHTML="";document.getElementById("tResult").classList.remove("show")}
+function clearTrans(){try{localStorage.removeItem("bir_word_store");localStorage.removeItem("bir_word_result")}catch(e){}const _ti=document.getElementById("tInput");if(_ti)_ti.value="";renderWordList();wCount();showToast("已清空 / Dikosongkan")}
 
 function oneClickBIT(){
-  const input=(document.getElementById("tInput")?document.getElementById("tInput").value:"").trim();
-  const words=input?input.split(/[\s,,.。!!??、;；]+/).filter(w=>w.length>0):[];
+  // V4.57.6: 单词源优先取单词列表(bir_word_store),为空回退解析输入框(保持旧行为)
+  let words=getWordStore().map(x=>x.src);
+  if(!words.length){const _ti=document.getElementById("tInput");const _in=_ti?_ti.value.trim():"";if(_in)words=_in.split(/[\s,,.。!!??、;；]+/).filter(w=>w.length>0);}
   if(words.length>50){showToast("单词超过50个上限,请精简 / Maksimal 50 kata");return;}
   const phrases=getT3Store("phrase").map(x=>x.src);
   const sents=getT3Store("sent").map(x=>x.src);
@@ -299818,9 +299825,13 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.57.5 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.57.6 / Versi</span></div>
     <div style="padding:16px;">
       <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
+                <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.57.6 (2026-12-12)</div>
+                <div style="font-size:12px;color:var(--text-dim);line-height:1.8;">
+                  ① 翻译中心单词列列表化改造（用户点名）：单词翻译对齐词组/句型列行为——逐条追加渲染在窗口下方（bir_word_store，上限50，localStorage 持久）；已翻译词大小写不敏感去重，重复翻译只翻新增词不重复请求；来源链 BIT词库→bitVocabDB双库→词缀拆解→在线API 字段全保留；一键BIT 单词源改从单词列表读取 ② 清理 V4.56.8 单条 bir_word_result 旧持久化
+                </div>
                 <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.57.5 (2026-12-11)</div>
                 <div style="font-size:12px;color:var(--text-dim);line-height:1.8;">
                   ① 修复 CA_UKBI Day11-16 钳制回退 bug：12-08~12-13 全部重复 Day10（12-05）课程——根因 V4.57.0 挂日历时 caData days 计数未同步（10→16），渲染器钳制压回 day10；现 6 天各归位 Day11-16（听力对话三刷/听力独白三刷/语法专项三刷/阅读专项三刷/写作口语三刷/全真复盘）<br>
