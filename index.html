@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.57.9</title>
+<title>LEO-BIR V4.58.0</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.57.9 · changelog勘误+日记同步修复+播报改造 · 12-15</div>
+    <div class="ver">V4.58.0 · 日历纯笔记日点击+高亮修复 · 12-15</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -301510,7 +301510,9 @@ renderCalHTML = function() {
   for (let i = 0; i < fd; i++) h += `<div class="cal-day" style="background:transparent;cursor:default"></div>`;
   for (let d = 1; d <= td; d++) {
     const ds = `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-    const data = learningHistory[ds], ist = ds === tds, hd = data && (data.vocabNew.length || data.vocabReview.length || data.translations);
+    const data = learningHistory[ds], ist = ds === tds;
+    const dnOn = (typeof dailyNotesDB!=="undefined" && !!dailyNotesDB[ds]);
+    const hd = (data && (data.vocabNew.length || data.vocabReview.length || data.translations)) || dnOn;
     const tinfo = getTopicForDate(ds); const cai = (typeof caCalendar!=="undefined") ? caCalendar[ds] : null;
     let dots = "";
     if (data) {
@@ -301518,6 +301520,7 @@ renderCalHTML = function() {
       if (data.vocabReview.length) dots += `<span class="ddot rev"></span>`;
       if (data.translations) dots += `<span class="ddot"></span>`;
     }
+    if (dnOn) dots += '<span class="ddot" style="background:var(--primary)"></span>';
     if (tinfo) dots += `<span class="ddot" style="background:var(--accent)"></span>`;
     if (cai) dots += '<span class="ddot" style="background:#a78bfa"></span>';
     h += `<div class="cal-day ${ist ? "today" : ""} ${hd || tinfo || cai ? "has-data" : ""}" data-date="${ds}"><div class="dnum">${d}</div><div class="ddots">${dots}</div></div>`;
@@ -301533,7 +301536,7 @@ attachCalEvents = function() {
     el.addEventListener("click", () => {
       const ds = el.dataset.date;
       const tinfo = getTopicForDate(ds); const cai = (typeof caCalendar!=="undefined") ? caCalendar[ds] : null;
-      if (tinfo || cai || learningHistory[ds]) navigate("date", ds);
+      if (tinfo || cai || learningHistory[ds] || (typeof dailyNotesDB!=="undefined" && dailyNotesDB[ds])) navigate("date", ds);
     });
   });
 };
@@ -301760,9 +301763,13 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.57.9 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.0 / Versi</span></div>
     <div style="padding:16px;">
       <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
+                <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.0 (2026-12-15)</div>
+                <div style="font-size:13px;color:var(--text-dim);line-height:1.7">日历纯笔记日"点击无反应+无高亮无圆点"修复（用户实测上报，第3次复发类问题）：根因=文件底部两处函数覆盖层（renderCalHTML/attachCalEvents 为支持话题日期而写的 override）遮蔽了顶部声明——V4.57.8 的修复只改了声明，运行时生效的 override 仍是旧逻辑（不认 dailyNotesDB），导致纯笔记日（如12-14）在日历上无高亮、点击不跳转；直接输入 #date/URL 正常。本次修复两处 override 补上 dailyNotesDB 判定。防复发：audit_note_visibility.js 新增覆盖层检查（日历+点击两处 live 定义必须含 dailyNotesDB 判定时才 PASS）。</div>
+              </div>
+              <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
                 <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.57.9 (2026-12-15)</div>
                 <div style="font-size:13px;color:var(--text-dim);line-height:1.7">changelog 事实性勘误（RCO V4.57.8 终审 WARN）：① 的受影响日期由"11-02~11-08、12-07、12-14 共9天"勘正为"12-07、12-14 共2天"——11-02~11-08 七天挂接 CA 课程（biz_listen/biz_speak），日记从未盲区；"9天"源于排查脚本日历提取偏差。功能无变更。</div>
               </div>
