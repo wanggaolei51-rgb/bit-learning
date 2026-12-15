@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.57.8</title>
+<title>LEO-BIR V4.57.9</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.57.8 · 日记同步修复+播报改造 · 12-15</div>
+    <div class="ver">V4.57.9 · changelog勘误+日记同步修复+播报改造 · 12-15</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -301760,12 +301760,16 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.57.8 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.57.9 / Versi</span></div>
     <div style="padding:16px;">
       <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
+                <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.57.9 (2026-12-15)</div>
+                <div style="font-size:13px;color:var(--text-dim);line-height:1.7">changelog 事实性勘误（RCO V4.57.8 终审 WARN）：① 的受影响日期由"11-02~11-08、12-07、12-14 共9天"勘正为"12-07、12-14 共2天"——11-02~11-08 七天挂接 CA 课程（biz_listen/biz_speak），日记从未盲区；"9天"源于排查脚本日历提取偏差。功能无变更。</div>
+              </div>
+              <div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)">
                 <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.57.8 (2026-12-15)</div>
                 <div style="font-size:12px;color:var(--text-dim);line-height:1.8;">
-                  ① 日记同步中断修复：有笔记无课程挂接的日期（11-02~11-08、12-07、12-14 共9天）主页显示"暂无记录"的渲染盲区修复，dailyNotesDB 76天全量同步验证通过——课时测试"昨日日记复习"能显示的日记主页现在都能看到 ② 播报顺序改造：词条与例句由"印尼文两遍(慢+常)+中文一遍"改为"印尼文→中文→印尼文"各一遍常速（用户点名）
+                  ① 日记同步中断修复：有笔记无课程挂接的日期（12-07、12-14 共2天）主页显示"暂无记录"的渲染盲区修复，dailyNotesDB 76天全量同步验证通过——课时测试"昨日日记复习"能显示的日记主页现在都能看到 ② 播报顺序改造：词条与例句由"印尼文两遍(慢+常)+中文一遍"改为"印尼文→中文→印尼文"各一遍常速（用户点名）
                 </div>
                 <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.57.7 (2026-12-15)</div>
                 <div style="font-size:12px;color:var(--text-dim);line-height:1.8;">
