@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.57.7</title>
+<title>LEO-BIR V4.57.8</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.57.7 · 12-14 每日笔记 · 12-15</div>
+    <div class="ver">V4.57.8 · 日记同步修复+播报改造 · 12-15</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -5275,6 +5275,8 @@ function renderDateDetail(c,ds){
     return;
   }
   if(!data){
+    // V4.57.8 日记同步修复：有笔记无课程挂接的日期直接走纯笔记卡，修复"课时测试有、主页没有"盲区
+    if(typeof dailyNotesDB!=="undefined"&&dailyNotesDB[ds]){showDateStudyRecord(ds,c);return;}
     c.innerHTML=`<div class="date-detail"><button class="back-btn" onclick="goBack()">← 返回</button><div class="card" style="text-align:center;padding:40px;color:var(--text-dim)">📅 ${ds}<br>暂无记录</div></div>`;return;
   }
   showDateStudyRecord(ds, c);
@@ -301758,9 +301760,13 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.57.7 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.57.8 / Versi</span></div>
     <div style="padding:16px;">
       <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
+                <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.57.8 (2026-12-15)</div>
+                <div style="font-size:12px;color:var(--text-dim);line-height:1.8;">
+                  ① 日记同步中断修复：有笔记无课程挂接的日期（11-02~11-08、12-07、12-14 共9天）主页显示"暂无记录"的渲染盲区修复，dailyNotesDB 76天全量同步验证通过——课时测试"昨日日记复习"能显示的日记主页现在都能看到 ② 播报顺序改造：词条与例句由"印尼文两遍(慢+常)+中文一遍"改为"印尼文→中文→印尼文"各一遍常速（用户点名）
+                </div>
                 <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.57.7 (2026-12-15)</div>
                 <div style="font-size:12px;color:var(--text-dim);line-height:1.8;">
                   ① 12-14 每日笔记（自主复习日）：17 单词+12 词组+1 句型=30 词条 78 例句；bitVocabDB +9 新键 +7 补缺（yaitu/kecamatan 倒置例句重写、tertukar 加粗残留清理、pelaksanaan 畸形例句重写）；hujan 家族 5 级雨量聚类；mengarah ke / mengacu pada 介词辨析（BIT V1.0 初稿 + BIO 终审定稿）
@@ -321784,7 +321790,7 @@ function bcFocusWord(ds,i){var el=document.getElementById("dnw-"+ds+"-"+i);if(!e
 function bcNext(){if(!_bcPlaying)return;if(_bcIdx>=_bcList.length){bcStop();if(typeof showToast==="function")showToast("✅ 播报完成");return;}var seg=_bcList[_bcIdx++];if(seg.w!==undefined&&seg.w!==_bcCurW){_bcCurW=seg.w;bcFocusWord(seg.ds,seg.w);}var u=new SpeechSynthesisUtterance(seg.t);u.lang=seg.l;u.rate=seg.r||0.92;u.pitch=1;u.onend=function(){setTimeout(bcNext,150)};u.onerror=function(){setTimeout(bcNext,150)};try{window.speechSynthesis.speak(u)}catch(e){bcNext();}}
 // 词根是否可播: 仅当为干净单词形(纯字母/连字符≥3字符、无括号中文空格、≠词目)
 function bcRootOk(r,w){if(!r)return false;var s=String(r).trim();if(!/^[A-Za-z][A-Za-z-]{2,}$/.test(s))return false;if(s===w)return false;return true;}
-function broadcastDay(ds){if(_bcPlaying){bcStop();return;}var list=[];var d=(typeof learningHistory!=="undefined")?learningHistory[ds]:null;if(d&&d.notes)list.push({t:d.notes,l:"zh-CN"});if(typeof dailyNotesDB!=="undefined"&&dailyNotesDB[ds]&&dailyNotesDB[ds].entries){dailyNotesDB[ds].entries.forEach(function(e,i){list.push({t:e.word,l:"id-ID",r:0.8,ds:ds,w:i});list.push({t:e.word,l:"id-ID",r:1.0,ds:ds,w:i});if(e.cn)list.push({t:e.cn,l:"zh-CN",ds:ds,w:i});if(bcRootOk(e.root,e.word))list.push({t:String(e.root).trim(),l:"id-ID",ds:ds,w:i});(e.examples||[]).slice(0,2).forEach(function(x){if(x&&x.id){list.push({t:x.id,l:"id-ID",r:0.8,ds:ds,w:i});list.push({t:x.id,l:"id-ID",r:1.0,ds:ds,w:i});}if(x&&x.cn)list.push({t:x.cn,l:"zh-CN",ds:ds,w:i});});});}if(!list.length){if(typeof showToast==="function")showToast("当日无笔记可播报");return;}if(!window.speechSynthesis){if(typeof showToast==="function")showToast("❌ 浏览器不支持语音朗读");return;}window.speechSynthesis.cancel();try{window.speechSynthesis.resume()}catch(e){}_bcList=list;_bcIdx=0;_bcPlaying=true;_bcCurW=-1;bcSetBtn(true);bcNext();}
+function broadcastDay(ds){if(_bcPlaying){bcStop();return;}var list=[];var d=(typeof learningHistory!=="undefined")?learningHistory[ds]:null;if(d&&d.notes)list.push({t:d.notes,l:"zh-CN"});if(typeof dailyNotesDB!=="undefined"&&dailyNotesDB[ds]&&dailyNotesDB[ds].entries){dailyNotesDB[ds].entries.forEach(function(e,i){list.push({t:e.word,l:"id-ID",r:1.0,ds:ds,w:i});if(e.cn)list.push({t:e.cn,l:"zh-CN",ds:ds,w:i});list.push({t:e.word,l:"id-ID",r:1.0,ds:ds,w:i});if(bcRootOk(e.root,e.word))list.push({t:String(e.root).trim(),l:"id-ID",ds:ds,w:i});(e.examples||[]).slice(0,2).forEach(function(x){if(x&&x.id){list.push({t:x.id,l:"id-ID",r:1.0,ds:ds,w:i});}if(x&&x.cn)list.push({t:x.cn,l:"zh-CN",ds:ds,w:i});if(x&&x.id){list.push({t:x.id,l:"id-ID",r:1.0,ds:ds,w:i});}});});}if(!list.length){if(typeof showToast==="function")showToast("当日无笔记可播报");return;}if(!window.speechSynthesis){if(typeof showToast==="function")showToast("❌ 浏览器不支持语音朗读");return;}window.speechSynthesis.cancel();try{window.speechSynthesis.resume()}catch(e){}_bcList=list;_bcIdx=0;_bcPlaying=true;_bcCurW=-1;bcSetBtn(true);bcNext();}
 </script>
 </body>
 </html>
