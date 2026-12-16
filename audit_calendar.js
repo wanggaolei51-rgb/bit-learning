@@ -77,4 +77,43 @@ function audit(cal, db, calName, dbName) {
 audit(tcal, td, 'topicCalendar', 'topicData');
 audit(ccal, ca, 'caCalendar', 'caData');
 
-console.log(JSON.stringify({ fatal6, warn8 }));
+// ── FATAL-7 (2026-12-17 Kaidah 事故立规): CA 渲染器字段完整性 ──
+// 事故: caData.ukbi_kaidah dayN 缺 expressions → renderCA 抛 TypeError
+// → renderDateDetail 页签 forEach 中断 → CA 与后续页签(含百词斩)全部空白。
+// renderCA 硬消费六个数组字段（含 d.expressions.map / caCount），缺一即崩。
+const CA_REQUIRED = ['vocab', 'phrases', 'patterns', 'expressions', 'affixes', 'quiz'];
+const fatal7 = [], warn9 = [];
+for (const [date, info] of Object.entries(ccal)) {
+  if (new Date(date + 'T00:00:00') < TODAY) continue;
+  if (!info || typeof info.day !== 'number' || info.allDays) continue;
+  const pack = ca[info.topic];
+  if (!pack) continue; // fatal6 已报
+  ['title', 'icon', 'days', 'level'].forEach(f => {
+    if (pack[f] === undefined || pack[f] === null || pack[f] === '')
+      fatal7.push(`caData.${info.topic}.${f} 缺失（renderCA 头部渲染将异常）`);
+  });
+  const day = pack['day' + info.day];
+  if (!day) continue; // fatal6 已报
+  CA_REQUIRED.forEach(f => {
+    if (!Array.isArray(day[f]) || day[f].length === 0)
+      fatal7.push(`caData.${info.topic}.day${info.day}.${f} 缺失或为空（renderCA 将抛 TypeError → 页签面板连环空白）`);
+  });
+}
+// C5 pack 渲染器(renderPackDay)虽对各块有 if 守卫不崩溃，但整块缺失=空课程，WARN 级
+for (const [date, info] of Object.entries(tcal)) {
+  if (new Date(date + 'T00:00:00') < TODAY) continue;
+  if (!info || typeof info.day !== 'number' || info.allDays) continue;
+  const pack = td[info.topic];
+  if (!pack || !pack.dayData) continue;
+  const dd = pack.dayData[String(info.day)];
+  if (!dd) continue;
+  ['grammar', 'vocab', 'scenes', 'speeches'].forEach(f => {
+    const v = dd[f];
+    const empty = f === 'grammar'
+      ? (!v || !Array.isArray(v.rules) || v.rules.length === 0)
+      : (!Array.isArray(v) || v.length === 0);
+    if (empty) warn9.push(`topicData.${info.topic}.dayData[${info.day}].${f} 缺失或为空（renderPackDay 该区块不渲染）`);
+  });
+}
+
+console.log(JSON.stringify({ fatal6, fatal7, warn8, warn9 }));
