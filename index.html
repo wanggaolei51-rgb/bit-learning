@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.58.1</title>
+<title>LEO-BIR V4.58.2</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.58.1 · 12-15每日笔记(jumlah等25项) · 12-15</div>
+    <div class="ver">V4.58.2 · 生词本时间筛选修复+日历每日百词斩(11-20起) · 12-16</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -5244,13 +5244,14 @@ function renderDateDetail(c,ds){
   const tc=getTopicForDate(ds);
   const vd=getVideoDB();
   const _noteAvail=!!((typeof dailyNotesDB!=="undefined"&&dailyNotesDB[ds])||(data&&(data.vocabNew.length||data.vocabReview.length||data.translations||data.notes)));
-  const _notePanel=el=>{showDateStudyRecord(ds,el);const bb=el.querySelector('.back-btn');if(bb)bb.remove();};
+  const _notePanel=el=>{showDateStudyRecord(ds,el,true);const bb=el.querySelector('.back-btn');if(bb)bb.remove();};
   // V4.51.0: 日期页内容≥2类时启用切换卡（C5课程 / CA进阶 / 日记CATAT）
   if(tc&&tc.topic==='nickel'){renderTopicDetail(c,ds,tc);return;}
   if(tc&&tc.topic!=='nickel'){
     const tabs=[{k:'c5',label:'📚 C5 课程',render:el=>renderTopicDetail(el,ds,tc)}];
     if(caOn)tabs.push({k:'ca',label:'🚀 CA 进阶',render:el=>renderCAInto(el,caCalendar[ds].topic,caCalendar[ds].day)});
     if(_noteAvail)tabs.push({k:'catat',label:'📓 日记 CATAT',render:_notePanel});
+    if(typeof bzAvailable==='function'&&bzAvailable(ds))tabs.push({k:'bz',label:'🎮 百词斩',render:el=>renderDayBZ(el,ds)});
     if(tabs.length>1){
       c.innerHTML=`<div class="date-detail"><button class="back-btn" onclick="goBack()">← 返回</button>${vd&&vd[ds]?renderVideoBanner(ds,vd[ds]):""}<div style="font-size:13px;color:var(--text-dim);margin:8px 0 2px">📅 ${ds} · 本日内容 / Konten hari ini（点标签切换）</div><div class="ca-tabs" style="margin:10px 0 14px">${tabs.map((t,i)=>`<button class="ca-tab ${i===0?"on":""}" data-ddk="${t.k}" onclick="ddTab('${t.k}',this)">${t.label}</button>`).join("")}</div>${tabs.map((t,i)=>`<div class="dd-panel" id="ddp-${t.k}" style="display:${i===0?"block":"none"}"></div>`).join("")}</div>`;
       tabs.forEach(t=>{const el=document.getElementById('ddp-'+t.k);if(el)t.render(el);});
@@ -5266,9 +5267,11 @@ function renderDateDetail(c,ds){
   if(caOn){
     if(_noteAvail){
       const info=caCalendar[ds];
-      c.innerHTML=`<div class="date-detail"><button class="back-btn" onclick="goBack()">← 返回</button><div style="font-size:13px;color:var(--text-dim);margin:8px 0 2px">📅 ${ds} · <span style="color:#c4b5fd">🚀 CA 进阶课程日</span></div><div class="ca-tabs" style="margin:10px 0 14px"><button class="ca-tab on" data-ddk="ca" onclick="ddTab('ca',this)">🚀 CA 进阶</button><button class="ca-tab" data-ddk="catat" onclick="ddTab('catat',this)">📓 日记 CATAT</button></div><div class="dd-panel" id="ddp-ca"></div><div class="dd-panel" id="ddp-catat" style="display:none"></div></div>`;
+      const _bzOn=typeof bzAvailable==='function'&&bzAvailable(ds);
+      c.innerHTML=`<div class="date-detail"><button class="back-btn" onclick="goBack()">← 返回</button><div style="font-size:13px;color:var(--text-dim);margin:8px 0 2px">📅 ${ds} · <span style="color:#c4b5fd">🚀 CA 进阶课程日</span></div><div class="ca-tabs" style="margin:10px 0 14px"><button class="ca-tab on" data-ddk="ca" onclick="ddTab('ca',this)">🚀 CA 进阶</button><button class="ca-tab" data-ddk="catat" onclick="ddTab('catat',this)">📓 日记 CATAT</button>${_bzOn?'<button class="ca-tab" data-ddk="bz" onclick="ddTab(\'bz\',this)">🎮 百词斩</button>':''}</div><div class="dd-panel" id="ddp-ca"></div><div class="dd-panel" id="ddp-catat" style="display:none"></div>${_bzOn?'<div class="dd-panel" id="ddp-bz" style="display:none"></div>':''}</div>`;
       renderCAInto(document.getElementById("ddp-ca"),info.topic,info.day);
       _notePanel(document.getElementById("ddp-catat"));
+      if(_bzOn)renderDayBZ(document.getElementById("ddp-bz"),ds);
       return;
     }
     renderCADate(c,ds);
@@ -5276,18 +5279,24 @@ function renderDateDetail(c,ds){
   }
   if(!data){
     // V4.57.8 日记同步修复：有笔记无课程挂接的日期直接走纯笔记卡，修复"课时测试有、主页没有"盲区
-    if(typeof dailyNotesDB!=="undefined"&&dailyNotesDB[ds]){showDateStudyRecord(ds,c);return;}
+    if(typeof dailyNotesDB!=="undefined"&&dailyNotesDB[ds]){
+      // V4.58.2: 有日记且当日有百词斩词库(≥11-20) → 日记+百词斩双页签; 否则纯笔记卡
+      if(typeof bzAvailable==='function'&&bzAvailable(ds)){renderNoteBZTabs(c,ds);return;}
+      showDateStudyRecord(ds,c);return;
+    }
     c.innerHTML=`<div class="date-detail"><button class="back-btn" onclick="goBack()">← 返回</button><div class="card" style="text-align:center;padding:40px;color:var(--text-dim)">📅 ${ds}<br>暂无记录</div></div>`;return;
   }
   showDateStudyRecord(ds, c);
 }
 
-function showDateStudyRecord(ds, container){
+function showDateStudyRecord(ds, container, _noBZ){
   const c = container || document.getElementById('appContent');
   const data=learningHistory[ds];
   const _hasDBNote=(typeof dailyNotesDB!=="undefined"&&!!dailyNotesDB[ds]);
   if(!data&&!_hasDBNote){c.innerHTML=`<div class="date-detail"><button class="back-btn" onclick="goBack()">← 返回</button><div class="card" style="text-align:center;padding:40px;color:var(--text-dim)">📅 ${ds}<br>暂无记录</div></div>`;return;}
   if(!data){
+    // V4.58.2: 纯日记日且有百词斩词库 → 双页签(日记+百词斩); _noBZ 防互递归(renderNoteBZTabs 内部回调时必传 true)
+    if(!_noBZ&&typeof bzAvailable==='function'&&bzAvailable(ds)){renderNoteBZTabs(c,ds);return;}
     const _pureNoteCard=(typeof buildDailyNoteCardForDate==="function")?buildDailyNoteCardForDate(ds):"";
     c.innerHTML=`<div class="date-detail"><button class="back-btn" onclick="goBack()">← 返回 / Kembali</button><div class="card"><div class="card-header"><h2>📅 ${ds}</h2><span class="badge">学习记录 / Riwayat</span></div><div style="font-size:13px;color:var(--text-dim);">📝 当日无手动录入记录 · 以下为部署的 BIT 每日笔记</div></div>${_pureNoteCard}</div>`;
     return;
@@ -8577,23 +8586,74 @@ function showGameResult() {
 // ===== 覆盖生词本系统 =====
 
 function getWBDates(){
-  const dates=[];
+  // V4.58.2: 下拉日期=全部内容来源(课程+进阶+日记),倒序
+  const map={};
   if(typeof topicCalendar==='object' && topicCalendar){
     for(const [ds,info] of Object.entries(topicCalendar)){
-      if(info){
-        dates.push({date:ds,title:info.label||ds});
-      }
+      if(info) map[ds]={date:ds,title:info.label||ds,src:'📚'};
     }
   }
-  dates.sort((a,b)=>a.date.localeCompare(b.date));
+  if(typeof caCalendar!=='undefined' && caCalendar){
+    for(const [ds,info] of Object.entries(caCalendar)){
+      if(info) map[ds]={date:ds,title:info.label||ds,src:(map[ds]?'📚🚀':'🚀')};
+    }
+  }
+  if(typeof dailyNotesDB!=='undefined' && dailyNotesDB){
+    for(const ds of Object.keys(dailyNotesDB)){
+      if(ds&&ds.length===10&&!map[ds]) map[ds]={date:ds,title:'日记 CATAT',src:'📓'};
+    }
+  }
+  const dates=Object.values(map);
+  dates.sort((a,b)=>b.date.localeCompare(a.date));
   return dates;
+}
+
+// V4.58.2: 词→来源内容日期索引(用于时间筛选按内容归属匹配)
+let _wbSrcDateIdx=null;
+function getWBSrcDateIdx(){
+  if(_wbSrcDateIdx) return _wbSrcDateIdx;
+  const idx={};
+  const add=(w,ds)=>{if(!w||!ds)return;const k=(''+w).toLowerCase();(idx[k]=idx[k]||new Set()).add(ds);};
+  try{
+    if(typeof topicCalendar==='object'&&topicCalendar&&typeof topicData==='object'&&topicData){
+      for(const [ds,info] of Object.entries(topicCalendar)){
+        if(!info||!info.topic||info.topic==='nickel') continue;
+        const td=topicData[info.topic]; if(!td) continue;
+        // V4.58.2: dayData[day].vocab(pack1新结构)优先, 回退 topic.vocab(老话题); 元素为数组[词,..]或对象{w,..}
+        const dd=td.dayData?td.dayData[''+info.day]:null;
+        const src=(dd&&dd.vocab&&dd.vocab.length)?dd.vocab:((td.vocab||[]).length?td.vocab:null);
+        if(!src) continue;
+        src.forEach(v=>{add(Array.isArray(v)?v[0]:v.w,ds);});
+      }
+    }
+  }catch(e){}
+  try{
+    if(typeof caCalendar!=='undefined'&&caCalendar&&typeof caData!=='undefined'&&caData){
+      for(const [ds,info] of Object.entries(caCalendar)){
+        if(!info||!info.topic) continue;
+        const td=caData[info.topic]; if(!td) continue;
+        const day=td['day'+info.day]; if(!day) continue;
+        (day.vocab||[]).forEach(v=>{add(Array.isArray(v)?v[0]:v.w,ds);});
+      }
+    }
+  }catch(e){}
+  try{
+    if(typeof dailyNotesDB!=='undefined'&&dailyNotesDB){
+      for(const [ds,note] of Object.entries(dailyNotesDB)){
+        if(!note||!note.entries) continue;
+        note.entries.forEach(en=>add(en.word,ds));
+      }
+    }
+  }catch(e){}
+  _wbSrcDateIdx=idx;
+  return idx;
 }
 
 function renderWordBank(c){
   const passed = wordBank.filter(w=>{const p=w.passed||{id2zh:false,zh2id:false,spell:false};return p.id2zh&&p.zh2id&&p.spell;}).length;
   const inProgress = wordBank.length - passed;
   const wbDates = getWBDates();
-  const dateOpts = wbDates.map(d=>`<option value="${d.date}" ${wbDateFilter===d.date?'selected':''}>${d.date} ${d.title}</option>`).join('');
+  const dateOpts = wbDates.map(d=>`<option value="${d.date}" ${wbDateFilter===d.date?'selected':''}>${d.src} ${d.date} ${d.title}</option>`).join('');
   c.innerHTML=`<div class="card"><div class="card-header"><h2>📚 生词本</h2><span class="badge">${wordBank.length}词</span></div>
     <div class="wb-toolbar"><button class="btn-exp" onclick="exportWB()">📥 导出</button></div>
     <div style="display:flex;gap:20px;margin-bottom:14px;font-size:13px;color:var(--text-dim)">
@@ -8603,8 +8663,8 @@ function renderWordBank(c){
     </div>
     <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
       <span style="font-size:12px;color:var(--text-dim)">排序:</span>
-      <button class="btn-sm ${wbSortMode==='alpha'?'btn-primary':'btn-sec'}" onclick="setWBSort('alpha')" style="padding:4px 10px;font-size:12px">🔤 字母</button>
-      <button class="btn-sm ${wbSortMode==='time'?'btn-primary':'btn-sec'}" onclick="setWBSort('time')" style="padding:4px 10px;font-size:12px">📅 时间</button>
+      <button id="wbSortAlphaBtn" class="btn-sm ${wbSortMode==='alpha'?'btn-primary':'btn-sec'}" onclick="setWBSort('alpha')" style="padding:4px 10px;font-size:12px">🔤 字母</button>
+      <button id="wbSortTimeBtn" class="btn-sm ${wbSortMode==='time'?'btn-primary':'btn-sec'}" onclick="setWBSort('time')" style="padding:4px 10px;font-size:12px">📅 时间</button>
       <select id="wbDateFilter" onchange="setWBDateFilter(this.value)" style="padding:5px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;background:var(--bg-elev);color:var(--text);cursor:pointer;max-width:200px">
         <option value="" ${wbDateFilter===''?'selected':''}>📅 全部日期</option>
         ${dateOpts}
@@ -8618,6 +8678,11 @@ function renderWordBank(c){
 function setWBSort(mode){
   wbSortMode = mode;
   localStorage.setItem("bir_wb_sort", mode);
+  // V4.58.2: 同步按钮变色高亮(用户反馈:时间按钮点击后无变色)
+  const ba=document.getElementById('wbSortAlphaBtn');
+  const bt=document.getElementById('wbSortTimeBtn');
+  if(ba) ba.className='btn-sm '+(mode==='alpha'?'btn-primary':'btn-sec');
+  if(bt) bt.className='btn-sm '+(mode==='time'?'btn-primary':'btn-sec');
   renderWBList();
 }
 function setWBSearch(q){
@@ -8647,7 +8712,12 @@ function renderWBList(){
   const c=document.getElementById("wbList");if(!c)return;if(!wordBank.length){c.innerHTML=`<div class="wb-empty"><div class="big">📚</div><div>生词本为空</div></div>`;return;}
   let list = wordBank.map((w,origIdx)=>({...w,origIdx}));
   if(wbDateFilter){
+    // V4.58.2: 按"内容归属日期"匹配(课程/进阶/日记反查索引),无索引的旧数据回退加入日期
+    const srcIdx=getWBSrcDateIdx();
     list = list.filter(w=>{
+      const k=(w.word||'').toLowerCase();
+      const srcDates=srcIdx[k];
+      if(srcDates&&srcDates.size) return srcDates.has(wbDateFilter);
       if(!w.date) return true; // 兼容旧数据：无date字段的词汇默认显示
       return w.date===wbDateFilter;
     });
@@ -8753,6 +8823,369 @@ function markWordReviewed(word, interval) {
     }
     saveWB();
   }
+}
+// ===================== V4.58.2 每日百词斩(按日历日) =====================
+// 拓展1: 当日词库 = 当天课程新词(C5+CA) + 当日日记字/词/语
+// 拓展2: 当日三关全过后激活"进阶记忆"(词根词缀变形+意义)
+// 范围: 仅 2026-11-20 及以后的日历日期
+const BZ_START_DATE='2026-11-20';
+let _bzStateCache=null;
+let _bzG=null;
+function bzLoad(){
+  if(_bzStateCache) return _bzStateCache;
+  try{_bzStateCache=JSON.parse(localStorage.getItem('bir_bz_state')||'{}');}catch(e){_bzStateCache={};}
+  if(typeof _bzStateCache!=='object'||!_bzStateCache) _bzStateCache={};
+  return _bzStateCache;
+}
+function bzSave(){try{localStorage.setItem('bir_bz_state',JSON.stringify(_bzStateCache||{}));}catch(e){}}
+function bzDay(ds){const s=bzLoad();if(!s[ds])s[ds]={id2zh:[],zh2id:[],spell:[],affix:[],affixDone:false};return s[ds];}
+function bzNorm(w){return (''+w).toLowerCase();}
+
+function bzGetWords(ds){
+  const out=[];const seen={};
+  const push=(word,cn,ipa,src,forms,formsNote)=>{
+    word=(''+word).trim(); if(!word)return;
+    const k=bzNorm(word);
+    const ex=seen[k];
+    if(ex){
+      if(forms&&(!ex.forms||forms.length>ex.forms.length)){ex.forms=forms;ex.formsNote=formsNote||'';}
+      if(src&&ex.src.indexOf(src)<0)ex.src+='+'+src;
+      return;
+    }
+    const it={word:''+word,cn:cn||'',ipa:ipa||'',src:src,forms:forms||null,formsNote:formsNote||''};
+    seen[k]=it;out.push(it);
+  };
+  // C5 课程当日新词: 优先 dayData[day].vocab(pack1类新结构,按天10词),回退 topic.vocab(老话题全话题词库); 元素为数组[词,释义,IPA]或对象{w,cn,ipa}
+  try{
+    const tc=(typeof topicCalendar!=='undefined'&&topicCalendar)?topicCalendar[ds]:null;
+    if(tc&&tc.topic&&tc.topic!=='nickel'){
+      const td=(typeof topicData!=='undefined'&&topicData)?topicData[tc.topic]:null;
+      if(td){
+        const dd=td.dayData?td.dayData[''+tc.day]:null;
+        const src=(dd&&dd.vocab&&dd.vocab.length)?dd.vocab:((td.vocab||[]).length?td.vocab:null);
+        if(src)src.forEach(v=>{if(Array.isArray(v))push(v[0],v[1],v[2],'课程');else push(v.w,v.cn,v.ipa,'课程');});
+      }
+    }
+  }catch(e){}
+  // CA 进阶当日新词
+  try{
+    const ca=(typeof caCalendar!=='undefined'&&caCalendar)?caCalendar[ds]:null;
+    if(ca&&ca.topic){
+      const td=(typeof caData!=='undefined'&&caData)?caData[ca.topic]:null;
+      const day=td&&td['day'+ca.day];
+      if(day&&(day.vocab||[]).length)day.vocab.forEach(v=>{if(Array.isArray(v))push(v[0],v[1],v[2],'进阶');else push(v.w,v.cn,v.ipa,'进阶');});
+    }
+  }catch(e){}
+  // 当日日记 字/词/语
+  try{
+    const note=(typeof dailyNotesDB!=='undefined'&&dailyNotesDB)?dailyNotesDB[ds]:null;
+    if(note&&note.entries)note.entries.forEach(en=>push(en.word,en.cn,en.ipa,'日记',en.forms,en.formsNote));
+  }catch(e){}
+  // 用 bitVocabDB 补齐课程词的 forms(词根词缀数据)
+  try{
+    if(typeof bitVocabDB!=='undefined'&&bitVocabDB){
+      out.forEach(it=>{
+        if(!it.forms){
+          const bf=bitVocabDB[bzNorm(it.word)]||bitVocabDB[it.word];
+          if(bf&&bf.forms&&bf.forms.length>=2){it.forms=bf.forms;it.formsNote=bf.formsNote||'';}
+        }
+      });
+    }
+  }catch(e){}
+  return out;
+}
+
+function bzAvailable(ds){
+  if(!ds||ds.length!==10||ds<BZ_START_DATE)return false;
+  return bzGetWords(ds).length>0;
+}
+
+function bzGateDoneN(ds,gate,words){
+  const st=bzDay(ds);
+  return words.filter(it=>(st[gate]||[]).indexOf(bzNorm(it.word))>=0).length;
+}
+
+// 变形卡片: 每词的非词根变形(用于进阶记忆)
+function bzAffixCards(ds){
+  const cards=[];
+  bzGetWords(ds).forEach(it=>{
+    if(!it.forms)return;
+    it.forms.forEach(f=>{
+      if(bzNorm(f.form)===bzNorm(it.word))return;
+      if(!(f.mean||'').trim())return;
+      cards.push({word:it.word,form:f.form,pos:f.pos||'',mean:f.mean});
+    });
+  });
+  return cards;
+}
+
+function bzMainHTML(ds){
+  const words=bzGetWords(ds);
+  if(!words.length)return '<div style="text-align:center;padding:40px 20px;color:var(--text-dim)"><div style="font-size:40px;margin-bottom:10px">🗓️</div><div style="font-size:14px">'+ds+' 当日无百词斩词库<br><span style="font-size:12px">Tidak ada kata untuk tanggal ini</span></div></div>';
+  const st=bzDay(ds);
+  const n=words.length;
+  const cnt=g=>bzGateDoneN(ds,g,words);
+  const allThree=words.every(it=>['id2zh','zh2id','spell'].every(g=>(st[g]||[]).indexOf(bzNorm(it.word))>=0));
+  const cards=bzAffixCards(ds);
+  const affixTotal=cards.length;
+  const affixPassedN=(st.affix||[]).length;
+  if(allThree&&affixTotal>0&&!st.affixDone&&affixPassedN>=affixTotal){st.affixDone=true;bzSave();}
+  const srcs=[];
+  words.forEach(w=>{w.src.split('+').forEach(s=>{if(srcs.indexOf(s)<0)srcs.push(s);});});
+  const chips=words.map(it=>{
+    const k=bzNorm(it.word);
+    const p3=['id2zh','zh2id','spell'].filter(g=>(st[g]||[]).indexOf(k)>=0).length;
+    const done=p3===3;
+    return '<span style="display:inline-block;margin:3px;padding:4px 10px;border-radius:12px;font-size:12px;border:1px solid '+(done?'var(--success)':'var(--border)')+';color:'+(done?'var(--success)':'var(--text)')+';background:'+(done?'rgba(34,197,94,.08)':'var(--bg-elev)')+'" title="'+((it.cn||'').replace(/"/g,'&quot;'))+'">'+it.word+(done?' ✅':' '+p3+'/3')+'</span>';
+  }).join('');
+  const gateBtn=(gate,label,labelId)=>{
+    const c=cnt(gate);const done=c>=n;
+    return '<button class="trans-btn" style="'+(done?'border-color:var(--success);color:var(--success);opacity:.85':'')+'" onclick="bzStart(\''+ds+'\',\''+gate+'\')">'+label+' <span style="font-size:11px;opacity:.8">'+labelId+'</span> '+(done?'✅':c+'/'+n)+'</button>';
+  };
+  let affixSec='';
+  if(allThree){
+    if(affixTotal>0){
+      affixSec='<div style="text-align:center;padding:14px;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.25);border-radius:12px;margin-bottom:14px">'
+        +'<div style="font-size:15px;font-weight:700;color:#34d399">🏆 当日三关已全部通过!</div>'
+        +'<div style="font-size:12px;color:var(--text-dim);margin:6px 0 10px">🧬 进阶记忆已激活 · 基于词根词缀记忆当日字词的前后缀变形与意义<br><span style="font-size:11px">Memori Lanjutan aktif berdasarkan imbuhan kata</span></div>'
+        +'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'
+        +'<button class="trans-btn" onclick="bzAffixStudy(\''+ds+'\')">📖 变形总表</button>'
+        +'<button class="trans-btn" onclick="bzAffixQuizStart(\''+ds+'\')">🧬 进阶记忆测验 '+affixPassedN+'/'+affixTotal+'</button>'
+        +'</div>'
+        +(st.affixDone?'<div style="margin-top:8px;font-size:13px;color:var(--success)">🎉 进阶记忆已全部完成!</div>':'')
+        +'</div>';
+    }else{
+      affixSec='<div style="text-align:center;padding:14px;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.25);border-radius:12px;margin-bottom:14px">'
+        +'<div style="font-size:15px;font-weight:700;color:#34d399">🏆 当日三关已全部通过!</div>'
+        +'<div style="font-size:12px;color:var(--text-dim);margin-top:6px">当日词条暂无词根词缀变形数据</div></div>';
+    }
+  }else{
+    affixSec='<div style="text-align:center;font-size:12px;color:var(--text-dim);margin-bottom:12px">三关全部通过后解锁 🧬 进阶记忆<br><span style="font-size:11px">Selesaikan 3 mode untuk membuka Memori Lanjutan</span></div>';
+  }
+  return '<div style="text-align:center;padding:6px 0 12px">'
+    +'<div style="font-size:36px">⚔️</div>'
+    +'<div style="font-size:16px;font-weight:700;margin-top:4px">每日百词斩 <span style="font-size:12px;color:var(--text-dim);font-weight:400">Seratus Kata Harian</span></div>'
+    +'<div style="font-size:12px;color:var(--text-dim);margin-top:6px">📅 '+ds+' · 当日词库 <strong style="color:var(--primary)">'+n+'</strong> 词 · 来源:'+srcs.join('+')+'</div></div>'
+    +'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px">'
+    +gateBtn('id2zh','🇮🇩→🇨🇳 印尼选中','Pilih arti')+gateBtn('zh2id','🇨🇳→🇮🇩 中选中','Pilih kata')+gateBtn('spell','✏️ 拼写','Ejaan')
+    +'</div>'
+    +affixSec
+    +'<div style="font-size:12px;color:var(--text-dim);margin:6px 0 4px">📋 当日词表 / Daftar kata:</div>'
+    +'<div>'+chips+'</div>';
+}
+
+function renderDayBZ(el,ds){
+  if(!el)return;
+  el.innerHTML='<div id="bzBox">'+bzMainHTML(ds)+'</div>';
+}
+function bzRender(html){const box=document.getElementById('bzBox');if(box)box.innerHTML=html;}
+function bzBack2main(ds){_bzG=null;bzRender(bzMainHTML(ds));}
+
+// ---------- 三关测验(印尼选中/中选中/拼写) ----------
+function bzStart(ds,mode){
+  if(!checkAccess("百词斩"))return;
+  const words=bzGetWords(ds);
+  const st=bzDay(ds);
+  const queue=words.filter(it=>(st[mode]||[]).indexOf(bzNorm(it.word))<0);
+  if(!queue.length){showToast('本模式当日词已全部通过 ✅');return;}
+  _bzG={ds:ds,mode:mode,queue:queue.slice(),idx:0,wrong:[],attempts:{}};
+  bzShowQ();
+}
+function bzShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function bzOpts(correct,pool){
+  const seen=[correct];const dis=[];
+  bzShuffle(pool).forEach(d=>{if(d&&dis.indexOf(d)<0&&seen.indexOf(d)<0&&dis.length<3)dis.push(d);});
+  if(dis.length<3&&typeof wordBank!=='undefined'&&wordBank){
+    for(let i=0;i<wordBank.length&&dis.length<3;i++){
+      const v=wordBank[i]?(wordBank[i].cn||''):'';
+      if(v&&v!==correct&&dis.indexOf(v)<0&&seen.indexOf(v)<0)dis.push(v);
+    }
+  }
+  return bzShuffle(dis.concat([correct]));
+}
+function bzShowQ(){
+  const G=_bzG;if(!G)return;
+  if(G.idx>=G.queue.length){bzResult();return;}
+  const it=G.queue[G.idx];
+  const words=bzGetWords(G.ds);
+  const st=bzDay(G.ds);
+  const doneN=bzGateDoneN(G.ds,G.mode,words);
+  const head='<div style="margin-bottom:12px;font-size:13px;color:var(--text-dim)">'+(G.idx+1)+'/'+G.queue.length+' · 已通过 '+doneN+'/'+words.length+' · '+G.ds+'</div>';
+  let body='';
+  if(G.mode==='id2zh'){
+    const pool=words.filter(x=>bzNorm(x.word)!==bzNorm(it.word)&&(x.cn||'').trim()).map(x=>x.cn);
+    G.opts=bzOpts(it.cn,pool);G.ans=it.cn;G.key=bzNorm(it.word);G.cur=it;
+    body='<div class="quiz-card"><div class="q-text" style="font-size:20px">「'+it.word+'」'+(it.ipa?' <span style="font-size:13px;color:var(--text-dim)">'+it.ipa+'</span>':'')+'</div>'
+      +'<div style="font-size:12px;color:var(--text-dim);margin-bottom:10px">选择正确的中文释义 / Pilih arti yang benar</div>'
+      +G.opts.map((o,i)=>'<div class="q-opt" onclick="bzAns('+i+',this)">'+String.fromCharCode(65+i)+'. '+o+'</div>').join('')+'</div>';
+  }else if(G.mode==='zh2id'){
+    const pool=words.filter(x=>bzNorm(x.word)!==bzNorm(it.word)&&(x.word||'').trim()).map(x=>x.word);
+    G.opts=bzOpts(it.word,pool);G.ans=it.word;G.key=bzNorm(it.word);G.cur=it;
+    body='<div class="quiz-card"><div class="q-text" style="font-size:20px">「'+it.cn+'」</div>'
+      +'<div style="font-size:12px;color:var(--text-dim);margin-bottom:10px">选择正确的印尼语单词 / Pilih kata Indonesia yang benar</div>'
+      +G.opts.map((o,i)=>'<div class="q-opt" onclick="bzAns('+i+',this)">'+String.fromCharCode(65+i)+'. '+o+'</div>').join('')+'</div>';
+  }else{
+    G.ans=it.word;G.key=bzNorm(it.word);G.cur=it;
+    body='<div class="quiz-card"><div class="q-text" style="font-size:20px">「'+it.cn+'」</div>'
+      +'<div style="font-size:12px;color:var(--text-dim);margin-bottom:10px">请拼写出对应的印尼语单词 / Tulis kata Indonesianya</div>'
+      +'<div style="font-size:11px;color:var(--accent);margin-bottom:10px">提示 IPA: '+(it.ipa||'-')+'</div>'
+      +'<input type="text" id="bzSpellInput" style="width:100%;padding:10px;background:var(--bg-elev);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px" placeholder="输入印尼语..." autocomplete="off" />'
+      +'<div style="margin-top:10px"><button class="trans-btn" onclick="bzSpellGo()">提交 / Kirim</button></div></div>';
+  }
+  bzRender(head+body+(G.wrong.length?'<div style="margin-top:8px;font-size:11px;color:var(--danger)">本轮已错 '+G.wrong.length+' 题(答错重问,单题最多3次)</div>':''));
+  if(G.mode==='spell')setTimeout(()=>{const ip=document.getElementById('bzSpellInput');if(ip)ip.focus();},60);
+}
+function bzMark(ok){
+  const G=_bzG;if(!G)return;
+  if(ok){
+    const st=bzDay(G.ds);
+    if((st[G.mode]||[]).indexOf(G.key)<0){st[G.mode].push(G.key);bzSave();}
+  }else{
+    G.attempts[G.key]=(G.attempts[G.key]||0)+1;
+    G.wrong.push({q:G.mode==='id2zh'?G.cur.word:(G.cur.cn||G.cur.word),a:G.ans});
+    if(G.attempts[G.key]<3)G.queue.push(G.cur);
+  }
+  G.idx++;
+}
+function bzAns(oi,el){
+  const G=_bzG;if(!G)return;
+  const opts=el.parentElement.querySelectorAll('.q-opt');
+  opts.forEach(o=>{o.style.pointerEvents='none';});
+  const ok=G.opts[oi]===G.ans;
+  if(ok){el.style.background='rgba(34,197,94,.2)';el.style.borderColor='var(--success)';el.style.color='var(--success)';}
+  else{
+    el.style.background='rgba(239,68,68,.2)';el.style.borderColor='var(--danger)';el.style.color='var(--danger)';
+    opts.forEach(o=>{if(o.innerText.indexOf(G.ans)>=0){o.style.background='rgba(34,197,94,.2)';o.style.borderColor='var(--success)';o.style.color='var(--success)';}});
+  }
+  bzMark(ok);
+  showToast(ok?'✅ 正确!':'❌ 正确答案:「'+G.ans+'」');
+  setTimeout(bzShowQ,ok?900:1900);
+}
+function bzSpellGo(){
+  const G=_bzG;if(!G)return;
+  const ip=document.getElementById('bzSpellInput');if(!ip)return;
+  const ok=ip.value.trim().toLowerCase()===(''+G.ans).toLowerCase();
+  bzMark(ok);
+  showToast(ok?'✅ 拼写正确!':'❌ 正确答案:「'+G.ans+'」');
+  setTimeout(bzShowQ,ok?900:1900);
+}
+function bzResult(){
+  const G=_bzG;if(!G)return;
+  const words=bzGetWords(G.ds);
+  const totalAsked=G.idx;
+  const wrongN=G.wrong.length;
+  const rightN=totalAsked-wrongN;
+  const pct=totalAsked>0?Math.round(rightN/totalAsked*100):0;
+  const doneN=bzGateDoneN(G.ds,G.mode,words);
+  const allMode=doneN>=words.length;
+  let h='<div style="text-align:center;padding:20px 10px">'
+    +'<div style="font-size:44px">'+(allMode?'🎉':'📊')+'</div>'
+    +'<div style="font-size:16px;font-weight:700;margin-top:6px">'+(allMode?'本关全部通过!':'本轮完成')+' <span style="font-size:12px;color:var(--text-dim);font-weight:400">'+(G.mode==='id2zh'?'🇮🇩→🇨🇳':G.mode==='zh2id'?'🇨🇳→🇮🇩':'✏️ 拼写')+'</span></div>'
+    +'<div style="font-size:13px;color:var(--text-dim);margin:8px 0">正确率 '+pct+'% · 本关进度 '+doneN+'/'+words.length+'</div>';
+  if(G.wrong.length){
+    h+='<div style="text-align:left;margin:12px 0;font-size:12px"><div style="font-weight:700;color:var(--danger);margin-bottom:6px">📋 本轮错题:</div>'
+      +G.wrong.slice(0,12).map(w=>'<div style="padding:6px 8px;background:var(--bg-elev);border-radius:6px;margin-bottom:4px;border-left:3px solid var(--danger)">'+w.q+' → <span style="color:var(--success)">'+w.a+'</span></div>').join('')+'</div>';
+  }
+  h+='<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">'
+    +'<button class="trans-btn" onclick="bzStart(\''+G.ds+'\',\''+G.mode+'\')">🔁 再练本关</button>'
+    +'<button class="trans-btn" onclick="bzBack2main(\''+G.ds+'\')">🏠 返回每日面板</button></div></div>';
+  bzRender(h);
+}
+
+// ---------- 进阶记忆(词根词缀变形) ----------
+function bzAffixStudy(ds){
+  const words=bzGetWords(ds).filter(it=>it.forms&&it.forms.filter(f=>bzNorm(f.form)!==bzNorm(it.word)).length>0);
+  if(!words.length){showToast('当日无词根词缀变形数据');return;}
+  const rows=words.map(it=>'<div style="margin-bottom:12px;padding:12px;background:var(--bg-elev);border-radius:10px;border:1px solid var(--border)">'
+    +'<div style="font-size:14px;font-weight:700;color:var(--primary)">'+it.word+' <span style="font-size:12px;color:var(--text-dim);font-weight:400">'+(it.ipa||'')+'</span> <span style="font-size:12px;color:var(--text-dim);font-weight:400">🇨🇳 '+(it.cn||'')+'</span></div>'
+    +'<table style="width:100%;font-size:12px;border-collapse:collapse;margin-top:6px">'
+    +it.forms.map(f=>'<tr style="border-top:1px solid var(--border)"><td style="padding:5px 4px;font-weight:600;color:'+(bzNorm(f.form)===bzNorm(it.word)?'var(--accent)':'var(--text)')+';white-space:nowrap">'+f.form+'</td><td style="padding:5px 4px;color:var(--text-dim);white-space:nowrap">'+(f.pos||'')+'</td><td style="padding:5px 4px">'+(f.mean||'')+'</td></tr>').join('')
+    +'</table>'
+    +(it.formsNote?'<div style="font-size:11px;color:var(--accent);margin-top:6px">💡 '+it.formsNote+'</div>':'')
+    +'</div>').join('');
+  bzRender('<div style="font-size:15px;font-weight:700;margin-bottom:4px">📖 变形总表 <span style="font-size:12px;color:var(--text-dim);font-weight:400">Tabel Perubahan Kata</span></div>'
+    +'<div style="font-size:12px;color:var(--text-dim);margin-bottom:12px">当日 '+words.length+' 词 · 词根词缀变形与意义一览 · 记熟后进测验</div>'
+    +rows
+    +'<div style="text-align:center;margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="trans-btn" onclick="bzAffixQuizStart(\''+ds+'\')">🧬 开始进阶记忆测验</button><button class="btn-sm btn-sec" onclick="bzBack2main(\''+ds+'\')">← 返回</button></div>');
+}
+function bzAffixQuizStart(ds){
+  if(!checkAccess("百词斩"))return;
+  const cards=bzAffixCards(ds);
+  if(!cards.length){showToast('当日无词根词缀变形数据');return;}
+  const st=bzDay(ds);
+  const queue=cards.filter(cd=>(st.affix||[]).indexOf(bzNorm(cd.word)+'|'+bzNorm(cd.form))<0);
+  if(!queue.length){showToast('进阶记忆已全部完成 🎉');return;}
+  _bzG={ds:ds,mode:'affix',queue:queue.slice(),idx:0,wrong:[],attempts:{},cards:cards};
+  bzAffixQ();
+}
+function bzAffixQ(){
+  const G=_bzG;if(!G)return;
+  if(G.idx>=G.queue.length){bzAffixResult();return;}
+  const cd=G.queue[G.idx];
+  const st=bzDay(G.ds);
+  const doneN=(st.affix||[]).length;
+  const pool=G.cards.filter(x=>!(x.word===cd.word&&x.form===cd.form)).map(x=>x.mean);
+  G.opts=bzOpts(cd.mean,pool);G.ans=cd.mean;G.key=bzNorm(cd.word)+'|'+bzNorm(cd.form);G.cur=cd;
+  const head='<div style="margin-bottom:12px;font-size:13px;color:var(--text-dim)">'+(G.idx+1)+'/'+G.queue.length+' · 已通过 '+doneN+'/'+G.cards.length+' · 🧬 进阶记忆</div>';
+  const body='<div class="quiz-card">'
+    +'<div style="font-size:12px;color:var(--text-dim);margin-bottom:6px">下列变形属于词根</div>'
+    +'<div class="q-text" style="font-size:20px">「'+cd.word+'」 → 「'+cd.form+'」'+(cd.pos?' <span style="font-size:12px;color:var(--text-dim)">'+cd.pos+'</span>':'')+'</div>'
+    +'<div style="font-size:12px;color:var(--text-dim);margin-bottom:10px">选择该变形的正确含义 / Pilih arti bentuk ini</div>'
+    +G.opts.map((o,i)=>'<div class="q-opt" onclick="bzAffixAns('+i+',this)">'+String.fromCharCode(65+i)+'. '+o+'</div>').join('')+'</div>';
+  bzRender(head+body);
+}
+function bzAffixAns(oi,el){
+  const G=_bzG;if(!G)return;
+  const opts=el.parentElement.querySelectorAll('.q-opt');
+  opts.forEach(o=>{o.style.pointerEvents='none';});
+  const ok=G.opts[oi]===G.ans;
+  if(ok){
+    el.style.background='rgba(34,197,94,.2)';el.style.borderColor='var(--success)';el.style.color='var(--success)';
+    const st=bzDay(G.ds);
+    if((st.affix||[]).indexOf(G.key)<0){
+      st.affix.push(G.key);
+      if(st.affix.length>=G.cards.length)st.affixDone=true;
+      bzSave();
+    }
+  }else{
+    el.style.background='rgba(239,68,68,.2)';el.style.borderColor='var(--danger)';el.style.color='var(--danger)';
+    opts.forEach(o=>{if(o.innerText.indexOf(G.ans)>=0){o.style.background='rgba(34,197,94,.2)';o.style.borderColor='var(--success)';o.style.color='var(--success)';}});
+    G.attempts[G.key]=(G.attempts[G.key]||0)+1;
+    G.wrong.push({q:G.cur.word+' → '+G.cur.form,a:G.ans});
+    if(G.attempts[G.key]<3)G.queue.push(G.cur);
+  }
+  G.idx++;
+  showToast(ok?'✅ 正确!':'❌ 正确答案:「'+G.ans+'」');
+  setTimeout(bzAffixQ,ok?900:1900);
+}
+function bzAffixResult(){
+  const G=_bzG;if(!G)return;
+  const st=bzDay(G.ds);
+  const doneN=(st.affix||[]).length;
+  const total=G.cards.length;
+  const allDone=st.affixDone||doneN>=total;
+  let h='<div style="text-align:center;padding:20px 10px">'
+    +'<div style="font-size:44px">'+(allDone?'🏆':'📊')+'</div>'
+    +'<div style="font-size:16px;font-weight:700;margin-top:6px">'+(allDone?'🎉 进阶记忆全部完成!':'进阶记忆本轮完成')+'</div>'
+    +'<div style="font-size:13px;color:var(--text-dim);margin:8px 0">变形掌握 '+doneN+'/'+total+(st.affixDone?' · 当日完全掌握 🏆':'')+'</div>';
+  if(G.wrong.length){
+    h+='<div style="text-align:left;margin:12px 0;font-size:12px"><div style="font-weight:700;color:var(--danger);margin-bottom:6px">📋 本轮错题:</div>'
+      +G.wrong.slice(0,12).map(w=>'<div style="padding:6px 8px;background:var(--bg-elev);border-radius:6px;margin-bottom:4px;border-left:3px solid var(--danger)">'+w.q+' → <span style="color:var(--success)">'+w.a+'</span></div>').join('')+'</div>';
+  }
+  h+='<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">'
+    +'<button class="trans-btn" onclick="bzAffixQuizStart(\''+G.ds+'\')">🔁 再练变形</button>'
+    +'<button class="trans-btn" onclick="bzBack2main(\''+G.ds+'\')">🏠 返回每日面板</button></div></div>';
+  bzRender(h);
+}
+
+// ---------- 纯日记日: 日记+百词斩 最小页签 ----------
+function renderNoteBZTabs(c,ds){
+  c.innerHTML='<div class="date-detail"><button class="back-btn" onclick="goBack()">← 返回</button><div style="font-size:13px;color:var(--text-dim);margin:8px 0 2px">📅 '+ds+' · 本日内容 / Konten hari ini（点标签切换）</div><div class="ca-tabs" style="margin:10px 0 14px"><button class="ca-tab on" data-ddk="catat" onclick="ddTab(\'catat\',this)">📓 日记 CATAT</button><button class="ca-tab" data-ddk="bz" onclick="ddTab(\'bz\',this)">🎮 百词斩</button></div><div class="dd-panel" id="ddp-catat"></div><div class="dd-panel" id="ddp-bz" style="display:none"></div></div>';
+  setTimeout(()=>{
+    const np=document.getElementById('ddp-catat');
+    if(np){showDateStudyRecord(ds,np,true);const bb=np.querySelector('.back-btn');if(bb)bb.remove();}
+    renderDayBZ(document.getElementById('ddp-bz'),ds);
+  },60);
 }
 // ===================== C4 编码规范 =====================
 // C4.1: 话题对话必须包含 trans 字段(中文翻译),与短文一致同步显示
@@ -303140,9 +303573,13 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.1 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.2 / Versi</span></div>
     <div style="padding:16px;">
       <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
+                <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.2 (2026-12-16)</div>
+                <div style="font-size:13px;color:var(--text-dim);line-height:1.7">① 生词本时间筛选修复（用户实测上报）：📅时间排序按钮点击后变色高亮（原地切换 btn-primary/btn-sec，不再整页重渲染）；日期下拉补齐"课程📚/进阶🚀/日记📓"全部内容日期（合并 topicCalendar+caCalendar+dailyNotesDB，新→旧倒序，带来源标识）；核心修复=筛选逻辑由"w.date 精确匹配"（addWB 记录的是加入当天而非课程日期，导致选日期永远无结果）改为"词→来源内容日期"反查索引（topicData dayN.vocab + caData dayN.vocab + dailyNotesDB entries 三源），无索引命中回退 w.date，旧数据无 date 字段默认显示 ② 日历详情页新增"🎮 百词斩"页签（仅 2026-11-20 及以后且当日有词库的日期）：覆盖 C5 课程页签栏 / CA+日记页签栏 / 纯日记日升级为"日记+百词斩"双页签（修复 12-07/12-14/12-15 纯笔记日无百词斩入口）③ 每日百词斩（拓展1）：当日词库=当天课程新词（C5+CA 合并去重）+当日日记字/词/语，三关练习（🇮🇩→🇨🇳 印尼选中 / 🇨🇳→🇮🇩 中选中 / ✏️ 拼写），答错自动重问（单题上限3次防死循环），进度持久化 localStorage bir_bz_state ④ 进阶记忆（拓展2）：当日三关全部通过后激活，📖 变形总表（词根词缀变形+意义一览）+ 🧬 变形含义测验（基于 bitVocabDB forms），全部通过点亮当日🏆完全掌握徽章。⑤ 双审修复（TSO 复审拦截）：renderNoteBZTabs(日记+百词斩双页签) 构建日记面板时调用 showDateStudyRecord，后者开头 V4.58.2 新增 bz 分支又回调 renderNoteBZTabs 且 return → 构建期互递归，打开 12-14/12-15 类纯日记日会爆栈。修复=showDateStudyRecord 加 _noBZ 守卫参数（renderNoteBZTabs 内部回调必传 true 断环），外部入口行为不变；回归测试 /tmp/bz_recur_test.js 10/10 PASS。TSO round2 复审 PASS 并建议收敛：课程日"日记"页签回调（_notePanel, L5247）已同步传 _noBZ=true，消除页签内嵌套双页签的视觉冗余（顶层本有独立百词斩页签）。</div>
+              </div>
+              <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
                 <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.1 (2026-12-15)</div>
                 <div style="font-size:13px;color:var(--text-dim);line-height:1.7">2026-12-15 每日笔记上线：BIT 1.1 初稿（8单词+16词组+1句型=25项，jumla 归并标准拼写 jumlah 并标注）→ BIO 1.2 终审定稿（APPROVED_WITH_FIXES，修正8处：merespons 构词规则 meN- 在 r 前鼻音全脱落、terpisah/urutan 交叉引用编号、bayar terpisah 语态被动化、荷兰语借词通道规范 rubriek/pakket/context/topiek）→ TSO 写入 dailyNotesDB（源档案 dailynote_1215.js）。附带修复 bitVocabDB 库内 kaidah/merespons/para/urutan 四词 7 条例句 scene/id 错位存量畸形。</div>
               </div>
