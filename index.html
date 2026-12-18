@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.58.7</title>
+<title>LEO-BIR V4.58.8</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.58.7 · BUG-1复发修复(kaidah双缺11词双库补齐+FATAL-8防线)+模板库上线 · 12-18</div>
+    <div class="ver">V4.58.8 · 模板库升级为任务工作台(交互表单+附件上传+实时任务书预览+编号自动生成) · 12-18</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -311,7 +311,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
       <li data-route="member"><span style="margin-right:8px">👑</span><div style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px">会员中心</span><span style="font-size:10px;color:var(--text-dim)">Anggota</span></div></li>
       <li data-route="phonetics"><span style="margin-right:8px">🔤</span><div style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px">字母发音表</span><span style="font-size:10px;color:var(--text-dim)">Fonetik</span></div></li>
       <li data-route="prefixgame"><span style="margin-right:8px">🎯</span><div style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px">词根射击</span><span style="font-size:10px;color:var(--text-dim)">Tembak Akar Kata</span></div></li>
-      <li data-route="templates"><span style="margin-right:8px">🗂️</span><div style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px">模板库</span><span style="font-size:10px;color:var(--text-dim)">Pustaka Template</span></div></li>
+      <li data-route="templates"><span style="margin-right:8px">🗂️</span><div style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px">工作台</span><span style="font-size:10px;color:var(--text-dim)">Meja Kerja</span></div></li>
       <li data-route="about"><span style="margin-right:8px">📋</span><div style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px">关于LEO-BIR</span><span style="font-size:10px;color:var(--text-dim)">Tentang</span></div></li>
       <li data-route="version"><span style="margin-right:8px">📜</span><div style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px">版本记录</span><span style="font-size:10px;color:var(--text-dim)">Versi</span></div></li>
     </ul>
@@ -5160,7 +5160,7 @@ function render(){
     case "game":t.innerText="🎮 百词斩";renderGame(c);break;
     case "phonetics":t.innerText="🔤 字母发音表";renderPhonetics(c);break;
     case "prefixgame":t.innerText="🎯 词根射击";renderPrefixGame(c);break;
-    case "templates":t.innerText="🗂️ 模板库";renderTemplates(c);break;
+    case "templates":t.innerText="🗂️ 工作台";renderTemplates(c);break;
     case "reviewmindmap":t.innerText="🗺️ 思维导图复习";renderReviewMindMap(r.param);break;
     case "affixRose":t.innerText="🌹 词缀玫瑰图";renderAffixRose(c);break;
     case "ca":t.innerText="🚀 CA进阶课";renderCA(c,r.param,r.param2);break;
@@ -308287,79 +308287,42 @@ function renderAIChat(c) {
   </div></div>`;
 }
 
-// ===== 模板库 (V4.58.7) =====
-const templateLib = [
-  {
-    cat: "内容生产",
-    icon: "✍️",
-    color: "var(--primary)",
-    desc: "日历每日课程内容生产的标准化任务书",
-    items: [
-      {
-        id: "t01", no: "BIR-T01", name: "当日日历课程生成任务书",
-        scope: "C6 常规课程 / CA_UKBI 进阶课程 · 日历逐日内容生产通用",
-        status: "待审核", ver: "v1.0-RC · 2026-12-18 提交用户审阅",
-        body: [
+// ===== 任务工作台 Workbench (V4.58.8) =====
+const wbBlankTpls = {
+  t01: [
 "【任务书编号】BIR-T01-YYYYMMDD-NNN",
 "【任务类型】当日日历课程内容生成",
-"【适用课程】C6 常规课程 / CA_UKBI 进阶课程（topicData + topicCalendar 挂接）",
+"【适用课程】CA_UKBI 进阶课程 / C6 主题课 / C 直出题课",
 "【执行链】BIT 内容初稿 → BIO 语言终审 → TSO 写入与部署 → TSO+RCO 双审 → Leo_kimi 终审",
 "【指派人】Leo_kimi",
 "",
 "一、任务定位",
-"· 日历日期：2026-__-__（周_）",
-"· 挂接课程：topic=______ · day=__（新课首日 / 常规推进 / 阶段复盘）",
-"· 内容来源：______（UKBI 真题包第_套 / Kaidah Bab_ 教材 _._–_._ 节 / 用户当日输入）",
-"· 前置依赖：前一日历日日记已上线；本课程 dayData 已存在至第 __ 天",
+"· 日历日期：YYYY-MM-DD（周_）",
+"· 挂接课程：课程类型 + day 序号（新课首日 / 常规推进 / 阶段复盘）",
+"· 内容来源：真题包 / 用户话题 / 题目直出",
+"· 前置依赖：前一日历日日记已上线；dayData 已存在至第 N 天",
 "",
 "二、输入清单（执行前必读，缺一不开工）",
-"□ 当日日记词表——必须用户原始输入原文，禁止凭任务书转述（对账以原始输入为准）",
-"□ 课程源材料（真题页码 / 教材节号）",
-"□ 数据现状快照：topicData[topic].days、bitVocabDB 当前键数、本课程已上线天数",
+"□ 当日日记词表——必须用户原始输入原文，禁止凭任务书转述",
+"□ 课程源材料（真题页码 / 教材节号 / 话题 / 题目附件）",
+"□ 数据现状快照：dayData 已到天、bitVocabDB 当前键数",
 "",
 "三、交付标准（渲染器消费字段铁律，缺一即返工）",
-"□ dayData[N] 四块齐全：",
-"   1) grammar：title + rules ≥4 条（name/detail 双字段）+ examples 数组",
-"   2) vocab：[[词, 中文, IPA]] ≥10 个，全部取自当日课程资料原词，禁止兜底词表",
-"   3) scenes ≥2 个：title/icon/dialogue ≥5 句（speaker/text/trans 三字段逐句对应）",
-"   4) examQuiz：title + questions ≥8 题（no/q/opts[4]/a/explain）",
+"□ dayData[N] 四块齐全：grammar rules≥4 / vocab≥10（课程原词）/ scenes≥2（dialogue≥5 句）/ examQuiz≥8 题",
+"□ 例句格式 examples:[{scene,id,cn}]，scene≤8 字",
 "□ 印尼语逐句自查：主谓一致 / 时态 / 拼写（BIO 终审定级）",
-"□ 例句格式 examples:[{scene,id,cn}]——scene=场景名，id=完整印尼句，cn=（中文。）",
 "",
 "四、落库红线（BUG-1 防线，机械审计兜底）",
-"□ 本日 vocab 核心词 100% 落库：每词在 vocabDB 与 bitVocabDB 至少其一有完整词条；",
-"   缺词本次一并补齐，禁止「课上新词不进库」",
+"□ 本日 vocab 核心词 100% 落库：vocabDB 与 bitVocabDB 至少其一有完整词条",
 "□ 多词术语按整词词条（如 huruf kapital），root 写拆分，IPA 沿用课程原注",
 "□ 注入后必跑三项审计，任一 FAIL 不部署：",
-"   python3 audit_bitvocab.py              → PASS",
-"   node audit_calendar.js                 → FATAL=0",
-"   node scripts/audit_note_visibility.js  → FAIL=0",
+"   python3 audit_bitvocab.py → PASS / node audit_calendar.js → FATAL=0 / node scripts/audit_note_visibility.js → FAIL=0",
 "",
 "五、验收命令（汇报必须以输出原文结尾，缺失视为未完成）",
-"python3 audit_bitvocab.py | tail -3",
-"node audit_calendar.js | grep -E \"FATAL|WARN\" | head -10",
-"grep -o \"V[0-9]+\\.[0-9]+\\.[0-9]+\" index.html | head -1",
 "",
-"六、汇报模板",
-"· 交付摘要（各块条数 + 新词数 + 审计结论）",
-"· 审计输出原文",
-"· 风险与遗留项",
-""
-        ].join("\n")
-      }
-    ]
-  },
-  {
-    cat: "质量修复",
-    icon: "🔧",
-    color: "var(--accent)",
-    desc: "线上缺陷修复与防复发闭环",
-    items: [
-      {
-        id: "t02", no: "BIR-T02", name: "BUG 修复任务书",
-        scope: "线上缺陷修复 · 数据补全 · 防复发闭环（BUG-1/2/3 型通用）",
-        status: "待审核", ver: "v1.0-RC · 2026-12-18 提交用户审阅",
-        body: [
+"六、汇报模板：交付摘要 / 审计输出原文 / 风险与遗留项"
+  ].join("\n"),
+  t02: [
 "【任务书编号】BIR-BUG-YYYYMMDD-NNN",
 "【BUG 等级】P0 阻断学习 / P1 功能受损 / P2 体验问题",
 "【上报现象】用户原话 + 复现路径 + 截图",
@@ -308369,10 +308332,7 @@ const templateLib = [
 "一、复现与定位（禁止猜测式修复——先跑命令拿证据）",
 "· 复现步骤：1) … 2) … 3) …",
 "· 数据核查命令与输出原文：",
-"· 根因结论（三分类必选一）：",
-"   ① 文本根因（代码/数据结构错误）",
-"   ② 数据根因（内容缺失/未同步——如 BUG-1 型）",
-"   ③ 流程根因（无机械防线导致人为失守）",
+"· 根因结论（三分类必选一）：①文本根因 ②数据根因 ③流程根因",
 "",
 "二、修复方案",
 "· 修改前备份：cp index.html index.html.bak-YYYYMMDD（硬性，缺一不修）",
@@ -308380,8 +308340,7 @@ const templateLib = [
 "· 修复内容摘要（diff 级，禁止含糊描述）：",
 "",
 "三、预防机制（强制项——只修不防视为未完成）",
-"□ 新增/更新机械审计规则（audit_calendar.js / audit_bitvocab.py / 新脚本），",
-"   让同类问题下次被机器拦截，不靠人的自觉",
+"□ 新增/更新机械审计规则，让同类问题下次被机器拦截",
 "□ TOOLS.md 部署检查清单同步更新条目",
 "□ 如涉及 Agent 行为缺陷，更新对应 SOUL.md 教训章节",
 "□ 同类 BUG 历史次数与本次新增防线的对应关系：",
@@ -308390,84 +308349,298 @@ const templateLib = [
 "□ python3 audit_bitvocab.py → PASS",
 "□ node audit_calendar.js → FATAL=0（含 FATAL-8 课程核心词双库覆盖）",
 "□ 修改块级 node 语法检查（new Function）",
-"□ 部署后：线上版本号一致 + MD5 一致 + 已向用户发送强制刷新提示",
+"□ 部署后：线上版本号一致 + MD5 一致 + 强制刷新提示已发",
 "",
 "五、教训归档（RCO 直报素材）",
-"· 根因一句话：",
-"· 防线一句话：",
-"· 下次同类 BUG 能否被机械拦截：能 / 否（否=必须继续补防线，不得结项）",
-""
-        ].join("\n")
-      }
-    ]
-  },
-  {
-    cat: "数据与审计",
-    icon: "🛡️",
-    color: "var(--success)",
-    desc: "词库审计 · 日历一致性 · 数据维护",
-    items: [
-      {
-        id: "t03", no: "BIR-T03", name: "数据维护与审计任务书",
-        scope: "bitVocabDB 审计 · 日历一致性扫描 · 存量数据修复",
-        status: "预留", ver: "占位 — 模板待编制",
-        body: ""
-      }
-    ]
-  },
-  {
-    cat: "部署与上线",
-    icon: "🚀",
-    color: "var(--primary-dim)",
-    desc: "版本发布 · 部署后验证 · 回滚预案",
-    items: [
-      {
-        id: "t04", no: "BIR-T04", name: "部署验收任务书",
-        scope: "版本提升 · GitHub Pages 部署 · 线上 MD5 对账 · 回滚预案",
-        status: "预留", ver: "占位 — 模板待编制",
-        body: ""
-      }
-    ]
-  }
-];
+"· 根因一句话 / 防线一句话 / 下次同类 BUG 能否被机械拦截：能 / 否"
+  ].join("\n")
+};
 
+let wbC = null;
+const wb = {
+  mode: 'course', courseType: 'ca_ukbi',
+  date: '', day: 1, source: 'UKBI 真题包·第1套',
+  chain: 'full', topic: '', qtext: '', note: '',
+  attach: null, excerpt: '',
+  vocabN: 10, quizN: 8, ruleN: 4,
+  bugLevel: 'P1', bugDate: '', bugModule: '课程页',
+  bugDesc: '', bugCause: '未定位', backup: true, tid: ''
+};
+
+function wbToday() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function wbNewId() {
+  const p = wb.mode === 'course' ? 'T01' : 'BUG';
+  const d = (wb.mode === 'course' ? wb.date : wb.bugDate) || wbToday();
+  return 'BIR-' + p + '-' + d.replace(/-/g, '') + '-' + String(Math.floor(Math.random() * 900) + 100);
+}
+function wbSet(k, v) {
+  if (['day', 'vocabN', 'quizN', 'ruleN'].indexOf(k) >= 0) v = parseInt(v, 10) || 0;
+  wb[k] = v;
+  if (k === 'mode' || k === 'date' || k === 'bugDate') wb.tid = wbNewId();
+  if (k === 'courseType') { const d = document.getElementById('wbCond'); if (d) d.innerHTML = wbCondHtml(); }
+  wbRefresh();
+}
+function wbMode(m) {
+  if (m !== 'course' && m !== 'bug') return;
+  wb.mode = m; wb.tid = wbNewId();
+  if (wbC) renderTemplates(wbC);
+}
+function wbPickFile() { const i = document.getElementById('wbFile'); if (i) i.click(); }
+function wbAttach(inp) {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  wb.attach = { name: f.name, size: (f.size / 1024).toFixed(1) };
+  wb.excerpt = '';
+  if (f.size < 100 * 1024 && /\.(txt|md|json|csv|xml)$/i.test(f.name)) {
+    const r = new FileReader();
+    r.onload = function (e) { wb.excerpt = String(e.target.result || '').replace(/\s+/g, ' ').slice(0, 400); wbRefresh(); };
+    r.readAsText(f);
+  }
+  const chip = document.getElementById('wbAttachChip');
+  if (chip) { chip.style.display = 'inline-flex'; chip.innerHTML = '📎 ' + f.name + '（' + wb.attach.size + 'KB）<span style="cursor:pointer;margin-left:4px" onclick="wbClearAttach(event)">✕</span>'; }
+  wbRefresh();
+}
+function wbClearAttach(ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  wb.attach = null; wb.excerpt = '';
+  const chip = document.getElementById('wbAttachChip'); if (chip) chip.style.display = 'none';
+  const i = document.getElementById('wbFile'); if (i) i.value = '';
+  wbRefresh();
+}
+
+/* ---------- 表单构建 ---------- */
+function wbSel(k, opts, hint) {
+  let h = '<select class="wb-in" onchange="wbSet(\'' + k + '\',this.value)">';
+  opts.forEach(function (o) { h += '<option value="' + o[0] + '"' + (wb[k] === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; });
+  h += '</select>';
+  if (hint) h += '<div class="wb-hint">' + hint + '</div>';
+  return h;
+}
+function wbCondHtml() {
+  if (wb.courseType === 'ca_ukbi') {
+    return '<div class="wb-fld"><div class="wb-lab">📖 真题来源</div>'
+      + '<input class="wb-in" style="width:100%" value="' + wb.source + '" oninput="wbSet(\'source\',this.value)"></div>';
+  }
+  if (wb.courseType === 'c6') {
+    return '<div class="wb-fld"><div class="wb-lab">💬 课程话题（C6 主题）</div>'
+      + '<input class="wb-in" style="width:100%" placeholder="输入当日话题，如：园区接待 / 码头调度…" value="' + wb.topic + '" oninput="wbSet(\'topic\',this.value)"></div>';
+  }
+  return '<div class="wb-fld"><div class="wb-lab">💬 课程话题</div>'
+    + '<input class="wb-in" style="width:100%" placeholder="输入话题" value="' + wb.topic + '" oninput="wbSet(\'topic\',this.value)"></div>'
+    + '<div class="wb-fld"><div class="wb-lab">📝 题目 / 材料（可直接粘贴）</div>'
+    + '<textarea class="wb-in" style="width:100%;min-height:76px;resize:vertical" placeholder="粘贴题目或材料原文…" oninput="wbSet(\'qtext\',this.value)">' + wb.qtext + '</textarea></div>';
+}
+function wbCourseForm() {
+  return '<div style="display:flex;gap:12px;flex-wrap:wrap">'
+    + '<div style="flex:1;min-width:150px"><div class="wb-lab">课程类型</div>'
+    + wbSel('courseType', [['ca_ukbi', 'CA_UKBI 进阶课（常用）'], ['c6', 'C6 主题课'], ['c', 'C 直出题课']]) + '</div>'
+    + '<div><div class="wb-lab">📅 日历日期</div>'
+    + '<input type="date" class="wb-in" value="' + wb.date + '" onchange="wbSet(\'date\',this.value)"></div>'
+    + '<div style="width:84px"><div class="wb-lab">Day 序号</div>'
+    + '<input type="number" min="1" class="wb-in" style="width:100%" value="' + wb.day + '" oninput="wbSet(\'day\',this.value)"></div>'
+    + '</div>'
+    + '<div id="wbCond">' + wbCondHtml() + '</div>'
+    + '<div class="wb-fld"><div class="wb-lab">📎 附件（可选）</div>'
+    + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'
+    + '<button class="wb-btn2" onclick="wbPickFile()">⬆️ 上传附件</button>'
+    + '<span id="wbAttachChip" class="wb-chip" style="display:none"></span>'
+    + '<input type="file" id="wbFile" style="display:none" onchange="wbAttach(this)">'
+    + '</div><div class="wb-hint">txt/md/json/csv 自动摘录前 400 字进任务书</div></div>'
+    + '<div class="wb-fld"><div class="wb-lab">⚙️ 执行链</div>'
+    + wbSel('chain', [['full', '完整链 BIT→BIO→TSO→双审（常用）'], ['tso', 'TSO 直产直写'], ['bit', 'BIT 初稿 + BIO 终审']]) + '</div>'
+    + '<div class="wb-fld"><div class="wb-lab">🎯 交付标准</div>'
+    + '<div style="display:flex;gap:10px;flex-wrap:wrap">'
+    + '<label class="wb-num">核心词≥<input type="number" min="4" class="wb-in" style="width:58px" value="' + wb.vocabN + '" oninput="wbSet(\'vocabN\',this.value)"></label>'
+    + '<label class="wb-num">测验题≥<input type="number" min="4" class="wb-in" style="width:58px" value="' + wb.quizN + '" oninput="wbSet(\'quizN\',this.value)"></label>'
+    + '<label class="wb-num">语法规则≥<input type="number" min="2" class="wb-in" style="width:58px" value="' + wb.ruleN + '" oninput="wbSet(\'ruleN\',this.value)"></label>'
+    + '</div></div>'
+    + '<div class="wb-fld"><div class="wb-lab">✏️ 备注（可选）</div>'
+    + '<textarea class="wb-in" style="width:100%;min-height:52px;resize:vertical" placeholder="补充要求…" oninput="wbSet(\'note\',this.value)">' + wb.note + '</textarea></div>';
+}
+function wbBugForm() {
+  return '<div style="display:flex;gap:12px;flex-wrap:wrap">'
+    + '<div style="flex:1;min-width:150px"><div class="wb-lab">BUG 等级</div>'
+    + wbSel('bugLevel', [['P1', 'P1 功能受损（常见）'], ['P0', 'P0 阻断学习'], ['P2', 'P2 体验问题']]) + '</div>'
+    + '<div><div class="wb-lab">📅 发现日期</div>'
+    + '<input type="date" class="wb-in" value="' + wb.bugDate + '" onchange="wbSet(\'bugDate\',this.value)"></div>'
+    + '</div>'
+    + '<div class="wb-fld"><div class="wb-lab">🧩 涉及模块</div>'
+    + wbSel('bugModule', [['课程页', '课程页（常见）'], ['生词本', '生词本'], ['主页日历', '主页日历'], ['翻译中心', '翻译中心'], ['百词斩', '百词斩'], ['日记', '日记'], ['其他', '其他']]) + '</div>'
+    + '<div class="wb-fld"><div class="wb-lab">🔍 根因初判</div>'
+    + wbSel('bugCause', [['未定位', '未定位（默认）'], ['text', '① 文本缺陷（代码/结构）'], ['data', '② 数据缺陷（缺失/未同步）'], ['flow', '③ 流程缺陷（无机械防线）']]) + '</div>'
+    + '<div class="wb-fld"><div class="wb-lab">📎 附件（截图/材料，可选）</div>'
+    + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'
+    + '<button class="wb-btn2" onclick="wbPickFile()">⬆️ 上传附件</button>'
+    + '<span id="wbAttachChip" class="wb-chip" style="display:none"></span>'
+    + '<input type="file" id="wbFile" style="display:none" onchange="wbAttach(this)">'
+    + '</div></div>'
+    + '<div class="wb-fld"><div class="wb-lab">📝 现象描述（用户原话 / 复现路径）</div>'
+    + '<textarea class="wb-in" style="width:100%;min-height:90px;resize:vertical" placeholder="描述现象与复现步骤…" oninput="wbSet(\'bugDesc\',this.value)">' + wb.bugDesc + '</textarea></div>'
+    + '<label style="display:flex;gap:8px;align-items:center;font-size:12.5px;cursor:pointer;margin-top:4px">'
+    + '<input type="checkbox"' + (wb.backup ? ' checked' : '') + ' onchange="wbSet(\'backup\',this.checked)">'
+    + '已确认修改前备份 index.html.bak-日期（硬性）</label>';
+}
+
+/* ---------- 任务书生成 ---------- */
+function wbCourseBrief() {
+  const ctMap = { ca_ukbi: 'CA_UKBI 进阶课程', c6: 'C6 主题课', c: 'C 直出题课' };
+  const chainMap = {
+    full: 'BIT 内容初稿 → BIO 语言终审 → TSO 写入与部署 → TSO+RCO 双审 → Leo_kimi 终审',
+    tso: 'TSO 直产直写 → TSO 自检 → RCO 审核 → Leo_kimi 终审',
+    bit: 'BIT 内容初稿 → BIO 语言终审 → TSO 写入 → Leo_kimi 终审'
+  };
+  const line = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
+  const L = [line,
+    '📋 任务书  「' + wb.tid + '」',
+    '当日日历课程内容生成 · ' + (ctMap[wb.courseType] || ''),
+    line, '',
+    '一、任务定位',
+    '· 日历日期：' + wb.date + ' · day ' + wb.day,
+    '· 课程类型：' + (ctMap[wb.courseType] || wb.courseType)];
+  if (wb.courseType === 'ca_ukbi') L.push('· 内容来源：' + wb.source);
+  else if (wb.courseType === 'c6') L.push('· 内容来源：用户指定话题「' + (wb.topic || '（待填）') + '」');
+  else L.push('· 内容来源：话题「' + (wb.topic || '（待填）') + '」+ 题目直出');
+  L.push('· 前置依赖：前一日日记已上线；dayData 已就位', '',
+    '二、输入清单（缺一不开工）',
+    '□ 当日日记词表——必须用户原始输入原文，禁止凭任务书转述',
+    '□ 课程源材料：' + (wb.courseType === 'ca_ukbi' ? wb.source : (wb.topic || '（待填）')));
+  if (wb.courseType === 'c' && wb.qtext) L.push('□ 题目材料：' + wb.qtext.slice(0, 300).replace(/\n+/g, ' / ') + (wb.qtext.length > 300 ? ' …' : ''));
+  if (wb.attach) {
+    L.push('□ 附件：' + wb.attach.name + '（' + wb.attach.size + 'KB）');
+    if (wb.excerpt) L.push('  摘录：' + wb.excerpt + '…');
+  }
+  L.push('□ 数据现状快照：dayData 已到天 / bitVocabDB 键数', '',
+    '三、交付标准（渲染器字段铁律，缺一即返工）',
+    '□ dayData 四块齐全：grammar rules≥' + wb.ruleN + ' / vocab≥' + wb.vocabN + '（课程原词）/ scenes≥2（dialogue≥5 句）/ examQuiz≥' + wb.quizN + ' 题',
+    '□ 例句格式 examples:[{scene,id,cn}]，scene≤8 字',
+    '□ 印尼语逐句自查（BIO 终审）', '',
+    '四、落库红线（BUG-1 防线，机械审计兜底）',
+    '□ 本日核心词 100% 双库覆盖（vocabDB/bitVocabDB 至少其一），缺词本次一并补齐',
+    '□ 多词术语整词词条，IPA 沿用课程原注',
+    '□ 注入后必跑：audit_bitvocab.py PASS / audit_calendar.js FATAL=0 / audit_note_visibility.js FAIL=0', '',
+    '五、执行链', '→ ' + (chainMap[wb.chain] || ''), '');
+  if (wb.note) L.push('六、备注', wb.note, '');
+  L.push(line, 'LEO-BIR 任务工作台 · 生成于 ' + wbToday());
+  return L.join('\n');
+}
+function wbBugBrief() {
+  const lvMap = { P0: 'P0 阻断学习', P1: 'P1 功能受损', P2: 'P2 体验问题' };
+  const causeMap = { '未定位': '未定位（待证据）', text: '① 文本缺陷（代码/结构）', data: '② 数据缺陷（缺失/未同步）', flow: '③ 流程缺陷（无机械防线）' };
+  const line = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
+  const L = [line,
+    '🐞 BUG 修复任务书  「' + wb.tid + '」',
+    (lvMap[wb.bugLevel] || '') + ' · 涉及模块：' + wb.bugModule,
+    line, '',
+    '一、复现与定位（禁止猜测式修复——先跑命令拿证据）',
+    '· 发现日期：' + wb.bugDate,
+    '· 现象：' + (wb.bugDesc || '（待填）'),
+    '· 根因初判：' + (causeMap[wb.bugCause] || wb.bugCause),
+    '· 数据核查命令与输出原文：', '',
+    '二、修复方案',
+    '· 修改前备份：' + (wb.backup ? '✅ 已确认 cp index.html index.html.bak-' + wb.bugDate.replace(/-/g, '') : '❌ 未确认（禁止开工）'),
+    '· 修改位置：（执行时填写）',
+    '· diff 级摘要：', '',
+    '三、预防机制（只修不防视为未完成）',
+    '□ 新增/更新机械审计规则，让同类问题被机器拦截',
+    '□ TOOLS.md 检查清单同步；如涉及 Agent 行为缺陷更新 SOUL.md 教训章节',
+    '□ 同类 BUG 历史次数与新增防线对应关系：', '',
+    '四、回归验收（全机器可验证，汇报以输出原文结尾）',
+    '□ python3 audit_bitvocab.py → PASS',
+    '□ node audit_calendar.js → FATAL=0（含 FATAL-8 课程核心词双库覆盖）',
+    '□ 修改块语法检查 + 线上版本号/MD5 对账 + 强制刷新提示已发', '',
+    '五、教训归档',
+    '· 根因一句话 / 防线一句话 / 下次能否被机械拦截：'];
+  if (wb.attach) L.push('', '附件：' + wb.attach.name + '（' + wb.attach.size + 'KB）');
+  L.push('', line, 'LEO-BIR 任务工作台 · 生成于 ' + wbToday());
+  return L.join('\n');
+}
+function wbBrief() { return wb.mode === 'course' ? wbCourseBrief() : wbBugBrief(); }
+
+function wbRefresh() {
+  const p = document.getElementById('wbPreview'); if (!p) return;
+  const txt = wbBrief();
+  p.textContent = txt;
+  const t = document.getElementById('wbTid'); if (t) t.innerText = wb.tid;
+  const cc = document.getElementById('wbCC'); if (cc) cc.innerText = txt.length + ' 字';
+}
+function wbCopy() {
+  const p = document.getElementById('wbPreview'); if (!p) return;
+  navigator.clipboard.writeText(p.innerText).then(function () { showToast('✅ 任务书已复制，可直接派发'); });
+}
+function wbReroll() { wb.tid = wbNewId(); wbRefresh(); }
+
+/* ---------- 页面渲染 ---------- */
 function renderTemplates(c) {
-  let h = '<div class="card"><div class="card-header"><h2>🗂️ 模板库 / Pustaka Template</h2><span class="badge">任务书标准件 · 分类索引</span></div>'
-    + '<div style="padding:2px 16px 12px;font-size:12px;color:var(--text-dim);line-height:1.8">BIR 项目任务书标准模板。标 <span style="color:var(--accent);font-weight:600">待审核</span> 的模板正提交用户审阅，审定后转为 <span style="color:var(--success);font-weight:600">已发布</span>；标 <span style="color:var(--text-dim)">预留</span> 的为规划占位。点击卡片查看全文并复制。</div>';
-  templateLib.forEach(function (cat) {
-    h += '<div style="padding:0 16px"><div style="display:flex;align-items:center;gap:8px;margin:16px 0 10px"><span style="font-size:16px">' + cat.icon + '</span>'
-      + '<span style="font-size:14px;font-weight:700;color:' + cat.color + '">' + cat.cat + '</span>'
-      + '<span style="font-size:11px;color:var(--text-dim)">' + cat.desc + '</span>'
-      + '<span style="flex:1;height:1px;background:var(--border)"></span></div>'
-      + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-bottom:10px">';
-    cat.items.forEach(function (t) {
-      const stColor = t.status === "待审核" ? "var(--accent)" : (t.status === "已发布" ? "var(--success)" : "var(--text-dim)");
-      const clickable = t.body ? "cursor:pointer;" : "opacity:.62;";
-      h += '<div ' + (t.body ? 'onclick="showTemplateDetail(\'' + t.id + '\')"' : '') + ' style="background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:14px;' + clickable + 'transition:all .2s" onmouseover="this.style.borderColor=\'var(--primary-dim)\'" onmouseout="this.style.borderColor=\'var(--border)\'">'
-        + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:11px;color:var(--text-dim);letter-spacing:.5px">' + t.no + '</span>'
-        + '<span style="font-size:11px;padding:2px 9px;border-radius:10px;background:' + stColor + '22;color:' + stColor + '">' + t.status + '</span></div>'
-        + '<div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:5px">' + t.name + '</div>'
-        + '<div style="font-size:11px;color:var(--text-dim);line-height:1.7">' + t.scope + '</div>'
-        + '<div style="font-size:10px;color:var(--text-dim);margin-top:9px">' + t.ver + '</div></div>';
-    });
-    h += '</div></div>';
-  });
-  h += '</div>';
+  wbC = c;
+  if (!wb.date) { wb.date = wbToday(); wb.bugDate = wbToday(); wb.tid = wbNewId(); }
+  const chainChips = wb.mode === 'course'
+    ? '<div class="wb-flow"><span class="wb-flowchip">BIT 初稿</span>→<span class="wb-flowchip">BIO 终审</span>→<span class="wb-flowchip">TSO 写入</span>→<span class="wb-flowchip">TSO+RCO 双审</span>→<span class="wb-flowchip" style="border-color:var(--accent);color:var(--accent)">终审</span></div>'
+    : '<div class="wb-flow"><span class="wb-flowchip">TSO 修复</span>→<span class="wb-flowchip">TSO 自检</span>→<span class="wb-flowchip">RCO 审核</span>→<span class="wb-flowchip" style="border-color:var(--accent);color:var(--accent)">终审</span></div>';
+  const segOn = 'background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 10px rgba(0,0,0,.18)';
+  const segOff = 'background:var(--bg-elev);color:var(--text-dim);border-color:var(--border)';
+  let h = '<style>'
+    + '.wb-in{padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-elev);color:var(--text);font-size:13px;outline:none;transition:border-color .15s,box-shadow .15s;box-sizing:border-box}'
+    + '.wb-in:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(59,130,246,.12)}'
+    + '.wb-lab{font-size:11px;color:var(--text-dim);margin:0 0 5px;display:flex;align-items:center;gap:4px;font-weight:600;letter-spacing:.3px}'
+    + '.wb-fld{margin-bottom:13px}'
+    + '.wb-hint{font-size:10.5px;color:var(--text-dim);margin-top:4px}'
+    + '.wb-num{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-dim)}'
+    + '.wb-seg{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}'
+    + '.wb-segbtn{border:1px solid var(--border);border-radius:10px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;background:var(--bg-elev);color:var(--text-dim)}'
+    + '.wb-seglock{border:1px dashed var(--border);border-radius:10px;padding:8px 15px;font-size:12px;opacity:.45;cursor:not-allowed}'
+    + '.wb-btn2{border:1px solid var(--border);background:var(--bg-elev);color:var(--text);border-radius:8px;padding:7px 13px;font-size:12.5px;cursor:pointer;transition:all .15s}'
+    + '.wb-btn2:hover{border-color:var(--primary);color:var(--primary)}'
+    + '.wb-chip{align-items:center;font-size:11px;padding:4px 10px;border-radius:11px;background:rgba(59,130,246,.14);color:var(--primary);border:1px solid rgba(59,130,246,.3)}'
+    + '.wb-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--text-dim);margin:2px 0 14px}'
+    + '.wb-flowchip{padding:3px 10px;border-radius:9px;background:var(--bg-elev);border:1px solid var(--border);color:var(--text);font-weight:600;font-size:11px}'
+    + '.wb-sheet{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;overflow:hidden;position:relative;box-shadow:var(--shadow)}'
+    + '.wb-sheetbar{display:flex;gap:6px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--border);background:var(--bg-card)}'
+    + '.wb-dot{width:10px;height:10px;border-radius:50%;flex:none}'
+    + '.wb-pre{padding:18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.85;white-space:pre-wrap;word-break:break-word;max-height:58vh;overflow-y:auto;margin:0;color:var(--text)}'
+    + '.wb-stamp{position:absolute;top:52px;right:18px;transform:rotate(8deg);border:2px solid rgba(239,68,68,.5);color:rgba(239,68,68,.78);font-weight:700;font-size:12px;letter-spacing:3px;padding:3px 11px;border-radius:6px;pointer-events:none;background:rgba(255,255,255,.04)}'
+    + '</style>';
+  h += '<div class="card"><div class="card-header"><h2>🗂️ 任务工作台 / Meja Kerja</h2><span class="badge">交互生成 · 实时预览</span></div>'
+    + '<div style="padding:18px 18px 6px;font-size:12px;color:var(--text-dim);line-height:1.8">左侧填参数（默认值即最常用项），右侧任务书实时生成——复制即可派发执行链。</div>'
+    + '<div style="padding:16px 18px;display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">'
+    + '<div style="flex:1.15;min-width:310px">'
+    + '<div class="wb-seg">'
+    + '<button class="wb-segbtn"' + (wb.mode === 'course' ? ' style="' + segOn + '"' : ' style="' + segOff + '" onclick="wbMode(\'course\')"') + '>✍️ 课程生成</button>'
+    + '<button class="wb-segbtn"' + (wb.mode === 'bug' ? ' style="' + segOn + '"' : ' style="' + segOff + '" onclick="wbMode(\'bug\')"') + '>🔧 BUG 修复</button>'
+    + '<span class="wb-seglock">🛡️ 数据审计 🔒预留</span><span class="wb-seglock">🚀 部署上线 🔒预留</span>'
+    + '</div>'
+    + chainChips
+    + (wb.mode === 'course' ? wbCourseForm() : wbBugForm())
+    + '</div>'
+    + '<div style="flex:1;min-width:300px;position:sticky;top:12px">'
+    + '<div class="wb-sheet">'
+    + '<div class="wb-sheetbar"><span class="wb-dot" style="background:#ff5f57"></span><span class="wb-dot" style="background:#febc2e"></span><span class="wb-dot" style="background:#28c840"></span>'
+    + '<span style="font-size:11px;color:var(--text-dim);margin-left:6px;letter-spacing:.5px">mission-brief · 实时预览</span>'
+    + '<span id="wbTid" style="margin-left:auto;font-size:10.5px;color:var(--text-dim);font-family:monospace">' + wb.tid + '</span></div>'
+    + '<div style="position:relative"><pre id="wbPreview" class="wb-pre"></pre>'
+    + '<div class="wb-stamp">待派发</div></div>'
+    + '<div style="display:flex;gap:8px;padding:11px 14px;border-top:1px solid var(--border);align-items:center;flex-wrap:wrap">'
+    + '<button onclick="wbCopy()" style="flex:1;min-width:130px;border:none;background:var(--primary);color:#fff;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:600;cursor:pointer">📋 复制任务书</button>'
+    + '<button class="wb-btn2" onclick="wbReroll()">🎲 重摇编号</button>'
+    + '<button class="wb-btn2" onclick="showTemplateDetail(\'' + (wb.mode === 'course' ? 't01' : 't02') + '\')">📄 空白模板</button>'
+    + '<span id="wbCC" style="margin-left:auto;font-size:10.5px;color:var(--text-dim)"></span>'
+    + '</div></div></div></div></div>';
   c.innerHTML = h;
+  wbRefresh();
 }
 
 function showTemplateDetail(id) {
-  let t = null;
-  templateLib.forEach(function (cat) { cat.items.forEach(function (x) { if (x.id === id) t = x; }); });
-  if (!t || !t.body) return;
-  const esc = t.body.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const body = wbBlankTpls[id];
+  if (!body) return;
+  const esc = body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const ov = document.createElement('div');
   ov.id = 'tplOverlay';
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px';
   ov.innerHTML = '<div style="background:var(--bg-card);border-radius:16px;max-width:760px;width:100%;border:1px solid var(--border);box-shadow:var(--shadow);max-height:88vh;display:flex;flex-direction:column">'
     + '<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border)">'
-    + '<div><div style="font-size:16px;font-weight:700;color:var(--primary)">' + t.no + ' · ' + t.name + '</div>'
-    + '<div style="font-size:11px;color:var(--text-dim);margin-top:3px">' + t.scope + ' · ' + t.ver + '</div></div>'
+    + '<div><div style="font-size:16px;font-weight:700;color:var(--primary)">' + (id === 't01' ? 'BIR-T01 · 当日日历课程生成任务书' : 'BIR-T02 · BUG 修复任务书') + '</div>'
+    + '<div style="font-size:11px;color:var(--text-dim);margin-top:3px">空白原件 · v1.0 已发布 · 2026-12-18</div></div>'
     + '<button onclick="document.getElementById(\'tplOverlay\').remove()" style="background:none;border:none;color:var(--text-dim);font-size:20px;cursor:pointer;padding:0 4px">✕</button></div>'
     + '<pre id="tplBody" style="flex:1;overflow-y:auto;padding:18px 20px;font-size:12.5px;line-height:1.85;color:var(--text);white-space:pre-wrap;word-break:break-word;font-family:inherit;margin:0">' + esc + '</pre>'
     + '<div style="padding:12px 20px;border-top:1px solid var(--border);display:flex;gap:10px">'
@@ -308475,7 +308648,6 @@ function showTemplateDetail(id) {
     + '<button class="trans-btn" style="flex:1;background:var(--bg-elev);color:var(--text-dim)" onclick="document.getElementById(\'tplOverlay\').remove()">关闭</button></div></div>';
   document.body.appendChild(ov);
 }
-
 
 function renderAbout(c){
   c.innerHTML=`<div class="card"><div class="card-header"><h2>📋 关于 LEO-BIR / Tentang LEO-BIR</h2><span class="badge">印尼语学习平台 / Platform Belajar Bahasa Indonesia</span></div>
@@ -308501,9 +308673,13 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.7 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.8 / Versi</span></div>
     <div style="padding:16px;">
       <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
+                <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.8 (2026-12-18)</div>
+                <div style="font-size:13px;color:var(--text-dim);line-height:1.7">①模板库升级为任务工作台（导航更名🗂️工作台/Meja Kerja）：课程生成交互表单——课程类型三选（CA_UKBI默认/C6主题课/C直出题课，C直出支持话题+题目粘贴）、日历日期选择器（默认今日）、Day序号、来源/话题条件表单、📎上传附件按钮（txt/md/json/csv自动摘录前400字入任务书）、执行链三选（完整链默认）、交付标准数值项（词汇/测验/规则）。②BUG修复表单：等级三选（P1默认）、模块七选、根因四选、备份确认勾选。③实时任务书预览：右侧纸面渲染（窗口三色灯+等宽字体+「待派发」印章），输入即刷新、任务编号 BIR-T01/BUG-日期-随机三位 自动生成可🎲重摇、字数统计、一键复制派发。④T-01/T-02 模板转正 v1.0 已发布，「📄 空白模板」随时查看原件。</div>
+              </div>
+              <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
                 <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.7 (2026-12-18)</div>
                 <div style="font-size:13px;color:var(--text-dim);line-height:1.7">①BUG-1 第三次复发修复：ukbi_kaidah Day1/Day2（12-16/12-17 日历课程）核心词落库补全——bitVocabDB 新建 11 全格式词条（huruf kapital/huruf miring/verba pasif/nama geografi/tanda koma/tanda baca/bilangan desimal/lambang/kata baku/unsur serapan/ragam resmi，BIT 产 BIT-notes/kaidah_vocab_1218.json，forms+例句+kaidah 考点注）+ vocabDB 19 简式词条全覆盖（课程 IPA/中文原注）。②防复发机制：audit_calendar.js 新增 FATAL-8 课程核心词双库覆盖审计——日历挂接课程 dayData.vocab 每词必须 vocabDB/bitVocabDB 至少其一有词条，缺一词即部署阻断；新增 AUDIT_ALL_DATES=1 存量全量审计模式。③模板库上线：左侧导航新入口🗂️，分类主页（内容生产/质量修复/数据与审计/部署与上线），T-01 当日日历课程生成任务书 + T-02 BUG 修复任务书 待用户审核。④审计路径陷阱记录：工作区根目录存 12-03 过期 index.html，audit_bitvocab.py 等脚本必须显式传绝对路径，否则误读旧档。</div>
               </div>
