@@ -1,0 +1,699 @@
+{
+  "bitNew": {
+    "huruf kapital": {
+      "word": "huruf kapital",
+      "ipa": "/ˈhu.ruf ka.pi.ˈtal/",
+      "cn": "大写字母",
+      "en": "capital letter; uppercase letter",
+      "root": "huruf（字母·词根）+ kapital（大写的·借词←荷兰语 kapitaal←拉丁语 capitalis）",
+      "forms": [
+        {
+          "form": "huruf kapital",
+          "pos": "名",
+          "mean": "大写字母（本条）"
+        },
+        {
+          "form": "kapital",
+          "pos": "形",
+          "mean": "大写的（huruf kapital 中作修饰语）"
+        },
+        {
+          "form": "huruf kecil",
+          "pos": "名",
+          "mean": "小写字母（对举术语）"
+        }
+      ],
+      "formsNote": "huruf + 形容词 kapital 偏正构词；对举 huruf kecil 小写字母",
+      "note": "kaidah 判定规则：句首、专有名词（人名/机构/特定地名）首字母大写；书名实词首字母大写、功能词 di/ke/dan 保持小写；普通类别名词小写（sebuah sungai）。同义 huruf besar。",
+      "synonyms": [
+        "huruf besar（大写字母——同义）"
+      ],
+      "antonyms": [
+        "huruf kecil（小写字母——对举）"
+      ],
+      "examples": [
+        {
+          "scene": "文书校对",
+          "id": "Kalimat ini diawali dengan huruf kapital.",
+          "cn": "（这个句子以大写字母开头。）"
+        },
+        {
+          "scene": "UKBI 考点",
+          "id": "Nama geografi tertentu seperti Danau Maninjau ditulis dengan huruf kapital.",
+          "cn": "（特定地理名称如 Danau Maninjau 用大写字母书写。）"
+        },
+        {
+          "scene": "书名题写",
+          "id": "Kata kerja dan kata benda dalam judul buku diawali huruf kapital.",
+          "cn": "（书名中的实词以大写字母开头。）"
+        }
+      ]
+    },
+    "huruf miring": {
+      "word": "huruf miring",
+      "ipa": "/ˈhu.ruf ˈmi.riŋ/",
+      "cn": "斜体",
+      "en": "italics",
+      "root": "huruf（字母·词根）+ miring（倾斜的·形/动）",
+      "forms": [
+        {
+          "form": "huruf miring",
+          "pos": "名",
+          "mean": "斜体（本条）"
+        },
+        {
+          "form": "miring",
+          "pos": "形",
+          "mean": "斜的；倾斜的"
+        },
+        {
+          "form": "huruf tebal",
+          "pos": "名",
+          "mean": "粗体字（排版对举术语）"
+        }
+      ],
+      "formsNote": "miring 形容词「倾斜的」独立成词；排版术语对举 huruf tebal 粗体",
+      "note": "kaidah 判定规则：书名/报刊名在句子中出现时用斜体（huruf miring），不用引号；尚未融入印尼语的外来词可用斜体标示。同义 cetak miring。",
+      "synonyms": [
+        "cetak miring（斜体印刷——同义）"
+      ],
+      "antonyms": [
+        "huruf tebal（粗体——排版对举）"
+      ],
+      "examples": [
+        {
+          "scene": "文书引用",
+          "id": "Judul buku yang disebut dalam kalimat ditulis dengan huruf miring.",
+          "cn": "（句中提到的书名用斜体书写。）"
+        },
+        {
+          "scene": "排版规范",
+          "id": "Istilah asing yang belum terserap dapat ditulis dalam huruf miring.",
+          "cn": "（尚未融入的外来语可用斜体书写。）"
+        },
+        {
+          "scene": "编辑审稿",
+          "id": "Editor menandai judul majalah itu dengan huruf miring, bukan tanda kutip.",
+          "cn": "（编辑用斜体标出那份杂志名，而非引号。）"
+        }
+      ]
+    },
+    "verba pasif": {
+      "word": "verba pasif",
+      "ipa": "/ˈvɛr.ba ˈpa.sif/",
+      "cn": "被动动词",
+      "en": "passive verb",
+      "root": "verba（动词·借词←拉丁语 verbum）+ pasif（被动的·借词←荷兰语 passief←拉丁语 passivus）",
+      "forms": [
+        {
+          "form": "verba pasif",
+          "pos": "名",
+          "mean": "被动动词（本条）"
+        },
+        {
+          "form": "verba aktif",
+          "pos": "名",
+          "mean": "主动动词（对举术语）"
+        },
+        {
+          "form": "pasif",
+          "pos": "形",
+          "mean": "被动的"
+        }
+      ],
+      "formsNote": "语法术语对举 verba aktif（主动动词）；pasif 可作形容词「被动的」",
+      "note": "kaidah 判定规则：被动由前缀 di- 与动词连写构成（di kirim → dikirim）；第一/二人称被动用中缀 -ku/-kau-（kubaca、kaulihat）。核心辨析：被动前缀 di- 连写 vs 介词 di 独立写——答得出\"在哪里/从哪来\"→独立写；表被动→连写。",
+      "synonyms": [
+        "kata kerja pasif（被动动词——同义）"
+      ],
+      "antonyms": [
+        "verba aktif（主动动词——术语对举）"
+      ],
+      "examples": [
+        {
+          "scene": "语法学习",
+          "id": "\"Dikirim\" adalah verba pasif yang dibentuk dengan imbuhan di-.",
+          "cn": "（\"dikirim\" 是由 di- 前缀构成的被动动词。）"
+        },
+        {
+          "scene": "UKBI 考点",
+          "id": "Soal itu meminta peserta membedakan verba pasif dan kata depan.",
+          "cn": "（那道题要求考生区分被动动词和介词。）"
+        },
+        {
+          "scene": "商务文书",
+          "id": "Surat itu disimpan di laci oleh petugas keamanan.",
+          "cn": "（那封信被安保值班员保存在抽屉里。）"
+        }
+      ]
+    },
+    "nama geografi": {
+      "word": "nama geografi",
+      "ipa": "/ˈna.ma ɡe.o.ˈɡra.fi/",
+      "cn": "地理名称",
+      "en": "geographical name; toponym",
+      "root": "nama（名字·词根）+ geografi（地理·借词←荷兰语 geografie←希腊语 geō-graphia）",
+      "forms": [
+        {
+          "form": "nama geografi",
+          "pos": "名",
+          "mean": "地理名称（本条）"
+        },
+        {
+          "form": "nama",
+          "pos": "名",
+          "mean": "名字；名称"
+        },
+        {
+          "form": "geografis",
+          "pos": "形",
+          "mean": "地理的（geografi → geografis 形容词化）"
+        }
+      ],
+      "formsNote": "geografi 名词 → geografis 形容词（同族转换）；nama 独立名词「名字」",
+      "note": "kaidah 判定规则：特定地理名称首字母大写（Danau Maninjau、Sungai Mahakam、Jawa Timur）；地理名普通化为类别名词后全小写（kacang bogor、pisang ambon）；仅指类别时用普通名词小写（sebuah sungai、dua danau）。",
+      "synonyms": [
+        "toponimi（地名/地名学）"
+      ],
+      "antonyms": [
+        "nama umum（普通名词——对举）"
+      ],
+      "examples": [
+        {
+          "scene": "文书校对",
+          "id": "\"Danau singkarak\" harus ditulis \"Danau Singkarak\" karena merupakan nama geografi.",
+          "cn": "（\"Danau singkarak\" 应写作 \"Danau Singkarak\"，因为它是地理名称。）"
+        },
+        {
+          "scene": "教材要点",
+          "id": "Nama geografi tertentu selalu diawali huruf kapital.",
+          "cn": "（特定地理名称总是以大写字母开头。）"
+        },
+        {
+          "scene": "类别辨析",
+          "id": "\"Pisang Ambon\" adalah nama geografi, sedangkan \"pisang ambon\" adalah sebutan umum.",
+          "cn": "（\"Pisang Ambon\" 是地理名称，而 \"pisang ambon\" 是普通称呼。）"
+        }
+      ]
+    },
+    "tanda koma": {
+      "word": "tanda koma",
+      "ipa": "/ˈtan.da ˈko.ma/",
+      "cn": "逗号",
+      "en": "comma",
+      "root": "tanda（标记·词根）+ koma（逗号·借词←荷兰语 komma←拉丁语 comma←希腊语）",
+      "forms": [
+        {
+          "form": "tanda koma",
+          "pos": "名",
+          "mean": "逗号（本条）"
+        },
+        {
+          "form": "koma",
+          "pos": "名",
+          "mean": "逗号（简式）"
+        },
+        {
+          "form": "tanda titik",
+          "pos": "名",
+          "mean": "句号（术语族成员）"
+        },
+        {
+          "form": "tanda tanya",
+          "pos": "名",
+          "mean": "问号（术语族成员）"
+        }
+      ],
+      "formsNote": "tanda + X 标点术语族（tanda titik/tanda tanya/tanda seru）；koma 借词无词内派生",
+      "note": "kaidah 判定规则：从句在主句前时用逗号分隔（Jika persediaan habis, petugas menutup loket）；tetapi/melainkan/sedangkan 前加逗号；无理由不用逗号隔开主语和谓语。小数中逗号代点（5,75）。",
+      "synonyms": [
+        "koma（逗号——简式）"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "scene": "标点规范",
+          "id": "Koma dipakai untuk memisahkan anak kalimat yang mendahului induk kalimat.",
+          "cn": "（逗号用于分隔位于主句之前的从句。）"
+        },
+        {
+          "scene": "文书校对",
+          "id": "Sebelum kata \"tetapi\" perlu ditambah tanda koma.",
+          "cn": "（\"tetapi\" 一词前需要加逗号。）"
+        },
+        {
+          "scene": "UKBI 考点",
+          "id": "Soal itu menguji penggunaan tanda koma dalam kalimat majemuk.",
+          "cn": "（那道题考查复合句中逗号的用法。）"
+        }
+      ]
+    },
+    "tanda baca": {
+      "word": "tanda baca",
+      "ipa": "/ˈtan.da ˈba.tʃa/",
+      "cn": "标点符号",
+      "en": "punctuation mark(s)",
+      "root": "tanda（标记·词根）+ baca（读·词根）→「阅读时所用的标记」",
+      "forms": [
+        {
+          "form": "tanda baca",
+          "pos": "名",
+          "mean": "标点符号（本条）"
+        },
+        {
+          "form": "baca",
+          "pos": "动",
+          "mean": "读（词根）"
+        },
+        {
+          "form": "membaca",
+          "pos": "动",
+          "mean": "阅读（meN- 派生）"
+        },
+        {
+          "form": "tanda",
+          "pos": "名",
+          "mean": "标记；记号"
+        }
+      ],
+      "formsNote": "baca 词根 + meN- → membaca；tanda + baca 偏正复合为标点总称",
+      "note": "kaidah 判定规则：特定缩写带点（hlm.、dkk.）；机构符号与单位符号不带点（DPR、kg）；货币符号 Rp 紧跟数字无空格。标点使用属 tanda baca 总规范。",
+      "synonyms": [
+        "tanda bacaan（标点——异体）"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "scene": "语法学习",
+          "id": "Tanda baca yang benar membuat tulisan mudah dipahami.",
+          "cn": "（正确的标点使文章易于理解。）"
+        },
+        {
+          "scene": "文书校对",
+          "id": "Petugas memeriksa tanda baca pada laporan sebelum dokumen diserahkan.",
+          "cn": "（值班员在报告提交前检查标点符号。）"
+        },
+        {
+          "scene": "数字规范",
+          "id": "Dalam bilangan desimal, tanda koma menjadi tanda baca pengganti titik.",
+          "cn": "（在小数中，逗号代替点号充当标点。）"
+        }
+      ]
+    },
+    "bilangan desimal": {
+      "word": "bilangan desimal",
+      "ipa": "/bi.ˈlaŋ.an də.si.ˈmal/",
+      "cn": "小数",
+      "en": "decimal number",
+      "root": "bilang（数·词根）+ -an 名词化 → bilangan（数字）+ desimal（十进制的·借词←荷兰语 decimaal←拉丁语 decimalis）",
+      "forms": [
+        {
+          "form": "bilangan desimal",
+          "pos": "名",
+          "mean": "小数（本条）"
+        },
+        {
+          "form": "bilang",
+          "pos": "动",
+          "mean": "数；计算（词根）"
+        },
+        {
+          "form": "bilangan",
+          "pos": "名",
+          "mean": "数字；数"
+        },
+        {
+          "form": "desimal",
+          "pos": "形",
+          "mean": "十进制的（兼名词用法）"
+        }
+      ],
+      "formsNote": "bilang → bilangan（-an 名词化）；desimal 借词兼形/名",
+      "note": "kaidah 书写规范：印尼语小数用逗号不用点——5,75 kg（对比英语 5.75）；千位用点（Rp18.500、Rp47.500）；单位符号 kg 不带点。与英文习惯相反，UKBI 常考。",
+      "synonyms": [
+        "desimal（小数——简式）"
+      ],
+      "antonyms": [
+        "bilangan bulat（整数——对举）"
+      ],
+      "examples": [
+        {
+          "scene": "数字规范",
+          "id": "\"5.75 kg\" harusnya ditulis \"5,75 kg\" karena itu bilangan desimal.",
+          "cn": "（\"5.75 kg\" 应写作 \"5,75 kg\"，因为它是小数。）"
+        },
+        {
+          "scene": "财务单据",
+          "id": "Berat bahan tercatat 2,5 kilogram dalam nota pembelian.",
+          "cn": "（购买单上材料重量记为 2.5 千克。）"
+        },
+        {
+          "scene": "数学语境",
+          "id": "Bilangan desimal 0,75 sama dengan tiga perempat.",
+          "cn": "（小数 0.75 等于四分之三。）"
+        }
+      ]
+    },
+    "lambang": {
+      "word": "lambang",
+      "ipa": "/ˈlam.baŋ/",
+      "cn": "符号",
+      "en": "symbol; emblem",
+      "root": "lambang（词根）",
+      "forms": [
+        {
+          "form": "lambang",
+          "pos": "名",
+          "mean": "符号；象征（本条）"
+        },
+        {
+          "form": "melambangkan",
+          "pos": "动",
+          "mean": "象征；代表（meN-…-kan 致使化）"
+        },
+        {
+          "form": "berlambang",
+          "pos": "形",
+          "mean": "以…为标志的（ber- 状态化）"
+        }
+      ],
+      "formsNote": "meN-…-kan 致使化「象征」：lambang → melambangkan；ber- 状态化：berlambang",
+      "note": "kaidah 语域规则：机构符号与单位符号是否带点——lambang lembaga（DPR）与 lambang satuan（kg）不带点；特定缩写（hlm.、dkk.）带点；货币符号 Rp 紧跟数字无空格。日常义「国家/团体象征」：lambang negara 国徽。",
+      "synonyms": [
+        "simbol（符号——同义）",
+        "tanda（记号——近义）"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "scene": "书写规范",
+          "id": "Lambang lembaga seperti DPR ditulis tanpa titik.",
+          "cn": "（DPR 这类机构符号不带点书写。）"
+        },
+        {
+          "scene": "国家象征",
+          "id": "Garuda Pancasila adalah lambang negara Indonesia.",
+          "cn": "（Garuda Pancasila 是印度尼西亚的国家象征。）"
+        },
+        {
+          "scene": "单位符号",
+          "id": "Lambang satuan kg tidak diakhiri dengan titik.",
+          "cn": "（单位符号 kg 末尾不加点。）"
+        }
+      ]
+    },
+    "kata baku": {
+      "word": "kata baku",
+      "ipa": "/ˈka.ta ˈba.ku/",
+      "cn": "标准词",
+      "en": "standard word (standardized form)",
+      "root": "kata（词·词根）+ baku（标准的·词根）",
+      "forms": [
+        {
+          "form": "kata baku",
+          "pos": "名",
+          "mean": "标准词（本条）"
+        },
+        {
+          "form": "baku",
+          "pos": "形",
+          "mean": "标准的"
+        },
+        {
+          "form": "kata tidak baku",
+          "pos": "名",
+          "mean": "非标准词（对举术语）"
+        }
+      ],
+      "formsNote": "对举 kata tidak baku（非标准词）；baku 形容词「标准的」独立使用",
+      "note": "kaidah 判定规则：正式语体用 baku 形——sistem（非 sistim/system）、metode（非 metoda）、apotek（非 apotik）、sistematis（非 systematis）。选词查 KBBI 须核对词形、词类、词义、语体四要素——只查拼写不等于完成选词。",
+      "synonyms": [
+        "istilah baku（标准术语）"
+      ],
+      "antonyms": [
+        "kata tidak baku（非标准词——对举）"
+      ],
+      "examples": [
+        {
+          "scene": "标准词形",
+          "id": "\"Sistem\" adalah kata baku, sedangkan \"sistim\" tidak baku.",
+          "cn": "（\"sistem\" 是标准词，\"sistim\" 不标准。）"
+        },
+        {
+          "scene": "UKBI 考点",
+          "id": "Soal itu meminta peserta memilih kata baku menurut KBBI.",
+          "cn": "（那道题要求考生按 KBBI 选择标准词。）"
+        },
+        {
+          "scene": "公告校对",
+          "id": "Kata \"metoda\" dalam pengumuman harus diganti bentuk bakunya \"metode\".",
+          "cn": "（公告里的 \"metoda\" 应改为标准形式 \"metode\"。）"
+        }
+      ]
+    },
+    "unsur serapan": {
+      "word": "unsur serapan",
+      "ipa": "/ˈu.sur sə.ˈra.pan/",
+      "cn": "借词成分",
+      "en": "loanword element; borrowed element",
+      "root": "unsur（成分·元素）+ serapan（吸收物·借词·serap 吸 + -an 名词化）",
+      "forms": [
+        {
+          "form": "unsur serapan",
+          "pos": "名",
+          "mean": "借词成分（本条）"
+        },
+        {
+          "form": "serap",
+          "pos": "动",
+          "mean": "吸收（词根）"
+        },
+        {
+          "form": "serapan",
+          "pos": "名",
+          "mean": "吸收；借入词"
+        },
+        {
+          "form": "menyerap",
+          "pos": "动",
+          "mean": "吸收（meN- 派生）"
+        }
+      ],
+      "formsNote": "serap → serapan（-an 名词化）；meN- → menyerap",
+      "note": "kaidah 判定规则：借词成分按印尼语发音与拼写适配——apotik → apotek；借词须遵循 ejaan；serapan 独立名词可指「借词」整体（kata serapan）。注意 apoteker 指药剂师（人），选词须看词义。",
+      "synonyms": [
+        "kata serapan（借词）"
+      ],
+      "antonyms": [
+        "kata asli（本族词——对举）"
+      ],
+      "examples": [
+        {
+          "scene": "词汇学",
+          "id": "Kata \"apotek\" merupakan unsur serapan yang telah disesuaikan dengan ejaan bahasa Indonesia.",
+          "cn": "（\"apotek\" 是已适配印尼语正字法的借词成分。）"
+        },
+        {
+          "scene": "语法学习",
+          "id": "Unsur serapan dalam dokumen resmi harus mengikuti kaidah ejaan yang berlaku.",
+          "cn": "（正式文书中的借词成分须遵循现行正字法规则。）"
+        },
+        {
+          "scene": "选词辨析",
+          "id": "Memilih unsur serapan perlu memeriksa makna dan kelas katanya.",
+          "cn": "（选用借词成分需要检查词义和词类。）"
+        }
+      ]
+    },
+    "ragam resmi": {
+      "word": "ragam resmi",
+      "ipa": "/ˈra.ɡam rəs.ˈmi/",
+      "cn": "正式语体",
+      "en": "formal register; formal style",
+      "root": "ragam（样式·变体·词根）+ resmi（正式的·借词←阿拉伯语 rasmi 经荷兰语）",
+      "forms": [
+        {
+          "form": "ragam resmi",
+          "pos": "名",
+          "mean": "正式语体（本条）"
+        },
+        {
+          "form": "ragam",
+          "pos": "名",
+          "mean": "样式；变体（语言学术语=语体）"
+        },
+        {
+          "form": "resmi",
+          "pos": "形",
+          "mean": "正式的"
+        },
+        {
+          "form": "ragam tidak resmi",
+          "pos": "名",
+          "mean": "非正式语体（对举术语）"
+        }
+      ],
+      "formsNote": "对举 ragam tidak resmi（非正式语体）；ragam 语言学术语=语体变体",
+      "note": "kaidah 判定规则：公文/公告/商务信函用 ragam resmi——标准词形（kata baku）、句式完整、无口语缩写；日常对话用 ragam tidak resmi。UKBI 写作部分默认正式语体。",
+      "synonyms": [
+        "bahasa resmi（正式语——描述式）",
+        "ragam baku（标准语体——近义）"
+      ],
+      "antonyms": [
+        "ragam tidak resmi（非正式语体——对举）"
+      ],
+      "examples": [
+        {
+          "scene": "语体规范",
+          "id": "Surat dinas harus ditulis dalam ragam resmi.",
+          "cn": "（公函须用正式语体书写。）"
+        },
+        {
+          "scene": "语体对比",
+          "id": "Percakapan santai antar teman memakai ragam tidak resmi.",
+          "cn": "（朋友间的随意交谈使用非正式语体。）"
+        },
+        {
+          "scene": "UKBI 写作",
+          "id": "Untuk bagian menulis UKBI, peserta diminta menggunakan ragam resmi.",
+          "cn": "（UKBI 写作部分要求考生使用正式语体。）"
+        }
+      ]
+    }
+  },
+  "vocabStubs": {
+    "huruf kapital": {
+      "ipa": "/ˈhu.ruf ka.pi.ˈtal/",
+      "cn": "大写字母",
+      "en": "capital letter; uppercase letter",
+      "root": "huruf（字母）+ kapital（大写的·借词）",
+      "tag": "语法术语"
+    },
+    "huruf miring": {
+      "ipa": "/ˈhu.ruf ˈmi.riŋ/",
+      "cn": "斜体",
+      "en": "italics",
+      "root": "huruf（字母）+ miring（倾斜的）",
+      "tag": "语法术语"
+    },
+    "verba pasif": {
+      "ipa": "/ˈvɛr.ba ˈpa.sif/",
+      "cn": "被动动词",
+      "en": "passive verb",
+      "root": "verba（动词·借词）+ pasif（被动的·借词）",
+      "tag": "语法术语"
+    },
+    "nama geografi": {
+      "ipa": "/ˈna.ma ɡe.o.ˈɡra.fi/",
+      "cn": "地理名称",
+      "en": "geographical name; toponym",
+      "root": "nama（名字）+ geografi（地理·借词）",
+      "tag": "语法术语"
+    },
+    "kata depan": {
+      "ipa": "/ˈka.ta də.ˈpan/",
+      "cn": "介词（di/ke/dari）",
+      "en": "preposition",
+      "root": "kata（词）+ depan（前）",
+      "tag": "语法术语"
+    },
+    "partikel": {
+      "ipa": "/par.ˈti.kəl/",
+      "cn": "助词（pun/-lah/-kah）",
+      "en": "particle (grammar term)",
+      "root": "partikel（借词·荷兰语 partikel ← 拉丁语 particula「小份额」）",
+      "tag": "语法术语"
+    },
+    "gabungan kata": {
+      "ipa": "/ɡa.ˈbuŋ.an ˈka.ta/",
+      "cn": "合成词",
+      "en": "word combination; phrase",
+      "root": "gabung（合并）+ -an 名词化 + kata（词）",
+      "tag": "语法术语"
+    },
+    "kata ganti terikat": {
+      "ipa": "/ˈka.ta ˈɡan.ti tə.ˈri.kat/",
+      "cn": "粘着代词",
+      "en": "bound pronoun; clitic pronoun",
+      "root": "kata ganti（代词）+ terikat（受约束的）",
+      "tag": "语法术语"
+    },
+    "bentuk dasar": {
+      "ipa": "/ˈbən.tuk ˈda.sar/",
+      "cn": "基本形式；词干",
+      "en": "base form; root form",
+      "root": "bentuk（形式）+ dasar（基础）",
+      "tag": "语法术语"
+    },
+    "singkatan": {
+      "ipa": "/siŋ.ˈka.tan/",
+      "cn": "缩写",
+      "en": "abbreviation, acronym",
+      "root": "singkat（短的）+ -an 名词化",
+      "tag": "语法术语"
+    },
+    "tanda koma": {
+      "ipa": "/ˈtan.da ˈko.ma/",
+      "cn": "逗号",
+      "en": "comma",
+      "root": "tanda（标记）+ koma（逗号·借词）",
+      "tag": "语法术语"
+    },
+    "tanda baca": {
+      "ipa": "/ˈtan.da ˈba.tʃa/",
+      "cn": "标点符号",
+      "en": "punctuation mark(s)",
+      "root": "tanda（标记）+ baca（读）",
+      "tag": "语法术语"
+    },
+    "bilangan desimal": {
+      "ipa": "/bi.ˈlaŋ.an də.si.ˈmal/",
+      "cn": "小数",
+      "en": "decimal number",
+      "root": "bilang（数）+ -an 名词化 + desimal（十进制·借词）",
+      "tag": "语法术语"
+    },
+    "lambang": {
+      "ipa": "/ˈlam.baŋ/",
+      "cn": "符号",
+      "en": "symbol; emblem",
+      "root": "lambang（词根）",
+      "tag": "语法术语"
+    },
+    "kata baku": {
+      "ipa": "/ˈka.ta ˈba.ku/",
+      "cn": "标准词",
+      "en": "standard word (standardized form)",
+      "root": "kata（词）+ baku（标准的）",
+      "tag": "语法术语"
+    },
+    "unsur serapan": {
+      "ipa": "/ˈu.sur sə.ˈra.pan/",
+      "cn": "借词成分",
+      "en": "loanword element; borrowed element",
+      "root": "unsur（成分）+ serap（吸收）+ -an 名词化",
+      "tag": "语法术语"
+    },
+    "ejaan": {
+      "ipa": "/ə.ˈdʒa.an/",
+      "cn": "拼写；正字法",
+      "en": "spelling; orthography",
+      "root": "eja（拼写）+ -an 名词化",
+      "tag": "语法术语"
+    },
+    "ragam resmi": {
+      "ipa": "/ˈra.ɡam rəs.ˈmi/",
+      "cn": "正式语体",
+      "en": "formal register; formal style",
+      "root": "ragam（语体·变体）+ resmi（正式的·借词）",
+      "tag": "语法术语"
+    },
+    "sistematis": {
+      "ipa": "/sis.tə.ˈma.tis/",
+      "cn": "系统性的（标准拼写）",
+      "en": "systematic",
+      "root": "sistem（系统）+ -atis 形容词后缀",
+      "tag": "语法术语"
+    }
+  }
+}

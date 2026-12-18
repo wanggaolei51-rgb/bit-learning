@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.58.6</title>
+<title>LEO-BIR V4.58.7</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.58.6 · 12-17每日笔记25条上线(bitVocabDB新建16+九存量扩展) · 12-17</div>
+    <div class="ver">V4.58.7 · BUG-1复发修复(kaidah双缺11词双库补齐+FATAL-8防线)+模板库上线 · 12-18</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -311,6 +311,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
       <li data-route="member"><span style="margin-right:8px">👑</span><div style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px">会员中心</span><span style="font-size:10px;color:var(--text-dim)">Anggota</span></div></li>
       <li data-route="phonetics"><span style="margin-right:8px">🔤</span><div style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px">字母发音表</span><span style="font-size:10px;color:var(--text-dim)">Fonetik</span></div></li>
       <li data-route="prefixgame"><span style="margin-right:8px">🎯</span><div style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px">词根射击</span><span style="font-size:10px;color:var(--text-dim)">Tembak Akar Kata</span></div></li>
+      <li data-route="templates"><span style="margin-right:8px">🗂️</span><div style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px">模板库</span><span style="font-size:10px;color:var(--text-dim)">Pustaka Template</span></div></li>
       <li data-route="about"><span style="margin-right:8px">📋</span><div style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px">关于LEO-BIR</span><span style="font-size:10px;color:var(--text-dim)">Tentang</span></div></li>
       <li data-route="version"><span style="margin-right:8px">📜</span><div style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px">版本记录</span><span style="font-size:10px;color:var(--text-dim)">Versi</span></div></li>
     </ul>
@@ -338,6 +339,25 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
 <div class="toast" id="toast"></div>
 <script>
 const vocabDB = {
+  "huruf kapital": {"ipa":"/ˈhu.ruf ka.pi.ˈtal/","cn":"大写字母","en":"capital letter; uppercase letter","root":"huruf（字母）+ kapital（大写的·借词）","tag":"语法术语"},
+  "huruf miring": {"ipa":"/ˈhu.ruf ˈmi.riŋ/","cn":"斜体","en":"italics","root":"huruf（字母）+ miring（倾斜的）","tag":"语法术语"},
+  "verba pasif": {"ipa":"/ˈvɛr.ba ˈpa.sif/","cn":"被动动词","en":"passive verb","root":"verba（动词·借词）+ pasif（被动的·借词）","tag":"语法术语"},
+  "nama geografi": {"ipa":"/ˈna.ma ɡe.o.ˈɡra.fi/","cn":"地理名称","en":"geographical name; toponym","root":"nama（名字）+ geografi（地理·借词）","tag":"语法术语"},
+  "kata depan": {"ipa":"/ˈka.ta də.ˈpan/","cn":"介词（di/ke/dari）","en":"preposition","root":"kata（词）+ depan（前）","tag":"语法术语"},
+  "partikel": {"ipa":"/par.ˈti.kəl/","cn":"助词（pun/-lah/-kah）","en":"particle (grammar term)","root":"partikel（借词·荷兰语 partikel ← 拉丁语 particula「小份额」）","tag":"语法术语"},
+  "gabungan kata": {"ipa":"/ɡa.ˈbuŋ.an ˈka.ta/","cn":"合成词","en":"word combination; phrase","root":"gabung（合并）+ -an 名词化 + kata（词）","tag":"语法术语"},
+  "kata ganti terikat": {"ipa":"/ˈka.ta ˈɡan.ti tə.ˈri.kat/","cn":"粘着代词","en":"bound pronoun; clitic pronoun","root":"kata ganti（代词）+ terikat（受约束的）","tag":"语法术语"},
+  "bentuk dasar": {"ipa":"/ˈbən.tuk ˈda.sar/","cn":"基本形式；词干","en":"base form; root form","root":"bentuk（形式）+ dasar（基础）","tag":"语法术语"},
+  "singkatan": {"ipa":"/siŋ.ˈka.tan/","cn":"缩写","en":"abbreviation, acronym","root":"singkat（短的）+ -an 名词化","tag":"语法术语"},
+  "tanda koma": {"ipa":"/ˈtan.da ˈko.ma/","cn":"逗号","en":"comma","root":"tanda（标记）+ koma（逗号·借词）","tag":"语法术语"},
+  "tanda baca": {"ipa":"/ˈtan.da ˈba.tʃa/","cn":"标点符号","en":"punctuation mark(s)","root":"tanda（标记）+ baca（读）","tag":"语法术语"},
+  "bilangan desimal": {"ipa":"/bi.ˈlaŋ.an də.si.ˈmal/","cn":"小数","en":"decimal number","root":"bilang（数）+ -an 名词化 + desimal（十进制·借词）","tag":"语法术语"},
+  "lambang": {"ipa":"/ˈlam.baŋ/","cn":"符号","en":"symbol; emblem","root":"lambang（词根）","tag":"语法术语"},
+  "kata baku": {"ipa":"/ˈka.ta ˈba.ku/","cn":"标准词","en":"standard word (standardized form)","root":"kata（词）+ baku（标准的）","tag":"语法术语"},
+  "unsur serapan": {"ipa":"/ˈu.sur sə.ˈra.pan/","cn":"借词成分","en":"loanword element; borrowed element","root":"unsur（成分）+ serap（吸收）+ -an 名词化","tag":"语法术语"},
+  "ejaan": {"ipa":"/ə.ˈdʒa.an/","cn":"拼写；正字法","en":"spelling; orthography","root":"eja（拼写）+ -an 名词化","tag":"语法术语"},
+  "ragam resmi": {"ipa":"/ˈra.ɡam rəs.ˈmi/","cn":"正式语体","en":"formal register; formal style","root":"ragam（语体·变体）+ resmi（正式的·借词）","tag":"语法术语"},
+  "sistematis": {"ipa":"/sis.tə.ˈma.tis/","cn":"系统性的（标准拼写）","en":"systematic","root":"sistem（系统）+ -atis 形容词后缀","tag":"语法术语"},
 'Selamat':{ipa:'/səˈlamat/',cn:'安全/祝...',en:'safe / congratulations',root:'salamat (Arabic)',tag:'问候语'},
 'pagi':{ipa:'/ˈpaɡi/',cn:'早上',en:'morning',root:'pagi',tag:'时间词'},
 'Bapak':{ipa:'/ˈbapak/',cn:'先生/父亲',en:'sir / father',root:'bapak',tag:'称谓'},
@@ -5140,6 +5160,7 @@ function render(){
     case "game":t.innerText="🎮 百词斩";renderGame(c);break;
     case "phonetics":t.innerText="🔤 字母发音表";renderPhonetics(c);break;
     case "prefixgame":t.innerText="🎯 词根射击";renderPrefixGame(c);break;
+    case "templates":t.innerText="🗂️ 模板库";renderTemplates(c);break;
     case "reviewmindmap":t.innerText="🗺️ 思维导图复习";renderReviewMindMap(r.param);break;
     case "affixRose":t.innerText="🌹 词缀玫瑰图";renderAffixRose(c);break;
     case "ca":t.innerText="🚀 CA进阶课";renderCA(c,r.param,r.param2);break;
@@ -143635,6 +143656,17 @@ const dailyNotesDB = {
 };
 // ===== BIT 详解库 bitVocabDB V4.31.0 新增:按词组织的累积详解库,转换器 scripts/md_to_dailynote.py 在写入每日笔记时自动并入新词条;批量生成由 BIT→BIO 流程灌入 =====
 const bitVocabDB = {
+  "huruf kapital": {"word":"huruf kapital","ipa":"/ˈhu.ruf ka.pi.ˈtal/","cn":"大写字母","en":"capital letter; uppercase letter","root":"huruf（字母·词根）+ kapital（大写的·借词←荷兰语 kapitaal←拉丁语 capitalis）","forms":[{"form":"huruf kapital","pos":"名","mean":"大写字母（本条）"},{"form":"kapital","pos":"形","mean":"大写的（huruf kapital 中作修饰语）"},{"form":"huruf kecil","pos":"名","mean":"小写字母（对举术语）"}],"formsNote":"huruf + 形容词 kapital 偏正构词；对举 huruf kecil 小写字母","note":"kaidah 判定规则：句首、专有名词（人名/机构/特定地名）首字母大写；书名实词首字母大写、功能词 di/ke/dan 保持小写；普通类别名词小写（sebuah sungai）。同义 huruf besar。","synonyms":["huruf besar（大写字母——同义）"],"antonyms":["huruf kecil（小写字母——对举）"],"examples":[{"scene":"文书校对","id":"Kalimat ini diawali dengan huruf kapital.","cn":"（这个句子以大写字母开头。）"},{"scene":"UKBI 考点","id":"Nama geografi tertentu seperti Danau Maninjau ditulis dengan huruf kapital.","cn":"（特定地理名称如 Danau Maninjau 用大写字母书写。）"},{"scene":"书名题写","id":"Kata kerja dan kata benda dalam judul buku diawali huruf kapital.","cn":"（书名中的实词以大写字母开头。）"}]},
+  "huruf miring": {"word":"huruf miring","ipa":"/ˈhu.ruf ˈmi.riŋ/","cn":"斜体","en":"italics","root":"huruf（字母·词根）+ miring（倾斜的·形/动）","forms":[{"form":"huruf miring","pos":"名","mean":"斜体（本条）"},{"form":"miring","pos":"形","mean":"斜的；倾斜的"},{"form":"huruf tebal","pos":"名","mean":"粗体字（排版对举术语）"}],"formsNote":"miring 形容词「倾斜的」独立成词；排版术语对举 huruf tebal 粗体","note":"kaidah 判定规则：书名/报刊名在句子中出现时用斜体（huruf miring），不用引号；尚未融入印尼语的外来词可用斜体标示。同义 cetak miring。","synonyms":["cetak miring（斜体印刷——同义）"],"antonyms":["huruf tebal（粗体——排版对举）"],"examples":[{"scene":"文书引用","id":"Judul buku yang disebut dalam kalimat ditulis dengan huruf miring.","cn":"（句中提到的书名用斜体书写。）"},{"scene":"排版规范","id":"Istilah asing yang belum terserap dapat ditulis dalam huruf miring.","cn":"（尚未融入的外来语可用斜体书写。）"},{"scene":"编辑审稿","id":"Editor menandai judul majalah itu dengan huruf miring, bukan tanda kutip.","cn":"（编辑用斜体标出那份杂志名，而非引号。）"}]},
+  "verba pasif": {"word":"verba pasif","ipa":"/ˈvɛr.ba ˈpa.sif/","cn":"被动动词","en":"passive verb","root":"verba（动词·借词←拉丁语 verbum）+ pasif（被动的·借词←荷兰语 passief←拉丁语 passivus）","forms":[{"form":"verba pasif","pos":"名","mean":"被动动词（本条）"},{"form":"verba aktif","pos":"名","mean":"主动动词（对举术语）"},{"form":"pasif","pos":"形","mean":"被动的"}],"formsNote":"语法术语对举 verba aktif（主动动词）；pasif 可作形容词「被动的」","note":"kaidah 判定规则：被动由前缀 di- 与动词连写构成（di kirim → dikirim）；第一/二人称被动用中缀 -ku/-kau-（kubaca、kaulihat）。核心辨析：被动前缀 di- 连写 vs 介词 di 独立写——答得出\"在哪里/从哪来\"→独立写；表被动→连写。","synonyms":["kata kerja pasif（被动动词——同义）"],"antonyms":["verba aktif（主动动词——术语对举）"],"examples":[{"scene":"语法学习","id":"\"Dikirim\" adalah verba pasif yang dibentuk dengan imbuhan di-.","cn":"（\"dikirim\" 是由 di- 前缀构成的被动动词。）"},{"scene":"UKBI 考点","id":"Soal itu meminta peserta membedakan verba pasif dan kata depan.","cn":"（那道题要求考生区分被动动词和介词。）"},{"scene":"商务文书","id":"Surat itu disimpan di laci oleh petugas keamanan.","cn":"（那封信被安保值班员保存在抽屉里。）"}]},
+  "nama geografi": {"word":"nama geografi","ipa":"/ˈna.ma ɡe.o.ˈɡra.fi/","cn":"地理名称","en":"geographical name; toponym","root":"nama（名字·词根）+ geografi（地理·借词←荷兰语 geografie←希腊语 geō-graphia）","forms":[{"form":"nama geografi","pos":"名","mean":"地理名称（本条）"},{"form":"nama","pos":"名","mean":"名字；名称"},{"form":"geografis","pos":"形","mean":"地理的（geografi → geografis 形容词化）"}],"formsNote":"geografi 名词 → geografis 形容词（同族转换）；nama 独立名词「名字」","note":"kaidah 判定规则：特定地理名称首字母大写（Danau Maninjau、Sungai Mahakam、Jawa Timur）；地理名普通化为类别名词后全小写（kacang bogor、pisang ambon）；仅指类别时用普通名词小写（sebuah sungai、dua danau）。","synonyms":["toponimi（地名/地名学）"],"antonyms":["nama umum（普通名词——对举）"],"examples":[{"scene":"文书校对","id":"\"Danau singkarak\" harus ditulis \"Danau Singkarak\" karena merupakan nama geografi.","cn":"（\"Danau singkarak\" 应写作 \"Danau Singkarak\"，因为它是地理名称。）"},{"scene":"教材要点","id":"Nama geografi tertentu selalu diawali huruf kapital.","cn":"（特定地理名称总是以大写字母开头。）"},{"scene":"类别辨析","id":"\"Pisang Ambon\" adalah nama geografi, sedangkan \"pisang ambon\" adalah sebutan umum.","cn":"（\"Pisang Ambon\" 是地理名称，而 \"pisang ambon\" 是普通称呼。）"}]},
+  "tanda koma": {"word":"tanda koma","ipa":"/ˈtan.da ˈko.ma/","cn":"逗号","en":"comma","root":"tanda（标记·词根）+ koma（逗号·借词←荷兰语 komma←拉丁语 comma←希腊语）","forms":[{"form":"tanda koma","pos":"名","mean":"逗号（本条）"},{"form":"koma","pos":"名","mean":"逗号（简式）"},{"form":"tanda titik","pos":"名","mean":"句号（术语族成员）"},{"form":"tanda tanya","pos":"名","mean":"问号（术语族成员）"}],"formsNote":"tanda + X 标点术语族（tanda titik/tanda tanya/tanda seru）；koma 借词无词内派生","note":"kaidah 判定规则：从句在主句前时用逗号分隔（Jika persediaan habis, petugas menutup loket）；tetapi/melainkan/sedangkan 前加逗号；无理由不用逗号隔开主语和谓语。小数中逗号代点（5,75）。","synonyms":["koma（逗号——简式）"],"antonyms":[],"examples":[{"scene":"标点规范","id":"Koma dipakai untuk memisahkan anak kalimat yang mendahului induk kalimat.","cn":"（逗号用于分隔位于主句之前的从句。）"},{"scene":"文书校对","id":"Sebelum kata \"tetapi\" perlu ditambah tanda koma.","cn":"（\"tetapi\" 一词前需要加逗号。）"},{"scene":"UKBI 考点","id":"Soal itu menguji penggunaan tanda koma dalam kalimat majemuk.","cn":"（那道题考查复合句中逗号的用法。）"}]},
+  "tanda baca": {"word":"tanda baca","ipa":"/ˈtan.da ˈba.tʃa/","cn":"标点符号","en":"punctuation mark(s)","root":"tanda（标记·词根）+ baca（读·词根）→「阅读时所用的标记」","forms":[{"form":"tanda baca","pos":"名","mean":"标点符号（本条）"},{"form":"baca","pos":"动","mean":"读（词根）"},{"form":"membaca","pos":"动","mean":"阅读（meN- 派生）"},{"form":"tanda","pos":"名","mean":"标记；记号"}],"formsNote":"baca 词根 + meN- → membaca；tanda + baca 偏正复合为标点总称","note":"kaidah 判定规则：特定缩写带点（hlm.、dkk.）；机构符号与单位符号不带点（DPR、kg）；货币符号 Rp 紧跟数字无空格。标点使用属 tanda baca 总规范。","synonyms":["tanda bacaan（标点——异体）"],"antonyms":[],"examples":[{"scene":"语法学习","id":"Tanda baca yang benar membuat tulisan mudah dipahami.","cn":"（正确的标点使文章易于理解。）"},{"scene":"文书校对","id":"Petugas memeriksa tanda baca pada laporan sebelum dokumen diserahkan.","cn":"（值班员在报告提交前检查标点符号。）"},{"scene":"数字规范","id":"Dalam bilangan desimal, tanda koma menjadi tanda baca pengganti titik.","cn":"（在小数中，逗号代替点号充当标点。）"}]},
+  "bilangan desimal": {"word":"bilangan desimal","ipa":"/bi.ˈlaŋ.an də.si.ˈmal/","cn":"小数","en":"decimal number","root":"bilang（数·词根）+ -an 名词化 → bilangan（数字）+ desimal（十进制的·借词←荷兰语 decimaal←拉丁语 decimalis）","forms":[{"form":"bilangan desimal","pos":"名","mean":"小数（本条）"},{"form":"bilang","pos":"动","mean":"数；计算（词根）"},{"form":"bilangan","pos":"名","mean":"数字；数"},{"form":"desimal","pos":"形","mean":"十进制的（兼名词用法）"}],"formsNote":"bilang → bilangan（-an 名词化）；desimal 借词兼形/名","note":"kaidah 书写规范：印尼语小数用逗号不用点——5,75 kg（对比英语 5.75）；千位用点（Rp18.500、Rp47.500）；单位符号 kg 不带点。与英文习惯相反，UKBI 常考。","synonyms":["desimal（小数——简式）"],"antonyms":["bilangan bulat（整数——对举）"],"examples":[{"scene":"数字规范","id":"\"5.75 kg\" harusnya ditulis \"5,75 kg\" karena itu bilangan desimal.","cn":"（\"5.75 kg\" 应写作 \"5,75 kg\"，因为它是小数。）"},{"scene":"财务单据","id":"Berat bahan tercatat 2,5 kilogram dalam nota pembelian.","cn":"（购买单上材料重量记为 2.5 千克。）"},{"scene":"数学语境","id":"Bilangan desimal 0,75 sama dengan tiga perempat.","cn":"（小数 0.75 等于四分之三。）"}]},
+  "lambang": {"word":"lambang","ipa":"/ˈlam.baŋ/","cn":"符号","en":"symbol; emblem","root":"lambang（词根）","forms":[{"form":"lambang","pos":"名","mean":"符号；象征（本条）"},{"form":"melambangkan","pos":"动","mean":"象征；代表（meN-…-kan 致使化）"},{"form":"berlambang","pos":"形","mean":"以…为标志的（ber- 状态化）"}],"formsNote":"meN-…-kan 致使化「象征」：lambang → melambangkan；ber- 状态化：berlambang","note":"kaidah 语域规则：机构符号与单位符号是否带点——lambang lembaga（DPR）与 lambang satuan（kg）不带点；特定缩写（hlm.、dkk.）带点；货币符号 Rp 紧跟数字无空格。日常义「国家/团体象征」：lambang negara 国徽。","synonyms":["simbol（符号——同义）","tanda（记号——近义）"],"antonyms":[],"examples":[{"scene":"书写规范","id":"Lambang lembaga seperti DPR ditulis tanpa titik.","cn":"（DPR 这类机构符号不带点书写。）"},{"scene":"国家象征","id":"Garuda Pancasila adalah lambang negara Indonesia.","cn":"（Garuda Pancasila 是印度尼西亚的国家象征。）"},{"scene":"单位符号","id":"Lambang satuan kg tidak diakhiri dengan titik.","cn":"（单位符号 kg 末尾不加点。）"}]},
+  "kata baku": {"word":"kata baku","ipa":"/ˈka.ta ˈba.ku/","cn":"标准词","en":"standard word (standardized form)","root":"kata（词·词根）+ baku（标准的·词根）","forms":[{"form":"kata baku","pos":"名","mean":"标准词（本条）"},{"form":"baku","pos":"形","mean":"标准的"},{"form":"kata tidak baku","pos":"名","mean":"非标准词（对举术语）"}],"formsNote":"对举 kata tidak baku（非标准词）；baku 形容词「标准的」独立使用","note":"kaidah 判定规则：正式语体用 baku 形——sistem（非 sistim/system）、metode（非 metoda）、apotek（非 apotik）、sistematis（非 systematis）。选词查 KBBI 须核对词形、词类、词义、语体四要素——只查拼写不等于完成选词。","synonyms":["istilah baku（标准术语）"],"antonyms":["kata tidak baku（非标准词——对举）"],"examples":[{"scene":"标准词形","id":"\"Sistem\" adalah kata baku, sedangkan \"sistim\" tidak baku.","cn":"（\"sistem\" 是标准词，\"sistim\" 不标准。）"},{"scene":"UKBI 考点","id":"Soal itu meminta peserta memilih kata baku menurut KBBI.","cn":"（那道题要求考生按 KBBI 选择标准词。）"},{"scene":"公告校对","id":"Kata \"metoda\" dalam pengumuman harus diganti bentuk bakunya \"metode\".","cn":"（公告里的 \"metoda\" 应改为标准形式 \"metode\"。）"}]},
+  "unsur serapan": {"word":"unsur serapan","ipa":"/ˈu.sur sə.ˈra.pan/","cn":"借词成分","en":"loanword element; borrowed element","root":"unsur（成分·元素）+ serapan（吸收物·借词·serap 吸 + -an 名词化）","forms":[{"form":"unsur serapan","pos":"名","mean":"借词成分（本条）"},{"form":"serap","pos":"动","mean":"吸收（词根）"},{"form":"serapan","pos":"名","mean":"吸收；借入词"},{"form":"menyerap","pos":"动","mean":"吸收（meN- 派生）"}],"formsNote":"serap → serapan（-an 名词化）；meN- → menyerap","note":"kaidah 判定规则：借词成分按印尼语发音与拼写适配——apotik → apotek；借词须遵循 ejaan；serapan 独立名词可指「借词」整体（kata serapan）。注意 apoteker 指药剂师（人），选词须看词义。","synonyms":["kata serapan（借词）"],"antonyms":["kata asli（本族词——对举）"],"examples":[{"scene":"词汇学","id":"Kata \"apotek\" merupakan unsur serapan yang telah disesuaikan dengan ejaan bahasa Indonesia.","cn":"（\"apotek\" 是已适配印尼语正字法的借词成分。）"},{"scene":"语法学习","id":"Unsur serapan dalam dokumen resmi harus mengikuti kaidah ejaan yang berlaku.","cn":"（正式文书中的借词成分须遵循现行正字法规则。）"},{"scene":"选词辨析","id":"Memilih unsur serapan perlu memeriksa makna dan kelas katanya.","cn":"（选用借词成分需要检查词义和词类。）"}]},
+  "ragam resmi": {"word":"ragam resmi","ipa":"/ˈra.ɡam rəs.ˈmi/","cn":"正式语体","en":"formal register; formal style","root":"ragam（样式·变体·词根）+ resmi（正式的·借词←阿拉伯语 rasmi 经荷兰语）","forms":[{"form":"ragam resmi","pos":"名","mean":"正式语体（本条）"},{"form":"ragam","pos":"名","mean":"样式；变体（语言学术语=语体）"},{"form":"resmi","pos":"形","mean":"正式的"},{"form":"ragam tidak resmi","pos":"名","mean":"非正式语体（对举术语）"}],"formsNote":"对举 ragam tidak resmi（非正式语体）；ragam 语言学术语=语体变体","note":"kaidah 判定规则：公文/公告/商务信函用 ragam resmi——标准词形（kata baku）、句式完整、无口语缩写；日常对话用 ragam tidak resmi。UKBI 写作部分默认正式语体。","synonyms":["bahasa resmi（正式语——描述式）","ragam baku（标准语体——近义）"],"antonyms":["ragam tidak resmi（非正式语体——对举）"],"examples":[{"scene":"语体规范","id":"Surat dinas harus ditulis dalam ragam resmi.","cn":"（公函须用正式语体书写。）"},{"scene":"语体对比","id":"Percakapan santai antar teman memakai ragam tidak resmi.","cn":"（朋友间的随意交谈使用非正式语体。）"},{"scene":"UKBI 写作","id":"Untuk bagian menulis UKBI, peserta diminta menggunakan ragam resmi.","cn":"（UKBI 写作部分要求考生使用正式语体。）"}]},
   "mencerna": {
     "word": "mencerna",
     "ipa": "/mənˈtʃɛrna/",
@@ -308255,6 +308287,196 @@ function renderAIChat(c) {
   </div></div>`;
 }
 
+// ===== 模板库 (V4.58.7) =====
+const templateLib = [
+  {
+    cat: "内容生产",
+    icon: "✍️",
+    color: "var(--primary)",
+    desc: "日历每日课程内容生产的标准化任务书",
+    items: [
+      {
+        id: "t01", no: "BIR-T01", name: "当日日历课程生成任务书",
+        scope: "C6 常规课程 / CA_UKBI 进阶课程 · 日历逐日内容生产通用",
+        status: "待审核", ver: "v1.0-RC · 2026-12-18 提交用户审阅",
+        body: [
+"【任务书编号】BIR-T01-YYYYMMDD-NNN",
+"【任务类型】当日日历课程内容生成",
+"【适用课程】C6 常规课程 / CA_UKBI 进阶课程（topicData + topicCalendar 挂接）",
+"【执行链】BIT 内容初稿 → BIO 语言终审 → TSO 写入与部署 → TSO+RCO 双审 → Leo_kimi 终审",
+"【指派人】Leo_kimi",
+"",
+"一、任务定位",
+"· 日历日期：2026-__-__（周_）",
+"· 挂接课程：topic=______ · day=__（新课首日 / 常规推进 / 阶段复盘）",
+"· 内容来源：______（UKBI 真题包第_套 / Kaidah Bab_ 教材 _._–_._ 节 / 用户当日输入）",
+"· 前置依赖：前一日历日日记已上线；本课程 dayData 已存在至第 __ 天",
+"",
+"二、输入清单（执行前必读，缺一不开工）",
+"□ 当日日记词表——必须用户原始输入原文，禁止凭任务书转述（对账以原始输入为准）",
+"□ 课程源材料（真题页码 / 教材节号）",
+"□ 数据现状快照：topicData[topic].days、bitVocabDB 当前键数、本课程已上线天数",
+"",
+"三、交付标准（渲染器消费字段铁律，缺一即返工）",
+"□ dayData[N] 四块齐全：",
+"   1) grammar：title + rules ≥4 条（name/detail 双字段）+ examples 数组",
+"   2) vocab：[[词, 中文, IPA]] ≥10 个，全部取自当日课程资料原词，禁止兜底词表",
+"   3) scenes ≥2 个：title/icon/dialogue ≥5 句（speaker/text/trans 三字段逐句对应）",
+"   4) examQuiz：title + questions ≥8 题（no/q/opts[4]/a/explain）",
+"□ 印尼语逐句自查：主谓一致 / 时态 / 拼写（BIO 终审定级）",
+"□ 例句格式 examples:[{scene,id,cn}]——scene=场景名，id=完整印尼句，cn=（中文。）",
+"",
+"四、落库红线（BUG-1 防线，机械审计兜底）",
+"□ 本日 vocab 核心词 100% 落库：每词在 vocabDB 与 bitVocabDB 至少其一有完整词条；",
+"   缺词本次一并补齐，禁止「课上新词不进库」",
+"□ 多词术语按整词词条（如 huruf kapital），root 写拆分，IPA 沿用课程原注",
+"□ 注入后必跑三项审计，任一 FAIL 不部署：",
+"   python3 audit_bitvocab.py              → PASS",
+"   node audit_calendar.js                 → FATAL=0",
+"   node scripts/audit_note_visibility.js  → FAIL=0",
+"",
+"五、验收命令（汇报必须以输出原文结尾，缺失视为未完成）",
+"python3 audit_bitvocab.py | tail -3",
+"node audit_calendar.js | grep -E \"FATAL|WARN\" | head -10",
+"grep -o \"V[0-9]+\\.[0-9]+\\.[0-9]+\" index.html | head -1",
+"",
+"六、汇报模板",
+"· 交付摘要（各块条数 + 新词数 + 审计结论）",
+"· 审计输出原文",
+"· 风险与遗留项",
+""
+        ].join("\n")
+      }
+    ]
+  },
+  {
+    cat: "质量修复",
+    icon: "🔧",
+    color: "var(--accent)",
+    desc: "线上缺陷修复与防复发闭环",
+    items: [
+      {
+        id: "t02", no: "BIR-T02", name: "BUG 修复任务书",
+        scope: "线上缺陷修复 · 数据补全 · 防复发闭环（BUG-1/2/3 型通用）",
+        status: "待审核", ver: "v1.0-RC · 2026-12-18 提交用户审阅",
+        body: [
+"【任务书编号】BIR-BUG-YYYYMMDD-NNN",
+"【BUG 等级】P0 阻断学习 / P1 功能受损 / P2 体验问题",
+"【上报现象】用户原话 + 复现路径 + 截图",
+"【影响面】课程 / 日期范围 / 功能模块",
+"【执行链】TSO 修复 → TSO 自检 → RCO 合规审核 → Leo_kimi 终审（RCO 可直报用户）",
+"",
+"一、复现与定位（禁止猜测式修复——先跑命令拿证据）",
+"· 复现步骤：1) … 2) … 3) …",
+"· 数据核查命令与输出原文：",
+"· 根因结论（三分类必选一）：",
+"   ① 文本根因（代码/数据结构错误）",
+"   ② 数据根因（内容缺失/未同步——如 BUG-1 型）",
+"   ③ 流程根因（无机械防线导致人为失守）",
+"",
+"二、修复方案",
+"· 修改前备份：cp index.html index.html.bak-YYYYMMDD（硬性，缺一不修）",
+"· 修改文件与位置：",
+"· 修复内容摘要（diff 级，禁止含糊描述）：",
+"",
+"三、预防机制（强制项——只修不防视为未完成）",
+"□ 新增/更新机械审计规则（audit_calendar.js / audit_bitvocab.py / 新脚本），",
+"   让同类问题下次被机器拦截，不靠人的自觉",
+"□ TOOLS.md 部署检查清单同步更新条目",
+"□ 如涉及 Agent 行为缺陷，更新对应 SOUL.md 教训章节",
+"□ 同类 BUG 历史次数与本次新增防线的对应关系：",
+"",
+"四、回归验收（全部机器可验证，汇报以输出原文结尾）",
+"□ python3 audit_bitvocab.py → PASS",
+"□ node audit_calendar.js → FATAL=0（含 FATAL-8 课程核心词双库覆盖）",
+"□ 修改块级 node 语法检查（new Function）",
+"□ 部署后：线上版本号一致 + MD5 一致 + 已向用户发送强制刷新提示",
+"",
+"五、教训归档（RCO 直报素材）",
+"· 根因一句话：",
+"· 防线一句话：",
+"· 下次同类 BUG 能否被机械拦截：能 / 否（否=必须继续补防线，不得结项）",
+""
+        ].join("\n")
+      }
+    ]
+  },
+  {
+    cat: "数据与审计",
+    icon: "🛡️",
+    color: "var(--success)",
+    desc: "词库审计 · 日历一致性 · 数据维护",
+    items: [
+      {
+        id: "t03", no: "BIR-T03", name: "数据维护与审计任务书",
+        scope: "bitVocabDB 审计 · 日历一致性扫描 · 存量数据修复",
+        status: "预留", ver: "占位 — 模板待编制",
+        body: ""
+      }
+    ]
+  },
+  {
+    cat: "部署与上线",
+    icon: "🚀",
+    color: "var(--primary-dim)",
+    desc: "版本发布 · 部署后验证 · 回滚预案",
+    items: [
+      {
+        id: "t04", no: "BIR-T04", name: "部署验收任务书",
+        scope: "版本提升 · GitHub Pages 部署 · 线上 MD5 对账 · 回滚预案",
+        status: "预留", ver: "占位 — 模板待编制",
+        body: ""
+      }
+    ]
+  }
+];
+
+function renderTemplates(c) {
+  let h = '<div class="card"><div class="card-header"><h2>🗂️ 模板库 / Pustaka Template</h2><span class="badge">任务书标准件 · 分类索引</span></div>'
+    + '<div style="padding:2px 16px 12px;font-size:12px;color:var(--text-dim);line-height:1.8">BIR 项目任务书标准模板。标 <span style="color:var(--accent);font-weight:600">待审核</span> 的模板正提交用户审阅，审定后转为 <span style="color:var(--success);font-weight:600">已发布</span>；标 <span style="color:var(--text-dim)">预留</span> 的为规划占位。点击卡片查看全文并复制。</div>';
+  templateLib.forEach(function (cat) {
+    h += '<div style="padding:0 16px"><div style="display:flex;align-items:center;gap:8px;margin:16px 0 10px"><span style="font-size:16px">' + cat.icon + '</span>'
+      + '<span style="font-size:14px;font-weight:700;color:' + cat.color + '">' + cat.cat + '</span>'
+      + '<span style="font-size:11px;color:var(--text-dim)">' + cat.desc + '</span>'
+      + '<span style="flex:1;height:1px;background:var(--border)"></span></div>'
+      + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-bottom:10px">';
+    cat.items.forEach(function (t) {
+      const stColor = t.status === "待审核" ? "var(--accent)" : (t.status === "已发布" ? "var(--success)" : "var(--text-dim)");
+      const clickable = t.body ? "cursor:pointer;" : "opacity:.62;";
+      h += '<div ' + (t.body ? 'onclick="showTemplateDetail(\'' + t.id + '\')"' : '') + ' style="background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:14px;' + clickable + 'transition:all .2s" onmouseover="this.style.borderColor=\'var(--primary-dim)\'" onmouseout="this.style.borderColor=\'var(--border)\'">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:11px;color:var(--text-dim);letter-spacing:.5px">' + t.no + '</span>'
+        + '<span style="font-size:11px;padding:2px 9px;border-radius:10px;background:' + stColor + '22;color:' + stColor + '">' + t.status + '</span></div>'
+        + '<div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:5px">' + t.name + '</div>'
+        + '<div style="font-size:11px;color:var(--text-dim);line-height:1.7">' + t.scope + '</div>'
+        + '<div style="font-size:10px;color:var(--text-dim);margin-top:9px">' + t.ver + '</div></div>';
+    });
+    h += '</div></div>';
+  });
+  h += '</div>';
+  c.innerHTML = h;
+}
+
+function showTemplateDetail(id) {
+  let t = null;
+  templateLib.forEach(function (cat) { cat.items.forEach(function (x) { if (x.id === id) t = x; }); });
+  if (!t || !t.body) return;
+  const esc = t.body.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const ov = document.createElement('div');
+  ov.id = 'tplOverlay';
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px';
+  ov.innerHTML = '<div style="background:var(--bg-card);border-radius:16px;max-width:760px;width:100%;border:1px solid var(--border);box-shadow:var(--shadow);max-height:88vh;display:flex;flex-direction:column">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border)">'
+    + '<div><div style="font-size:16px;font-weight:700;color:var(--primary)">' + t.no + ' · ' + t.name + '</div>'
+    + '<div style="font-size:11px;color:var(--text-dim);margin-top:3px">' + t.scope + ' · ' + t.ver + '</div></div>'
+    + '<button onclick="document.getElementById(\'tplOverlay\').remove()" style="background:none;border:none;color:var(--text-dim);font-size:20px;cursor:pointer;padding:0 4px">✕</button></div>'
+    + '<pre id="tplBody" style="flex:1;overflow-y:auto;padding:18px 20px;font-size:12.5px;line-height:1.85;color:var(--text);white-space:pre-wrap;word-break:break-word;font-family:inherit;margin:0">' + esc + '</pre>'
+    + '<div style="padding:12px 20px;border-top:1px solid var(--border);display:flex;gap:10px">'
+    + '<button class="trans-btn" style="flex:1" onclick="navigator.clipboard.writeText(document.getElementById(\'tplBody\').innerText).then(function(){showToast(\'✅ 模板全文已复制\')})">📋 复制模板全文</button>'
+    + '<button class="trans-btn" style="flex:1;background:var(--bg-elev);color:var(--text-dim)" onclick="document.getElementById(\'tplOverlay\').remove()">关闭</button></div></div>';
+  document.body.appendChild(ov);
+}
+
+
 function renderAbout(c){
   c.innerHTML=`<div class="card"><div class="card-header"><h2>📋 关于 LEO-BIR / Tentang LEO-BIR</h2><span class="badge">印尼语学习平台 / Platform Belajar Bahasa Indonesia</span></div>
     <div style="padding:16px;line-height:1.8;font-size:13px;color:var(--text)">
@@ -308279,9 +308501,13 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.6 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.7 / Versi</span></div>
     <div style="padding:16px;">
       <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
+                <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.7 (2026-12-18)</div>
+                <div style="font-size:13px;color:var(--text-dim);line-height:1.7">①BUG-1 第三次复发修复：ukbi_kaidah Day1/Day2（12-16/12-17 日历课程）核心词落库补全——bitVocabDB 新建 11 全格式词条（huruf kapital/huruf miring/verba pasif/nama geografi/tanda koma/tanda baca/bilangan desimal/lambang/kata baku/unsur serapan/ragam resmi，BIT 产 BIT-notes/kaidah_vocab_1218.json，forms+例句+kaidah 考点注）+ vocabDB 19 简式词条全覆盖（课程 IPA/中文原注）。②防复发机制：audit_calendar.js 新增 FATAL-8 课程核心词双库覆盖审计——日历挂接课程 dayData.vocab 每词必须 vocabDB/bitVocabDB 至少其一有词条，缺一词即部署阻断；新增 AUDIT_ALL_DATES=1 存量全量审计模式。③模板库上线：左侧导航新入口🗂️，分类主页（内容生产/质量修复/数据与审计/部署与上线），T-01 当日日历课程生成任务书 + T-02 BUG 修复任务书 待用户审核。④审计路径陷阱记录：工作区根目录存 12-03 过期 index.html，audit_bitvocab.py 等脚本必须显式传绝对路径，否则误读旧档。</div>
+              </div>
+              <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
                 <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.6 (2026-12-17)</div>
                 <div style="font-size:13px;color:var(--text-dim);line-height:1.7">2026-12-17 每日笔记上线：BIT 1.1 初稿（14单词+10词组+2句型=25项；任务书13词经 BIT 对账勘误为14词——对账以原始输入为准；urjen 归并 KBBI 标准拼写 urgent〔学位论文语料佐证 g/j 混拼，缩略语语境零实据〕；中文「谓语」按 predikat 建条；memaafkan 误入词组列保留原分类并备注；kata ganti terikat 句型列重复指向词组主条不重复建条）→ BIO 1.2 终审定级 APPROVED_WITH_FIXES（修 8 处，含 FATAL 1 处：urgent 变形表 mengurgensikan 两轮独立检索零印尼语语料实据，按 12-16 bantar gebang 判例整行删除——防编造红线连续第二天拦截；另 perladangan 同化注释勘误、mempertanggungjawabkan IPA 音节切分修正、seutas pun 否定语序归位、partikel 借词语源核实销号）→ TSO 写入 dailyNotesDB（源档案 dailynote_1217.js；当日有 ukbi_kaidah Day2 课程，topicKey=ukbi_kaidah 课程+日记同页）。bitVocabDB 同步：新建 16 键（7 单词+8 词组+1 句型）；库已收复用扩展 9 词——ajak/menghargai examples scene/id 错位修复（geografis 型第三、四例）、sesuatu/predikat/merujuk/terikat/halaman 补 ipa/formsNote（零覆盖原则）。</div>
               </div>

@@ -2,6 +2,7 @@
 /**
  * audit_calendar.js — FATAL-6 日历↔数据一致性审计（钳制回退防线）
  * 2026-12-11 CA_UKBI Day11-16 事故立规：日历挂了 ≠ 数据注了，必须机械对账。
+ * FATAL-8 (2026-12-18): 课程核心词双库覆盖审计——BUG-1 第三次复发立规（见文件尾）。
  * 用法: node audit_calendar.js [index.html路径]
  * 输出: JSON {fatal6:[...], warn8:[...]} 到 stdout
  */
@@ -9,6 +10,10 @@ const fs = require('fs');
 const path = process.argv[2] || 'index.html';
 const html = fs.readFileSync(path, 'utf8');
 const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+// AUDIT_ALL_DATES=1 时审计全部历史日期（用于存量课程补审计/修复验证）；
+// 默认只审计当日及未来（部署阻断语义）。
+const AUDIT_ALL = process.env.AUDIT_ALL_DATES === '1';
+function skipDate(date) { return !AUDIT_ALL && new Date(date + 'T00:00:00') < TODAY; }
 
 function grabConst(name) {
   const p = html.indexOf('const ' + name + ' = {');
@@ -48,7 +53,7 @@ const ccal = parseConst('caCalendar');
 
 function audit(cal, db, calName, dbName) {
   for (const [date, info] of Object.entries(cal)) {
-    if (new Date(date + 'T00:00:00') < TODAY) continue; // 历史日期不审计（存档记录）
+    if (skipDate(date)) continue; // 历史日期不审计（存档记录），AUDIT_ALL_DATES=1 全量
     if (!info || typeof info.day !== 'number') continue;
     if (info.allDays) continue;
     const pack = db[info.topic];
@@ -84,7 +89,7 @@ audit(ccal, ca, 'caCalendar', 'caData');
 const CA_REQUIRED = ['vocab', 'phrases', 'patterns', 'expressions', 'affixes', 'quiz'];
 const fatal7 = [], warn9 = [];
 for (const [date, info] of Object.entries(ccal)) {
-  if (new Date(date + 'T00:00:00') < TODAY) continue;
+  if (skipDate(date)) continue;
   if (!info || typeof info.day !== 'number' || info.allDays) continue;
   const pack = ca[info.topic];
   if (!pack) continue; // fatal6 已报
@@ -101,7 +106,7 @@ for (const [date, info] of Object.entries(ccal)) {
 }
 // C5 pack 渲染器(renderPackDay)虽对各块有 if 守卫不崩溃，但整块缺失=空课程，WARN 级
 for (const [date, info] of Object.entries(tcal)) {
-  if (new Date(date + 'T00:00:00') < TODAY) continue;
+  if (skipDate(date)) continue;
   if (!info || typeof info.day !== 'number' || info.allDays) continue;
   const pack = td[info.topic];
   if (!pack || !pack.dayData) continue;
@@ -116,4 +121,27 @@ for (const [date, info] of Object.entries(tcal)) {
   });
 }
 
-console.log(JSON.stringify({ fatal6, fatal7, warn8, warn9 }));
+// ── FATAL-8 (2026-12-18 BUG-1 复发立规): 课程核心词双库覆盖审计 ──
+// 事故: ukbi_kaidah Day1/Day2 (V4.58.3) 上线时 11 个核心词未注入 vocabDB/bitVocabDB，
+// 词卡渲染落入"双库缺失"兜底分支——用户点击无 BIT 弹窗。BUG-1 型缺陷第三次复发
+// （前史: 2026-07-31 C4 生词同步、2026-10-01 生词本同步缺失）。
+// 立规: 日历挂接课程当日 dayData.vocab 每个核心词必须在 vocabDB 或 bitVocabDB
+// 至少其一存在完整词条，缺一词即 FATAL 阻断部署。
+const fatal8 = [];
+const vd = parseConst('vocabDB');
+const bv = parseConst('bitVocabDB');
+for (const [date, info] of Object.entries(tcal)) {
+  if (skipDate(date)) continue;
+  if (!info || typeof info.day !== 'number' || info.allDays) continue;
+  const pack = td[info.topic];
+  if (!pack || !pack.dayData) continue;
+  const dd = pack.dayData[String(info.day)];
+  if (!dd || !Array.isArray(dd.vocab)) continue;
+  dd.vocab.forEach(row => {
+    const w = String(Array.isArray(row) ? row[0] : row).trim().toLowerCase();
+    if (!w) return;
+    if (!vd[w] && !bv[w]) fatal8.push(`topicCalendar[${date}] ${info.topic} day${info.day} 核心词 "${w}" 双库缺失（词卡点击无 BIT 弹窗，BUG-1 型缺陷）`);
+  });
+}
+
+console.log(JSON.stringify({ fatal6, fatal7, fatal8, warn8, warn9 }));
