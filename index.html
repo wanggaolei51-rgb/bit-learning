@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.58.9</title>
+<title>LEO-BIR V4.58.10</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.58.9 · 工作台新增联合课程生成模式(C6→CA→百词斩→日记同步,逻辑A当日深化/逻辑B话题序列,联合为默认) · 12-18</div>
+    <div class="ver">V4.58.10 · 12-18每日笔记上线(21条:15词+4词组+2句型,BIT→BIO双审15处修正,bitVocabDB+15新键+6键修复) · 12-19</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -143652,6 +143652,1308 @@ const dailyNotesDB = {
         ]
       }
     ]
+  },
+  "2026-12-18": {
+    "date": "2026-12-18",
+    "topicKey": "ukbi_kaidah",
+    "source": "BIT V1.0 + BIO 终审（APPROVED_WITH_FIXES·15 处修正）",
+    "entries": [
+      {
+        "word": "pertandingan",
+        "ipa": "/pər.tan.ˈdi.ŋan/",
+        "cn": "比赛；对抗赛",
+        "en": "match; game; head-to-head contest",
+        "root": "tanding（对抗·本土词）+ per-…-an 环缀名词化 → pertandingan〔BIO 勘误：库内旧注\"pe- + -an\"有误，比照 perbandingan/perubahan/percobaan 同构，KBBI 立目 affix 为 per-an〕",
+        "forms": [
+          {
+            "form": "tanding",
+            "pos": "名/词根",
+            "mean": "对抗；比试"
+          },
+          {
+            "form": "bertanding",
+            "pos": "动",
+            "mean": "进行比赛；对阵（ber- 动态化）"
+          },
+          {
+            "form": "pertandingan",
+            "pos": "名",
+            "mean": "比赛；对抗赛（词条词）"
+          },
+          {
+            "form": "menandingi",
+            "pos": "及物动",
+            "mean": "匹敌；媲美（meN-，t→n 同化）"
+          },
+          {
+            "form": "tandingan",
+            "pos": "名",
+            "mean": "对手；匹敌者"
+          }
+        ],
+        "formsNote": "ber- 动态化 bertanding；per-…-an 环缀构成事件名词；menandingi 中 meN- 同化 t→n。",
+        "note": "覆盖更新（库内已收：补 ipa、词根勘误 pe-→per-…-an、补 formsNote）。体育/团建高频 pertandingan persahabatan（友谊赛）；园区文体活动通知常见词。三词辨析：pertandingan（双方对抗赛）/ lomba（多人竞速/评比赛）/ kompetisi（竞争，可指商业竞争）。",
+        "synonyms": [
+          "lomba（竞赛——辨析见上）",
+          "kompetisi（竞争——借词）",
+          "pertarungan（较量）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Tim smelter menang pertandingan persahabatan melawan tim EPC.",
+            "cn": "（冶炼队战胜总包队友谊赛。）"
+          },
+          {
+            "scene": "体育",
+            "id": "Pekan olahraga ditutup dengan pertandingan final bola voli.",
+            "cn": "（体育周以排球决赛收官。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Dua vendor bersaing seperti pertandingan tender.",
+            "cn": "（两家供应商如竞标般角逐。）"
+          }
+        ]
+      },
+      {
+        "word": "lomba",
+        "ipa": "/ˈlom.ba/",
+        "cn": "比赛；竞赛（活动）",
+        "en": "competition; contest",
+        "root": "lomba（借词·有梵语溯源之说，保守不拆 [语源待核实]）",
+        "forms": [
+          {
+            "form": "lomba",
+            "pos": "名",
+            "mean": "比赛；竞赛（词条词）"
+          },
+          {
+            "form": "berlomba",
+            "pos": "动",
+            "mean": "参赛；竞赛"
+          },
+          {
+            "form": "berlomba-lomba",
+            "pos": "动",
+            "mean": "争先恐后"
+          },
+          {
+            "form": "perlombaan",
+            "pos": "名",
+            "mean": "竞赛活动（总称）"
+          },
+          {
+            "form": "peserta lomba",
+            "pos": "名短",
+            "mean": "参赛选手"
+          }
+        ],
+        "formsNote": "ber- 动态化；重叠 berlomba-lomba 表竞相；per-…-an 总称名词化（peN- + lomba 呈 per- 不规则形，l 不变，不作同化分析）。",
+        "note": "库已收字段齐全直接复用（3 例零覆盖 + 新增 1）。辨析：lomba（竞赛活动，侧重比拼）/ kompetisi（竞争，可指商业竞争）/ pertandingan（体育对抗赛）。lomba keselamatan kerja（安全生产竞赛——园区场景）。",
+        "synonyms": [
+          "kompetisi（竞争——借词）",
+          "pertandingan（对抗赛——辨析）",
+          "sayembara（征文/设计类公开比稿）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "园区活动",
+            "id": "Perusahaan mengadakan lomba keselamatan kerja setiap tahun.",
+            "cn": "（公司每年举办安全生产竞赛。）"
+          },
+          {
+            "scene": "个人简历",
+            "id": "Dia meraih juara dua lomba pidato tingkat provinsi.",
+            "cn": "（他获省级演讲比赛亚军。）"
+          },
+          {
+            "scene": "UKBI应用文",
+            "id": "Pengumuman hasil lomba tertempel di papan informasi utama.",
+            "cn": "（比赛结果公告贴在主信息栏。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Divisi mengadakan lomba inovasi untuk menghemat biaya produksi.",
+            "cn": "（部门举办创新竞赛以节约生产成本。）"
+          }
+        ]
+      },
+      {
+        "word": "pesta",
+        "ipa": "/ˈpəs.ta/",
+        "cn": "聚会；庆典；宴会",
+        "en": "party; celebration; feast",
+        "root": "pesta（借词·保守不拆 [语源待核实]——波斯语通道有引证但无定论）",
+        "forms": [
+          {
+            "form": "pesta",
+            "pos": "名",
+            "mean": "庆典；聚会（词条词）"
+          },
+          {
+            "form": "berpesta",
+            "pos": "动",
+            "mean": "设宴；狂欢庆祝"
+          },
+          {
+            "form": "pesta pernikahan",
+            "pos": "名短",
+            "mean": "婚宴"
+          },
+          {
+            "form": "pesta adat",
+            "pos": "名短",
+            "mean": "传统庆典"
+          },
+          {
+            "form": "pesta rakyat",
+            "pos": "名短",
+            "mean": "民众大庆（独立日等官方庆典）"
+          }
+        ],
+        "formsNote": "ber- 动词化 berpesta；pesta 为核心名词，常带修饰语构成复合场景词组。",
+        "note": "场合谱系：pesta ulang tahun（生日会）/ pesta pernikahan（婚宴）/ pesta adat（传统节会）/ pesta rakyat（官方民庆）。语域：undangan pesta（请柬）、ajakan pesta（邀请）正式；pesta pora（花天酒地）为固定贬义搭配，正式写作避免。",
+        "synonyms": [
+          "perayaan（庆祝活动）",
+          "hajatan（民间喜宴——爪哇语源）",
+          "jamuan（款待宴会——正式）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Anak-anak sangat menikmati pesta ulang tahun itu.",
+            "cn": "（孩子们非常享受那个生日派对。）"
+          },
+          {
+            "scene": "文化",
+            "id": "Desa itu mengadakan pesta adat setiap panen raya.",
+            "cn": "（那个村子每次大丰收都办传统庆典。）"
+          },
+          {
+            "scene": "园区",
+            "id": "Perusahaan menggelar pesta akhir tahun untuk seluruh karyawan.",
+            "cn": "（公司为全体员工办年终庆典。）"
+          }
+        ]
+      },
+      {
+        "word": "perbandingan",
+        "ipa": "/pərbanˈdiŋan/",
+        "cn": "比较；对比",
+        "en": "comparison",
+        "root": "banding（比较/对照·词根）+ per-…-an 环缀名词化 → perbandingan",
+        "forms": [
+          {
+            "form": "banding",
+            "pos": "名/词根",
+            "mean": "比较；对照；（法律）上诉"
+          },
+          {
+            "form": "membandingkan",
+            "pos": "及物动",
+            "mean": "比较；对比（meN-，b→m 同化）"
+          },
+          {
+            "form": "dibandingkan",
+            "pos": "被动动",
+            "mean": "被比较；（句式）与…相比"
+          },
+          {
+            "form": "perbandingan",
+            "pos": "名",
+            "mean": "比较；对比（词条词）"
+          },
+          {
+            "form": "pembanding",
+            "pos": "名",
+            "mean": "参照物；对比项"
+          }
+        ],
+        "formsNote": "per-…-an 环缀；meN-…-kan 及物化 membandingkan（b→m 同化）；dibandingkan dengan（与…相比）为写作/汇报高频句式。法律义：pengadilan banding（上诉法院）、mengajukan banding（提起上诉）。",
+        "note": "库已收：examples 畸形（scene 存句/id 存词）2 条已修复还原，root 由\"banding\"细化补全环缀，forms 补词条词与 pembanding 行。dibandingkan dengan 是写作高频句式。",
+        "synonyms": [
+          "komparasi（比较——学术借词）"
+        ],
+        "antonyms": [
+          "kesamaan（相同——对举）"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Perbandingan harga sangat penting sebelum membeli.",
+            "cn": "（购买前比价很重要。）"
+          },
+          {
+            "scene": "日常",
+            "id": "Harga ini murah dibandingkan tahun lalu.",
+            "cn": "（这个价格比去年便宜。）"
+          },
+          {
+            "scene": "园区",
+            "id": "Perbandingan kadar nikel antartambang memerlukan data laboratorium akurat.",
+            "cn": "（各矿镍品位对比需要准确的实验室数据。）"
+          },
+          {
+            "scene": "商务句式",
+            "id": "Dibandingkan tahun lalu, produksi kami naik dua puluh persen.",
+            "cn": "（与去年相比，我们的产量上升了 20%。）"
+          }
+        ]
+      },
+      {
+        "word": "sedangkan",
+        "ipa": "/sə.ˈdaŋ.kan/",
+        "cn": "而；然而；可是（表对比）",
+        "en": "whereas; while; on the other hand",
+        "root": "sedang（正值/正在）+ -kan → sedangkan（形态分析，保守标注：现已固化为独立对比连词）",
+        "forms": [
+          {
+            "form": "sedang",
+            "pos": "副",
+            "mean": "正在；正值（sedang makan 正在吃饭）"
+          },
+          {
+            "form": "sedangkan",
+            "pos": "连",
+            "mean": "而；然而（连接两个对等分句——词条词）"
+          }
+        ],
+        "formsNote": "sedangkan 连接两个平行分句，表前后对照，前后分句结构宜平行；句首对比更常用 sementara (itu)（论辩语篇中 sedangkan 居句首亦见语料，规范倾向句中用 sedangkan、句首用 sementara，不作绝对禁则）。",
+        "note": "对比连词谱系：sedangkan（中置对照）/ sementara（可句首\"而\"）/ padahal（可是，含意外/不满）/ namun（但是，转折）。",
+        "synonyms": [
+          "sementara（而/与此同时——可句首）",
+          "padahal（可是——含意外）",
+          "namun（但是）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Dia suka kopi, sedangkan saya lebih suka teh.",
+            "cn": "（他喜欢咖啡，而我更喜欢茶。）"
+          },
+          {
+            "scene": "园区",
+            "id": "Regu A bekerja siang, sedangkan regu B bekerja malam.",
+            "cn": "（A 班白天上班，而 B 班上夜班。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Harga sudah final, sedangkan jadwal pengiriman masih bisa dinegosiasikan.",
+            "cn": "（价格已定，而发货日程还可以谈。）"
+          }
+        ]
+      },
+      {
+        "word": "hindari",
+        "ipa": "/hin.ˈda.ri/",
+        "cn": "避免；请勿（祈使）",
+        "en": "avoid!; refrain from!",
+        "root": "hindar（躲避·词根）+ -i → hindari（祈使/词根及物形）；完整及物形 menghindari",
+        "forms": [
+          {
+            "form": "hindari",
+            "pos": "动",
+            "mean": "避免（祈使/不定式）"
+          },
+          {
+            "form": "menghindar",
+            "pos": "动",
+            "mean": "躲开；回避（不及物）"
+          },
+          {
+            "form": "menghindari",
+            "pos": "及物动",
+            "mean": "避免"
+          },
+          {
+            "form": "dihindari",
+            "pos": "被动",
+            "mean": "被避免"
+          },
+          {
+            "form": "terhindar",
+            "pos": "被动/状态",
+            "mean": "幸免于；免受（terhindar dari bahaya 免于危险）"
+          },
+          {
+            "form": "penghindaran",
+            "pos": "名",
+            "mean": "回避；规避（penghindaran pajak 避税）"
+          }
+        ],
+        "formsNote": "meN- + hindar → menghindari（h 保留不脱落，无辅音同化）；terhindar dari + 名词 = 免于…。",
+        "note": "库已收：补 ipa、formsNote 与 terhindar 行；反义词删 mencari（语义距离过远）。用户输入大写 Hindari = 祈使式——安全标识/规章高频。UKBI 写作评分要点「Hindari kalimat bersifat umum.」（避免写泛泛之句）；商务 hindari risiko / hindari konflik kepentingan；近义 elakkan 偏口语，cegah 侧重\"预防发生\"。",
+        "synonyms": [
+          "menjauhi（远离）",
+          "mencegah（预防）",
+          "elakkan（回避——口语）"
+        ],
+        "antonyms": [
+          "menghadapi（直面）"
+        ],
+        "examples": [
+          {
+            "scene": "UKBI备考",
+            "id": "Hindari jawaban yang bersifat umum; berikan contoh konkret.",
+            "cn": "（避免泛泛的回答，要给出具体例子。）"
+          },
+          {
+            "scene": "商务沟通",
+            "id": "Kami berusaha menghindari keterlambatan pengiriman dengan stok pengaman.",
+            "cn": "（我们通过安全库存避免发货延误。）"
+          },
+          {
+            "scene": "项目管理",
+            "id": "Hindari perubahan ruang lingkup tanpa persetujuan tertulis.",
+            "cn": "（未经书面批准避免范围变更。）"
+          },
+          {
+            "scene": "安全标识",
+            "id": "Hindari area pengelasan tanpa alat pelindung!",
+            "cn": "（未佩戴防护用品请勿进入焊接区！）"
+          }
+        ]
+      },
+      {
+        "word": "keterangan",
+        "ipa": "/kətəˈraŋan/",
+        "cn": "说明；注释；信息；备注",
+        "en": "information; explanation; note",
+        "root": "terang（明亮；清楚）+ ke-…-an 抽象名词化 → keterangan",
+        "forms": [
+          {
+            "form": "keterangan",
+            "pos": "名",
+            "mean": "说明；备注；信息"
+          },
+          {
+            "form": "menerangkan",
+            "pos": "动",
+            "mean": "解释；说明（= menjelaskan）"
+          },
+          {
+            "form": "diterangkan",
+            "pos": "被动",
+            "mean": "被说明"
+          },
+          {
+            "form": "memberi keterangan",
+            "pos": "动短",
+            "mean": "提供说明；（警方）录口供"
+          },
+          {
+            "form": "keterangan saksi",
+            "pos": "名短",
+            "mean": "证人证言"
+          }
+        ],
+        "formsNote": "ke-…-an 名词化；表格最后一栏 Keterangan = 备注栏（固定用法）。",
+        "note": "库已收字段齐全直接复用（3 例零覆盖 + 新增 1）。表格栏位义、报警/新闻语境 keterangan saksi、KTP 栏目。新闻语域 meminta keterangan（要求回应/表态）为记者会高频。词组 keterangan sisipan（插入语）为其语法应用。",
+        "synonyms": [
+          "penjelasan（说明）",
+          "informasi（信息——借词）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "表格填写",
+            "id": "Di kolom keterangan, tuliskan alamat tempat tinggal.",
+            "cn": "（在备注栏填写居住地址。）"
+          },
+          {
+            "scene": "新闻语境",
+            "id": "Polisi mencatat keterangan lima saksi kejadian.",
+            "cn": "（警方记录了五名事件证人的证言。）"
+          },
+          {
+            "scene": "商务沟通",
+            "id": "Tanpa keterangan lebih lanjut, surat itu ditolak.",
+            "cn": "（没有进一步说明，该函件被拒收。）"
+          },
+          {
+            "scene": "园区",
+            "id": "Setiap insiden wajib dicatat beserta keterangan teknisnya.",
+            "cn": "（每起事件都必须连同技术说明一起记录。）"
+          }
+        ]
+      },
+      {
+        "word": "sisip",
+        "ipa": "/ˈsi.sip/",
+        "cn": "插入；夹入",
+        "en": "to insert; to slip in",
+        "root": "sisip（词根即本词，无词缀）",
+        "forms": [
+          {
+            "form": "sisip",
+            "pos": "动/词根",
+            "mean": "插入；夹入（词条词）"
+          },
+          {
+            "form": "menyisip",
+            "pos": "动",
+            "mean": "插入（meN-，s→ny 同化）"
+          },
+          {
+            "form": "menyisipkan",
+            "pos": "及物动",
+            "mean": "塞进；编入；夹带（-kan 致使/及物化）"
+          },
+          {
+            "form": "sisipan",
+            "pos": "名",
+            "mean": "插入物；插页；夹页"
+          },
+          {
+            "form": "tersisip",
+            "pos": "被动/状态",
+            "mean": "被夹入"
+          },
+          {
+            "form": "penyisipan",
+            "pos": "名",
+            "mean": "插入行为（正式）"
+          }
+        ],
+        "formsNote": "meN- + sisip → menyisip（s→ny 同化，同 serap→menyerap）；词组 keterangan sisipan（插入语）与本族直接相关。",
+        "note": "动词根直接带宾语（口语）或用 menyisipkan（致使，更正式）；sisipan 名词化为插入物。",
+        "synonyms": [
+          "menyelipkan（塞进——近义）",
+          "memasukkan（放入——泛指）"
+        ],
+        "antonyms": [
+          "mencabut（拔出）",
+          "mengeluarkan（取出）"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Dia menyisipkan amplop ke saku jaketnya.",
+            "cn": "（他把信封塞进夹克口袋。）"
+          },
+          {
+            "scene": "园区",
+            "id": "Teknisi menyisipkan pelat pengganjal baja sebelum pengelasan.",
+            "cn": "（焊前技工插入钢制垫板。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Tolong sisipkan halaman tambahan ini ke dokumen kontrak.",
+            "cn": "（请把补充页插入合同文件。）"
+          }
+        ]
+      },
+      {
+        "word": "menerobos",
+        "ipa": "/mə.nə.ˈro.bos/",
+        "cn": "强行突破；闯入；（队列）插队",
+        "en": "to break through; to force one's way in; to cut in line",
+        "root": "terobos（突破·词根）+ meN- → menerobos（t→n 同化）",
+        "forms": [
+          {
+            "form": "terobos",
+            "pos": "动/词根",
+            "mean": "突破；闯"
+          },
+          {
+            "form": "menerobos",
+            "pos": "及物动",
+            "mean": "强行突破；闯入；插队（词条词）"
+          },
+          {
+            "form": "diterobos",
+            "pos": "被动",
+            "mean": "被闯入；被强行突破"
+          },
+          {
+            "form": "terobosan",
+            "pos": "名",
+            "mean": "突破；新举措（褒义高频：terobosan baru）"
+          },
+          {
+            "form": "penerobos",
+            "pos": "名",
+            "mean": "闯入者（penerobos perbatasan 越境者）"
+          }
+        ],
+        "formsNote": "meN- + terobos → menerobos（t→n 同化）；terobosan 转褒义\"创新突破\"（terobosan hukum 法律突破）；贬义场景见词组 menerobos antrian（插队）。",
+        "note": "闯入/突破义（中性偏贬）与 terobosan 褒义\"举措\"并存，语域按语境判断。",
+        "synonyms": [
+          "menembus（穿透/突破——中性）",
+          "merangsek（硬闯——贬义）"
+        ],
+        "antonyms": [
+          "mengantre（排队——场景反义）",
+          "menunggu（等候）"
+        ],
+        "examples": [
+          {
+            "scene": "交通",
+            "id": "Mobil itu menerobos lampu merah.",
+            "cn": "（那辆车闯了红灯。）"
+          },
+          {
+            "scene": "园区安全",
+            "id": "Truk dilarang menerobos gerbang tanpa izin.",
+            "cn": "（卡车未经许可不得闯岗。）"
+          },
+          {
+            "scene": "紧急",
+            "id": "Tim evakuasi menerobos kepungan asap untuk menyelamatkan pekerja.",
+            "cn": "（救援队突破烟幕包围营救工人。）"
+          }
+        ]
+      },
+      {
+        "word": "halaman",
+        "ipa": "/ha.ˈla.man/",
+        "cn": "页（一面）；院子",
+        "en": "page (one side); yard",
+        "root": "halam〔库内原注；保守处理：双义同形（页/院子），语源不确证，不拆解〕",
+        "forms": [
+          {
+            "form": "halaman",
+            "pos": "名",
+            "mean": "页；院子（词条词）"
+          },
+          {
+            "form": "halaman depan",
+            "pos": "名短",
+            "mean": "首页；前院"
+          },
+          {
+            "form": "halaman muka",
+            "pos": "名短",
+            "mean": "头版；封面页"
+          },
+          {
+            "form": "halaman terakhir",
+            "pos": "名短",
+            "mean": "最后一页"
+          },
+          {
+            "form": "berhalaman",
+            "pos": "形",
+            "mean": "有……页的（dokumen berhalaman 300）"
+          }
+        ],
+        "formsNote": "双义名词靠上下文区分；文档场景 halaman pertama/terakhir，居住场景 halaman rumah（院子）。forms 表系补缺（库内原空数组）。",
+        "note": "库已收：forms 空表已补。双义（书页/前院）。12-17 已立对别：lembar = 张（一张纸含两面），halaman = 页（一面）；dua halaman = satu lembar（两页 = 一张）。",
+        "synonyms": [
+          "lembar（张/页——12-17 对别见备注）",
+          "pekarangan（宅院——院子义）",
+          "pelataran（前庭——院子义）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "新闻",
+            "id": "Berita itu tercetak di halaman pertama koran.",
+            "cn": "（那条新闻刊登在报纸头版。）"
+          },
+          {
+            "scene": "园区",
+            "id": "Buka halaman laporan triwulan kedua.",
+            "cn": "（打开第二季度的报告页面。）"
+          },
+          {
+            "scene": "日常",
+            "id": "Anak-anak bermain di halaman rumah.",
+            "cn": "（孩子们在院子里玩耍。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Mohon tandatangani pada halaman terakhir perjanjian.",
+            "cn": "（请在合同最后一页签字。）"
+          }
+        ]
+      },
+      {
+        "word": "kawan-kawan",
+        "ipa": "/ka.ˈwan ka.ˈwan/",
+        "cn": "朋友们；伙伴们",
+        "en": "friends; buddies (affectionate plural)",
+        "root": "kawan（朋友）+ 重叠 → kawan-kawan（复数/亲切称呼）",
+        "forms": [
+          {
+            "form": "kawan",
+            "pos": "名",
+            "mean": "朋友（词根）"
+          },
+          {
+            "form": "kawan-kawan",
+            "pos": "名",
+            "mean": "朋友们；伙伴们（词条词）"
+          },
+          {
+            "form": "berkawan",
+            "pos": "动",
+            "mean": "交朋友；交往"
+          },
+          {
+            "form": "mengawani",
+            "pos": "及物动",
+            "mean": "陪同；伴随（meN-，k 脱落）"
+          },
+          {
+            "form": "perkawanan",
+            "pos": "名",
+            "mean": "友谊；交往圈"
+          },
+          {
+            "form": "sekawan",
+            "pos": "量",
+            "mean": "一群/一套（同类物：sekawan burung 一群鸟）"
+          }
+        ],
+        "formsNote": "重叠表复数兼亲昵；meN- + kawan → mengawani（k 脱落）；sekawan 为量词性派生（同类成组之物）。",
+        "note": "语域：kawan 偏口语/文艺（歌曲、演讲呼语 \"Kawan-kawan sekalian!\"），正式公文/商务多用 rekan（同事）或 teman（朋友）；mengawani 正式（mengawani tamu 陪同客人）。",
+        "synonyms": [
+          "teman-teman（朋友们——更通用）",
+          "sahabat（挚友——单数亲密）"
+        ],
+        "antonyms": [
+          "lawan（对手）",
+          "musuh（敌人）"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Malam minggu biasanya saya nongkrong bareng kawan-kawan.",
+            "cn": "（周末晚上我通常和朋友们闲逛。）"
+          },
+          {
+            "scene": "园区",
+            "id": "Pak Wanto mengajak kawan-kawan sekantor makan siang bersama.",
+            "cn": "（万托先生邀同事朋友们一起吃午饭。）"
+          },
+          {
+            "scene": "演讲",
+            "id": "Selamat pagi, kawan-kawan sekalian!",
+            "cn": "（早上好，各位朋友！）"
+          }
+        ]
+      },
+      {
+        "word": "bilangan",
+        "ipa": "/bi.ˈlaŋ.ɡan/",
+        "cn": "数；数字（数学概念）；数量",
+        "en": "number (mathematical); quantity",
+        "root": "bilangan（保守不拆——语源有争议：或与 bilang（数；说）+ -an 相关，或有梵语通道之说 [语源待核实]）",
+        "forms": [
+          {
+            "form": "bilangan",
+            "pos": "名",
+            "mean": "数；数量（词条词）"
+          },
+          {
+            "form": "bilangan bulat",
+            "pos": "名短",
+            "mean": "整数"
+          },
+          {
+            "form": "bilangan ganjil",
+            "pos": "名短",
+            "mean": "奇数"
+          },
+          {
+            "form": "bilangan genap",
+            "pos": "名短",
+            "mean": "偶数"
+          },
+          {
+            "form": "bilangan pecahan",
+            "pos": "名短",
+            "mean": "分数"
+          }
+        ],
+        "formsNote": "数学概念的\"数\"用 bilangan（bulat/pecahan/negatif），数字符号用 angka，总量/总和用 jumlah——三词分工。",
+        "note": "辨析：angka vs bilangan——angka 是符号（angka 7 数字 7），bilangan 是数值概念（bilangan tujuh 数七）；jumlah 指总量。联动：bilangan ganjil/genap（奇偶数）——雅加达交通 ganjil-genap 尾号限行政策。",
+        "synonyms": [
+          "angka（数字——符号义，辨析）",
+          "jumlah（总量/总和）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "数学",
+            "id": "Siswa kelas satu belajar mengenal bilangan sampai seratus.",
+            "cn": "（一年级学生学习认数到一百。）"
+          },
+          {
+            "scene": "数学辨析",
+            "id": "Bilangan bulat terdiri dari bilangan ganjil dan bilangan genap.",
+            "cn": "（整数由奇数和偶数构成。）"
+          },
+          {
+            "scene": "日常",
+            "id": "Bilangan pecahan seperti seperempat sering muncul dalam resep masakan.",
+            "cn": "（四分之一这样的分数常出现在食谱里。）"
+          }
+        ]
+      },
+      {
+        "word": "ganjil",
+        "ipa": "/ˈɡan.dʒil/",
+        "cn": "奇（数）的；古怪的",
+        "en": "odd (number); weird",
+        "root": "ganjil（词根即本词，保守不拆）",
+        "forms": [
+          {
+            "form": "ganjil",
+            "pos": "形",
+            "mean": "奇数的；古怪的（词条词）"
+          },
+          {
+            "form": "bilangan ganjil",
+            "pos": "名短",
+            "mean": "奇数"
+          },
+          {
+            "form": "keganjilan",
+            "pos": "名",
+            "mean": "反常；怪癖（ke-…-an 抽象化）"
+          },
+          {
+            "form": "ganjil-genap",
+            "pos": "形短",
+            "mean": "奇偶（交通尾号限行政策名）"
+          }
+        ],
+        "formsNote": "双义：数学\"奇数\" + 性格\"古怪\"；ganjil-genap 为雅加达等大城市尾号限行政策（hari ganjil 单数日限行偶数尾号车，反之亦然）。",
+        "note": "数学义与 gasal 完全同义（gasal 更正式/数学文体）；性格义（orang ganjil 怪人）近 aneh；交通义为印尼大城市生活高频词。",
+        "synonyms": [
+          "gasal（奇数——正式/数学）",
+          "aneh（奇怪——性格义）",
+          "janggal（别扭）"
+        ],
+        "antonyms": [
+          "genap（偶数）",
+          "normal（正常——性格义）"
+        ],
+        "examples": [
+          {
+            "scene": "数学",
+            "id": "Tujuh dan sembilan adalah bilangan ganjil.",
+            "cn": "（七和九是奇数。）"
+          },
+          {
+            "scene": "交通",
+            "id": "Peraturan ganjil-genap berlaku di jalan utama setiap pagi.",
+            "cn": "（主干道每天早上实行尾号限行。）"
+          },
+          {
+            "scene": "日常",
+            "id": "Dia agak ganjil, jarang bergaul dengan tetangga.",
+            "cn": "（他有点怪，很少和邻居来往。）"
+          }
+        ]
+      },
+      {
+        "word": "genap",
+        "ipa": "/ɡə.ˈnap/",
+        "cn": "偶（数）的；整的；足的",
+        "en": "even (number); full; complete",
+        "root": "genap（词根即本词，保守不拆）",
+        "forms": [
+          {
+            "form": "genap",
+            "pos": "形",
+            "mean": "偶数的；整的（词条词）"
+          },
+          {
+            "form": "bilangan genap",
+            "pos": "名短",
+            "mean": "偶数"
+          },
+          {
+            "form": "segenap",
+            "pos": "形",
+            "mean": "整个的；全体的（公文高频）"
+          },
+          {
+            "form": "ganjil-genap",
+            "pos": "形短",
+            "mean": "奇偶（交通限行政策名）"
+          }
+        ],
+        "formsNote": "segenap + 名词 = 全体（segenap jajaran direksi 全体董事——公文/贺词固定搭配）；时间/数量义\"整、足\"：setahun genap（整整一年）。",
+        "note": "与 ganjil 对举构成 ganjil-genap 政策名；segenap 为公文/贺词固定搭配（segenap karyawan 全体员工）。",
+        "synonyms": [
+          "bulat（整——时间义近）",
+          "penuh（满/足）"
+        ],
+        "antonyms": [
+          "ganjil（奇数）"
+        ],
+        "examples": [
+          {
+            "scene": "数学",
+            "id": "Empat adalah bilangan genap.",
+            "cn": "（四是偶数。）"
+          },
+          {
+            "scene": "公文",
+            "id": "Segenap jajaran perusahaan mengucapkan terima kasih.",
+            "cn": "（公司全体同仁谨致谢意。）"
+          },
+          {
+            "scene": "项目",
+            "id": "Proyek ini sudah berjalan genap dua tahun tanpa insiden besar.",
+            "cn": "（这个项目整整运行两年无重大事故。）"
+          }
+        ]
+      },
+      {
+        "word": "serapan",
+        "ipa": "/sə.ˈra.pan/",
+        "cn": "吸收；外来词（kata serapan）",
+        "en": "absorption; loanword",
+        "root": "serap（吸收·词根）+ -an → serapan",
+        "forms": [
+          {
+            "form": "serap",
+            "pos": "动/词根",
+            "mean": "吸收"
+          },
+          {
+            "form": "menyerap",
+            "pos": "及物/不及物动",
+            "mean": "吸收（meN-，s→ny 同化）"
+          },
+          {
+            "form": "penyerap",
+            "pos": "名",
+            "mean": "吸收体/吸收剂（penyerap getaran 减震材料）"
+          },
+          {
+            "form": "serapan",
+            "pos": "名",
+            "mean": "吸收；外来词（词条词）"
+          },
+          {
+            "form": "diserap / terserap",
+            "pos": "被动",
+            "mean": "被吸收"
+          },
+          {
+            "form": "penyerapan",
+            "pos": "名",
+            "mean": "吸收过程（serapan tenaga kerja 劳动力吸纳）"
+          }
+        ],
+        "formsNote": "meN- + serap → menyerap（s→ny 同化，同 sisip→menyisip）；peN- + serap → penyerap（N→ny）；日常义\"吸收\"与语言学术义\"外来词\"（kata serapan）并存。",
+        "note": "Kaidah 正字法课程联动：kata serapan（外来词）与 kata baku（规范词）为 ejaan 课核心概念对（词组 kata baku dan kata serapan）；外来词拼写按 PUEBI（EYD 修订版）调整。商务/经济高频：serapan tenaga kerja（劳动力吸纳）、serapan anggaran（预算执行/消化）。",
+        "synonyms": [
+          "kata pinjaman（外来语——语言学同义）",
+          "absorpsi（吸收——学术借词）"
+        ],
+        "antonyms": [
+          "kata asli（本族词——语言学对举）"
+        ],
+        "examples": [
+          {
+            "scene": "材料",
+            "id": "Spons adalah bahan penyerap air yang baik.",
+            "cn": "（海绵是良好的吸水材料。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Serapan tenaga kerja lokal meningkat sejak smelter beroperasi.",
+            "cn": "（冶炼厂投产后本地劳动力吸纳量上升。）"
+          },
+          {
+            "scene": "Kaidah",
+            "id": "Kata serapan dalam bahasa Indonesia mengikuti kaidah ejaan yang berlaku.",
+            "cn": "（印尼语中的外来词遵循现行正字法规则。）"
+          }
+        ]
+      },
+      {
+        "word": "titik koma",
+        "pos": "词组",
+        "ipa": "",
+        "cn": "分号（;）",
+        "en": "semicolon",
+        "root": "titik（点/句号）+ koma（逗号——借词）→ 字面\"点逗号\" = 分号",
+        "forms": [
+          {
+            "form": "titik",
+            "pos": "名",
+            "mean": "点；句号"
+          },
+          {
+            "form": "koma",
+            "pos": "名",
+            "mean": "逗号"
+          },
+          {
+            "form": "titik koma",
+            "pos": "名短",
+            "mean": "分号（词条词组）"
+          },
+          {
+            "form": "tanda baca",
+            "pos": "名短",
+            "mean": "标点符号（总称）"
+          }
+        ],
+        "formsNote": "印尼语标点字面构词：titik dua 冒号、tanda seru 感叹号、tanda tanya 问号——均属 Kaidah/ejaan 课程范畴。",
+        "note": "Kaidah 标点单元核心词；与 tanda kutip（引号）、tanda pisah（破折号）同族。",
+        "synonyms": [
+          "—（tanda baca 为上位词）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "Kaidah",
+            "id": "Titik koma dipakai untuk memisahkan klausa yang setara dalam satu kalimat.",
+            "cn": "（分号用于分隔同一句话中地位平等的分句。）"
+          },
+          {
+            "scene": "写作",
+            "id": "Dalam daftar panjang, tiap butir dipisahkan dengan titik koma.",
+            "cn": "（在长清单中，每一项用分号隔开。）"
+          },
+          {
+            "scene": "编辑",
+            "id": "Editor memintanya mengganti tanda hubung dengan titik koma di paragraf itu.",
+            "cn": "（编辑让她把那个段落中的连字符改成分号。）"
+          }
+        ]
+      },
+      {
+        "word": "keterangan sisipan",
+        "pos": "词组",
+        "ipa": "",
+        "cn": "插入语；插入说明",
+        "en": "parenthetical expression; inserted explanation",
+        "root": "keterangan（说明）+ sisipan（插入物·sisip + -an）",
+        "forms": [
+          {
+            "form": "keterangan",
+            "pos": "名",
+            "mean": "说明；备注"
+          },
+          {
+            "form": "sisipan",
+            "pos": "名",
+            "mean": "插入物；插页"
+          },
+          {
+            "form": "keterangan sisipan",
+            "pos": "名短",
+            "mean": "插入语（词条词组）"
+          },
+          {
+            "form": "dalam kurung",
+            "pos": "介短",
+            "mean": "（放在）括号里——常用手法"
+          },
+          {
+            "form": "kalimat sisipan",
+            "pos": "名短",
+            "mean": "插入句（扩展形式）"
+          }
+        ],
+        "formsNote": "语法功能成分：对主句的补充说明，整体删去不影响主句完整；常以逗号/括号标示（Menurut saya, … / (lihat lampiran)）。",
+        "note": "语法教材术语（TBBI 体系讨论成分）；判定口诀：删掉它句子主干仍成立。",
+        "synonyms": [
+          "ungkapan sisipan（插入表达——近义）",
+          "kalimat sisipan（插入句——扩展义）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "语法",
+            "id": "\"Menurut saya\" sering berfungsi sebagai keterangan sisipan.",
+            "cn": "（\"Menurut saya（在我看来）\"常充当插入语。）"
+          },
+          {
+            "scene": "商务写作",
+            "id": "Keterangan sisipan itu bisa dihapus tanpa mengubah makna utama kalimat.",
+            "cn": "（那个插入语可以删掉而不改变句子的主要意思。）"
+          },
+          {
+            "scene": "日常",
+            "id": "Ada keterangan sisipan di SMS-nya: \"jangan beri tahu siapa-siapa\".",
+            "cn": "（他的短信里有个插注：\"别告诉任何人\"。）"
+          }
+        ]
+      },
+      {
+        "word": "menerobos antrian",
+        "pos": "词组",
+        "ipa": "",
+        "cn": "插队；强行挤进队伍",
+        "en": "to jump the queue; to cut in line",
+        "root": "menerobos（强行突破）+ antrian（队列·antri + -an）",
+        "forms": [
+          {
+            "form": "antri",
+            "pos": "动",
+            "mean": "排队（非规范拼写）"
+          },
+          {
+            "form": "mengantre",
+            "pos": "动",
+            "mean": "排队（kata baku 规范拼写——KBBI 立目 antre）"
+          },
+          {
+            "form": "antrian",
+            "pos": "名",
+            "mean": "队伍；队列"
+          },
+          {
+            "form": "menerobos antrian",
+            "pos": "动短",
+            "mean": "插队（词条词组）"
+          },
+          {
+            "form": "memotong antrian",
+            "pos": "动短",
+            "mean": "插队（口语高频同义）"
+          }
+        ],
+        "formsNote": "antri（口语）/ mengantre（规范）为 Kaidah 拼写对比例（KBBI 规范形 antre）；memotong antrian 与 menerobos antrian 同义，前者更口语。",
+        "note": "公共道德语域高频；园区装卸/食堂/安检排队场景适用。",
+        "synonyms": [
+          "memotong antrian（插队——口语高频）"
+        ],
+        "antonyms": [
+          "mengantre dengan tertib（按秩序排队）"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Orang itu dimarahi karena menerobos antrian di kasir.",
+            "cn": "（那人因为在收银台插队被骂了。）"
+          },
+          {
+            "scene": "园区",
+            "id": "Jangan menerobos antrian truk di area bongkar muat.",
+            "cn": "（不要在装卸区插队加塞卡车队伍。）"
+          },
+          {
+            "scene": "公德",
+            "id": "Petugas menegur keras pengunjung yang menerobos antrian.",
+            "cn": "（工作人员严词训斥插队的游客。）"
+          }
+        ]
+      },
+      {
+        "word": "kata baku dan kata serapan",
+        "pos": "词组",
+        "ipa": "",
+        "cn": "规范词与外来词",
+        "en": "standard words and loanwords",
+        "root": "kata（词）+ baku（标准/规范·借词）+ dan（和）+ serapan（外来词）",
+        "forms": [
+          {
+            "form": "kata baku",
+            "pos": "名短",
+            "mean": "规范词"
+          },
+          {
+            "form": "kata tidak baku",
+            "pos": "名短",
+            "mean": "非规范词"
+          },
+          {
+            "form": "kata serapan",
+            "pos": "名短",
+            "mean": "外来词"
+          },
+          {
+            "form": "KBBI",
+            "pos": "专名",
+            "mean": "印尼语大词典（规范依据）"
+          },
+          {
+            "form": "PUEBI",
+            "pos": "专名",
+            "mean": "印尼语拼写规范（EYD 修订版）"
+          }
+        ],
+        "formsNote": "Kaidah/ejaan 课程核心概念对：正式文书（公文/合同/新闻）必须用 kata baku；kata serapan 拼写按 PUEBI 调整（如 -tion→-si、双写辅音简化）。",
+        "note": "⚠️ 还原注明：用户输入 \"ata baku & serapan\" 按 Kaidah 正字法语境还原为 kata baku dan kata serapan（\"ata\"系 kata 截头，\"&\"还原为 dan，serapan 按并列结构补全为 kata serapan——ejaan 课固定概念对）。",
+        "synonyms": [
+          "kata standar（标准词——外来语表达）",
+          "kata pinjaman（外来词——同义）"
+        ],
+        "antonyms": [
+          "kata tidak baku（非规范词）"
+        ],
+        "examples": [
+          {
+            "scene": "Kaidah",
+            "id": "KBBI adalah acuan utama untuk kata baku bahasa Indonesia.",
+            "cn": "（KBBI 大词典是印尼语规范词的主要依据。）"
+          },
+          {
+            "scene": "Kaidah",
+            "id": "Penulisan kata serapan menyesuaikan kaidah ejaan yang disempurnakan.",
+            "cn": "（外来词的拼写遵循完善后的正字法规则。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Dokumen resmi harus memakai kata baku, bukan bentuk tidak bakunya.",
+            "cn": "（正式文件必须使用规范词而非非规范形式。）"
+          }
+        ]
+      },
+      {
+        "word": "Semua kalimat itu pernah aku pelajari, tetapi aku lupa aja.",
+        "pos": "句型",
+        "ipa": "",
+        "cn": "那些句子我全都学过，可就是忘了。",
+        "en": "I learned all those sentences before, but I just forgot.",
+        "root": "semua（全部）+ kalimat（句子）+ itu（定指\"那些\"）+ pernah（曾经·经历标记）+ pelajari（学习·口语裸根形）+ tetapi（但是）+ lupa（忘记）+ aja（= saja，口语小品词）",
+        "forms": [
+          {
+            "form": "semua + 名词 + itu",
+            "pos": "名短",
+            "mean": "全部那些……"
+          },
+          {
+            "form": "pernah",
+            "pos": "副",
+            "mean": "曾经（经历体标记）"
+          },
+          {
+            "form": "aku pernah mempelajari",
+            "pos": "书面语序",
+            "mean": "我曾经学过（正式形）"
+          },
+          {
+            "form": "tetapi / akan tetapi",
+            "pos": "连",
+            "mean": "但是（后者正式）"
+          },
+          {
+            "form": "saja (= aja)",
+            "pos": "小品",
+            "mean": "罢了；就是（规范形，正式写作必用）"
+          }
+        ],
+        "formsNote": "句型骨架：Semua + 名词 + itu pernah + 主语 + 动词，tetapi + 主语 + lupa aja.——①全量主语 ②经历体 pernah + 口语主语后置语序 ③转折 tetapi ④aja 把\"忘了\"软化为\"忘了而已\"——抱怨/自谦语气。",
+        "note": "⚠️ 语域警示：本句为口语体，三处非规范点——① aja 正式书面必写 saja（UKBI/公文判 aja 为非规范）；② pelajari 为 mempelajari 的口语 meN- 裸根形（正式依语境用 mempelajari）；③ aku 非正式人称（正式 saya）。口语交流完全自然，正式写作禁用此三处形式。用户句型原句，与 BI 学习语境自指（背了忘）。",
+        "synonyms": [
+          "akan tetapi（但是——正式）"
+        ],
+        "antonyms": [
+          "masih ingat（还记得）"
+        ],
+        "examples": [
+          {
+            "scene": "用户原句",
+            "id": "Semua kalimat itu pernah aku pelajari, tetapi aku lupa aja.",
+            "cn": "（那些句子我全都学过，可就是忘了。）"
+          },
+          {
+            "scene": "学习仿写",
+            "id": "Semua kosakata itu pernah aku hafal, tetapi aku lupa aja.",
+            "cn": "（那些单词我全都背过，可就是忘了。）"
+          },
+          {
+            "scene": "工作仿写",
+            "id": "Semua peraturan itu pernah kami baca, tetapi kami lupa aja.",
+            "cn": "（那些规定我们全都读过，可就是忘了。）"
+          }
+        ]
+      },
+      {
+        "word": "Jika persediaan habis, petugas menutup loket.",
+        "pos": "句型",
+        "ipa": "",
+        "cn": "如果储备用完了，工作人员就关闭窗口。",
+        "en": "If the stock runs out, the clerk closes the counter.",
+        "root": "jika（如果）+ persediaan（储备/库存）+ habis（用完/售罄）+ petugas（工作人员）+ menutup（关闭·meN- + tutup，t→n 同化）+ loket（窗口·荷兰语借词）",
+        "forms": [
+          {
+            "form": "jika / bila / apabila",
+            "pos": "连",
+            "mean": "如果（apabila 最正式）"
+          },
+          {
+            "form": "persediaan",
+            "pos": "名",
+            "mean": "储备；库存"
+          },
+          {
+            "form": "habis",
+            "pos": "形/动",
+            "mean": "用完；售罄（stok habis 库存为零）"
+          },
+          {
+            "form": "petugas",
+            "pos": "名",
+            "mean": "值班人员；工作人员"
+          },
+          {
+            "form": "loket",
+            "pos": "名",
+            "mean": "（售票/办事）窗口·借词"
+          },
+          {
+            "form": "menutup",
+            "pos": "及物动",
+            "mean": "关闭（meN-，t→n 同化）"
+          }
+        ],
+        "formsNote": "句型骨架：Jika + 主语 + 状态动词, 主语 + 处置动词 + 对象.——条件从句前置 + 逗号；jika 可换 bila/apabila（语域递增）。",
+        "note": "habis 双义：物理\"用完\"（baterai habis 电池没电）与商业\"售罄\"（stok habis 售罄）；loket 为银行/车站/售票厅高频词；petugas 亦可指\"执勤人员\"（petugas keamanan 安保）。规范书面条件句范式，无口语问题。用户句型原句。",
+        "synonyms": [
+          "bila（如果——同义）",
+          "apabila（如果——最正式）",
+          "stok（库存——口语借词）"
+        ],
+        "antonyms": [
+          "persediaan masih ada（还有存货）",
+          "loket dibuka（窗口开放）"
+        ],
+        "examples": [
+          {
+            "scene": "用户原句",
+            "id": "Jika persediaan habis, petugas menutup loket.",
+            "cn": "（如果储备用完了，工作人员就关闭窗口。）"
+          },
+          {
+            "scene": "园区仿写",
+            "id": "Jika listrik padam, generator cadangan otomatis menyala.",
+            "cn": "（如果停电，备用发电机自动启动。）"
+          },
+          {
+            "scene": "商务仿写",
+            "id": "Jika hujan deras, kami menunda pemuatan barang.",
+            "cn": "（如果下大雨，我们就推迟装货。）"
+          }
+        ]
+      }
+    ]
   }
 };
 // ===== BIT 详解库 bitVocabDB V4.31.0 新增:按词组织的累积详解库,转换器 scripts/md_to_dailynote.py 在写入每日笔记时自动并入新词条;批量生成由 BIT→BIO 流程灌入 =====
@@ -203298,45 +204600,65 @@ const bitVocabDB = {
   "perbandingan": {
     "word": "perbandingan",
     "ipa": "/pərbanˈdiŋan/",
-    "cn": "比较",
+    "cn": "比较；对比",
     "en": "comparison",
-    "root": "banding",
+    "root": "banding（比较/对照·词根）+ per-…-an 环缀名词化 → perbandingan",
     "forms": [
-      {
-        "form": "banding",
-        "pos": "n",
-        "mean": "比较/上诉（词根）"
-      },
-      {
-        "form": "membandingkan",
-        "pos": "v",
-        "mean": "比较"
-      },
-      {
-        "form": "dibandingkan",
-        "pos": "v",
-        "mean": "与…相比"
-      }
+        {
+            "form": "banding",
+            "pos": "名/词根",
+            "mean": "比较；对照；（法律）上诉"
+        },
+        {
+            "form": "membandingkan",
+            "pos": "及物动",
+            "mean": "比较；对比（meN-，b→m 同化）"
+        },
+        {
+            "form": "dibandingkan",
+            "pos": "被动动",
+            "mean": "被比较；（句式）与…相比"
+        },
+        {
+            "form": "perbandingan",
+            "pos": "名",
+            "mean": "比较；对比（词条词）"
+        },
+        {
+            "form": "pembanding",
+            "pos": "名",
+            "mean": "参照物；对比项"
+        }
     ],
-    "formsNote": "per-…-an 名词化；meN-…-kan 及物化",
-    "note": "dibandingkan dengan（与…相比）是写作高频句式",
+    "formsNote": "per-…-an 环缀；meN-…-kan 及物化 membandingkan（b→m 同化）；dibandingkan dengan（与…相比）为写作/汇报高频句式。法律义：pengadilan banding（上诉法院）、mengajukan banding（提起上诉）。",
+    "note": "库已收：examples 畸形（scene 存句/id 存词）2 条已修复还原，root 由\"banding\"细化补全环缀，forms 补词条词与 pembanding 行。dibandingkan dengan 是写作高频句式。",
     "synonyms": [
-      "komparasi"
+        "komparasi（比较——学术借词）"
     ],
     "antonyms": [
-      "kesamaan"
+        "kesamaan（相同——对举）"
     ],
     "examples": [
-      {
-        "scene": "Perbandingan harga sangat penting sebelum membeli.",
-        "id": "perbandingan",
-        "cn": "购买前比价很重要。"
-      },
-      {
-        "scene": "Harga ini murah dibandingkan tahun lalu.",
-        "id": "dibandingkan",
-        "cn": "这个价格比去年便宜。"
-      }
+        {
+            "scene": "日常",
+            "id": "Perbandingan harga sangat penting sebelum membeli.",
+            "cn": "（购买前比价很重要。）"
+        },
+        {
+            "scene": "日常",
+            "id": "Harga ini murah dibandingkan tahun lalu.",
+            "cn": "（这个价格比去年便宜。）"
+        },
+        {
+            "scene": "园区",
+            "id": "Perbandingan kadar nikel antartambang memerlukan data laboratorium akurat.",
+            "cn": "（各矿镍品位对比需要准确的实验室数据。）"
+        },
+        {
+            "scene": "商务句式",
+            "id": "Dibandingkan tahun lalu, produksi kami naik dua puluh persen.",
+            "cn": "（与去年相比，我们的产量上升了 20%。）"
+        }
     ]
   },
   "urutan": {
@@ -239908,56 +241230,63 @@ const bitVocabDB = {
   },
   "pertandingan": {
     "word": "pertandingan",
-    "cn": "比赛；竞赛",
-    "en": "match; competition; game",
-    "root": "tanding（对抗/比赛——本土词）+ pe- + -an → pertandingan",
+    "ipa": "/pər.tan.ˈdi.ŋan/",
+    "cn": "比赛；对抗赛",
+    "en": "match; game; head-to-head contest",
+    "root": "tanding（对抗·本土词）+ per-…-an 环缀名词化 → pertandingan〔BIO 勘误：库内旧注\"pe- + -an\"有误，比照 perbandingan/perubahan/percobaan 同构，KBBI 立目 affix 为 per-an〕",
     "forms": [
-      {
-        "form": "tanding",
-        "pos": "动词/词根",
-        "mean": "对抗；比试"
-      },
-      {
-        "form": "bertanding",
-        "pos": "动词",
-        "mean": "比赛"
-      },
-      {
-        "form": "pertandingan",
-        "pos": "名词",
-        "mean": "比赛"
-      },
-      {
-        "form": "menandingi",
-        "pos": "动词",
-        "mean": "匹敌；媲美"
-      },
-      {
-        "form": "tandingan",
-        "pos": "名词",
-        "mean": "对手；配对物"
-      }
+        {
+            "form": "tanding",
+            "pos": "名/词根",
+            "mean": "对抗；比试"
+        },
+        {
+            "form": "bertanding",
+            "pos": "动",
+            "mean": "进行比赛；对阵（ber- 动态化）"
+        },
+        {
+            "form": "pertandingan",
+            "pos": "名",
+            "mean": "比赛；对抗赛（词条词）"
+        },
+        {
+            "form": "menandingi",
+            "pos": "及物动",
+            "mean": "匹敌；媲美（meN-，t→n 同化）"
+        },
+        {
+            "form": "tandingan",
+            "pos": "名",
+            "mean": "对手；匹敌者"
+        }
     ],
-    "formsNote": "",
-    "note": "体育/团建高频 `pertandingan persahabatan`（友谊赛）；园区文体活动通知常见词。",
+    "formsNote": "ber- 动态化 bertanding；per-…-an 环缀构成事件名词；menandingi 中 meN- 同化 t→n。",
+    "note": "覆盖更新（库内已收：补 ipa、词根勘误 pe-→per-…-an、补 formsNote）。体育/团建高频 pertandingan persahabatan（友谊赛）；园区文体活动通知常见词。三词辨析：pertandingan（双方对抗赛）/ lomba（多人竞速/评比赛）/ kompetisi（竞争，可指商业竞争）。",
     "synonyms": [
-      "kompetisi（竞争/赛——借词）",
-      "lomba（竞赛）"
+        "lomba（竞赛——辨析见上）",
+        "kompetisi（竞争——借词）",
+        "pertarungan（较量）"
     ],
     "antonyms": [
-      "—"
+        "—"
     ],
     "examples": [
-      {
-        "scene": "日常",
-        "id": "Tim smelter menang pertandingan persahabatan melawan tim EPC.",
-        "cn": "（冶炼队战胜总包队友谊赛。）"
-      },
-      {
-        "scene": "商务",
-        "id": "Dua vendor bersaing seperti pertandingan tender.",
-        "cn": "（两家供应商如竞标般角逐。）"
-      }
+        {
+            "scene": "日常",
+            "id": "Tim smelter menang pertandingan persahabatan melawan tim EPC.",
+            "cn": "（冶炼队战胜总包队友谊赛。）"
+        },
+        {
+            "scene": "体育",
+            "id": "Pekan olahraga ditutup dengan pertandingan final bola voli.",
+            "cn": "（体育周以排球决赛收官。）"
+        },
+        {
+            "scene": "商务",
+            "id": "Dua vendor bersaing seperti pertandingan tender.",
+            "cn": "（两家供应商如竞标般角逐。）"
+        }
     ]
   },
   "nyusul": {
@@ -251847,36 +253176,69 @@ const bitVocabDB = {
   },
   "halaman": {
     "word": "halaman",
-    "cn": "页；页面；门前庭院",
-    "en": "page; yard",
-    "root": "halam",
-    "forms": [],
-    "formsNote": "—",
-    "note": "双义：书籍/文件的「页」与房屋的「前院」。",
+    "ipa": "/ha.ˈla.man/",
+    "cn": "页（一面）；院子",
+    "en": "page (one side); yard",
+    "root": "halam〔库内原注；保守处理：双义同形（页/院子），语源不确证，不拆解〕",
+    "forms": [
+        {
+            "form": "halaman",
+            "pos": "名",
+            "mean": "页；院子（词条词）"
+        },
+        {
+            "form": "halaman depan",
+            "pos": "名短",
+            "mean": "首页；前院"
+        },
+        {
+            "form": "halaman muka",
+            "pos": "名短",
+            "mean": "头版；封面页"
+        },
+        {
+            "form": "halaman terakhir",
+            "pos": "名短",
+            "mean": "最后一页"
+        },
+        {
+            "form": "berhalaman",
+            "pos": "形",
+            "mean": "有……页的（dokumen berhalaman 300）"
+        }
+    ],
+    "formsNote": "双义名词靠上下文区分；文档场景 halaman pertama/terakhir，居住场景 halaman rumah（院子）。forms 表系补缺（库内原空数组）。",
+    "note": "库已收：forms 空表已补。双义（书页/前院）。12-17 已立对别：lembar = 张（一张纸含两面），halaman = 页（一面）；dua halaman = satu lembar（两页 = 一张）。",
     "synonyms": [
-      "lembar（张/页）"
+        "lembar（张/页——12-17 对别见备注）",
+        "pekarangan（宅院——院子义）",
+        "pelataran（前庭——院子义）"
     ],
     "antonyms": [
-      "—"
+        "—"
     ],
     "examples": [
-      {
-        "scene": "新闻",
-        "id": "Berita itu tercetak di halaman pertama koran.",
-        "cn": "（那条新闻刊登在报纸头版。）"
-      },
-      {
-        "scene": "园区",
-        "id": "Buka halaman laporan triwulan kedua.",
-        "cn": "（打开第二季度的报告页面。）"
-      },
-      {
-        "scene": "日常",
-        "id": "Anak-anak bermain di halaman rumah.",
-        "cn": "（孩子们在院子里玩耍。）"
-      }
-    ],
-    "ipa": "/ha.ˈla.man/"
+        {
+            "scene": "新闻",
+            "id": "Berita itu tercetak di halaman pertama koran.",
+            "cn": "（那条新闻刊登在报纸头版。）"
+        },
+        {
+            "scene": "园区",
+            "id": "Buka halaman laporan triwulan kedua.",
+            "cn": "（打开第二季度的报告页面。）"
+        },
+        {
+            "scene": "日常",
+            "id": "Anak-anak bermain di halaman rumah.",
+            "cn": "（孩子们在院子里玩耍。）"
+        },
+        {
+            "scene": "商务",
+            "id": "Mohon tandatangani pada halaman terakhir perjanjian.",
+            "cn": "（请在合同最后一页签字。）"
+        }
+    ]
   },
   "pemilik": {
     "word": "pemilik",
@@ -269020,62 +270382,67 @@ const bitVocabDB = {
   "lomba": {
     "word": "lomba",
     "ipa": "/ˈlom.ba/",
-    "cn": "比赛；竞赛",
+    "cn": "比赛；竞赛（活动）",
     "en": "competition; contest",
-    "root": "lomba（借词·梵语溯源，保守不拆）",
+    "root": "lomba（借词·有梵语溯源之说，保守不拆 [语源待核实]）",
     "forms": [
-      {
-        "form": "lomba",
-        "pos": "名",
-        "mean": "比赛"
-      },
-      {
-        "form": "berlomba",
-        "pos": "动",
-        "mean": "参赛；竞赛"
-      },
-      {
-        "form": "berlomba-lomba",
-        "pos": "动",
-        "mean": "争先恐后"
-      },
-      {
-        "form": "perlombaan",
-        "pos": "名",
-        "mean": "竞赛活动（总称）"
-      },
-      {
-        "form": "peserta lomba",
-        "pos": "名短",
-        "mean": "参赛选手"
-      }
+        {
+            "form": "lomba",
+            "pos": "名",
+            "mean": "比赛；竞赛（词条词）"
+        },
+        {
+            "form": "berlomba",
+            "pos": "动",
+            "mean": "参赛；竞赛"
+        },
+        {
+            "form": "berlomba-lomba",
+            "pos": "动",
+            "mean": "争先恐后"
+        },
+        {
+            "form": "perlombaan",
+            "pos": "名",
+            "mean": "竞赛活动（总称）"
+        },
+        {
+            "form": "peserta lomba",
+            "pos": "名短",
+            "mean": "参赛选手"
+        }
     ],
-    "formsNote": "ber- 动态化;per-…-an 总称名词化",
-    "note": "近义辨析:lomba(竞赛活动,侧重比拼)/kompetisi(竞争,可指商业竞争)/pertandingan(体育对抗赛)",
+    "formsNote": "ber- 动态化；重叠 berlomba-lomba 表竞相；per-…-an 总称名词化（peN- + lomba 呈 per- 不规则形，l 不变，不作同化分析）。",
+    "note": "库已收字段齐全直接复用（3 例零覆盖 + 新增 1）。辨析：lomba（竞赛活动，侧重比拼）/ kompetisi（竞争，可指商业竞争）/ pertandingan（体育对抗赛）。lomba keselamatan kerja（安全生产竞赛——园区场景）。",
     "synonyms": [
-      "kompetisi",
-      "pertandingan（对抗赛）",
-      "sayembara（征文类比赛）"
+        "kompetisi（竞争——借词）",
+        "pertandingan（对抗赛——辨析）",
+        "sayembara（征文/设计类公开比稿）"
     ],
     "antonyms": [
-      "—"
+        "—"
     ],
     "examples": [
-      {
-        "scene": "园区活动",
-        "id": "Perusahaan mengadakan lomba keselamatan kerja setiap tahun.",
-        "cn": "（公司每年举办安全生产竞赛。）"
-      },
-      {
-        "scene": "个人简历",
-        "id": "Dia meraih juara dua lomba pidato tingkat provinsi.",
-        "cn": "（他获省级演讲比赛亚军。）"
-      },
-      {
-        "scene": "UKBI应用文",
-        "id": "Pengumuman hasil lomba tertempel di papan informasi utama.",
-        "cn": "（比赛结果公告贴在主信息栏。）"
-      }
+        {
+            "scene": "园区活动",
+            "id": "Perusahaan mengadakan lomba keselamatan kerja setiap tahun.",
+            "cn": "（公司每年举办安全生产竞赛。）"
+        },
+        {
+            "scene": "个人简历",
+            "id": "Dia meraih juara dua lomba pidato tingkat provinsi.",
+            "cn": "（他获省级演讲比赛亚军。）"
+        },
+        {
+            "scene": "UKBI应用文",
+            "id": "Pengumuman hasil lomba tertempel di papan informasi utama.",
+            "cn": "（比赛结果公告贴在主信息栏。）"
+        },
+        {
+            "scene": "商务",
+            "id": "Divisi mengadakan lomba inovasi untuk menghemat biaya produksi.",
+            "cn": "（部门举办创新竞赛以节约生产成本。）"
+        }
     ]
   },
   "memang": {
@@ -270685,62 +272052,73 @@ const bitVocabDB = {
   },
   "hindari": {
     "word": "hindari",
-    "cn": "避免；回避；躲开",
-    "en": "avoid; steer clear of",
-    "root": "hindar（根词，义\"避开\"）+ -i（动词后缀）→ hindari（命令式/不定式常用形）",
+    "ipa": "/hin.ˈda.ri/",
+    "cn": "避免；请勿（祈使）",
+    "en": "avoid!; refrain from!",
+    "root": "hindar（躲避·词根）+ -i → hindari（祈使/词根及物形）；完整及物形 menghindari",
     "forms": [
-      {
-        "form": "hindari",
-        "pos": "动词",
-        "mean": "避免（祈使/不定式）"
-      },
-      {
-        "form": "menghindar",
-        "pos": "动词",
-        "mean": "躲避；回避（不及物）"
-      },
-      {
-        "form": "menghindari",
-        "pos": "动词",
-        "mean": "避免（及物）"
-      },
-      {
-        "form": "dihindari",
-        "pos": "被动",
-        "mean": "被避免"
-      },
-      {
-        "form": "penghindaran",
-        "pos": "名词",
-        "mean": "回避；规避"
-      }
+        {
+            "form": "hindari",
+            "pos": "动",
+            "mean": "避免（祈使/不定式）"
+        },
+        {
+            "form": "menghindar",
+            "pos": "动",
+            "mean": "躲开；回避（不及物）"
+        },
+        {
+            "form": "menghindari",
+            "pos": "及物动",
+            "mean": "避免"
+        },
+        {
+            "form": "dihindari",
+            "pos": "被动",
+            "mean": "被避免"
+        },
+        {
+            "form": "terhindar",
+            "pos": "被动/状态",
+            "mean": "幸免于；免受（terhindar dari bahaya 免于危险）"
+        },
+        {
+            "form": "penghindaran",
+            "pos": "名",
+            "mean": "回避；规避（penghindaran pajak 避税）"
+        }
     ],
-    "formsNote": "",
-    "note": "hindar 词族：meN- → menghindar（不及物，躲避），meN-…-i → menghindari（及物，避免），di- → dihindari，peng-…-an → penghindaran；命令式 hindari! 单独高频。 祈使句高频：「Hindari kalimat bersifat umum.」（避免泛泛的句子）是 UKBI 写作评分要点；商务「hindari risiko」（规避风险）、「hindari konflik kepentingan」；近义 elakkan 偏口语，cegah 侧重\"预防发生\"。",
+    "formsNote": "meN- + hindar → menghindari（h 保留不脱落，无辅音同化）；terhindar dari + 名词 = 免于…。",
+    "note": "库已收：补 ipa、formsNote 与 terhindar 行；反义词删 mencari（语义距离过远）。用户输入大写 Hindari = 祈使式——安全标识/规章高频。UKBI 写作评分要点「Hindari kalimat bersifat umum.」（避免写泛泛之句）；商务 hindari risiko / hindari konflik kepentingan；近义 elakkan 偏口语，cegah 侧重\"预防发生\"。",
     "synonyms": [
-      "menjauhi（远离）",
-      "mencegah（预防）"
+        "menjauhi（远离）",
+        "mencegah（预防）",
+        "elakkan（回避——口语）"
     ],
     "antonyms": [
-      "menghadapi（直面）",
-      "mencari（主动寻求）"
+        "menghadapi（直面）"
     ],
     "examples": [
-      {
-        "scene": "UKBI备考",
-        "id": "Hindari jawaban yang bersifat umum; berikan contoh konkret.",
-        "cn": "避免泛泛的回答，要给出具体例子。"
-      },
-      {
-        "scene": "商务沟通",
-        "id": "Kami berusaha menghindari keterlambatan pengiriman dengan stok pengaman.",
-        "cn": "我们通过安全库存避免发货延误。"
-      },
-      {
-        "scene": "项目管理",
-        "id": "Hindari perubahan ruang lingkup tanpa persetujuan tertulis.",
-        "cn": "未经书面批准避免范围变更。"
-      }
+        {
+            "scene": "UKBI备考",
+            "id": "Hindari jawaban yang bersifat umum; berikan contoh konkret.",
+            "cn": "（避免泛泛的回答，要给出具体例子。）"
+        },
+        {
+            "scene": "商务沟通",
+            "id": "Kami berusaha menghindari keterlambatan pengiriman dengan stok pengaman.",
+            "cn": "（我们通过安全库存避免发货延误。）"
+        },
+        {
+            "scene": "项目管理",
+            "id": "Hindari perubahan ruang lingkup tanpa persetujuan tertulis.",
+            "cn": "（未经书面批准避免范围变更。）"
+        },
+        {
+            "scene": "安全标识",
+            "id": "Hindari area pengelasan tanpa alat pelindung!",
+            "cn": "（未佩戴防护用品请勿进入焊接区！）"
+        }
     ]
   },
   "bersifat-umum": {
@@ -283277,61 +284655,66 @@ const bitVocabDB = {
   "keterangan": {
     "word": "keterangan",
     "ipa": "/kətəˈraŋan/",
-    "cn": "说明；注释；信息；证言",
-    "en": "explanation; information; note; testimony",
-    "root": "terang（明亮；清楚）+ ke-…-an 名词化",
+    "cn": "说明；注释；信息；备注",
+    "en": "information; explanation; note",
+    "root": "terang（明亮；清楚）+ ke-…-an 抽象名词化 → keterangan",
     "forms": [
-      {
-        "form": "keterangan",
-        "pos": "名",
-        "mean": "说明；备注；信息"
-      },
-      {
-        "form": "menerangkan",
-        "pos": "动",
-        "mean": "说明；解释"
-      },
-      {
-        "form": "diterangkan",
-        "pos": "被动动词",
-        "mean": "被说明"
-      },
-      {
-        "form": "memberi keterangan",
-        "pos": "动短",
-        "mean": "提供说明"
-      },
-      {
-        "form": "keterangan saksi",
-        "pos": "名短",
-        "mean": "证人证言"
-      }
+        {
+            "form": "keterangan",
+            "pos": "名",
+            "mean": "说明；备注；信息"
+        },
+        {
+            "form": "menerangkan",
+            "pos": "动",
+            "mean": "解释；说明（= menjelaskan）"
+        },
+        {
+            "form": "diterangkan",
+            "pos": "被动",
+            "mean": "被说明"
+        },
+        {
+            "form": "memberi keterangan",
+            "pos": "动短",
+            "mean": "提供说明；（警方）录口供"
+        },
+        {
+            "form": "keterangan saksi",
+            "pos": "名短",
+            "mean": "证人证言"
+        }
     ],
-    "formsNote": "ke-…-an 名词化；表格栏位义为固定用法",
-    "note": "表格最后一栏「Keterangan」=备注栏；报警/新闻语境 keterangan saksi 证人证言；KTP 上也有 keterangan 栏目",
+    "formsNote": "ke-…-an 名词化；表格最后一栏 Keterangan = 备注栏（固定用法）。",
+    "note": "库已收字段齐全直接复用（3 例零覆盖 + 新增 1）。表格栏位义、报警/新闻语境 keterangan saksi、KTP 栏目。新闻语域 meminta keterangan（要求回应/表态）为记者会高频。词组 keterangan sisipan（插入语）为其语法应用。",
     "synonyms": [
-      "penjelasan（说明）",
-      "informasi（信息）"
+        "penjelasan（说明）",
+        "informasi（信息——借词）"
     ],
     "antonyms": [
-      "—"
+        "—"
     ],
     "examples": [
-      {
-        "scene": "表格填写",
-        "id": "Di kolom keterangan, tuliskan alamat tempat tinggal.",
-        "cn": "（在备注栏填写居住地址。）"
-      },
-      {
-        "scene": "新闻语境",
-        "id": "Polisi mencatat keterangan lima saksi kejadian.",
-        "cn": "（警方记录了五名事件证人的证言。）"
-      },
-      {
-        "scene": "商务沟通",
-        "id": "Tanpa keterangan lebih lanjut, surat itu ditolak.",
-        "cn": "（没有进一步说明，该函件被拒收。）"
-      }
+        {
+            "scene": "表格填写",
+            "id": "Di kolom keterangan, tuliskan alamat tempat tinggal.",
+            "cn": "（在备注栏填写居住地址。）"
+        },
+        {
+            "scene": "新闻语境",
+            "id": "Polisi mencatat keterangan lima saksi kejadian.",
+            "cn": "（警方记录了五名事件证人的证言。）"
+        },
+        {
+            "scene": "商务沟通",
+            "id": "Tanpa keterangan lebih lanjut, surat itu ditolak.",
+            "cn": "（没有进一步说明，该函件被拒收。）"
+        },
+        {
+            "scene": "园区",
+            "id": "Setiap insiden wajib dicatat beserta keterangan teknisnya.",
+            "cn": "（每起事件都必须连同技术说明一起记录。）"
+        }
     ]
   },
   "pisah": {
@@ -307347,7 +308730,22 @@ const bitVocabDB = {
         "cn": "（用户可通过主菜单或目录打开主题。）"
       }
     ]
-  }
+  },
+  "pesta": {"word":"pesta","ipa":"/ˈpəs.ta/","cn":"聚会；庆典；宴会","en":"party; celebration; feast","root":"pesta（借词·保守不拆 [语源待核实]——波斯语通道有引证但无定论）","forms":[{"form":"pesta","pos":"名","mean":"庆典；聚会（词条词）"},{"form":"berpesta","pos":"动","mean":"设宴；狂欢庆祝"},{"form":"pesta pernikahan","pos":"名短","mean":"婚宴"},{"form":"pesta adat","pos":"名短","mean":"传统庆典"},{"form":"pesta rakyat","pos":"名短","mean":"民众大庆（独立日等官方庆典）"}],"formsNote":"ber- 动词化 berpesta；pesta 为核心名词，常带修饰语构成复合场景词组。","note":"场合谱系：pesta ulang tahun（生日会）/ pesta pernikahan（婚宴）/ pesta adat（传统节会）/ pesta rakyat（官方民庆）。语域：undangan pesta（请柬）、ajakan pesta（邀请）正式；pesta pora（花天酒地）为固定贬义搭配，正式写作避免。","synonyms":["perayaan（庆祝活动）","hajatan（民间喜宴——爪哇语源）","jamuan（款待宴会——正式）"],"antonyms":["—"],"examples":[{"scene":"日常","id":"Anak-anak sangat menikmati pesta ulang tahun itu.","cn":"（孩子们非常享受那个生日派对。）"},{"scene":"文化","id":"Desa itu mengadakan pesta adat setiap panen raya.","cn":"（那个村子每次大丰收都办传统庆典。）"},{"scene":"园区","id":"Perusahaan menggelar pesta akhir tahun untuk seluruh karyawan.","cn":"（公司为全体员工办年终庆典。）"}]},
+  "sedangkan": {"word":"sedangkan","ipa":"/sə.ˈdaŋ.kan/","cn":"而；然而；可是（表对比）","en":"whereas; while; on the other hand","root":"sedang（正值/正在）+ -kan → sedangkan（形态分析，保守标注：现已固化为独立对比连词）","forms":[{"form":"sedang","pos":"副","mean":"正在；正值（sedang makan 正在吃饭）"},{"form":"sedangkan","pos":"连","mean":"而；然而（连接两个对等分句——词条词）"}],"formsNote":"sedangkan 连接两个平行分句，表前后对照，前后分句结构宜平行；句首对比更常用 sementara (itu)（论辩语篇中 sedangkan 居句首亦见语料，规范倾向句中用 sedangkan、句首用 sementara，不作绝对禁则）。","note":"对比连词谱系：sedangkan（中置对照）/ sementara（可句首\"而\"）/ padahal（可是，含意外/不满）/ namun（但是，转折）。","synonyms":["sementara（而/与此同时——可句首）","padahal（可是——含意外）","namun（但是）"],"antonyms":["—"],"examples":[{"scene":"日常","id":"Dia suka kopi, sedangkan saya lebih suka teh.","cn":"（他喜欢咖啡，而我更喜欢茶。）"},{"scene":"园区","id":"Regu A bekerja siang, sedangkan regu B bekerja malam.","cn":"（A 班白天上班，而 B 班上夜班。）"},{"scene":"商务","id":"Harga sudah final, sedangkan jadwal pengiriman masih bisa dinegosiasikan.","cn":"（价格已定，而发货日程还可以谈。）"}]},
+  "sisip": {"word":"sisip","ipa":"/ˈsi.sip/","cn":"插入；夹入","en":"to insert; to slip in","root":"sisip（词根即本词，无词缀）","forms":[{"form":"sisip","pos":"动/词根","mean":"插入；夹入（词条词）"},{"form":"menyisip","pos":"动","mean":"插入（meN-，s→ny 同化）"},{"form":"menyisipkan","pos":"及物动","mean":"塞进；编入；夹带（-kan 致使/及物化）"},{"form":"sisipan","pos":"名","mean":"插入物；插页；夹页"},{"form":"tersisip","pos":"被动/状态","mean":"被夹入"},{"form":"penyisipan","pos":"名","mean":"插入行为（正式）"}],"formsNote":"meN- + sisip → menyisip（s→ny 同化，同 serap→menyerap）；词组 keterangan sisipan（插入语）与本族直接相关。","note":"动词根直接带宾语（口语）或用 menyisipkan（致使，更正式）；sisipan 名词化为插入物。","synonyms":["menyelipkan（塞进——近义）","memasukkan（放入——泛指）"],"antonyms":["mencabut（拔出）","mengeluarkan（取出）"],"examples":[{"scene":"日常","id":"Dia menyisipkan amplop ke saku jaketnya.","cn":"（他把信封塞进夹克口袋。）"},{"scene":"园区","id":"Teknisi menyisipkan pelat pengganjal baja sebelum pengelasan.","cn":"（焊前技工插入钢制垫板。）"},{"scene":"商务","id":"Tolong sisipkan halaman tambahan ini ke dokumen kontrak.","cn":"（请把补充页插入合同文件。）"}]},
+  "menerobos": {"word":"menerobos","ipa":"/mə.nə.ˈro.bos/","cn":"强行突破；闯入；（队列）插队","en":"to break through; to force one's way in; to cut in line","root":"terobos（突破·词根）+ meN- → menerobos（t→n 同化）","forms":[{"form":"terobos","pos":"动/词根","mean":"突破；闯"},{"form":"menerobos","pos":"及物动","mean":"强行突破；闯入；插队（词条词）"},{"form":"diterobos","pos":"被动","mean":"被闯入；被强行突破"},{"form":"terobosan","pos":"名","mean":"突破；新举措（褒义高频：terobosan baru）"},{"form":"penerobos","pos":"名","mean":"闯入者（penerobos perbatasan 越境者）"}],"formsNote":"meN- + terobos → menerobos（t→n 同化）；terobosan 转褒义\"创新突破\"（terobosan hukum 法律突破）；贬义场景见词组 menerobos antrian（插队）。","note":"闯入/突破义（中性偏贬）与 terobosan 褒义\"举措\"并存，语域按语境判断。","synonyms":["menembus（穿透/突破——中性）","merangsek（硬闯——贬义）"],"antonyms":["mengantre（排队——场景反义）","menunggu（等候）"],"examples":[{"scene":"交通","id":"Mobil itu menerobos lampu merah.","cn":"（那辆车闯了红灯。）"},{"scene":"园区安全","id":"Truk dilarang menerobos gerbang tanpa izin.","cn":"（卡车未经许可不得闯岗。）"},{"scene":"紧急","id":"Tim evakuasi menerobos kepungan asap untuk menyelamatkan pekerja.","cn":"（救援队突破烟幕包围营救工人。）"}]},
+  "kawan-kawan": {"word":"kawan-kawan","ipa":"/ka.ˈwan ka.ˈwan/","cn":"朋友们；伙伴们","en":"friends; buddies (affectionate plural)","root":"kawan（朋友）+ 重叠 → kawan-kawan（复数/亲切称呼）","forms":[{"form":"kawan","pos":"名","mean":"朋友（词根）"},{"form":"kawan-kawan","pos":"名","mean":"朋友们；伙伴们（词条词）"},{"form":"berkawan","pos":"动","mean":"交朋友；交往"},{"form":"mengawani","pos":"及物动","mean":"陪同；伴随（meN-，k 脱落）"},{"form":"perkawanan","pos":"名","mean":"友谊；交往圈"},{"form":"sekawan","pos":"量","mean":"一群/一套（同类物：sekawan burung 一群鸟）"}],"formsNote":"重叠表复数兼亲昵；meN- + kawan → mengawani（k 脱落）；sekawan 为量词性派生（同类成组之物）。","note":"语域：kawan 偏口语/文艺（歌曲、演讲呼语 \"Kawan-kawan sekalian!\"），正式公文/商务多用 rekan（同事）或 teman（朋友）；mengawani 正式（mengawani tamu 陪同客人）。","synonyms":["teman-teman（朋友们——更通用）","sahabat（挚友——单数亲密）"],"antonyms":["lawan（对手）","musuh（敌人）"],"examples":[{"scene":"日常","id":"Malam minggu biasanya saya nongkrong bareng kawan-kawan.","cn":"（周末晚上我通常和朋友们闲逛。）"},{"scene":"园区","id":"Pak Wanto mengajak kawan-kawan sekantor makan siang bersama.","cn":"（万托先生邀同事朋友们一起吃午饭。）"},{"scene":"演讲","id":"Selamat pagi, kawan-kawan sekalian!","cn":"（早上好，各位朋友！）"}]},
+  "bilangan": {"word":"bilangan","ipa":"/bi.ˈlaŋ.ɡan/","cn":"数；数字（数学概念）；数量","en":"number (mathematical); quantity","root":"bilangan（保守不拆——语源有争议：或与 bilang（数；说）+ -an 相关，或有梵语通道之说 [语源待核实]）","forms":[{"form":"bilangan","pos":"名","mean":"数；数量（词条词）"},{"form":"bilangan bulat","pos":"名短","mean":"整数"},{"form":"bilangan ganjil","pos":"名短","mean":"奇数"},{"form":"bilangan genap","pos":"名短","mean":"偶数"},{"form":"bilangan pecahan","pos":"名短","mean":"分数"}],"formsNote":"数学概念的\"数\"用 bilangan（bulat/pecahan/negatif），数字符号用 angka，总量/总和用 jumlah——三词分工。","note":"辨析：angka vs bilangan——angka 是符号（angka 7 数字 7），bilangan 是数值概念（bilangan tujuh 数七）；jumlah 指总量。联动：bilangan ganjil/genap（奇偶数）——雅加达交通 ganjil-genap 尾号限行政策。","synonyms":["angka（数字——符号义，辨析）","jumlah（总量/总和）"],"antonyms":["—"],"examples":[{"scene":"数学","id":"Siswa kelas satu belajar mengenal bilangan sampai seratus.","cn":"（一年级学生学习认数到一百。）"},{"scene":"数学辨析","id":"Bilangan bulat terdiri dari bilangan ganjil dan bilangan genap.","cn":"（整数由奇数和偶数构成。）"},{"scene":"日常","id":"Bilangan pecahan seperti seperempat sering muncul dalam resep masakan.","cn":"（四分之一这样的分数常出现在食谱里。）"}]},
+  "ganjil": {"word":"ganjil","ipa":"/ˈɡan.dʒil/","cn":"奇（数）的；古怪的","en":"odd (number); weird","root":"ganjil（词根即本词，保守不拆）","forms":[{"form":"ganjil","pos":"形","mean":"奇数的；古怪的（词条词）"},{"form":"bilangan ganjil","pos":"名短","mean":"奇数"},{"form":"keganjilan","pos":"名","mean":"反常；怪癖（ke-…-an 抽象化）"},{"form":"ganjil-genap","pos":"形短","mean":"奇偶（交通尾号限行政策名）"}],"formsNote":"双义：数学\"奇数\" + 性格\"古怪\"；ganjil-genap 为雅加达等大城市尾号限行政策（hari ganjil 单数日限行偶数尾号车，反之亦然）。","note":"数学义与 gasal 完全同义（gasal 更正式/数学文体）；性格义（orang ganjil 怪人）近 aneh；交通义为印尼大城市生活高频词。","synonyms":["gasal（奇数——正式/数学）","aneh（奇怪——性格义）","janggal（别扭）"],"antonyms":["genap（偶数）","normal（正常——性格义）"],"examples":[{"scene":"数学","id":"Tujuh dan sembilan adalah bilangan ganjil.","cn":"（七和九是奇数。）"},{"scene":"交通","id":"Peraturan ganjil-genap berlaku di jalan utama setiap pagi.","cn":"（主干道每天早上实行尾号限行。）"},{"scene":"日常","id":"Dia agak ganjil, jarang bergaul dengan tetangga.","cn":"（他有点怪，很少和邻居来往。）"}]},
+  "genap": {"word":"genap","ipa":"/ɡə.ˈnap/","cn":"偶（数）的；整的；足的","en":"even (number); full; complete","root":"genap（词根即本词，保守不拆）","forms":[{"form":"genap","pos":"形","mean":"偶数的；整的（词条词）"},{"form":"bilangan genap","pos":"名短","mean":"偶数"},{"form":"segenap","pos":"形","mean":"整个的；全体的（公文高频）"},{"form":"ganjil-genap","pos":"形短","mean":"奇偶（交通限行政策名）"}],"formsNote":"segenap + 名词 = 全体（segenap jajaran direksi 全体董事——公文/贺词固定搭配）；时间/数量义\"整、足\"：setahun genap（整整一年）。","note":"与 ganjil 对举构成 ganjil-genap 政策名；segenap 为公文/贺词固定搭配（segenap karyawan 全体员工）。","synonyms":["bulat（整——时间义近）","penuh（满/足）"],"antonyms":["ganjil（奇数）"],"examples":[{"scene":"数学","id":"Empat adalah bilangan genap.","cn":"（四是偶数。）"},{"scene":"公文","id":"Segenap jajaran perusahaan mengucapkan terima kasih.","cn":"（公司全体同仁谨致谢意。）"},{"scene":"项目","id":"Proyek ini sudah berjalan genap dua tahun tanpa insiden besar.","cn":"（这个项目整整运行两年无重大事故。）"}]},
+  "serapan": {"word":"serapan","ipa":"/sə.ˈra.pan/","cn":"吸收；外来词（kata serapan）","en":"absorption; loanword","root":"serap（吸收·词根）+ -an → serapan","forms":[{"form":"serap","pos":"动/词根","mean":"吸收"},{"form":"menyerap","pos":"及物/不及物动","mean":"吸收（meN-，s→ny 同化）"},{"form":"penyerap","pos":"名","mean":"吸收体/吸收剂（penyerap getaran 减震材料）"},{"form":"serapan","pos":"名","mean":"吸收；外来词（词条词）"},{"form":"diserap / terserap","pos":"被动","mean":"被吸收"},{"form":"penyerapan","pos":"名","mean":"吸收过程（serapan tenaga kerja 劳动力吸纳）"}],"formsNote":"meN- + serap → menyerap（s→ny 同化，同 sisip→menyisip）；peN- + serap → penyerap（N→ny）；日常义\"吸收\"与语言学术义\"外来词\"（kata serapan）并存。","note":"Kaidah 正字法课程联动：kata serapan（外来词）与 kata baku（规范词）为 ejaan 课核心概念对（词组 kata baku dan kata serapan）；外来词拼写按 PUEBI（EYD 修订版）调整。商务/经济高频：serapan tenaga kerja（劳动力吸纳）、serapan anggaran（预算执行/消化）。","synonyms":["kata pinjaman（外来语——语言学同义）","absorpsi（吸收——学术借词）"],"antonyms":["kata asli（本族词——语言学对举）"],"examples":[{"scene":"材料","id":"Spons adalah bahan penyerap air yang baik.","cn":"（海绵是良好的吸水材料。）"},{"scene":"商务","id":"Serapan tenaga kerja lokal meningkat sejak smelter beroperasi.","cn":"（冶炼厂投产后本地劳动力吸纳量上升。）"},{"scene":"Kaidah","id":"Kata serapan dalam bahasa Indonesia mengikuti kaidah ejaan yang berlaku.","cn":"（印尼语中的外来词遵循现行正字法规则。）"}]},
+  "titik koma": {"word":"titik koma","pos":"词组","ipa":"","cn":"分号（;）","en":"semicolon","root":"titik（点/句号）+ koma（逗号——借词）→ 字面\"点逗号\" = 分号","forms":[{"form":"titik","pos":"名","mean":"点；句号"},{"form":"koma","pos":"名","mean":"逗号"},{"form":"titik koma","pos":"名短","mean":"分号（词条词组）"},{"form":"tanda baca","pos":"名短","mean":"标点符号（总称）"}],"formsNote":"印尼语标点字面构词：titik dua 冒号、tanda seru 感叹号、tanda tanya 问号——均属 Kaidah/ejaan 课程范畴。","note":"Kaidah 标点单元核心词；与 tanda kutip（引号）、tanda pisah（破折号）同族。","synonyms":["—（tanda baca 为上位词）"],"antonyms":["—"],"examples":[{"scene":"Kaidah","id":"Titik koma dipakai untuk memisahkan klausa yang setara dalam satu kalimat.","cn":"（分号用于分隔同一句话中地位平等的分句。）"},{"scene":"写作","id":"Dalam daftar panjang, tiap butir dipisahkan dengan titik koma.","cn":"（在长清单中，每一项用分号隔开。）"},{"scene":"编辑","id":"Editor memintanya mengganti tanda hubung dengan titik koma di paragraf itu.","cn":"（编辑让她把那个段落中的连字符改成分号。）"}]},
+  "keterangan sisipan": {"word":"keterangan sisipan","pos":"词组","ipa":"","cn":"插入语；插入说明","en":"parenthetical expression; inserted explanation","root":"keterangan（说明）+ sisipan（插入物·sisip + -an）","forms":[{"form":"keterangan","pos":"名","mean":"说明；备注"},{"form":"sisipan","pos":"名","mean":"插入物；插页"},{"form":"keterangan sisipan","pos":"名短","mean":"插入语（词条词组）"},{"form":"dalam kurung","pos":"介短","mean":"（放在）括号里——常用手法"},{"form":"kalimat sisipan","pos":"名短","mean":"插入句（扩展形式）"}],"formsNote":"语法功能成分：对主句的补充说明，整体删去不影响主句完整；常以逗号/括号标示（Menurut saya, … / (lihat lampiran)）。","note":"语法教材术语（TBBI 体系讨论成分）；判定口诀：删掉它句子主干仍成立。","synonyms":["ungkapan sisipan（插入表达——近义）","kalimat sisipan（插入句——扩展义）"],"antonyms":["—"],"examples":[{"scene":"语法","id":"\"Menurut saya\" sering berfungsi sebagai keterangan sisipan.","cn":"（\"Menurut saya（在我看来）\"常充当插入语。）"},{"scene":"商务写作","id":"Keterangan sisipan itu bisa dihapus tanpa mengubah makna utama kalimat.","cn":"（那个插入语可以删掉而不改变句子的主要意思。）"},{"scene":"日常","id":"Ada keterangan sisipan di SMS-nya: \"jangan beri tahu siapa-siapa\".","cn":"（他的短信里有个插注：\"别告诉任何人\"。）"}]},
+  "menerobos antrian": {"word":"menerobos antrian","pos":"词组","ipa":"","cn":"插队；强行挤进队伍","en":"to jump the queue; to cut in line","root":"menerobos（强行突破）+ antrian（队列·antri + -an）","forms":[{"form":"antri","pos":"动","mean":"排队（非规范拼写）"},{"form":"mengantre","pos":"动","mean":"排队（kata baku 规范拼写——KBBI 立目 antre）"},{"form":"antrian","pos":"名","mean":"队伍；队列"},{"form":"menerobos antrian","pos":"动短","mean":"插队（词条词组）"},{"form":"memotong antrian","pos":"动短","mean":"插队（口语高频同义）"}],"formsNote":"antri（口语）/ mengantre（规范）为 Kaidah 拼写对比例（KBBI 规范形 antre）；memotong antrian 与 menerobos antrian 同义，前者更口语。","note":"公共道德语域高频；园区装卸/食堂/安检排队场景适用。","synonyms":["memotong antrian（插队——口语高频）"],"antonyms":["mengantre dengan tertib（按秩序排队）"],"examples":[{"scene":"日常","id":"Orang itu dimarahi karena menerobos antrian di kasir.","cn":"（那人因为在收银台插队被骂了。）"},{"scene":"园区","id":"Jangan menerobos antrian truk di area bongkar muat.","cn":"（不要在装卸区插队加塞卡车队伍。）"},{"scene":"公德","id":"Petugas menegur keras pengunjung yang menerobos antrian.","cn":"（工作人员严词训斥插队的游客。）"}]},
+  "kata baku dan kata serapan": {"word":"kata baku dan kata serapan","pos":"词组","ipa":"","cn":"规范词与外来词","en":"standard words and loanwords","root":"kata（词）+ baku（标准/规范·借词）+ dan（和）+ serapan（外来词）","forms":[{"form":"kata baku","pos":"名短","mean":"规范词"},{"form":"kata tidak baku","pos":"名短","mean":"非规范词"},{"form":"kata serapan","pos":"名短","mean":"外来词"},{"form":"KBBI","pos":"专名","mean":"印尼语大词典（规范依据）"},{"form":"PUEBI","pos":"专名","mean":"印尼语拼写规范（EYD 修订版）"}],"formsNote":"Kaidah/ejaan 课程核心概念对：正式文书（公文/合同/新闻）必须用 kata baku；kata serapan 拼写按 PUEBI 调整（如 -tion→-si、双写辅音简化）。","note":"⚠️ 还原注明：用户输入 \"ata baku & serapan\" 按 Kaidah 正字法语境还原为 kata baku dan kata serapan（\"ata\"系 kata 截头，\"&\"还原为 dan，serapan 按并列结构补全为 kata serapan——ejaan 课固定概念对）。","synonyms":["kata standar（标准词——外来语表达）","kata pinjaman（外来词——同义）"],"antonyms":["kata tidak baku（非规范词）"],"examples":[{"scene":"Kaidah","id":"KBBI adalah acuan utama untuk kata baku bahasa Indonesia.","cn":"（KBBI 大词典是印尼语规范词的主要依据。）"},{"scene":"Kaidah","id":"Penulisan kata serapan menyesuaikan kaidah ejaan yang disempurnakan.","cn":"（外来词的拼写遵循完善后的正字法规则。）"},{"scene":"商务","id":"Dokumen resmi harus memakai kata baku, bukan bentuk tidak bakunya.","cn":"（正式文件必须使用规范词而非非规范形式。）"}]},
+  "Semua kalimat itu pernah aku pelajari, tetapi aku lupa aja.": {"word":"Semua kalimat itu pernah aku pelajari, tetapi aku lupa aja.","pos":"句型","ipa":"","cn":"那些句子我全都学过，可就是忘了。","en":"I learned all those sentences before, but I just forgot.","root":"semua（全部）+ kalimat（句子）+ itu（定指\"那些\"）+ pernah（曾经·经历标记）+ pelajari（学习·口语裸根形）+ tetapi（但是）+ lupa（忘记）+ aja（= saja，口语小品词）","forms":[{"form":"semua + 名词 + itu","pos":"名短","mean":"全部那些……"},{"form":"pernah","pos":"副","mean":"曾经（经历体标记）"},{"form":"aku pernah mempelajari","pos":"书面语序","mean":"我曾经学过（正式形）"},{"form":"tetapi / akan tetapi","pos":"连","mean":"但是（后者正式）"},{"form":"saja (= aja)","pos":"小品","mean":"罢了；就是（规范形，正式写作必用）"}],"formsNote":"句型骨架：Semua + 名词 + itu pernah + 主语 + 动词，tetapi + 主语 + lupa aja.——①全量主语 ②经历体 pernah + 口语主语后置语序 ③转折 tetapi ④aja 把\"忘了\"软化为\"忘了而已\"——抱怨/自谦语气。","note":"⚠️ 语域警示：本句为口语体，三处非规范点——① aja 正式书面必写 saja（UKBI/公文判 aja 为非规范）；② pelajari 为 mempelajari 的口语 meN- 裸根形（正式依语境用 mempelajari）；③ aku 非正式人称（正式 saya）。口语交流完全自然，正式写作禁用此三处形式。用户句型原句，与 BI 学习语境自指（背了忘）。","synonyms":["akan tetapi（但是——正式）"],"antonyms":["masih ingat（还记得）"],"examples":[{"scene":"用户原句","id":"Semua kalimat itu pernah aku pelajari, tetapi aku lupa aja.","cn":"（那些句子我全都学过，可就是忘了。）"},{"scene":"学习仿写","id":"Semua kosakata itu pernah aku hafal, tetapi aku lupa aja.","cn":"（那些单词我全都背过，可就是忘了。）"},{"scene":"工作仿写","id":"Semua peraturan itu pernah kami baca, tetapi kami lupa aja.","cn":"（那些规定我们全都读过，可就是忘了。）"}]},
+  "Jika persediaan habis, petugas menutup loket.": {"word":"Jika persediaan habis, petugas menutup loket.","pos":"句型","ipa":"","cn":"如果储备用完了，工作人员就关闭窗口。","en":"If the stock runs out, the clerk closes the counter.","root":"jika（如果）+ persediaan（储备/库存）+ habis（用完/售罄）+ petugas（工作人员）+ menutup（关闭·meN- + tutup，t→n 同化）+ loket（窗口·荷兰语借词）","forms":[{"form":"jika / bila / apabila","pos":"连","mean":"如果（apabila 最正式）"},{"form":"persediaan","pos":"名","mean":"储备；库存"},{"form":"habis","pos":"形/动","mean":"用完；售罄（stok habis 库存为零）"},{"form":"petugas","pos":"名","mean":"值班人员；工作人员"},{"form":"loket","pos":"名","mean":"（售票/办事）窗口·借词"},{"form":"menutup","pos":"及物动","mean":"关闭（meN-，t→n 同化）"}],"formsNote":"句型骨架：Jika + 主语 + 状态动词, 主语 + 处置动词 + 对象.——条件从句前置 + 逗号；jika 可换 bila/apabila（语域递增）。","note":"habis 双义：物理\"用完\"（baterai habis 电池没电）与商业\"售罄\"（stok habis 售罄）；loket 为银行/车站/售票厅高频词；petugas 亦可指\"执勤人员\"（petugas keamanan 安保）。规范书面条件句范式，无口语问题。用户句型原句。","synonyms":["bila（如果——同义）","apabila（如果——最正式）","stok（库存——口语借词）"],"antonyms":["persediaan masih ada（还有存货）","loket dibuka（窗口开放）"],"examples":[{"scene":"用户原句","id":"Jika persediaan habis, petugas menutup loket.","cn":"（如果储备用完了，工作人员就关闭窗口。）"},{"scene":"园区仿写","id":"Jika listrik padam, generator cadangan otomatis menyala.","cn":"（如果停电，备用发电机自动启动。）"},{"scene":"商务仿写","id":"Jika hujan deras, kami menunda pemuatan barang.","cn":"（如果下大雨，我们就推迟装货。）"}]}
 };
 
 function getTopicForDate(ds) {
@@ -308744,9 +310142,13 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.9 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.10 / Versi</span></div>
     <div style="padding:16px;">
       <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
+                <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.10 (2026-12-19)</div>
+                <div style="font-size:13px;color:var(--text-dim);line-height:1.7">①2026-12-18 每日笔记上线（BIT V1.0 流程：BIT 初稿 → BIO 终审 APPROVED_WITH_FIXES·15 处修正 → 入库）：21 条 = 单词 15（pertandingan/lomba/pesta/perbandingan/sedangkan/hindari/keterangan/sisip/menerobos/halaman/kawan-kawan/bilangan/ganjil/genap/serapan）+ 词组 4（titik koma / keterangan sisipan / menerobos antrian / kata baku dan kata serapan〔用户原拼 ata baku & serapan 归并〕）+ 句型 2（含正式书面三处语域警示：aja→saja、pelajari→mempelajari、aku→saya）。②bitVocabDB +15 新键（9 词+4 词组+2 句型）+ 6 键修复：pertandingan 词根勘误（pe-+-an→per-…-an 环缀）、perbandingan 畸形例句修复（12-17 geografis 同型 scene/id 错位）、hindari 补 IPA+变形说明+terhindar、halaman 补变形 5 行、lomba/keterangan 各增 1 例。③例句总数 68、变形行 104、[待核实] 语源旗标 3 处（lomba/pesta/bilangan）。</div>
+              </div>
+              <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
                 <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.9 (2026-12-18)</div>
                 <div style="font-size:13px;color:var(--text-dim);line-height:1.7">①工作台课程生成升级：新增「联合课程」为默认类型（贴合实际生产形态）——四段流水线一次派发：步骤1 C6 课程生成 → 步骤2 CA_UKBI 进阶（来源逻辑二选一：A 基于当日 C6 话题深化【默认】/ B 基于前序话题序列推进，附前序序列输入）→ 步骤3 百词斩生成（练习范围=当日课程新词100%覆盖+当日日记字词语；全部通过后激活词根词缀进阶记忆）→ 步骤4 日记同步（条件触发：日记已上线则百词斩必须同步更新，词表以用户原始输入为准）。②执行链流程 chips 随课程类型联动（联合六段链）。③单课类型（CA_UKBI/C6/C 直出）保留为备选。④交付标准面板标注「C6/CA 各自」。</div>
               </div>
