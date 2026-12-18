@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.58.8</title>
+<title>LEO-BIR V4.58.9</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.58.8 · 模板库升级为任务工作台(交互表单+附件上传+实时任务书预览+编号自动生成) · 12-18</div>
+    <div class="ver">V4.58.9 · 工作台新增联合课程生成模式(C6→CA→百词斩→日记同步,逻辑A当日深化/逻辑B话题序列,联合为默认) · 12-18</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -308287,24 +308287,24 @@ function renderAIChat(c) {
   </div></div>`;
 }
 
-// ===== 任务工作台 Workbench (V4.58.8) =====
+// ===== 任务工作台 Workbench (V4.58.9) =====
 const wbBlankTpls = {
   t01: [
 "【任务书编号】BIR-T01-YYYYMMDD-NNN",
 "【任务类型】当日日历课程内容生成",
-"【适用课程】CA_UKBI 进阶课程 / C6 主题课 / C 直出题课",
+"【适用课程】联合课程（C6→CA→百词斩） / CA_UKBI 进阶单课 / C6 主题单课 / C 直出题课",
 "【执行链】BIT 内容初稿 → BIO 语言终审 → TSO 写入与部署 → TSO+RCO 双审 → Leo_kimi 终审",
 "【指派人】Leo_kimi",
 "",
 "一、任务定位",
 "· 日历日期：YYYY-MM-DD（周_）",
 "· 挂接课程：课程类型 + day 序号（新课首日 / 常规推进 / 阶段复盘）",
-"· 内容来源：真题包 / 用户话题 / 题目直出",
+"· 内容来源：真题包 / 用户话题 / 题目直出 / 前序话题序列",
 "· 前置依赖：前一日历日日记已上线；dayData 已存在至第 N 天",
 "",
 "二、输入清单（执行前必读，缺一不开工）",
 "□ 当日日记词表——必须用户原始输入原文，禁止凭任务书转述",
-"□ 课程源材料（真题页码 / 教材节号 / 话题 / 题目附件）",
+"□ 课程源材料（真题页码 / 教材节号 / 话题 / 题目附件 / 前序序列）",
 "□ 数据现状快照：dayData 已到天、bitVocabDB 当前键数",
 "",
 "三、交付标准（渲染器消费字段铁律，缺一即返工）",
@@ -308358,9 +308358,9 @@ const wbBlankTpls = {
 
 let wbC = null;
 const wb = {
-  mode: 'course', courseType: 'ca_ukbi',
+  mode: 'course', courseType: 'joint', caSource: 'same_day',
   date: '', day: 1, source: 'UKBI 真题包·第1套',
-  chain: 'full', topic: '', qtext: '', note: '',
+  chain: 'full', topic: '', qtext: '', note: '', seqText: '',
   attach: null, excerpt: '',
   vocabN: 10, quizN: 8, ruleN: 4,
   bugLevel: 'P1', bugDate: '', bugModule: '课程页',
@@ -308380,7 +308380,11 @@ function wbSet(k, v) {
   if (['day', 'vocabN', 'quizN', 'ruleN'].indexOf(k) >= 0) v = parseInt(v, 10) || 0;
   wb[k] = v;
   if (k === 'mode' || k === 'date' || k === 'bugDate') wb.tid = wbNewId();
-  if (k === 'courseType') { const d = document.getElementById('wbCond'); if (d) d.innerHTML = wbCondHtml(); }
+  if (k === 'courseType') {
+    const d = document.getElementById('wbCond'); if (d) d.innerHTML = wbCondHtml();
+    const f = document.getElementById('wbFlow'); if (f) f.innerHTML = wbFlowHtml();
+  }
+  if (k === 'caSource') { const d = document.getElementById('wbCond'); if (d) d.innerHTML = wbCondHtml(); }
   wbRefresh();
 }
 function wbMode(m) {
@@ -308418,7 +308422,26 @@ function wbSel(k, opts, hint) {
   if (hint) h += '<div class="wb-hint">' + hint + '</div>';
   return h;
 }
+function wbFlowHtml() {
+  if (wb.mode === 'bug') return '<span class="wb-flowchip">TSO 修复</span>→<span class="wb-flowchip">TSO 自检</span>→<span class="wb-flowchip">RCO 审核</span>→<span class="wb-flowchip" style="border-color:var(--accent);color:var(--accent)">终审</span>';
+  if (wb.courseType === 'joint') return '<span class="wb-flowchip">① C6 初稿</span>→<span class="wb-flowchip">② CA 进阶</span>→<span class="wb-flowchip">③ BIO 终审</span>→<span class="wb-flowchip">④ TSO 写入+百词斩</span>→<span class="wb-flowchip">⑤ TSO+RCO 双审</span>→<span class="wb-flowchip" style="border-color:var(--accent);color:var(--accent)">终审</span>';
+  return '<span class="wb-flowchip">BIT 初稿</span>→<span class="wb-flowchip">BIO 终审</span>→<span class="wb-flowchip">TSO 写入</span>→<span class="wb-flowchip">TSO+RCO 双审</span>→<span class="wb-flowchip" style="border-color:var(--accent);color:var(--accent)">终审</span>';
+}
 function wbCondHtml() {
+  if (wb.courseType === 'joint') {
+    let h = '<div class="wb-fld"><div class="wb-lab">🔗 CA 进阶来源逻辑</div>'
+      + '<div style="display:flex;gap:12px;flex-wrap:wrap">'
+      + '<div style="flex:1;min-width:220px">' + wbSel('caSource', [['same_day', 'A · 基于当日 C6 深化（常用）'], ['topic_seq', 'B · 基于前序话题序列推进']]) + '</div>'
+      + '</div>'
+      + '<div class="wb-hint">A = 当日 C6 话题直接深化为进阶课；B = 沿最近话题序列线推进新进阶话题</div></div>'
+      + '<div class="wb-fld"><div class="wb-lab">💬 当日 C6 话题</div>'
+      + '<input class="wb-in" style="width:100%" placeholder="输入当日话题，如：园区接待 / 码头调度…" value="' + wb.topic + '" oninput="wbSet(\'topic\',this.value)"></div>';
+    if (wb.caSource === 'topic_seq') {
+      h += '<div class="wb-fld"><div class="wb-lab">🧵 前序话题序列（近 3–5 个，逗号分隔）</div>'
+        + '<input class="wb-in" style="width:100%" placeholder="如：园区接待, 码头调度, 安全巡检…" value="' + wb.seqText + '" oninput="wbSet(\'seqText\',this.value)"></div>';
+    }
+    return h;
+  }
   if (wb.courseType === 'ca_ukbi') {
     return '<div class="wb-fld"><div class="wb-lab">📖 真题来源</div>'
       + '<input class="wb-in" style="width:100%" value="' + wb.source + '" oninput="wbSet(\'source\',this.value)"></div>';
@@ -308434,8 +308457,8 @@ function wbCondHtml() {
 }
 function wbCourseForm() {
   return '<div style="display:flex;gap:12px;flex-wrap:wrap">'
-    + '<div style="flex:1;min-width:150px"><div class="wb-lab">课程类型</div>'
-    + wbSel('courseType', [['ca_ukbi', 'CA_UKBI 进阶课（常用）'], ['c6', 'C6 主题课'], ['c', 'C 直出题课']]) + '</div>'
+    + '<div style="flex:1;min-width:170px"><div class="wb-lab">课程类型</div>'
+    + wbSel('courseType', [['joint', '联合课程 C6→CA→百词斩（常用）'], ['ca_ukbi', 'CA_UKBI 进阶单课'], ['c6', 'C6 主题单课'], ['c', 'C 直出题单课']]) + '</div>'
     + '<div><div class="wb-lab">📅 日历日期</div>'
     + '<input type="date" class="wb-in" value="' + wb.date + '" onchange="wbSet(\'date\',this.value)"></div>'
     + '<div style="width:84px"><div class="wb-lab">Day 序号</div>'
@@ -308450,7 +308473,7 @@ function wbCourseForm() {
     + '</div><div class="wb-hint">txt/md/json/csv 自动摘录前 400 字进任务书</div></div>'
     + '<div class="wb-fld"><div class="wb-lab">⚙️ 执行链</div>'
     + wbSel('chain', [['full', '完整链 BIT→BIO→TSO→双审（常用）'], ['tso', 'TSO 直产直写'], ['bit', 'BIT 初稿 + BIO 终审']]) + '</div>'
-    + '<div class="wb-fld"><div class="wb-lab">🎯 交付标准</div>'
+    + '<div class="wb-fld"><div class="wb-lab">🎯 交付标准（C6 / CA 各自）</div>'
     + '<div style="display:flex;gap:10px;flex-wrap:wrap">'
     + '<label class="wb-num">核心词≥<input type="number" min="4" class="wb-in" style="width:58px" value="' + wb.vocabN + '" oninput="wbSet(\'vocabN\',this.value)"></label>'
     + '<label class="wb-num">测验题≥<input type="number" min="4" class="wb-in" style="width:58px" value="' + wb.quizN + '" oninput="wbSet(\'quizN\',this.value)"></label>'
@@ -308484,13 +308507,67 @@ function wbBugForm() {
 }
 
 /* ---------- 任务书生成 ---------- */
-function wbCourseBrief() {
-  const ctMap = { ca_ukbi: 'CA_UKBI 进阶课程', c6: 'C6 主题课', c: 'C 直出题课' };
+function wbChainText() {
   const chainMap = {
     full: 'BIT 内容初稿 → BIO 语言终审 → TSO 写入与部署 → TSO+RCO 双审 → Leo_kimi 终审',
     tso: 'TSO 直产直写 → TSO 自检 → RCO 审核 → Leo_kimi 终审',
     bit: 'BIT 内容初稿 → BIO 语言终审 → TSO 写入 → Leo_kimi 终审'
   };
+  return chainMap[wb.chain] || chainMap.full;
+}
+function wbAttachLines(L) {
+  if (wb.attach) {
+    L.push('□ 附件：' + wb.attach.name + '（' + wb.attach.size + 'KB）');
+    if (wb.excerpt) L.push('  摘录：' + wb.excerpt);
+  }
+}
+function wbJointBrief() {
+  const line = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
+  const L = [line,
+    '📋 联合课程任务书  「' + wb.tid + '」',
+    'C6 → CA 进阶 → 百词斩 → 日记同步 · ' + wb.date,
+    line, '',
+    '一、任务定位',
+    '· 日历日期：' + wb.date + ' · day ' + wb.day,
+    '· 生成模式：联合课程（四段流水线，一次派发全链执行）',
+    '· 当日话题：「' + (wb.topic || '（待填）') + '」',
+    '· CA 来源逻辑：' + (wb.caSource === 'same_day' ? 'A · 基于当日 C6 话题深化' : 'B · 基于前序话题序列推进')];
+  if (wb.caSource === 'topic_seq') L.push('· 前序序列：' + (wb.seqText || '（待填）'));
+  L.push('', '二、四段流水线', '',
+    '步骤 1｜C6 课程生成（BIT）',
+    '· 按话题「' + (wb.topic || '（待填）') + '」产 dayData 四块：grammar rules≥' + wb.ruleN + ' / vocab≥' + wb.vocabN + ' / scenes≥2（dialogue≥5 句）/ examQuiz≥' + wb.quizN + ' 题', '',
+    '步骤 2｜CA_UKBI 进阶课程（BIT）',
+    wb.caSource === 'same_day'
+      ? '· 在当日 C6 基础上深化：同话题进阶表达 + UKBI 题型（听说读写四技能各有着点）'
+      : '· 沿前序序列推进新话题：' + (wb.seqText || '（待填）') + ' —— 保持序列连贯，不复用旧话题', '',
+    '步骤 3｜百词斩生成（TSO）',
+    '· 练习范围 = 当日课程新词 100% 覆盖 + 当日日记对应的字、词、语（若日记已发布）',
+    '· 当日全部词通过后，激活进阶记忆：基于词根词缀的前后环缀变形与意义', '',
+    '步骤 4｜日记同步（条件触发）',
+    '· 若当日日记已上线：百词斩必须同步更新日记字、词、语；日记词表以用户原始输入为准',
+    '· 若日记未发布：百词斩按课程新词先行生成；日记上线后补一轮同步', '',
+    '三、输入清单（缺一不开工）',
+    '□ 当日日记词表——必须用户原始输入原文（若有日记任务）',
+    '□ 当日话题：「' + (wb.topic || '（待填）') + '」' + (wb.caSource === 'topic_seq' ? '；前序序列：' + (wb.seqText || '（待填）') : ''));
+  wbAttachLines(L);
+  L.push('□ 数据现状快照：dayData 已到天 / bitVocabDB 键数 / 百词斩当日面板状态', '',
+    '四、交付标准（含百词斩验收）',
+    '□ C6 dayData 四块齐全（标准同单课）',
+    '□ CA dayData 四块齐全 + level 三级（基础/进阶/专业）+ affixes no 全局查重',
+    '□ 百词斩：练习项覆盖当日新词 100%；日记字词语纳入（若日记存在）；全部通过后进阶记忆激活',
+    '□ 例句格式 examples:[{scene,id,cn}]；印尼语逐句自查（BIO 终审）', '',
+    '五、落库红线（BUG-1 防线，机械审计兜底）',
+    '□ C6 + CA 全部核心词 100% 双库覆盖（vocabDB/bitVocabDB 至少其一），缺词本次一并补齐',
+    '□ 多词术语整词词条，IPA 沿用课程原注',
+    '□ 注入后必跑：audit_bitvocab.py PASS / audit_calendar.js FATAL=0（含 FATAL-8）/ audit_note_visibility.js FAIL=0', '',
+    '六、执行链', '→ ' + wbChainText(), '');
+  if (wb.note) L.push('七、备注', wb.note, '');
+  L.push(line, 'LEO-BIR 任务工作台 · 生成于 ' + wbToday());
+  return L.join('\n');
+}
+function wbCourseBrief() {
+  if (wb.courseType === 'joint') return wbJointBrief();
+  const ctMap = { ca_ukbi: 'CA_UKBI 进阶课程', c6: 'C6 主题课', c: 'C 直出题课' };
   const line = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
   const L = [line,
     '📋 任务书  「' + wb.tid + '」',
@@ -308507,10 +308584,7 @@ function wbCourseBrief() {
     '□ 当日日记词表——必须用户原始输入原文，禁止凭任务书转述',
     '□ 课程源材料：' + (wb.courseType === 'ca_ukbi' ? wb.source : (wb.topic || '（待填）')));
   if (wb.courseType === 'c' && wb.qtext) L.push('□ 题目材料：' + wb.qtext.slice(0, 300).replace(/\n+/g, ' / ') + (wb.qtext.length > 300 ? ' …' : ''));
-  if (wb.attach) {
-    L.push('□ 附件：' + wb.attach.name + '（' + wb.attach.size + 'KB）');
-    if (wb.excerpt) L.push('  摘录：' + wb.excerpt + '…');
-  }
+  wbAttachLines(L);
   L.push('□ 数据现状快照：dayData 已到天 / bitVocabDB 键数', '',
     '三、交付标准（渲染器字段铁律，缺一即返工）',
     '□ dayData 四块齐全：grammar rules≥' + wb.ruleN + ' / vocab≥' + wb.vocabN + '（课程原词）/ scenes≥2（dialogue≥5 句）/ examQuiz≥' + wb.quizN + ' 题',
@@ -308520,7 +308594,7 @@ function wbCourseBrief() {
     '□ 本日核心词 100% 双库覆盖（vocabDB/bitVocabDB 至少其一），缺词本次一并补齐',
     '□ 多词术语整词词条，IPA 沿用课程原注',
     '□ 注入后必跑：audit_bitvocab.py PASS / audit_calendar.js FATAL=0 / audit_note_visibility.js FAIL=0', '',
-    '五、执行链', '→ ' + (chainMap[wb.chain] || ''), '');
+    '五、执行链', '→ ' + wbChainText(), '');
   if (wb.note) L.push('六、备注', wb.note, '');
   L.push(line, 'LEO-BIR 任务工作台 · 生成于 ' + wbToday());
   return L.join('\n');
@@ -308552,7 +308626,7 @@ function wbBugBrief() {
     '□ 修改块语法检查 + 线上版本号/MD5 对账 + 强制刷新提示已发', '',
     '五、教训归档',
     '· 根因一句话 / 防线一句话 / 下次能否被机械拦截：'];
-  if (wb.attach) L.push('', '附件：' + wb.attach.name + '（' + wb.attach.size + 'KB）');
+  wbAttachLines(L);
   L.push('', line, 'LEO-BIR 任务工作台 · 生成于 ' + wbToday());
   return L.join('\n');
 }
@@ -308575,9 +308649,6 @@ function wbReroll() { wb.tid = wbNewId(); wbRefresh(); }
 function renderTemplates(c) {
   wbC = c;
   if (!wb.date) { wb.date = wbToday(); wb.bugDate = wbToday(); wb.tid = wbNewId(); }
-  const chainChips = wb.mode === 'course'
-    ? '<div class="wb-flow"><span class="wb-flowchip">BIT 初稿</span>→<span class="wb-flowchip">BIO 终审</span>→<span class="wb-flowchip">TSO 写入</span>→<span class="wb-flowchip">TSO+RCO 双审</span>→<span class="wb-flowchip" style="border-color:var(--accent);color:var(--accent)">终审</span></div>'
-    : '<div class="wb-flow"><span class="wb-flowchip">TSO 修复</span>→<span class="wb-flowchip">TSO 自检</span>→<span class="wb-flowchip">RCO 审核</span>→<span class="wb-flowchip" style="border-color:var(--accent);color:var(--accent)">终审</span></div>';
   const segOn = 'background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 10px rgba(0,0,0,.18)';
   const segOff = 'background:var(--bg-elev);color:var(--text-dim);border-color:var(--border)';
   let h = '<style>'
@@ -308587,7 +308658,7 @@ function renderTemplates(c) {
     + '.wb-fld{margin-bottom:13px}'
     + '.wb-hint{font-size:10.5px;color:var(--text-dim);margin-top:4px}'
     + '.wb-num{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-dim)}'
-    + '.wb-seg{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}'
+    + '.wb-seg{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}'
     + '.wb-segbtn{border:1px solid var(--border);border-radius:10px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;background:var(--bg-elev);color:var(--text-dim)}'
     + '.wb-seglock{border:1px dashed var(--border);border-radius:10px;padding:8px 15px;font-size:12px;opacity:.45;cursor:not-allowed}'
     + '.wb-btn2{border:1px solid var(--border);background:var(--bg-elev);color:var(--text);border-radius:8px;padding:7px 13px;font-size:12.5px;cursor:pointer;transition:all .15s}'
@@ -308602,7 +308673,7 @@ function renderTemplates(c) {
     + '.wb-stamp{position:absolute;top:52px;right:18px;transform:rotate(8deg);border:2px solid rgba(239,68,68,.5);color:rgba(239,68,68,.78);font-weight:700;font-size:12px;letter-spacing:3px;padding:3px 11px;border-radius:6px;pointer-events:none;background:rgba(255,255,255,.04)}'
     + '</style>';
   h += '<div class="card"><div class="card-header"><h2>🗂️ 任务工作台 / Meja Kerja</h2><span class="badge">交互生成 · 实时预览</span></div>'
-    + '<div style="padding:18px 18px 6px;font-size:12px;color:var(--text-dim);line-height:1.8">左侧填参数（默认值即最常用项），右侧任务书实时生成——复制即可派发执行链。</div>'
+    + '<div style="padding:18px 18px 6px;font-size:12px;color:var(--text-dim);line-height:1.8">左侧填参数（默认值即最常用项），右侧任务书实时生成——复制即可派发执行链。联合课程 = C6 → CA 进阶 → 百词斩 → 日记同步 四段流水线一次派发。</div>'
     + '<div style="padding:16px 18px;display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">'
     + '<div style="flex:1.15;min-width:310px">'
     + '<div class="wb-seg">'
@@ -308610,7 +308681,7 @@ function renderTemplates(c) {
     + '<button class="wb-segbtn"' + (wb.mode === 'bug' ? ' style="' + segOn + '"' : ' style="' + segOff + '" onclick="wbMode(\'bug\')"') + '>🔧 BUG 修复</button>'
     + '<span class="wb-seglock">🛡️ 数据审计 🔒预留</span><span class="wb-seglock">🚀 部署上线 🔒预留</span>'
     + '</div>'
-    + chainChips
+    + '<div id="wbFlow" class="wb-flow">' + wbFlowHtml() + '</div>'
     + (wb.mode === 'course' ? wbCourseForm() : wbBugForm())
     + '</div>'
     + '<div style="flex:1;min-width:300px;position:sticky;top:12px">'
@@ -308673,9 +308744,13 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.8 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.9 / Versi</span></div>
     <div style="padding:16px;">
       <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
+                <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.9 (2026-12-18)</div>
+                <div style="font-size:13px;color:var(--text-dim);line-height:1.7">①工作台课程生成升级：新增「联合课程」为默认类型（贴合实际生产形态）——四段流水线一次派发：步骤1 C6 课程生成 → 步骤2 CA_UKBI 进阶（来源逻辑二选一：A 基于当日 C6 话题深化【默认】/ B 基于前序话题序列推进，附前序序列输入）→ 步骤3 百词斩生成（练习范围=当日课程新词100%覆盖+当日日记字词语；全部通过后激活词根词缀进阶记忆）→ 步骤4 日记同步（条件触发：日记已上线则百词斩必须同步更新，词表以用户原始输入为准）。②执行链流程 chips 随课程类型联动（联合六段链）。③单课类型（CA_UKBI/C6/C 直出）保留为备选。④交付标准面板标注「C6/CA 各自」。</div>
+              </div>
+              <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
                 <div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.8 (2026-12-18)</div>
                 <div style="font-size:13px;color:var(--text-dim);line-height:1.7">①模板库升级为任务工作台（导航更名🗂️工作台/Meja Kerja）：课程生成交互表单——课程类型三选（CA_UKBI默认/C6主题课/C直出题课，C直出支持话题+题目粘贴）、日历日期选择器（默认今日）、Day序号、来源/话题条件表单、📎上传附件按钮（txt/md/json/csv自动摘录前400字入任务书）、执行链三选（完整链默认）、交付标准数值项（词汇/测验/规则）。②BUG修复表单：等级三选（P1默认）、模块七选、根因四选、备份确认勾选。③实时任务书预览：右侧纸面渲染（窗口三色灯+等宽字体+「待派发」印章），输入即刷新、任务编号 BIR-T01/BUG-日期-随机三位 自动生成可🎲重摇、字数统计、一键复制派发。④T-01/T-02 模板转正 v1.0 已发布，「📄 空白模板」随时查看原件。</div>
               </div>
