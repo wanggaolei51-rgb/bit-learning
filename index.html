@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.58.13</title>
+<title>LEO-BIR V4.58.14</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.58.13 · 每周排课表(主页📅·考勤累计) + 12-19日记(11新+21复用) · 12-19</div>
+    <div class="ver">V4.58.14 · 每周排课表(主页📅·考勤累计) + 12-19日记(11新+21复用) · 12-19</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -5289,28 +5289,61 @@ function render(){
 function updateNav(){document.querySelectorAll(".nav-list li").forEach(li=>{li.classList.toggle("active",li.dataset.route===currentRoute)}); const s=getMemberDisplay(); const mb=document.getElementById("memberBadge");if(mb){mb.style.background=s.color+"20";mb.style.color=s.color;mb.innerHTML=s.label;} const hmb=document.getElementById("homeMemberBadge");if(hmb){hmb.style.background=s.color+"20";hmb.style.color=s.color;hmb.innerHTML=s.label;}}
 
 function renderSchedule(c){
-  const admin=(!localStorage.getItem('schedView'))||localStorage.getItem('schedView')==='all';
-  let rows=(scheduleDB.rows||[]).slice();
   const filterName=localStorage.getItem('schedName')||'';
-  c.innerHTML='<div class="card"><div class="card-header"><h2>📅 每周排课表 / Jadwal Mingguan</h2><span class="badge">周排周 · 累积考勤</span></div>'+
+  const editMode=localStorage.getItem('schedEdit')==='1';
+  let rows=schedGetRows();
+  const isAdmin=(!localStorage.getItem('schedView'))||localStorage.getItem('schedView')==='all';
+  const stOpts=['待排','已排','已完成','请假','取消'];
+  const atOpts=['','正常','缺勤','迟到'];
+  c.innerHTML='<div class="card"><div class="card-header"><h2>📅 每周排课表 / Jadwal Mingguan</h2><span class="badge">周排周 · 页内编辑V2</span></div>'+
   '<div style="padding:16px">'+
-  '<div style="font-size:12px;color:var(--text-dim);margin-bottom:12px">规则：本周排下周 · 修改/替班/考勤标记 → 一句话告诉 Leo_kimi 即更新 · 数据每周累积</div>'+
-  '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px">'+
-  '<input id="schedNameInput" placeholder="老师视角：输入你的名字，只看自己的课" value="'+filterName.replace(/"/g,'')+'" style="flex:1;min-width:200px;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);font-size:13px">'+
+  '<div style="font-size:12px;color:var(--text-dim);margin-bottom:12px">规则：本周排下周 · 排完点「📤 导出给Leo」归档 · 数据每周累积 · 本地草稿存在此浏览器（清缓存会丢，导出有双保险）</div>'+
+  '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">'+
+  '<input id="schedNameInput" placeholder="老师视角：输入你的名字，只看自己的课" value="'+filterName.replace(/"/g,'')+'" style="flex:1;min-width:180px;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);font-size:13px">'+
   '<button onclick="localStorage.setItem(\'schedName\',document.getElementById(\'schedNameInput\').value.trim());location.reload()" class="btn-sm" style="padding:8px 14px;border-radius:8px;border:1px solid var(--primary);background:var(--primary-dim);color:#fff;cursor:pointer">只看我的</button>'+
-  '<button onclick="localStorage.removeItem(\'schedName\');localStorage.setItem(\'schedView\',\'all\');location.hash=\'#/schedule\';location.reload()" class="btn-sm" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);cursor:pointer">看全部</button>'+
+  '<button onclick="localStorage.removeItem(\'schedName\');localStorage.setItem(\'schedView\',\'all\');location.reload()" class="btn-sm" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);cursor:pointer">看全部</button>'+
+  '<button onclick="localStorage.setItem(\'schedEdit\',\'"+(editMode?"0":"1")+"\');location.reload()" class="btn-sm" style="padding:8px 14px;border-radius:8px;border:1px solid '+(editMode?'var(--danger)':'var(--success)')+';background:'+(editMode?'rgba(239,68,68,.15)':'rgba(34,197,94,.15)')+';color:var(--text);cursor:pointer;font-weight:700">'+(editMode?'✅ 退出编辑':'✏️ 编辑模式')+'</button>'+
+  '<button onclick="schedExport()" class="btn-sm" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);cursor:pointer">📤 导出给Leo</button>'+
+  '<button onclick="schedReset()" class="btn-sm" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);cursor:pointer">↩️ 恢复线上版</button>'+
   '</div>'+
-  '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="color:var(--text-dim);text-align:left"><th style="padding:6px 8px;border-bottom:1px solid var(--border)">日期</th><th style="padding:6px 8px;border-bottom:1px solid var(--border)">时段</th><th style="padding:6px 8px;border-bottom:1px solid var(--border)">课程内容</th><th style="padding:6px 8px;border-bottom:1px solid var(--border)">老师</th><th style="padding:6px 8px;border-bottom:1px solid var(--border)">状态</th><th style="padding:6px 8px;border-bottom:1px solid var(--border)">出勤</th><th style="padding:6px 8px;border-bottom:1px solid var(--border)">替班</th><th style="padding:6px 8px;border-bottom:1px solid var(--border)">备注</th></tr></thead><tbody>'+
-  rows.filter(r=>!filterName||((r.teacher||'').includes(filterName))).map(function(r){
-    const stColor=r.status==='已完成'?'var(--success)':(r.status==='待排'?'var(--accent)':'var(--text-dim)');
+  (editMode?('<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px;padding:10px;border:1px dashed var(--border);border-radius:10px;font-size:12px">'+
+    '<b style="color:var(--success)">＋添加排课：</b>'+
+    '<input id="sNdate" type="date" style="padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text)">'+
+    '<select id="sNslot" style="padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text)"><option value="">时段…</option><option>08:00-09:30</option><option>10:00-11:30</option><option>13:00-14:30</option><option>15:00-16:30</option><option>19:00-20:30</option></select>'+
+    '<input id="sNteacher" placeholder="老师（可手填）" style="padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);width:110px">'+
+    '<input id="sNtopic" placeholder="主题（必填）" style="flex:1;min-width:180px;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text)">'+
+    '<button onclick="schedAdd()" style="padding:6px 14px;border-radius:6px;border:none;background:var(--success);color:#fff;cursor:pointer;font-weight:700">添加</button></div>'+
+    '<div style="font-size:11px;color:var(--accent);margin-bottom:8px">编辑中：点「状态/出勤」格循环切换 · 点其他格直接改 · 行尾 × 删除</div>'):'')+
+  '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="color:var(--text-dim);text-align:left"><th style="padding:6px 8px;border-bottom:1px solid var(--border)">日期</th><th style="padding:6px 8px;border-bottom:1px solid var(--border)">时段</th><th style="padding:6px 8px;border-bottom:1px solid var(--border)">课程内容</th><th style="padding:6px 8px;border-bottom:1px solid var(--border)">老师</th><th style="padding:6px 8px;border-bottom:1px solid var(--border)">状态</th><th style="padding:6px 8px;border-bottom:1px solid var(--border)">出勤</th><th style="padding:6px 8px;border-bottom:1px solid var(--border)">替班</th><th style="padding:6px 8px;border-bottom:1px solid var(--border)">备注</th>'+(editMode?'<th style="padding:6px 8px;border-bottom:1px solid var(--border)"></th>':'')+'</tr></thead><tbody>'+
+  rows.map(function(r,i){
+    if(filterName&&!((r.teacher||'').includes(filterName)))return '';
+    const stColor=r.status==='已完成'?'var(--success)':(r.status==='待排'?'var(--accent)':(r.status==='请假'||r.status==='取消')?'var(--danger)':'var(--text-dim)');
     const atColor=r.attendance==='正常'?'var(--success)':(r.attendance?'var(--danger)':'var(--text-dim)');
-    return '<tr style="border-bottom:1px solid var(--border)"><td style="padding:8px;white-space:nowrap">'+r.date.slice(5)+' 周'+r.wd+'</td><td style="padding:8px">'+(r.slot||'—')+'</td><td style="padding:8px">'+r.topic+'</td><td style="padding:8px">'+(r.teacher||'—')+'</td><td style="padding:8px;color:'+stColor+'">'+r.status+'</td><td style="padding:8px;color:'+atColor+'">'+(r.attendance||'—')+'</td><td style="padding:8px">'+(r.sub||'—')+'</td><td style="padding:8px">'+(r.note||'')+'</td></tr>';
+    const cell=editMode?function(f,txt,color){return '<td onclick="schedEdit('+i+',\''+f+'\')" style="padding:8px;'+(color?'color:'+color+';':'')+'cursor:pointer" title="点击修改">'+txt+' ✎</td>';}:function(f,txt,color){return '<td style="padding:8px;'+(color?'color:'+color+';':'')+'">'+txt+'</td>';};
+    let h='<tr style="border-bottom:1px solid var(--border)"><td style="padding:8px;white-space:nowrap">'+r.date.slice(5)+' 周'+r.wd+'</td><td style="padding:8px">'+(r.slot||'—')+'</td>';
+    h+=cell('topic',r.topic);
+    h+=cell('teacher',r.teacher||'—');
+    if(editMode)h+='<td onclick="schedCycle('+i+',\'status\')" style="padding:8px;color:'+stColor+';cursor:pointer;font-weight:700" title="点击循环切换">'+r.status+' ↻</td><td onclick="schedCycle('+i+',\'attendance\')" style="padding:8px;color:'+atColor+';cursor:pointer;font-weight:700" title="点击循环切换">'+(r.attendance||'—')+' ↻</td>';
+    else h+='<td style="padding:8px;color:'+stColor+'">'+r.status+'</td><td style="padding:8px;color:'+atColor+'">'+(r.attendance||'—')+'</td>';
+    h+=cell('sub',r.sub||'—');
+    h+=cell('note',r.note||'');
+    if(editMode)h+='<td onclick="schedDel('+i+')" style="padding:8px;color:var(--danger);cursor:pointer;font-weight:700" title="删除此行">×</td>';
+    return h+'</tr>';
   }).join('')+
   '</tbody></table></div>'+
+  '<div id="schedExportBox" style="display:none;margin-top:12px"><div style="font-size:12px;color:var(--accent);margin-bottom:6px">📤 全表 TSV 已生成（已尝试复制）。把下面这块原样发给 Leo_kimi 即完成归档部署：</div><textarea id="schedExportTA" readonly style="width:100%;height:140px;font-size:11px;background:var(--bg-elev);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px"></textarea></div>'+
   (filterName?('<div style="margin-top:10px;font-size:11px;color:var(--text-dim)">当前只看「'+filterName+'」的行 · 点"看全部"返回管理视图</div>'):'')+
-  '<div style="margin-top:16px;font-size:12px;color:var(--text-dim)">累计 '+rows.length+' 条 · 更新于 '+scheduleDB.updated+' · 飞书多维表格版（老师自助编辑+行级权限）待开通 base:app:create 权限后迁移</div>'+
+  '<div style="margin-top:16px;font-size:12px;color:var(--text-dim)">累计 '+rows.length+' 条 · 线上基线更新于 '+scheduleDB.updated+(localStorage.getItem('schedRows')?' · <span style="color:var(--accent)">本机有未归档草稿</span>':'')+'</div>'+
   '</div></div>';
 }
+function schedGetRows(){try{const s=localStorage.getItem('schedRows');if(s){const a=JSON.parse(s);if(Array.isArray(a)&&a.length)return a;}}catch(e){}return (scheduleDB.rows||[]).slice();}
+function schedSave(rows){localStorage.setItem('schedRows',JSON.stringify(rows));}
+function schedReset(){if(confirm('放弃本机全部修改，恢复为线上基线版本？')){localStorage.removeItem('schedRows');location.reload();}}
+function schedCycle(i,f){const rows=schedGetRows();const r=rows[i];if(!r)return;const opts=f==='status'?['待排','已排','已完成','请假','取消']:['','正常','缺勤','迟到'];const cur=opts.indexOf(r[f]);r[f]=opts[(cur+1)%opts.length];schedSave(rows);location.reload();}
+function schedEdit(i,f){const rows=schedGetRows();const r=rows[i];if(!r)return;const v=prompt('修改「'+f+'」：',r[f]||'');if(v===null)return;r[f]=v.trim();schedSave(rows);location.reload();}
+function schedDel(i){const rows=schedGetRows();const r=rows[i];if(!r)return;if(!confirm('删除 '+r.date+' '+(r.topic||'')+' ？'))return;rows.splice(i,1);schedSave(rows);location.reload();}
+function schedAdd(){const d=document.getElementById('sNdate').value,sl=document.getElementById('sNslot').value,t=document.getElementById('sNtopic').value.trim(),te=document.getElementById('sNteacher').value.trim();if(!d||!t){alert('日期和主题必填');return;}const wd='日一二三四五六'[new Date(d+'T00:00:00').getDay()];const rows=schedGetRows();rows.push({date:d,wd:wd,slot:sl,topic:t,teacher:te,status:'已排',attendance:'',sub:'',note:''});rows.sort(function(a,b){return (a.date+(a.slot||'')).localeCompare(b.date+(b.slot||''));});schedSave(rows);location.reload();}
+function schedExport(){const rows=schedGetRows();const head=['日期','星期','时段','老师','主题','状态','出勤','替班','备注'];const tsv=[head.join('\t')].concat(rows.map(function(r){return [r.date,r.wd,r.slot,r.teacher,r.topic,r.status,r.attendance,r.sub,r.note].map(function(x){return String(x||'').replace(/\t/g,' ');}).join('\t');})).join('\n');const box=document.getElementById('schedExportBox');box.style.display='block';const ta=document.getElementById('schedExportTA');ta.value=tsv;ta.focus();ta.select();try{document.execCommand('copy');}catch(e){}box.scrollIntoView({behavior:'smooth'});}
 function renderHome(c){
   const today=new Date().toISOString().slice(0,10),td=learningHistory[today],tdn=td?td.vocabNew.length:0;
   c.innerHTML=`<div class="welcome-banner" style="background:linear-gradient(135deg,rgba(0,212,170,.15),rgba(59,130,246,.1));border:1px solid rgba(0,212,170,.25);position:relative;"><div id="homeMemberBadge" style="position:absolute;top:8px;right:8px;font-size:11px;padding:3px 8px;border-radius:6px;"></div><div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;"><div style="width:56px;height:56px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div><div><h2 style="font-size:22px;color:var(--primary);margin-bottom:4px">LEO-BIR</h2><p style="color:var(--text-dim);font-size:13px">Bahasa Indonesia Learning · 印尼语学习平台</p></div></div></div><div class="quick-grid"><div class="quick-btn" onclick="navigate('translate')"><span class="icon">🌐</span><div style="display:flex;flex-direction:column;gap:2px"><div class="label">翻译</div><div style="font-size:9px;color:var(--text-dim)">Terjemahan</div></div></div><div class="quick-btn" onclick="navigate('input')"><span class="icon">📝</span><div style="display:flex;flex-direction:column;gap:2px"><div class="label">话题生成</div><div style="font-size:9px;color:var(--text-dim)">Generator</div></div></div><div class="quick-btn" onclick="navigate('wordbank')"><span class="icon">📚</span><div style="display:flex;flex-direction:column;gap:2px"><div class="label">生词本</div><div style="font-size:9px;color:var(--text-dim)">Bank Kata</div></div></div><div class="quick-btn" onclick="navigate('review')"><span class="icon">🧠</span><div style="display:flex;flex-direction:column;gap:2px"><div class="label">复习</div><div style="font-size:9px;color:var(--text-dim)">Ulangan</div></div></div><div class="quick-btn" onclick="navigate('vocabulary')"><span class="icon">📖</span><div style="display:flex;flex-direction:column;gap:2px"><div class="label">词汇库</div><div style="font-size:9px;color:var(--text-dim)">Perpustakaan</div></div></div><div class="quick-btn" onclick="navigate('quiz')"><span class="icon">🎮</span><div style="display:flex;flex-direction:column;gap:2px"><div class="label">百词斩</div><div style="font-size:9px;color:var(--text-dim)">Seratus Kata</div></div></div>
@@ -310306,9 +310339,9 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.13 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.14 / Versi</span></div>
     <div style="padding:16px;">
-      <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
+      <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.14 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>排课表 V2 · 页内交互编辑</strong>：编辑模式下直接添加排课/点改老师/状态出勤点击循环/替班备注/删行 · 本地草稿(localStorage) + 「导出给Leo」归档双保险 · 老师「只看我的」保留 · 放弃飞书多维表格迁移（app权限墙+机房IP风控双重封锁）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.13 (2026-12-19)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>每周排课表V1</strong>：主页CA进阶课右侧新增入口 · 本周实际+下周待排 · 管理全览/老师过滤双视角 · 考勤(缺勤/迟到/替班)累积 · 飞书多维表格版待权限开通迁移<br>📓 <strong>12-19日记</strong>：BIT 11新+21库已收 → BIO 11/11 PASS（8 FAIL当场修正，含 Rp 金额写法考点勘误）· 词域：发票/分类/选词/查词典/金额规范/缩写规则<br>🔧 keliru formsNote 空值修补 · 词库 3826→3837</div></div>
                                 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.13 (2026-12-19)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">ukbi_kaidah Day3 演讲短文补齐：🗂️ 公文写作的有效句（87 词 · 朗读+中文翻译），与 Day1/Day2 三卡对齐，修复 RCO 复核 warn9（speeches 缺失提示）。</div></div><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.13 (2026-12-19)</div>
                 <div style="font-size:13px;color:var(--text-dim);line-height:1.7">ukbi_kaidah Day3 上线（latihan 1.5-1.9 词缀/选词/连词/句构/有效句；CA day3；bitVocabDB +9；vocabDB +11；修复 caLvNorm 中文 level 徽章 undefined 与统计 NaN）</div>
