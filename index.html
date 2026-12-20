@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.58.15</title>
+<title>LEO-BIR V4.58.16</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.58.15 · 每周排课表(主页📅·考勤累计) + 12-19日记(11新+21复用) · 12-19</div>
+    <div class="ver">V4.58.16 · 每周排课表(主页📅·考勤累计) + 12-19日记(11新+21复用) · 12-19</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -310339,9 +310339,9 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.15 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.16 / Versi</span></div>
     <div style="padding:16px;">
-      <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.14 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>排课表 V2 · 页内交互编辑</strong>：编辑模式下直接添加排课/点改老师/状态出勤点击循环/替班备注/删行 · 本地草稿(localStorage) + 「导出给Leo」归档双保险 · 老师「只看我的」保留 · 放弃飞书多维表格迁移（app权限墙+机房IP风控双重封锁）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.15 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🔧 <strong>修复排课表入口失效</strong>：主页📅卡片 hash 格式与路由解析不一致（#/schedule→/schedule 落入主页兜底），改 #schedule · 该 bug 自 V4.58.13 起存在（RCO 线上审核 UX 自查项"入口可达性"漏检，已补）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
+      <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.14 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>排课表 V2 · 页内交互编辑</strong>：编辑模式下直接添加排课/点改老师/状态出勤点击循环/替班备注/删行 · 本地草稿(localStorage) + 「导出给Leo」归档双保险 · 老师「只看我的」保留 · 放弃飞书多维表格迁移（app权限墙+机房IP风控双重封锁）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.15 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🔧 <strong>修复排课表入口失效</strong>：主页📅卡片 hash 格式与路由解析不一致（#/schedule→/schedule 落入主页兜底），改 #schedule · 该 bug 自 V4.58.13 起存在（RCO 线上审核 UX 自查项"入口可达性"漏检，已补）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.16 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>补排课表入口：CA 进阶课页头部右侧新增「📅 排课表」按钮</strong>（按用户原始需求"CA 进阶课右侧"补齐；此前仅主页卡片可达）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.13 (2026-12-19)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>每周排课表V1</strong>：主页CA进阶课右侧新增入口 · 本周实际+下周待排 · 管理全览/老师过滤双视角 · 考勤(缺勤/迟到/替班)累积 · 飞书多维表格版待权限开通迁移<br>📓 <strong>12-19日记</strong>：BIT 11新+21库已收 → BIO 11/11 PASS（8 FAIL当场修正，含 Rp 金额写法考点勘误）· 词域：发票/分类/选词/查词典/金额规范/缩写规则<br>🔧 keliru formsNote 空值修补 · 词库 3826→3837</div></div>
                                 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.13 (2026-12-19)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">ukbi_kaidah Day3 演讲短文补齐：🗂️ 公文写作的有效句（87 词 · 朗读+中文翻译），与 Day1/Day2 三卡对齐，修复 RCO 复核 warn9（speeches 缺失提示）。</div></div><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.13 (2026-12-19)</div>
                 <div style="font-size:13px;color:var(--text-dim);line-height:1.7">ukbi_kaidah Day3 上线（latihan 1.5-1.9 词缀/选词/连词/句构/有效句；CA day3；bitVocabDB +9；vocabDB +11；修复 caLvNorm 中文 level 徽章 undefined 与统计 NaN）</div>
@@ -330326,7 +330326,7 @@ function renderCA(c, topic, day, _inline){
 <div style="max-width:860px;margin:0 auto;padding:0 4px">
 ${_inline?"":'<div style="margin-bottom:10px"><a href="#/home" style="color:var(--text-dim);font-size:12px">← 返回主页</a></div>'}
 <div class="card" style="border:1px solid rgba(167,139,250,.35);background:linear-gradient(135deg,rgba(167,139,250,.08),rgba(0,212,170,.05))">
-  <div class="card-header"><h2>${t.icon} ${caE(t.title)} <span style="font-size:11px;color:#c4b5fd;border:1px solid #a78bfa55;padding:1px 8px;border-radius:8px">CA 进阶 · ${t.level} · coef 1（月封顶5）</span></h2><span class="badge">Day ${n}/${t.days} · ${d.date}</span></div>
+  <div class="card-header"><h2>${t.icon} ${caE(t.title)} <span style="font-size:11px;color:#c4b5fd;border:1px solid #a78bfa55;padding:1px 8px;border-radius:8px">CA 进阶 · ${t.level} · coef 1（月封顶5）</span></h2><span class="badge">Day ${n}/${t.days} · ${d.date}</span> <button onclick="location.hash='#schedule'" title="每周排课表 / Jadwal" style="padding:3px 10px;border-radius:8px;border:1px solid rgba(167,139,250,.5);background:rgba(167,139,250,.12);color:#c4b5fd;cursor:pointer;font-size:13px;white-space:nowrap">📅 排课表</button></div>
   <div style="font-size:17px;font-weight:700;color:var(--text);margin:6px 0 2px">${caE(d.theme)}</div>
   <div style="height:6px;background:rgba(255,255,255,.08);border-radius:3px;margin-top:8px"><div style="width:${pct}%;height:100%;border-radius:3px;background:linear-gradient(90deg,#a78bfa,#34d399)"></div></div>
   <div class="ca-tabs">${tabs}</div>
