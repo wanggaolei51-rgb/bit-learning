@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.61.1</title>
+<title>LEO-BIR V4.61.2</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.61.1 · 排课五连修：默认时段(工作日20-22时/周末10-17时) · 名册全显+占用点名 · 印中双语 · 月历换行 · 下拉配色 · 12-21</div>
+    <div class="ver">V4.61.2 · 12-20日报笔记(11新+6修+25条日记) + 排课五连修 · 12-21</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -20401,6 +20401,1425 @@ function renderAffixRose(c) {
 }
 
 const dailyNotesDB = {
+  "2026-12-20": {
+    "date": "2026-12-20",
+    "topicKey": "dailynote",
+    "source": "BIT V1.0 + BIO 终审（12-20 用户清单：18词+5词组+2句型）",
+    "entries": [
+      {
+        "word": "sesuatu",
+        "cn": "某事；某物",
+        "en": "something",
+        "root": "sesuatu（合成不定代词：se-（一）+ suatu（某个））",
+        "forms": [],
+        "formsNote": "sesuatu 不定代词；suatu 词（某个——指不确定事物）",
+        "note": "〔12-20 库已收·字段齐全·直接复用〕 不定代词，指未指明的事物；常搭配 sesuatu yang baru（新的东西——#26 inisiatif 定义组成词）。",
+        "synonyms": [],
+        "antonyms": [
+          "tidak ada apa-apa（什么也没有）"
+        ],
+        "examples": [
+          {
+            "scene": "项目管理",
+            "id": "Harus ada sesuatu yang berubah dalam prosedur setelah insiden itu.",
+            "cn": "事故发生后，规程中必须有某些改变。"
+          },
+          {
+            "scene": "商务",
+            "id": "Klien meminta sesuatu yang belum pernah diproduksi sebelumnya.",
+            "cn": "客户提出了前所未有的需求。"
+          },
+          {
+            "scene": "日常",
+            "id": "Saya merasa sesuatu yang aneh terjadi di lantai produksi.",
+            "cn": "（我感觉生产车间发生了什么怪事。）"
+          }
+        ],
+        "ipa": "/sə.ˈsu.a.tu/"
+      },
+      {
+        "word": "menghargai",
+        "ipa": "/məŋˈhargai/",
+        "cn": "尊重/估价",
+        "en": "to respect, to value, to appraise",
+        "root": "harga",
+        "forms": [
+          {
+            "form": "harga",
+            "pos": "n",
+            "mean": "价格"
+          },
+          {
+            "form": "penghargaan",
+            "pos": "n",
+            "mean": "尊重/奖励/表彰"
+          },
+          {
+            "form": "dihargai",
+            "pos": "v",
+            "mean": "被尊重/被估价"
+          },
+          {
+            "form": "hargai",
+            "pos": "v",
+            "mean": "尊重（命令式）"
+          }
+        ],
+        "formsNote": "meN-…-i 缀；harga → menghargai",
+        "note": "〔12-20 库已收·字段齐全·直接复用〕 既可指尊重人，也可指对物品估价",
+        "synonyms": [
+          "menghormati"
+        ],
+        "antonyms": [
+          "meremehkan",
+          "merendahkan"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Kita harus menghargai pendapat orang lain.",
+            "cn": "（我们必须尊重他人的意见。）〔库内原句·格式修复〕"
+          },
+          {
+            "scene": "商务/估价",
+            "id": "Pabrik memanggil penilai untuk menghargai mesin bekas itu.",
+            "cn": "（工厂请估价师来给旧设备估价。）"
+          },
+          {
+            "scene": "词组扩展",
+            "id": "Kita menghargai seseorang dengan mengucapkan terima kasih.",
+            "cn": "（我们通过道谢来表达对他人的尊重。）〔呼应词组5〕"
+          }
+        ]
+      },
+      {
+        "word": "mempertanggungjawabkan",
+        "cn": "使承担责任；要求就……作出交代（问责）",
+        "en": "to hold accountable; to account for",
+        "root": "tanggung（承担）+ jawab（回答）→ tanggung jawab（责任·名词短语——库已收）；meN- + per-…-kan 使动强化 → mempertanggungjawabkan",
+        "ipa": "/məm.pər.ta.ŋuŋ.dʒa.ˈwab.kan/",
+        "forms": [
+          {
+            "form": "mempertanggungjawabkan",
+            "pos": "动",
+            "mean": "使负责；问责（本条）"
+          },
+          {
+            "form": "pertanggungjawaban",
+            "pos": "名",
+            "mean": "问责；责任说明（-an 名词化）"
+          },
+          {
+            "form": "dipertanggungjawabkan",
+            "pos": "被动",
+            "mean": "被要求作出交代"
+          },
+          {
+            "form": "menanggung jawab",
+            "pos": "动短",
+            "mean": "承担责任"
+          },
+          {
+            "form": "pertanggungjawaban publik",
+            "pos": "名短",
+            "mean": "公共问责"
+          }
+        ],
+        "formsNote": "tanggung jawab（库已收）→ per-…-kan 使动 → pertanggungjawabkan → meN- 及物化（memper- 固定形态）→ mempertanggungjawabkan；名词化 -an → pertanggungjawaban（印尼语最长常用词之一）",
+        "note": "〔12-20 库已收·字段齐全·直接复用〕 **印尼语最长常用词之一**（UKBI 词汇量考核常客）；语域：治理/审计/反腐——mempertanggungjawabkan anggaran 问责预算使用、pertanggungjawaban kepada publik 向公众负责；园区治理：pertanggungjawaban kinerja HSE 向董事会问责 HSE 绩效；与库内 tanggung jawab（名词短语）为派生层级关系（本词根形）。",
+        "synonyms": [
+          "menuntut pertanggungjawaban（要求作出说明——同义）",
+          "mengaudit（审计——职能近义）"
+        ],
+        "antonyms": [
+          "melepaskan tanggung jawab（推卸责任）",
+          "membebaskan dari tanggung jawab（免除责任——对举）"
+        ],
+        "examples": [
+          {
+            "scene": "治理/审计",
+            "id": "Setiap rupiah anggaran harus dapat dipertanggungjawabkan ke publik.",
+            "cn": "（每一分预算都必须能向公众交代。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Direksi mempertanggungjawabkan keputusan investasi kepada pemegang saham.",
+            "cn": "（管理层就投资决策向股东作出交代。）"
+          },
+          {
+            "scene": "园区",
+            "id": "Kepala seksi wajib mempertanggungjawabkan insiden keselamatan kepada manajer pabrik.",
+            "cn": "（工段长须就安全事故向厂长问责说明。）"
+          }
+        ]
+      },
+      {
+        "word": "kait",
+        "cn": "钩；挂钩；勾住；关联",
+        "en": "hook; to hook; to relate",
+        "root": "kait（钩，本土词根，无词缀）",
+        "ipa": "/ka.ˈit/",
+        "pos": "n/v",
+        "forms": [
+          {
+            "form": "kait",
+            "pos": "名词/动词",
+            "mean": "钩；勾住（词根形）"
+          },
+          {
+            "form": "mengait",
+            "pos": "及物动词",
+            "mean": "勾住；挂到钩上"
+          },
+          {
+            "form": "kaitan",
+            "pos": "名词",
+            "mean": "关联；联系"
+          },
+          {
+            "form": "berkaitan",
+            "pos": "不及物动词",
+            "mean": "与…有关（berkaitan dengan）"
+          },
+          {
+            "form": "terkait",
+            "pos": "状态/形容词",
+            "mean": "相关的（公文高频）"
+          },
+          {
+            "form": "pengait",
+            "pos": "名词",
+            "mean": "挂钩；挂钩工具"
+          }
+        ],
+        "formsNote": "meN- 同化（k→ng）：kait → mengait；-an 名词化 → kaitan；ber- 状态化 → berkaitan dengan；ter- 状态化 → terkait（公文高频：hal-hal terkait 相关事项）。注意与 kail（鱼钩）同音异形，勿混。",
+        "note": "〔12-20 库已收·字段齐全·直接复用〕 物理义（钩子）与抽象义（关联）双轨并存；公文/商务高频为 berkaitan dengan / terkait。今日语境与 gantung 同属居家物件（墙钩挂钩）。",
+        "synonyms": [
+          "hubungan（关系）",
+          "sangkutan（关联——公文语体）",
+          "relasi（关系——借词）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "日常/居家",
+            "id": "Kunci tersangkut di kait dinding dekat pintu.",
+            "cn": "钥匙挂在了门边的墙钩上。"
+          },
+          {
+            "scene": "商务/公文",
+            "id": "Biaya ini berkaitan dengan kontrak tahun lalu.",
+            "cn": "这笔费用与去年的合同有关。"
+          },
+          {
+            "scene": "园区/会议",
+            "id": "Semua masalah terkait keselamatan dibahas lebih dulu.",
+            "cn": "所有与安全相关的事项先讨论。"
+          }
+        ]
+      },
+      {
+        "word": "predikat",
+        "cn": "谓语；称号、等级评定",
+        "en": "predicate; title, distinction",
+        "root": "predikat（名词，借自拉丁语 praedicatum，经荷兰语 predikaat），无词缀",
+        "forms": [
+          {
+            "form": "predikat",
+            "pos": "名词",
+            "mean": "谓语；称号、等级评定"
+          },
+          {
+            "form": "berpredikat",
+            "pos": "动词/形容词",
+            "mean": "带有……称号的"
+          },
+          {
+            "form": "predikatnya",
+            "pos": "名词+代词",
+            "mean": "其谓语；其称号"
+          }
+        ],
+        "formsNote": "借词无内部词缀；加 ber- 构成「拥有某称号」（berpredikat cum laude 以优等成绩）；后接 -nya 为第三人称指代形式（本次补缺，库内原空）",
+        "note": "〔12-20 库已收·字段齐全·直接复用〕 借词无内部词缀；加 ber- 构成\"拥有某称号\"（berpredikat cum laude）；后接 -nya 为第三人称指代形式。",
+        "synonyms": [
+          "gelar（称号）",
+          "sebutan（称谓）"
+        ],
+        "antonyms": [
+          "subjek（主语——语法范畴相对）"
+        ],
+        "examples": [
+          {
+            "scene": "UKBI备考",
+            "id": "Dalam kalimat \"Ani membaca buku\", kata \"membaca\" berfungsi sebagai predikat.",
+            "cn": "在\"Ani membaca buku\"一句中，\"membaca\"作谓语。"
+          },
+          {
+            "scene": "面试表达",
+            "id": "Soal tata bahasa UKBI sering meminta peserta menentukan subjek dan predikat.",
+            "cn": "UKBI语法题常要求考生确定主语和谓语。"
+          },
+          {
+            "scene": "商务沟通",
+            "id": "Perusahaan kami memperoleh predikat \"Eksportir Terbaik\" dari pemerintah.",
+            "cn": "我们公司获得政府授予的\"最佳出口商\"称号。"
+          }
+        ],
+        "ipa": "/prə.ˈdi.kat/"
+      },
+      {
+        "word": "merujuk",
+        "cn": "参考；查阅；指的是",
+        "en": "refer to, consult",
+        "root": "rujuk(参考/回头)",
+        "forms": [
+          {
+            "form": "rujuk",
+            "pos": "动",
+            "mean": "参考"
+          },
+          {
+            "form": "merujuk",
+            "pos": "动",
+            "mean": "参考/援引"
+          },
+          {
+            "form": "rujukan",
+            "pos": "名",
+            "mean": "参考/出处"
+          },
+          {
+            "form": "dirujuk",
+            "pos": "动被",
+            "mean": "被引用/被转诊"
+          }
+        ],
+        "formsNote": "meN- 在 r 前鼻音脱落 → merujuk；-an 名词化 → rujukan；di- 被动 → dirujuk（本次补缺，库内原空）",
+        "note": "〔12-20 库已收·字段齐全·直接复用〕 学术写作「merujuk pada sumber」;医疗语境 dirujuk = 转诊;站内课文「mudah dirujuk kembali」",
+        "synonyms": [
+          "mengacu",
+          "menyebut"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "学术写作",
+            "id": "Tulis semua sumber yang kamu rujuk dalam esai.",
+            "cn": "（写明作文中引用的所有出处。）"
+          },
+          {
+            "scene": "课程原句",
+            "id": "Markir bagian penting supaya mudah dirujuk kembali.",
+            "cn": "（标记重点部分以便回查。）"
+          },
+          {
+            "scene": "园区报告",
+            "id": "Angka dalam laporan merujuk pada data produksi bulan lalu.",
+            "cn": "（报告中的数字引自上月的生产数据。）"
+          }
+        ],
+        "ipa": "/mə.ˈru.dʒuk/"
+      },
+      {
+        "word": "kutip",
+        "cn": "引用；引文；（价格）报价",
+        "en": "to quote; quotation; price quote",
+        "root": "kutip（动词词根；语源有阿拉伯语通道之说）[语源待核实]",
+        "ipa": "/ku.ˈtip/",
+        "forms": [
+          {
+            "form": "kutip",
+            "pos": "动",
+            "mean": "引用（词根形）"
+          },
+          {
+            "form": "mengutip",
+            "pos": "动",
+            "mean": "引用（meN- 及物化，k 前 N→ng 同化）"
+          },
+          {
+            "form": "kutipan",
+            "pos": "名",
+            "mean": "引文；语录；摘抄"
+          },
+          {
+            "form": "dikutip",
+            "pos": "被动",
+            "mean": "被引用"
+          },
+          {
+            "form": "kutipan langsung",
+            "pos": "名短",
+            "mean": "直接引语（写作规范）"
+          },
+          {
+            "form": "kutipan harga",
+            "pos": "名短",
+            "mean": "报价单（商务/采购）"
+          }
+        ],
+        "formsNote": "meN- 及物化 mengutip（k→ng 同化）；-an 名词化 kutipan；di- 被动 dikutip",
+        "note": "〔12-20 库已收·字段齐全·直接复用〕 写作规范语域（kaidah 来源）：**kutipan langsung vs kutipan tak langsung 直接/间接引语**——直接引语须用 tanda kutip 引号（呼应 kaidah Day2 标点单元）；学术写作 mengutip sumber 引用出处（与 merujuk 分工见词条13备注）；商务/采购语域 kutipan harga 报价单（园区采购高频）；媒体语域 dikutip dari … 引自……（新闻惯用）。",
+        "synonyms": [
+          "sitasi（引注——借词术语）",
+          "petikan（摘录——近义）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "写作规范",
+            "id": "Kutipan langsung harus diapit tanda kutip.",
+            "cn": "（直接引语须用引号括起。）"
+          },
+          {
+            "scene": "学术",
+            "id": "Mahasiswa wajib mengutip semua sumber yang dipakai.",
+            "cn": "（学生必须引用所有使用的出处。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Vendor mengirim kutipan harga untuk pembelian pompa.",
+            "cn": "（供应商发来水泵采购报价单。）"
+          }
+        ]
+      },
+      {
+        "word": "mengajar",
+        "pos": "及物动词",
+        "ipa": "/məŋ.ˈa.dʒar/",
+        "cn": "教；讲授；教书",
+        "en": "to teach; to give lessons",
+        "root": "ajar（教·词根）+ meN- → mengajar（ajar 元音起首，meN- 固定为 meng-，无同化脱落）",
+        "forms": [
+          {
+            "form": "ajar",
+            "pos": "动/词根",
+            "mean": "教（词根形——格言/固定语：mengajar 更常用）"
+          },
+          {
+            "form": "mengajar",
+            "pos": "及物动",
+            "mean": "教；讲授（词条词）"
+          },
+          {
+            "form": "mengajarkan",
+            "pos": "及物动",
+            "mean": "教（某内容）；把……教给（-kan 致使：mengajarkan matematika 教数学）"
+          },
+          {
+            "form": "diajarkan",
+            "pos": "被动",
+            "mean": "被教；被讲授"
+          },
+          {
+            "form": "pengajar",
+            "pos": "名",
+            "mean": "教师；授课人（peN-）"
+          },
+          {
+            "form": "pengajaran",
+            "pos": "名",
+            "mean": "教学；授课（活动）"
+          },
+          {
+            "form": "ajaran",
+            "pos": "名",
+            "mean": "学说；教义（-an：ajaran agama 教义）"
+          },
+          {
+            "form": "pelajaran",
+            "pos": "名",
+            "mean": "课程；功课；教训（pe-…-an）"
+          },
+          {
+            "form": "belajar",
+            "pos": "不及物动",
+            "mean": "学习（ber-——教/学对举）"
+          },
+          {
+            "form": "pelajar",
+            "pos": "名",
+            "mean": "学生（pe-…-an）"
+          },
+          {
+            "form": "pembelajaran",
+            "pos": "名",
+            "mean": "学习过程；教学化应用（教育学术语）"
+          }
+        ],
+        "formsNote": "meN- + ajar → mengajar（元音起首词根，meN- 固定作 meng-，同 atur→mengatur）；-kan 表\"教某内容/向某人教\"；词族四分：ajar（根）/mengajar（教）/belajar（学）/pelajaran（课）——教学场景全词族。",
+        "note": "教/学对举词族核心：guru mengajar（老师教）↔ murid belajar（学生学）；mengajarkan + 内容（mengajarkan bahasa Indonesia 教印尼语）、mengajar + 场合/人（mengajar di sekolah 在学校教书）；园区培训高频：pengajar pelatihan HSE 培训讲师、program pengajaran 教学计划。",
+        "synonyms": [
+          "mendidik（教育——更宏观）",
+          "melatih（训练——技能向）",
+          "memberi pelajaran（给予课程——描述式）"
+        ],
+        "antonyms": [
+          "belajar（学习——教/学对举）"
+        ],
+        "examples": [
+          {
+            "scene": "教学",
+            "id": "Bu Sari mengajar matematika di sekolah menengah itu selama dua puluh tahun.",
+            "cn": "（萨莉女士在那所中学教了二十年数学。）"
+          },
+          {
+            "scene": "园区",
+            "id": "Pengajar dari dinas ketenagakerjaan mengajarkan prosedur keselamatan kepada pekerja baru.",
+            "cn": "（劳工部门的讲师向新员工讲授安全规程。）"
+          },
+          {
+            "scene": "语法",
+            "id": "Kata kerja \"mengajar\" memerlukan objek berupa pelajaran atau murid.",
+            "cn": "（动词 mengajar 需要以课程或学生作宾语。）"
+          }
+        ]
+      },
+      {
+        "word": "macam",
+        "pos": "名词",
+        "ipa": "/ma.tʃam/",
+        "cn": "种；类；式样",
+        "en": "kind; sort; type",
+        "root": "macam（借词——有阿拉伯语通道之说 [语源待核实]，保守不拆）",
+        "forms": [
+          {
+            "form": "macam",
+            "pos": "名",
+            "mean": "种；类（词条词）"
+          },
+          {
+            "form": "macam-macam",
+            "pos": "名/形",
+            "mean": "各种各样；多种多样（重叠）"
+          },
+          {
+            "form": "bermacam-macam",
+            "pos": "形",
+            "mean": "各种各样的（ber- 状态化）"
+          },
+          {
+            "form": "bermacam",
+            "pos": "形",
+            "mean": "多种的（较正式：bermacam ragam）"
+          }
+        ],
+        "formsNote": "重叠 macam-macam 表\"种类繁多\"；bermacam-macam 作定语（bermacam-macam alat 各种各样的工具）；口语疑问 macam apa? 什么样的？（正式语写 jenis apa）。",
+        "note": "近义三词：macam / jenis / tipe 常互换——jenis 最通用正式、tipe 偏技术借词风、macam 口语与书面皆常见（bermacam-macam 为固定搭配）；⚠️ 勿与马来语 macam mana（= 印尼语 bagaimana\"怎么样\"）混——印尼语口语受马来语影响偶见，规范印尼语不用。",
+        "synonyms": [
+          "jenis（种类——最通用正式）",
+          "tipe（类型——借词）",
+          "ragam（样式——同义）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Ada macam-macam buah di pasar pagi itu.",
+            "cn": "（那个早市上有各种各样的水果。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Kami menyediakan bermacam-macam layanan perawatan mesin.",
+            "cn": "（我们提供各种各样的机器保养服务。）"
+          },
+          {
+            "scene": "园区",
+            "id": "Gudang menyimpan bermacam-macam suku cadang dari berbagai merek.",
+            "cn": "（仓库存放着来自多个品牌的各种各样的备件。）"
+          }
+        ]
+      },
+      {
+        "word": "tanda koma",
+        "ipa": "/ˈtan.da ˈko.ma/",
+        "cn": "逗号",
+        "en": "comma",
+        "root": "tanda（标记·词根）+ koma（逗号·借词←荷兰语 komma←拉丁语 comma←希腊语）",
+        "forms": [
+          {
+            "form": "tanda koma",
+            "pos": "名",
+            "mean": "逗号（本条）"
+          },
+          {
+            "form": "koma",
+            "pos": "名",
+            "mean": "逗号（简式）"
+          },
+          {
+            "form": "tanda titik",
+            "pos": "名",
+            "mean": "句号（术语族成员）"
+          },
+          {
+            "form": "tanda tanya",
+            "pos": "名",
+            "mean": "问号（术语族成员）"
+          }
+        ],
+        "formsNote": "tanda + X 标点术语族（tanda titik/tanda tanya/tanda seru）；koma 借词无词内派生",
+        "note": "〔12-20 库已收·字段齐全·直接复用〕 kaidah 判定规则：从句在主句前时用逗号分隔（Jika persediaan habis, petugas menutup loket）；tetapi/melainkan/sedangkan 前加逗号；无理由不用逗号隔开主语和谓语。小数中逗号代点（5,75）。",
+        "synonyms": [
+          "koma（逗号——简式）"
+        ],
+        "antonyms": [],
+        "examples": [
+          {
+            "scene": "标点规范",
+            "id": "Koma dipakai untuk memisahkan anak kalimat yang mendahului induk kalimat.",
+            "cn": "（逗号用于分隔位于主句之前的从句。）"
+          },
+          {
+            "scene": "文书校对",
+            "id": "Sebelum kata \"tetapi\" perlu ditambah tanda koma.",
+            "cn": "（\"tetapi\" 一词前需要加逗号。）"
+          },
+          {
+            "scene": "UKBI 考点",
+            "id": "Soal itu menguji penggunaan tanda koma dalam kalimat majemuk.",
+            "cn": "（那道题考查复合句中逗号的用法。）"
+          },
+          {
+            "scene": "Kaidah仿写",
+            "id": "Tanda koma tidak boleh memisahkan subjek dan predikat tanpa alasan.",
+            "cn": "（逗号不应无正当理由隔开主语和谓语。）"
+          },
+          {
+            "scene": "写作仿写",
+            "id": "Setelah anak kalimat di depan, letakkan tanda koma sebelum induk kalimat.",
+            "cn": "（前置从句之后、主句之前要加逗号。）"
+          }
+        ]
+      },
+      {
+        "word": "sapa",
+        "pos": "动词（词根形）",
+        "ipa": "/ˈsa.pə/",
+        "cn": "打招呼",
+        "en": "to greet, to say hello",
+        "root": "sapa",
+        "forms": [
+          {
+            "form": "menyapa",
+            "pos": "v",
+            "mean": "向…打招呼"
+          },
+          {
+            "form": "sapaan",
+            "pos": "n",
+            "mean": "问候语/称呼"
+          },
+          {
+            "form": "tegur sapa",
+            "pos": "n",
+            "mean": "寒暄/往来"
+          }
+        ],
+        "formsNote": "məN-sapa → menyapa（插入 y）；-an 名词化",
+        "note": "menyapa dengan ramah 亲切打招呼；tidak tegur sapa 互不搭理〔12-20 修复：库内原 examples 结构畸形（scene/id 互换，弹窗渲染颠倒）已还原修复，并补至 3 例；与 12-20 新建词组 salah sapa 联动〕",
+        "synonyms": [
+          "menyapa",
+          "menegur"
+        ],
+        "antonyms": [
+          "mengabaikan"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Dia menyapa tetangganya setiap pagi.",
+            "cn": "他每天早上都跟邻居打招呼。"
+          },
+          {
+            "scene": "园区",
+            "id": "Pegawai baru itu menyapa semua rekan kerjanya dengan ramah.",
+            "cn": "（那位新员工热情地跟每位同事打招呼。）"
+          },
+          {
+            "scene": "词组联动",
+            "id": "Mereka berdua sudah lama tidak tegur sapa.",
+            "cn": "（他们俩很久互不搭话了。）"
+          }
+        ]
+      },
+      {
+        "word": "lembab",
+        "pos": "形容词",
+        "ipa": "/ləm.bab/",
+        "cn": "潮湿的；湿润的",
+        "en": "damp; humid; moist",
+        "root": "lembab（词根即本词，无词缀；KBBI 立目规范变体 lembap——同义）",
+        "forms": [
+          {
+            "form": "lembab",
+            "pos": "形",
+            "mean": "潮湿的（词条词）"
+          },
+          {
+            "form": "lembap",
+            "pos": "形",
+            "mean": "潮湿的（规范变体——KBBI 立目）"
+          },
+          {
+            "form": "kelembaban",
+            "pos": "名",
+            "mean": "湿度；含湿量（ke-…-an——气象/技术高频）"
+          },
+          {
+            "form": "kelembapan",
+            "pos": "名",
+            "mean": "湿度（kelembaban 的变体形式）"
+          },
+          {
+            "form": "melembabkan",
+            "pos": "及物动",
+            "mean": "使湿润（meN-…-kan）"
+          },
+          {
+            "form": "melembapkan",
+            "pos": "及物动",
+            "mean": "使湿润；保湿（变体形式——护肤品广告高频）"
+          }
+        ],
+        "formsNote": "双形并存：lembab/lembap 同义皆规范，派生同理 kelembaban/kelembapan、melembabkan/melembapkan；气象与工程语域用 kelembaban（kelembaban udara 空气湿度、kelembaban relatif 相对湿度）。",
+        "note": "湿度程度对别：lembab（潮湿——微湿）< basah（湿——明显有水）< becek（泥泞/湿漉漉——贬义）；园区语境 kelembaban 为环境控制参数（仓库防霉、原料干燥）；日常 melembapkan kulit 保湿为广告高频。",
+        "synonyms": [
+          "lembap（同义规范变体）"
+        ],
+        "antonyms": [
+          "kering（干燥）",
+          "garing（干透）"
+        ],
+        "examples": [
+          {
+            "scene": "气候",
+            "id": "Musim hujan membuat dinding gudang terasa lembab.",
+            "cn": "（雨季让仓库墙壁摸起来很潮。）"
+          },
+          {
+            "scene": "技术",
+            "id": "Kelembaban udara di ruang panel listrik harus dijaga di bawah enam puluh persen.",
+            "cn": "（配电室的空气湿度必须保持在百分之六十以下。）"
+          },
+          {
+            "scene": "日常",
+            "id": "Tanaman itu suka tanah yang lembab, bukan tanah yang tergenang air.",
+            "cn": "（那种植物喜欢湿润的土壤，而不是积水的土壤。）"
+          }
+        ]
+      },
+      {
+        "word": "saling",
+        "pos": "代词性副词（相互标记）",
+        "ipa": "/ˈsaliŋ/",
+        "cn": "相互/彼此",
+        "en": "mutual, each other, one another",
+        "root": "saling",
+        "forms": [
+          {
+            "form": "saling",
+            "pos": "pron/prep",
+            "mean": "相互"
+          }
+        ],
+        "formsNote": "置于动词前表示互指，不与 di-/me- 共现：saling + 动词原形",
+        "note": "B1-B2 高频：saling membantu（互相帮助）、saling menghormati（互相尊重）〔12-20 修复：库内原 examples 结构畸形（scene/id 互换）已还原，并补至 3 例〕",
+        "synonyms": [
+          "satu sama lain"
+        ],
+        "antonyms": [],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Mereka saling membantu.",
+            "cn": "他们互相帮助。"
+          },
+          {
+            "scene": "日常",
+            "id": "Kita harus saling menghormati.",
+            "cn": "我们应该互相尊重。"
+          },
+          {
+            "scene": "商务",
+            "id": "Para pihak saling menguntungkan dalam perjanjian itu.",
+            "cn": "（各方在那份协议中互利共赢。）"
+          }
+        ]
+      },
+      {
+        "word": "spasi",
+        "pos": "名词",
+        "ipa": "/ˈspa.si/",
+        "cn": "间距 / 间隙",
+        "en": "spacing / gap",
+        "root": "spasi（荷 spatie 借词）",
+        "forms": [
+          {
+            "form": "spasi",
+            "pos": "名词",
+            "mean": "间距、空白"
+          }
+        ],
+        "formsNote": "〔12-20 补〕借词无本土派生；排版规范：标点前不留空格、标点后留一个空格（Kaidah 数字排版常用考点）。",
+        "note": "借词，无本土派生；直接用 spasi。〔12-20 修复：补 ipa /ˈspa.si/、补 formsNote（原空）、例句 2→3 增补 Kaidah 打字规范场景〕",
+        "synonyms": [
+          "celah",
+          "jarak"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "应急响应",
+            "id": "Jaga spasi aman antara alat berat dan pekerja.",
+            "cn": "保持重型机械与作业人员的安全间距。"
+          },
+          {
+            "scene": "现场管理",
+            "id": "Spasi antar mesin harus sesuai standar K3.",
+            "cn": "机器间距必须符合安全标准。"
+          },
+          {
+            "scene": "打字规范",
+            "id": "Setelah tanda koma harus ada spasi sebelum kata berikutnya.",
+            "cn": "（逗号之后、下一个单词之前必须有一个空格。）"
+          }
+        ]
+      },
+      {
+        "word": "rancangan",
+        "pos": "名词",
+        "ipa": "/ran.tʃa.ŋan/",
+        "cn": "设计；方案；草案；图样",
+        "en": "design; plan; draft; blueprint",
+        "root": "rancang（设计·词根）+ -an → rancangan",
+        "forms": [
+          {
+            "form": "rancang",
+            "pos": "动/词根",
+            "mean": "设计；筹划（词根形）"
+          },
+          {
+            "form": "merancang",
+            "pos": "及物/不及物动",
+            "mean": "设计；规划（meN-）"
+          },
+          {
+            "form": "rancangan",
+            "pos": "名",
+            "mean": "设计；方案；草案（词条词）"
+          },
+          {
+            "form": "dirancang",
+            "pos": "被动",
+            "mean": "被设计；被规划"
+          },
+          {
+            "form": "perancang",
+            "pos": "名",
+            "mean": "设计师；规划者（peN-）"
+          },
+          {
+            "form": "perancangan",
+            "pos": "名",
+            "mean": "设计工作；规划过程（peN-…-an）"
+          },
+          {
+            "form": "rancangan undang-undang (RUU)",
+            "pos": "名短",
+            "mean": "法律草案（新闻固定搭配/缩写）"
+          }
+        ],
+        "formsNote": "meN- + rancang → merancang（r 前鼻音保留，无同化——同 raih→meraih）；-an 名词化；新闻固定缩写 RUU = rancangan undang-undang（法案）。",
+        "note": "rancangan vs rencana 辨析：rencana（计划——目标/步骤安排，宏观通用）/ rancangan（设计、草案——带\"成形方案、图样\"义，工程/立法/媒体语境）；rancangan acara 节目策划（电视制作）、rancangan bangunan 建筑设计图；园区：rancangan tata letak pabrik 厂区平面布置设计。",
+        "synonyms": [
+          "desain（设计——借词）",
+          "rencana（计划——近义，辨析见 note）"
+        ],
+        "antonyms": [
+          "hasil jadi（成品——阶段对举）"
+        ],
+        "examples": [
+          {
+            "scene": "工程",
+            "id": "Tim insinyur sedang menyusun rancangan sistem konveyor baru.",
+            "cn": "（工程师团队正在编制新输送系统的设计方案。）"
+          },
+          {
+            "scene": "新闻",
+            "id": "Rancangan undang-undang tentang energi terbarukan sedang dibahas DPR.",
+            "cn": "（可再生能源法案正在国会审议。）"
+          },
+          {
+            "scene": "媒体",
+            "id": "Rancangan acara itu disetujui setelah tiga kali revisi.",
+            "cn": "（那档节目策划在三次修改后获得通过。）"
+          }
+        ]
+      },
+      {
+        "word": "populer",
+        "pos": "形容词",
+        "ipa": "/po.pu.ˈler/",
+        "cn": "流行的；普及的；受欢迎的",
+        "en": "popular; widespread; well-liked",
+        "root": "populer（荷兰语 populair 借词·KBBI 立目，无本土词缀派生——保守不拆）",
+        "forms": [
+          {
+            "form": "populer",
+            "pos": "形",
+            "mean": "流行的；受欢迎的（词条词）"
+          },
+          {
+            "form": "terpopuler",
+            "pos": "形",
+            "mean": "最流行的；最受欢迎的（ter- 最高级化）"
+          },
+          {
+            "form": "mempopulerkan",
+            "pos": "及物动",
+            "mean": "使普及；推广（meN-…-kan）"
+          },
+          {
+            "form": "dipopulerkan",
+            "pos": "被动",
+            "mean": "被推广；被普及"
+          },
+          {
+            "form": "popularitas",
+            "pos": "名",
+            "mean": "人气；流行度（-itas 学术借词后缀）"
+          }
+        ],
+        "formsNote": "借词派生有限：mempopulerkan（推广）、popularitas（人气——媒体/学术）；最高级 terpopuler；媒体偶见 populerisasi，KBBI 未立目 [待核实]，正式写作宜用 pempopuleran。",
+        "note": "populer vs terkenal vs terpopuler：terkenal（著名——知名度）/ populer（流行、受欢迎——大众喜爱度）/ terpopuler（最流行——最高级）；popularitas 为媒体高频（popularitas artis 艺人的人气）；用法：aplikasi yang populer di kalangan pekerja 在工人中流行的应用。",
+        "synonyms": [
+          "terkenal（著名——辨析见 note）",
+          "digemari（受喜爱的）"
+        ],
+        "antonyms": [
+          "tidak populer（不流行的）",
+          "tidak dikenal（无人知晓的）"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Musik dangdut sangat populer di kalangan pekerja pabrik.",
+            "cn": "（dangdut 音乐在工厂工人中非常流行。）"
+          },
+          {
+            "scene": "媒体",
+            "id": "Serial itu menjadi acara terpopuler di bulan Ramadan.",
+            "cn": "（那部剧集成为斋月期间最受欢迎的节目。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Perusahaan mempopulerkan penggunaan helm melalui kampanye keselamatan.",
+            "cn": "（公司通过安全宣传活动普及头盔的使用。）"
+          }
+        ]
+      },
+      {
+        "word": "favorit",
+        "pos": "形容词/名词",
+        "ipa": "/ˈfavorit/",
+        "cn": "收藏夹/最爱",
+        "en": "favorite (loanword)",
+        "root": "favorit",
+        "forms": [
+          {
+            "form": "favorit",
+            "pos": "adj/n",
+            "mean": "最爱的/最爱"
+          },
+          {
+            "form": "favoritisme",
+            "pos": "n",
+            "mean": "偏爱主义"
+          }
+        ],
+        "formsNote": "借词 favorite",
+        "note": "lagu favorit 最爱的歌；tim favorit 夺冠热门；browser 语境 bookmark〔12-20 修复：库内原 examples 结构畸形（scene/id 互换）已还原，并补至 3 例〕",
+        "synonyms": [
+          "kesayangan",
+          "terfavorit"
+        ],
+        "antonyms": [
+          "paling tidak disukai"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Nasi goreng adalah menu favorit saya.",
+            "cn": "炒饭是我的最爱。"
+          },
+          {
+            "scene": "音乐",
+            "id": "Lagu favorit anak saya diputar berulang-ulang di perjalanan.",
+            "cn": "（我孩子最爱的歌在路上被反复播放。）"
+          },
+          {
+            "scene": "体育",
+            "id": "Tim itu menjadi favorit juara turnamen tahun ini.",
+            "cn": "（那支队伍是本届赛事的夺冠热门。）"
+          }
+        ]
+      },
+      {
+        "word": "hangat",
+        "pos": "形容词",
+        "ipa": "/ˈhaŋat/",
+        "cn": "温暖",
+        "en": "warm",
+        "root": "hangat",
+        "forms": [
+          {
+            "form": "hangat",
+            "pos": "adj",
+            "mean": "温暖的"
+          },
+          {
+            "form": "kehangatan",
+            "pos": "n",
+            "mean": "温暖"
+          },
+          {
+            "form": "menghangatkan",
+            "pos": "v",
+            "mean": "加热/使温暖"
+          }
+        ],
+        "formsNote": "形容词；ke-…-an 名词化，meN-…-kan 使动",
+        "note": "suasana hangat 温馨氛围；air hangat 温水；menghangatkan badan 暖身〔12-20 修复：库内原 examples 结构畸形（scene/id 互换）已还原，并补至 3 例〕",
+        "synonyms": [
+          "hangat"
+        ],
+        "antonyms": [
+          "dingin",
+          "dingin"
+        ],
+        "examples": [
+          {
+            "scene": "待客",
+            "id": "Sambut tamu dengan hangat.",
+            "cn": "热情欢迎客人。"
+          },
+          {
+            "scene": "日常",
+            "id": "Kehangatan keluarga tidak tergantikan.",
+            "cn": "家庭的温暖无可替代。"
+          },
+          {
+            "scene": "园区",
+            "id": "Ruang istirahat dibuat hangat agar pekerja betah.",
+            "cn": "（休息区布置得很温馨，让工人感到舒适。）"
+          }
+        ]
+      },
+      {
+        "word": "salah sapa",
+        "pos": "词组（固定搭配）",
+        "ipa": "/ˈsa.lah ˈsa.pə/",
+        "cn": "叫错（人）；称呼错；认错人",
+        "en": "to misname; to greet the wrong person; wrong form of address",
+        "root": "salah（错误·库已收）+ sapa（称呼/打招呼·库已收，12-20 修复）——偏正结构：错误的称呼",
+        "forms": [
+          {
+            "form": "salah sapa",
+            "pos": "动短",
+            "mean": "叫错人；称呼错（词条词组）"
+          },
+          {
+            "form": "salah sebut",
+            "pos": "动短",
+            "mean": "叫错名字（sebut 说/称呼）"
+          },
+          {
+            "form": "salah ucap",
+            "pos": "动短",
+            "mean": "说错/失言（ucap 话语）"
+          },
+          {
+            "form": "salah tulis",
+            "pos": "动短",
+            "mean": "写错（Kaidah 改错语境）"
+          },
+          {
+            "form": "salah ketik",
+            "pos": "动短",
+            "mean": "打错字（办公高频）"
+          }
+        ],
+        "formsNote": "salah + 动词 构成高频纠错词组族：salah sapa / sebut / ucap / tulis / ketik——日常纠错与 Kaidah 改错题型共用构式。",
+        "note": "社交场景：把甲叫成乙（Maaf, saya salah sapa. 抱歉我认错人了）；职场礼节：对上级/客户 salah sapa（头衔叫错）应立即道歉纠正；与 salah sebut（叫错名字）近义——sapa 侧重\"打招呼/称呼\"动作本身；今日与库内 sapa 词条联动。",
+        "synonyms": [
+          "salah sebut（叫错名——近义）"
+        ],
+        "antonyms": [
+          "menyapa dengan benar（正确地称呼）"
+        ],
+        "examples": [
+          {
+            "scene": "社交",
+            "id": "Maaf, saya tadi salah sapa; saya kira Anda kakak saya.",
+            "cn": "（抱歉，我刚才认错人了，我以为您是我姐姐。）"
+          },
+          {
+            "scene": "职场",
+            "id": "Dia panik setelah salah sapa direktur dengan nama atasan lamanya.",
+            "cn": "（他把董事错叫成以前上司的名字，慌了一下。）"
+          },
+          {
+            "scene": "学习",
+            "id": "Ungkapan \"selamat pagi, Pak Bu\" adalah contoh salah sapa yang lucu.",
+            "cn": "（\"早上好，先生女士\"是个好笑的错误称呼例子。）"
+          }
+        ]
+      },
+      {
+        "word": "tanda kutip",
+        "pos": "词组（标点术语）",
+        "ipa": "/ˈtan.da ˈku.tip/",
+        "cn": "引号；双引号（\" \"）",
+        "en": "quotation marks (double)",
+        "root": "tanda（记号·词根）+ kutip（引用·库已收）——字面\"引用记号\"",
+        "forms": [
+          {
+            "form": "tanda kutip",
+            "pos": "名短",
+            "mean": "引号/双引号（词条词组）"
+          },
+          {
+            "form": "tanda kutip ganda",
+            "pos": "名短",
+            "mean": "双引号（明确说法）"
+          },
+          {
+            "form": "tanda kutip tunggal",
+            "pos": "名短",
+            "mean": "单引号（= tanda petik）"
+          }
+        ],
+        "formsNote": "PUEBI 引号规范：直接引语/特别强调用双引号；引号内再引用用单引号（tanda petik / tanda kutip tunggal）；印尼语引号开闭同形（\"…\"），无英语弯引号之分。",
+        "note": "Kaidah 标点核心术语：kutipan langsung harus diapit tanda kutip（直接引语必须用引号括起——库内 kutip 词条已立此规则）；辨析：tanda kutip = 双引号（主引号）vs tanda petik = 单引号（嵌套引号）；12-20 标点主题核心词。",
+        "synonyms": [
+          "tanda kutip ganda（双引号——全称）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "Kaidah",
+            "id": "Kutipan langsung dalam laporan harus diapit tanda kutip.",
+            "cn": "（报告中的直接引语必须用引号括起。）"
+          },
+          {
+            "scene": "写作",
+            "id": "Ia menulis kata \"efisien\" dengan tanda kutip untuk menandai ironi.",
+            "cn": "（他给\"高效\"一词加上引号以标示反讽。）"
+          },
+          {
+            "scene": "新闻",
+            "id": "Judul berita itu mengapit pernyataan menteri dengan tanda kutip.",
+            "cn": "（那条新闻的标题给部长的讲话加了引号。）"
+          }
+        ]
+      },
+      {
+        "word": "tanda petik",
+        "pos": "词组（标点术语）",
+        "ipa": "/ˈtan.da pə.ˈtik/",
+        "cn": "单引号（' '）",
+        "en": "single quotation marks",
+        "root": "tanda（记号）+ petik（摘引·petik 词根\"采摘/摘引\"，KBBI 立目，与 kutip 同域）",
+        "forms": [
+          {
+            "form": "tanda petik",
+            "pos": "名短",
+            "mean": "单引号（词条词组）"
+          },
+          {
+            "form": "tanda kutip tunggal",
+            "pos": "名短",
+            "mean": "单引号（同义术语）"
+          },
+          {
+            "form": "tanda kutip ganda",
+            "pos": "名短",
+            "mean": "双引号（对举——见词组 tanda kutip）"
+          }
+        ],
+        "formsNote": "PUEBI：单引号用于引号之内再引用（嵌套）：Dia berkata, \"Dia titip pesan, 'jangan lupa'.\"；日常/媒体常笼统称 tanda kutip，严格区分时 kutip = 双、petik = 单。",
+        "note": "与 tanda kutip 构成主/嵌套引号对：外层双引号、内层单引号；petik 与 kutip 近义——petik 偏\"摘引字面\"，kutip 更通用（另含\"报价\"义，库内已收）；Kaidah 标点考点。",
+        "synonyms": [
+          "tanda kutip tunggal（同义）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "Kaidah",
+            "id": "Kutipan di dalam kutipan ditulis dengan tanda petik.",
+            "cn": "（引语中的引语用单引号书写。）"
+          },
+          {
+            "scene": "写作",
+            "id": "Penulis menandai makna khusus kata itu dengan tanda petik.",
+            "cn": "（作者用单引号标示那个词的特殊含义。）"
+          },
+          {
+            "scene": "学习",
+            "id": "Perhatikan perbedaan tanda kutip dan tanda petik dalam teks itu.",
+            "cn": "（注意那段文字中双引号与单引号的区别。）"
+          }
+        ]
+      },
+      {
+        "word": "tanda setrip",
+        "pos": "词组（标点术语）",
+        "ipa": "/ˈtan.da ˈsə.trip/",
+        "cn": "连字符；连接号（-）",
+        "en": "hyphen",
+        "root": "tanda（记号）+ setrip（借词 ← 荷兰语 streep\"条痕\"——用户中文注释\"条痕\"即本义）",
+        "forms": [
+          {
+            "form": "tanda setrip",
+            "pos": "名短",
+            "mean": "连字符（词条词组）"
+          },
+          {
+            "form": "setrip",
+            "pos": "名",
+            "mean": "条痕；长条（本义）"
+          },
+          {
+            "form": "tanda pisah",
+            "pos": "名短",
+            "mean": "破折号（—— 对举术语，勿混）"
+          }
+        ],
+        "formsNote": "⚠️ 辨析：tanda setrip（连字符 -，连接词素/复合词/转行断词）vs tanda pisah（破折号 ——，句中插入/强调）；PUEBI 用例：重叠变音词（sayur-mayur）、区间（halaman 10-15）、行末断词。",
+        "note": "用户注释\"条痕\"对应 setrip 本义（荷兰语 streep）；Kaidah 三用：①重叠变音词 sayur-mayur / turun-temurun ②数字与页码区间 ③行末长词断行；与 tanda pisah（破折号）长度、功能皆不同——写作勿混。",
+        "synonyms": [
+          "tanda hubung（连字符——描述式旧称）"
+        ],
+        "antonyms": [
+          "tanda pisah（破折号——对举辨析）"
+        ],
+        "examples": [
+          {
+            "scene": "Kaidah",
+            "id": "Kata ulang \"sayur-mayur\" ditulis dengan tanda setrip.",
+            "cn": "（重叠词\"sayur-mayur\"用连字符书写。）"
+          },
+          {
+            "scene": "写作",
+            "id": "Dalam daftar pustaka, rentang halaman ditulis \"10-15\" dengan tanda setrip.",
+            "cn": "（在参考文献中，页码区间用连字符写作\"10-15\"。）"
+          },
+          {
+            "scene": "编辑",
+            "id": "Kata yang terlalu panjang di akhir baris dipotong dengan tanda setrip.",
+            "cn": "（行末过长的词用连字符断开转行。）"
+          }
+        ]
+      },
+      {
+        "word": "kata serapan",
+        "pos": "词组（语言学术语）",
+        "ipa": "/ˈka.ta sə.ˈra.pan/",
+        "cn": "外来词；借词",
+        "en": "loanword; borrowed word",
+        "root": "kata（词·库内已收）+ serapan（吸收；外来·库内已收：serap + -an）",
+        "forms": [
+          {
+            "form": "kata serapan",
+            "pos": "名短",
+            "mean": "外来词（词条词组）"
+          },
+          {
+            "form": "kata pinjaman",
+            "pos": "名短",
+            "mean": "外来词（同义术语）"
+          },
+          {
+            "form": "bahasa sumber",
+            "pos": "名短",
+            "mean": "源语言"
+          },
+          {
+            "form": "penyerapan kata",
+            "pos": "名短",
+            "mean": "词汇借用（过程）"
+          }
+        ],
+        "formsNote": "serapan 库内已收（12-19 复用，字段齐全）；kata serapan 进入印尼语后拼写按 PUEBI 调整（KBBI 为据）；TBBI 学术讨论高频。",
+        "note": "12-19 词组 kata baku dan kata serapan 的组成成员单独成条；Kaidah 核心概念：外来词须按正字法印尼语化（例：reduction→reduksi）；主要源语：荷兰语、英语、阿拉伯语、梵语、汉语（闽南语通道：teh 茶、cincau 凉粉）；与 kata baku（规范词）互为标准判定对象。",
+        "synonyms": [
+          "kata pinjaman（同义）",
+          "serapan（简式——库已收）"
+        ],
+        "antonyms": [
+          "kata asli（本族词——对举）"
+        ],
+        "examples": [
+          {
+            "scene": "Kaidah",
+            "id": "Kata \"sistem\" adalah kata serapan dari bahasa Belanda.",
+            "cn": "（\"sistem\"一词是来自荷兰语的外来词。）"
+          },
+          {
+            "scene": "学习",
+            "id": "Sebutkan tiga kata serapan dari bahasa Arab dalam teks itu.",
+            "cn": "（请说出那段文字中三个来自阿拉伯语的外来词。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Istilah \"faktur\" adalah kata serapan yang sudah menjadi kata baku.",
+            "cn": "（\"faktur\"一词是已成为规范词的外来词。）"
+          }
+        ]
+      },
+      {
+        "word": "lalu buka topik yang bersesuaian melalui daftar isi",
+        "pos": "句型（教材操作指令）",
+        "ipa": "",
+        "cn": "然后通过目录打开相应的话题",
+        "en": "then open the corresponding topic through the table of contents",
+        "root": "lalu（然后·连/副）+ buka（打开·祈使）+ topik（话题·借词）+ yang bersesuaian（相应的·yang 关系从句：bersesuaian 与……相符）+ melalui（通过·介词）+ daftar isi（目录：daftar 清单 + isi 内容）",
+        "forms": [
+          {
+            "form": "lalu",
+            "pos": "连/副",
+            "mean": "然后；随后（程序步骤连接词）"
+          },
+          {
+            "form": "buka / bukalah",
+            "pos": "动",
+            "mean": "打开（祈使/命令式）"
+          },
+          {
+            "form": "topik yang bersesuaian",
+            "pos": "名短",
+            "mean": "相应的话题（yang 关系化）"
+          },
+          {
+            "form": "bersesuaian dengan",
+            "pos": "形短",
+            "mean": "与……相符"
+          },
+          {
+            "form": "melalui",
+            "pos": "介",
+            "mean": "通过；经由"
+          },
+          {
+            "form": "daftar isi",
+            "pos": "名短",
+            "mean": "目录；目次"
+          }
+        ],
+        "formsNote": "教材操作指令句式骨架：lalu + 动词祈使 + 宾语 + yang + 形容词 + melalui + 途径——学习平台/电子书导航指令高频；bersesuaian 为 sesuai（相符）的 ber- 状态化派生。",
+        "note": "用户教材原句（Kaidah/Membaca 教辅操作指引）；程序指令语域：lalu 连接步骤、buka 祈使、melalui 引出途径；daftar isi 为书籍/文档固定术语（≠ daftar pustaka 参考文献）；与库内 sesuatu/sesuai 词族联动（bersesuaian = ber- + sesuai）。",
+        "synonyms": [
+          "kemudian buka ...（然后打开……——kemudian 更正式）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "用户原句",
+            "id": "Lalu buka topik yang bersesuaian melalui daftar isi.",
+            "cn": "（然后通过目录打开相应的话题。）"
+          },
+          {
+            "scene": "学习仿写",
+            "id": "Lalu buka bagian yang bersesuaian melalui indeks di akhir buku.",
+            "cn": "（然后通过书末索引打开相应的部分。）"
+          },
+          {
+            "scene": "工作仿写",
+            "id": "Lalu buka dokumen yang bersesuaian melalui sistem manajemen berkas.",
+            "cn": "（然后通过文件管理系统打开相应的文档。）"
+          }
+        ]
+      },
+      {
+        "word": "kata ganti terikat",
+        "pos": "术语（语法）",
+        "ipa": "",
+        "cn": "粘附代词；人称代词粘着式（语法术语：-ku、-mu、-nya）",
+        "en": "bound pronoun; clitic pronoun (e.g., -ku, -mu, -nya)",
+        "root": "kata ganti（代词·kata 词 + ganti 替换）+ terikat（受约束的·库已收）",
+        "forms": [
+          {
+            "form": "kata ganti terikat",
+            "pos": "名",
+            "mean": "粘附代词（本条）"
+          },
+          {
+            "form": "-ku",
+            "pos": "代",
+            "mean": "我的（粘附形）"
+          },
+          {
+            "form": "-mu",
+            "pos": "代",
+            "mean": "你的（粘附形）"
+          },
+          {
+            "form": "-nya",
+            "pos": "代",
+            "mean": "他/她/它的（粘附形）"
+          },
+          {
+            "form": "kata ganti bebas",
+            "pos": "名短",
+            "mean": "自由代词（saya/aku、kamu、dia——对举术语）"
+          }
+        ],
+        "formsNote": "—（术语无词内变形；三分粘附代词 -ku/-mu/-nya 必须粘附于词后，不能独立成词）",
+        "note": "印尼语语法核心术语：代词两分——**kata ganti bebas 自由代词**（独立成词：saya/aku、kamu、ia/dia）vs **kata ganti terikat 粘附代词**（必须粘附：rumahku 我的家、bukumu 你的书、rumahnya 他/她的家）；terikat 取「受约束、不能独立」义（库已收 terikat 词条词组7语义对应）；⚠️ 辨析：-nya 是**代词**成分，**勿**与助词 -lah/-kah/-pun 混（partikel 仅三成员，见单词7）；句型②与本条重复，已指向本条（见句型节）。〔12-20 补缺：补 pos=\"术语（语法）\"、ipa=\"\"（原缺两字段，内容零改动）〕",
+        "synonyms": [
+          "kata ganti bentuk terikat（描述式）"
+        ],
+        "antonyms": [
+          "kata ganti bebas（自由代词——术语对举）"
+        ],
+        "examples": [
+          {
+            "scene": "语法学习",
+            "id": "\"-Nya\" pada kata \"bukunya\" adalah kata ganti terikat.",
+            "cn": "（\"bukunya\"中的\"-nya\"是粘附代词。）"
+          },
+          {
+            "scene": "UKBI 语法",
+            "id": "Soal itu menanyakan perbedaan kata ganti bebas dan kata ganti terikat.",
+            "cn": "（那道题考查自由代词与粘附代词的区别。）"
+          },
+          {
+            "scene": "日常",
+            "id": "Rumahku dekat dengan kantor, rumahnya jauh.",
+            "cn": "（我家离办公室近，他家远。）〔-ku/-nya 粘附实例〕"
+          }
+        ]
+      }
+    ]
+  },
   "2026-12-02": {
     "date": "2026-12-02",
     "topicKey": "ukbi_pack1",
@@ -178842,50 +180261,55 @@ const bitVocabDB = {
     ]
   },
   "hangat": {
-    "word": "hangat",
-    "ipa": "/ˈhaŋat/",
-    "cn": "温暖",
-    "en": "warm",
-    "root": "hangat",
-    "forms": [
-      {
-        "form": "hangat",
-        "pos": "adj",
-        "mean": "温暖的"
-      },
-      {
-        "form": "kehangatan",
-        "pos": "n",
-        "mean": "温暖"
-      },
-      {
-        "form": "menghangatkan",
-        "pos": "v",
-        "mean": "加热/使温暖"
-      }
-    ],
-    "formsNote": "形容词；ke-…-an 名词化，meN-…-kan 使动",
-    "note": "suasana hangat 温馨氛围；air hangat 温水；menghangatkan badan 暖身",
-    "synonyms": [
-      "hangat"
-    ],
-    "antonyms": [
-      "dingin",
-      "dingin"
-    ],
-    "examples": [
-      {
-        "scene": "Sambut tamu dengan hangat.",
-        "id": "hangat",
-        "cn": "热情欢迎客人。"
-      },
-      {
-        "scene": "Kehangatan keluarga tidak tergantikan.",
-        "id": "kehangatan",
-        "cn": "家庭的温暖无可替代。"
-      }
-    ]
-  },
+  "word": "hangat",
+  "ipa": "/ˈhaŋat/",
+  "cn": "温暖",
+  "en": "warm",
+  "root": "hangat",
+  "forms": [
+    {
+      "form": "hangat",
+      "pos": "adj",
+      "mean": "温暖的"
+    },
+    {
+      "form": "kehangatan",
+      "pos": "n",
+      "mean": "温暖"
+    },
+    {
+      "form": "menghangatkan",
+      "pos": "v",
+      "mean": "加热/使温暖"
+    }
+  ],
+  "formsNote": "形容词；ke-…-an 名词化，meN-…-kan 使动",
+  "note": "suasana hangat 温馨氛围；air hangat 温水；menghangatkan badan 暖身",
+  "synonyms": [
+    "hangat"
+  ],
+  "antonyms": [
+    "dingin",
+    "dingin"
+  ],
+  "examples": [
+    {
+      "scene": "待客",
+      "id": "Sambut tamu dengan hangat.",
+      "cn": "热情欢迎客人。"
+    },
+    {
+      "scene": "日常",
+      "id": "Kehangatan keluarga tidak tergantikan.",
+      "cn": "家庭的温暖无可替代。"
+    },
+    {
+      "scene": "园区",
+      "id": "Ruang istirahat dibuat hangat agar pekerja betah.",
+      "cn": "（休息区布置得很温馨，让工人感到舒适。）"
+    }
+  ]
+},
   "preventif": {
     "word": "preventif",
     "ipa": "/prɛˈventif/",
@@ -184559,45 +185983,55 @@ const bitVocabDB = {
     ]
   },
   "sapa": {
-    "word": "sapa",
-    "ipa": "/ˈsa.pə/",
-    "cn": "打招呼",
-    "en": "to greet, to say hello",
-    "root": "sapa",
-    "forms": [
-      {
-        "form": "menyapa",
-        "pos": "v",
-        "mean": "向…打招呼"
-      },
-      {
-        "form": "sapaan",
-        "pos": "n",
-        "mean": "问候语/称呼"
-      },
-      {
-        "form": "tegur sapa",
-        "pos": "n",
-        "mean": "寒暄/往来"
-      }
-    ],
-    "formsNote": "məN-sapa → menyapa（插入 y）；-an 名词化",
-    "note": "menyapa dengan ramah 亲切打招呼；tidak tegur sapa 互不搭理",
-    "synonyms": [
-      "menyapa",
-      "menegur"
-    ],
-    "antonyms": [
-      "mengabaikan"
-    ],
-    "examples": [
-      {
-        "scene": "Dia menyapa tetangganya setiap pagi.",
-        "id": "menyapa",
-        "cn": "他每天早上都跟邻居打招呼。"
-      }
-    ]
-  },
+  "word": "sapa",
+  "ipa": "/ˈsa.pə/",
+  "cn": "打招呼",
+  "en": "to greet, to say hello",
+  "root": "sapa",
+  "forms": [
+    {
+      "form": "menyapa",
+      "pos": "v",
+      "mean": "向…打招呼"
+    },
+    {
+      "form": "sapaan",
+      "pos": "n",
+      "mean": "问候语/称呼"
+    },
+    {
+      "form": "tegur sapa",
+      "pos": "n",
+      "mean": "寒暄/往来"
+    }
+  ],
+  "formsNote": "məN-sapa → menyapa（插入 y）；-an 名词化",
+  "note": "menyapa dengan ramah 亲切打招呼；tidak tegur sapa 互不搭理",
+  "synonyms": [
+    "menyapa",
+    "menegur"
+  ],
+  "antonyms": [
+    "mengabaikan"
+  ],
+  "examples": [
+    {
+      "scene": "日常",
+      "id": "Dia menyapa tetangganya setiap pagi.",
+      "cn": "他每天早上都跟邻居打招呼。"
+    },
+    {
+      "scene": "园区",
+      "id": "Pegawai baru itu menyapa semua rekan kerjanya dengan ramah.",
+      "cn": "（那位新员工热情地跟每位同事打招呼。）"
+    },
+    {
+      "scene": "词组联动",
+      "id": "Mereka berdua sudah lama tidak tegur sapa.",
+      "cn": "（他们俩很久互不搭话了。）"
+    }
+  ]
+},
   "bijih nikel": {
     "word": "bijih nikel",
     "ipa": "/ˈbi.dʒih ˈni.kəl/",
@@ -191323,37 +192757,42 @@ const bitVocabDB = {
     ]
   },
   "saling": {
-    "word": "saling",
-    "ipa": "/ˈsaliŋ/",
-    "cn": "相互/彼此",
-    "en": "mutual, each other, one another",
-    "root": "saling",
-    "forms": [
-      {
-        "form": "saling",
-        "pos": "pron/prep",
-        "mean": "相互"
-      }
-    ],
-    "formsNote": "置于动词前表示互指，不与 di-/me- 共现：saling + 动词原形",
-    "note": "B1-B2 高频：saling membantu（互相帮助）、saling menghormati（互相尊重）",
-    "synonyms": [
-      "satu sama lain"
-    ],
-    "antonyms": [],
-    "examples": [
-      {
-        "scene": "Mereka saling membantu.",
-        "id": "saling",
-        "cn": "他们互相帮助。"
-      },
-      {
-        "scene": "Kita harus saling menghormati.",
-        "id": "saling",
-        "cn": "我们应该互相尊重。"
-      }
-    ]
-  },
+  "word": "saling",
+  "ipa": "/ˈsaliŋ/",
+  "cn": "相互/彼此",
+  "en": "mutual, each other, one another",
+  "root": "saling",
+  "forms": [
+    {
+      "form": "saling",
+      "pos": "pron/prep",
+      "mean": "相互"
+    }
+  ],
+  "formsNote": "置于动词前表示互指，不与 di-/me- 共现：saling + 动词原形",
+  "note": "B1-B2 高频：saling membantu（互相帮助）、saling menghormati（互相尊重）",
+  "synonyms": [
+    "satu sama lain"
+  ],
+  "antonyms": [],
+  "examples": [
+    {
+      "scene": "日常",
+      "id": "Mereka saling membantu.",
+      "cn": "他们互相帮助。"
+    },
+    {
+      "scene": "日常",
+      "id": "Kita harus saling menghormati.",
+      "cn": "我们应该互相尊重。"
+    },
+    {
+      "scene": "商务",
+      "id": "Para pihak saling menguntungkan dalam perjanjian itu.",
+      "cn": "（各方在那份协议中互利共赢。）"
+    }
+  ]
+},
   "jadi": {
     "word": "jadi",
     "cn": "所以；因此；成为；成",
@@ -223767,40 +225206,50 @@ const bitVocabDB = {
     ]
   },
   "favorit": {
-    "word": "favorit",
-    "ipa": "/ˈfavorit/",
-    "cn": "收藏夹/最爱",
-    "en": "favorite (loanword)",
-    "root": "favorit",
-    "forms": [
-      {
-        "form": "favorit",
-        "pos": "adj/n",
-        "mean": "最爱的/最爱"
-      },
-      {
-        "form": "favoritisme",
-        "pos": "n",
-        "mean": "偏爱主义"
-      }
-    ],
-    "formsNote": "借词 favorite",
-    "note": "lagu favorit 最爱的歌；tim favorit 夺冠热门；browser 语境 bookmark",
-    "synonyms": [
-      "kesayangan",
-      "terfavorit"
-    ],
-    "antonyms": [
-      "paling tidak disukai"
-    ],
-    "examples": [
-      {
-        "scene": "Nasi goreng adalah menu favorit saya.",
-        "id": "favorit",
-        "cn": "炒饭是我的最爱。"
-      }
-    ]
-  },
+  "word": "favorit",
+  "ipa": "/ˈfavorit/",
+  "cn": "收藏夹/最爱",
+  "en": "favorite (loanword)",
+  "root": "favorit",
+  "forms": [
+    {
+      "form": "favorit",
+      "pos": "adj/n",
+      "mean": "最爱的/最爱"
+    },
+    {
+      "form": "favoritisme",
+      "pos": "n",
+      "mean": "偏爱主义"
+    }
+  ],
+  "formsNote": "借词 favorite",
+  "note": "lagu favorit 最爱的歌；tim favorit 夺冠热门；browser 语境 bookmark",
+  "synonyms": [
+    "kesayangan",
+    "terfavorit"
+  ],
+  "antonyms": [
+    "paling tidak disukai"
+  ],
+  "examples": [
+    {
+      "scene": "日常",
+      "id": "Nasi goreng adalah menu favorit saya.",
+      "cn": "炒饭是我的最爱。"
+    },
+    {
+      "scene": "音乐",
+      "id": "Lagu favorit anak saya diputar berulang-ulang di perjalanan.",
+      "cn": "（我孩子最爱的歌在路上被反复播放。）"
+    },
+    {
+      "scene": "体育",
+      "id": "Tim itu menjadi favorit juara turnamen tahun ini.",
+      "cn": "（那支队伍是本届赛事的夺冠热门。）"
+    }
+  ]
+},
   "investor": {
     "word": "investor",
     "ipa": "/ɪnˈvɛstor/",
@@ -249252,39 +250701,45 @@ const bitVocabDB = {
     ]
   },
   "spasi": {
-    "word": "spasi",
-    "cn": "间距 / 间隙",
-    "en": "spacing / gap",
-    "root": "spasi（荷 spatie 借词）",
-    "forms": [
-      {
-        "form": "spasi",
-        "pos": "名词",
-        "mean": "间距、空白"
-      }
-    ],
-    "formsNote": "",
-    "note": "借词，无本土派生；直接用 spasi。",
-    "synonyms": [
-      "celah",
-      "jarak"
-    ],
-    "antonyms": [
-      "—"
-    ],
-    "examples": [
-      {
-        "scene": "应急响应",
-        "id": "Jaga spasi aman antara alat berat dan pekerja.",
-        "cn": "保持重型机械与作业人员的安全间距。"
-      },
-      {
-        "scene": "现场管理",
-        "id": "Spasi antar mesin harus sesuai standar K3.",
-        "cn": "机器间距必须符合安全标准。"
-      }
-    ]
-  },
+  "word": "spasi",
+  "cn": "间距 / 间隙",
+  "en": "spacing / gap",
+  "root": "spasi（荷 spatie 借词）",
+  "forms": [
+    {
+      "form": "spasi",
+      "pos": "名词",
+      "mean": "间距、空白"
+    }
+  ],
+  "formsNote": "〔12-20 补〕借词无本土派生；排版规范：标点前不留空格、标点后留一个空格（Kaidah 数字排版常用考点）。",
+  "note": "借词，无本土派生；直接用 spasi。",
+  "synonyms": [
+    "celah",
+    "jarak"
+  ],
+  "antonyms": [
+    "—"
+  ],
+  "examples": [
+    {
+      "scene": "应急响应",
+      "id": "Jaga spasi aman antara alat berat dan pekerja.",
+      "cn": "保持重型机械与作业人员的安全间距。"
+    },
+    {
+      "scene": "现场管理",
+      "id": "Spasi antar mesin harus sesuai standar K3.",
+      "cn": "机器间距必须符合安全标准。"
+    },
+    {
+      "scene": "打字规范",
+      "id": "Setelah tanda koma harus ada spasi sebelum kata berikutnya.",
+      "cn": "（逗号之后、下一个单词之前必须有一个空格。）"
+    }
+  ],
+  "ipa": "/ˈspa.si/"
+},
   "berkala": {
     "word": "berkala",
     "cn": "定期的 / 周期性的",
@@ -309637,63 +311092,65 @@ const bitVocabDB = {
     ]
   },
   "kata ganti terikat": {
-    "word": "kata ganti terikat",
-    "cn": "粘附代词；人称代词粘着式（语法术语：-ku、-mu、-nya）",
-    "en": "bound pronoun; clitic pronoun (e.g., -ku, -mu, -nya)",
-    "root": "kata ganti（代词·kata 词 + ganti 替换）+ terikat（受约束的·库已收）",
-    "forms": [
-      {
-        "form": "kata ganti terikat",
-        "pos": "名",
-        "mean": "粘附代词（本条）"
-      },
-      {
-        "form": "-ku",
-        "pos": "代",
-        "mean": "我的（粘附形）"
-      },
-      {
-        "form": "-mu",
-        "pos": "代",
-        "mean": "你的（粘附形）"
-      },
-      {
-        "form": "-nya",
-        "pos": "代",
-        "mean": "他/她/它的（粘附形）"
-      },
-      {
-        "form": "kata ganti bebas",
-        "pos": "名短",
-        "mean": "自由代词（saya/aku、kamu、dia——对举术语）"
-      }
-    ],
-    "formsNote": "—（术语无词内变形；三分粘附代词 -ku/-mu/-nya 必须粘附于词后，不能独立成词）",
-    "note": "印尼语语法核心术语：代词两分——**kata ganti bebas 自由代词**（独立成词：saya/aku、kamu、ia/dia）vs **kata ganti terikat 粘附代词**（必须粘附：rumahku 我的家、bukumu 你的书、rumahnya 他/她的家）；terikat 取「受约束、不能独立」义（库已收 terikat 词条词组7语义对应）；⚠️ 辨析：-nya 是**代词**成分，**勿**与助词 -lah/-kah/-pun 混（partikel 仅三成员，见单词7）；句型②与本条重复，已指向本条（见句型节）。",
-    "synonyms": [
-      "kata ganti bentuk terikat（描述式）"
-    ],
-    "antonyms": [
-      "kata ganti bebas（自由代词——术语对举）"
-    ],
-    "examples": [
-      {
-        "scene": "语法学习",
-        "id": "\"-Nya\" pada kata \"bukunya\" adalah kata ganti terikat.",
-        "cn": "（\"bukunya\"中的\"-nya\"是粘附代词。）"
-      },
-      {
-        "scene": "UKBI 语法",
-        "id": "Soal itu menanyakan perbedaan kata ganti bebas dan kata ganti terikat.",
-        "cn": "（那道题考查自由代词与粘附代词的区别。）"
-      },
-      {
-        "scene": "日常",
-        "id": "Rumahku dekat dengan kantor, rumahnya jauh.",
-        "cn": "（我家离办公室近，他家远。）〔-ku/-nya 粘附实例〕"
-      }
-    ]
-  },
+  "word": "kata ganti terikat",
+  "cn": "粘附代词；人称代词粘着式（语法术语：-ku、-mu、-nya）",
+  "en": "bound pronoun; clitic pronoun (e.g., -ku, -mu, -nya)",
+  "root": "kata ganti（代词·kata 词 + ganti 替换）+ terikat（受约束的·库已收）",
+  "forms": [
+    {
+      "form": "kata ganti terikat",
+      "pos": "名",
+      "mean": "粘附代词（本条）"
+    },
+    {
+      "form": "-ku",
+      "pos": "代",
+      "mean": "我的（粘附形）"
+    },
+    {
+      "form": "-mu",
+      "pos": "代",
+      "mean": "你的（粘附形）"
+    },
+    {
+      "form": "-nya",
+      "pos": "代",
+      "mean": "他/她/它的（粘附形）"
+    },
+    {
+      "form": "kata ganti bebas",
+      "pos": "名短",
+      "mean": "自由代词（saya/aku、kamu、dia——对举术语）"
+    }
+  ],
+  "formsNote": "—（术语无词内变形；三分粘附代词 -ku/-mu/-nya 必须粘附于词后，不能独立成词）",
+  "note": "印尼语语法核心术语：代词两分——**kata ganti bebas 自由代词**（独立成词：saya/aku、kamu、ia/dia）vs **kata ganti terikat 粘附代词**（必须粘附：rumahku 我的家、bukumu 你的书、rumahnya 他/她的家）；terikat 取「受约束、不能独立」义（库已收 terikat 词条词组7语义对应）；⚠️ 辨析：-nya 是**代词**成分，**勿**与助词 -lah/-kah/-pun 混（partikel 仅三成员，见单词7）；句型②与本条重复，已指向本条（见句型节）。",
+  "synonyms": [
+    "kata ganti bentuk terikat（描述式）"
+  ],
+  "antonyms": [
+    "kata ganti bebas（自由代词——术语对举）"
+  ],
+  "examples": [
+    {
+      "scene": "语法学习",
+      "id": "\"-Nya\" pada kata \"bukunya\" adalah kata ganti terikat.",
+      "cn": "（\"bukunya\"中的\"-nya\"是粘附代词。）"
+    },
+    {
+      "scene": "UKBI 语法",
+      "id": "Soal itu menanyakan perbedaan kata ganti bebas dan kata ganti terikat.",
+      "cn": "（那道题考查自由代词与粘附代词的区别。）"
+    },
+    {
+      "scene": "日常",
+      "id": "Rumahku dekat dengan kantor, rumahnya jauh.",
+      "cn": "（我家离办公室近，他家远。）〔-ku/-nya 粘附实例〕"
+    }
+  ],
+  "pos": "术语（语法）",
+  "ipa": "/ˈka.ta ˈɡan.ti tə.ˈri.kat/"
+},
   "bentuk dasar": {
     "word": "bentuk dasar",
     "cn": "基本形式；词根形（未加词缀的原始词形——语法/词汇学术语）",
@@ -309906,7 +311363,18 @@ const bitVocabDB = {
 "Apakah tanda komanya sudah tepat?": {"word":"Apakah tanda komanya sudah tepat?","pos":"句型","ipa":"","cn":"这个逗号用得对吗？","en":"Is the comma usage correct?","root":"apakah（是非疑问标记·句首）+ tanda（记号·库内已收）+ koma（逗号·借词）+ -nya（附着代词\"它的\"）+ sudah（已经）+ tepat（恰当·库内已收）","forms":[{"form":"apakah","pos":"疑标","mean":"是否……？（是非问句标记，置句首）"},{"form":"tanda koma","pos":"名短","mean":"逗号"},{"form":"tanda komanya","pos":"名短","mean":"这个逗号（-nya 回指）"},{"form":"sudah tepat","pos":"形短","mean":"已经正确"},{"form":"belum tepat","pos":"形短","mean":"还不对"}],"formsNote":"是非疑问句骨架：Apakah + 主语 + sudah + 形容词?——apakah 为公文/试题语域标记（口语多用语调疑问）；-nya 附着于整个名词短语的末词。","note":"Kaidah 标点检查标准问句；apakah 句式为正式语域标志，UKBI 听力/应用文常见。","synonyms":["Sudahkah tanda komanya tepat?（逗号用得对吗——sudahkah 更正式）","Benarkah pemakaian komanya?（逗号用法对吗——benarkah 确认式）"],"antonyms":["tanda komanya belum tepat（逗号用得还不对）"],"examples":[{"scene":"用户原句","id":"Apakah tanda komanya sudah tepat?","cn":"（这个逗号用得对吗？）"},{"scene":"学习仿写","id":"Apakah tanda kutip pada judul berita itu sudah tepat?","cn":"（那条新闻标题的引号用得对吗？）"},{"scene":"工作仿写","id":"Sebelum laporan dikirim, periksa apakah tanda komanya sudah tepat.","cn":"（报告发出前，检查逗号用得是否正确。）"}]},
 "Singkatan ini perlu titik atau tidak?": {"word":"Singkatan ini perlu titik atau tidak?","pos":"句型","ipa":"","cn":"这个缩写需要点号吗？","en":"Does this abbreviation need a period?","root":"singkatan（缩写·库内已收：singkat + -an）+ ini（这个）+ perlu（需要）+ titik（点/句号——库内未收，本条带出）+ atau tidak（还是不——选择疑问尾）","forms":[{"form":"singkatan","pos":"名","mean":"缩写（库内已收）"},{"form":"singkatan inisial","pos":"名短","mean":"首字母缩略语"},{"form":"perlu","pos":"动/形","mean":"需要"},{"form":"tidak perlu","pos":"形短","mean":"不需要"},{"form":"titik","pos":"名","mean":"点；句号（库内未收——本条带出）"},{"form":"atau tidak","pos":"疑尾","mean":"还是不……？（选择疑问尾）"}],"formsNote":"选择疑问尾 atau tidak?（还是不？）——要求对方二选一作答；⚠️ PUEBI 缩写点号规则：单音节非专名缩写带点（dsb., dr., yth., Tn., Ny.），多音节首字母缩略语（按字母读）不带点（KTP, WHO, ASEAN, PNS）；Rp 不带点（PUEBI 明定例外）；人名首字母缩写带点（S. Hidayat）。","note":"ejaan 课缩写单元核心问句；判断口诀：单音节带点、多音节（按字母读）不带点——例：dr.（doktor）vs KTP；\"Rp.\" 陷阱与本规则同源（Rp 虽单音节但为 PUEBI 明定的无点例外）。","synonyms":["Apakah singkatan ini butuh titik?（这个缩写需要点吗——butuh 口语）"],"antonyms":["Singkatan ini tidak perlu titik.（这个缩写不需要点。）"],"examples":[{"scene":"用户原句","id":"Singkatan ini perlu titik atau tidak?","cn":"（这个缩写需要点号吗？）"},{"scene":"Kaidah仿写","id":"Singkatan \"dsb.\" perlu titik, tetapi \"KTP\" tidak perlu titik.","cn":"（缩写\"dsb.\"需要点，但\"KTP\"不需要点。）"},{"scene":"公文仿写","id":"Dalam surat resmi, tuliskan \"Yth.\" dengan titik dan \"PNS\" tanpa titik.","cn":"（正式信函中，\"Yth.\"带点写，\"PNS\"不带点写。）"}]},
 "Bentuk bakunya \"sistem\" atau \"sistim\"?": {"word":"Bentuk bakunya \"sistem\" atau \"sistim\"?","pos":"句型","ipa":"","cn":"它的规范形式是\"sistem\"还是\"sistim\"？","en":"Which is the standard form, \"sistem\" or \"sistim\"?","root":"bentuk（形式）+ baku（规范·库内已收）+ -nya（它的）+ sistem（系统·库内已收，字段齐全）+ atau（还是）+ sistim（**非规范拼写**——KBBI 未立目）","forms":[{"form":"bentuk baku","pos":"名短","mean":"规范形式"},{"form":"bentuk tidak baku","pos":"名短","mean":"非规范形式"},{"form":"sistem","pos":"名","mean":"系统（**规范形**——库内已收）"},{"form":"sistim","pos":"名","mean":"非规范拼写（按发音的民间误拼）"},{"form":"sistematis","pos":"形","mean":"系统性的（派生——库内已收）"},{"form":"ekosistem","pos":"名","mean":"生态系统（派生——库内已收）"}],"formsNote":"规范选择句式 Bentuk bakunya X atau Y?——回答固定模板 \"Bentuk bakunya X.\"（本句：sistem）；sistem 源自荷兰语 systeem（经拉丁/希腊 systema），按 PUEBI 外来词规则定拼写；**sistim 为旧拼/民间按发音误拼，EYD（1972）正字法改革前长期通行，改革后规范为 sistem，PUEBI 沿用**（BIO 12-19 核实消旗：KBBI 未立目 sistim）。","note":"Kaidah 外来词拼写考点：sistim 系\"按发音拼写\"的常见误拼（与 sistem 并存民间写法）；句型与词组 kata baku dan kata serapan、句型 Dokumen resmi wajib menggunakan kata baku. 构成\"规范形判断\"三连考点。","synonyms":["Kata bakunya \"sistem\" atau \"sistim\"?（规范词是……——kata baku 同义替换式）"],"antonyms":["bentuk tidak bakunya（其非规范形式——答问用）"],"examples":[{"scene":"用户原句","id":"Bentuk bakunya \"sistem\" atau \"sistim\"?","cn":"（规范形式是\"sistem\"还是\"sistim\"？〔答案：sistem〕）"},{"scene":"Kaidah仿写","id":"Bentuk bakunya \"kwitansi\" atau \"kuitansi\"?","cn":"（规范形式是\"kwitansi\"还是\"kuitansi\"？〔答案：kuitansi——同题型第二例〕）"},{"scene":"工作仿写","id":"Sebelum menulis laporan, selalu periksa bentuk baku kata serapannya.","cn":"（写报告前，总要检查外来词的规范形式。）"}]},
-"Dokumen resmi wajib menggunakan kata baku.": {"word":"Dokumen resmi wajib menggunakan kata baku.","pos":"句型","ipa":"","cn":"正式文件必须使用规范词。","en":"Official documents must use standard words.","root":"dokumen（文件·库内已收·借词）+ resmi（正式）+ wajib（必须·库内已收）+ menggunakan（使用·meN- + gunakan，**g→ng** 同化——库内已收）+ kata baku（规范词·库内已收）","forms":[{"form":"dokumen resmi","pos":"名短","mean":"正式文件"},{"form":"dokumen tidak resmi","pos":"名短","mean":"非正式文件"},{"form":"wajib","pos":"形/助动","mean":"必须"},{"form":"dilarang","pos":"被动动","mean":"被禁止（规章对举）"},{"form":"menggunakan","pos":"及物动","mean":"使用（库内已收）"},{"form":"kata baku","pos":"名短","mean":"规范词（库内已收）"},{"form":"kata tidak baku","pos":"名短","mean":"非规范词"}],"formsNote":"规章判断句骨架：主语 + wajib + 动词原形——wajib 直接支配动词（wajib lapor 必须报告、wajib menggunakan 必须使用），无须助动词；语域梯度：wajib（强令）> harus（必须）> disarankan（建议）；对举 dilarang（禁止）。","note":"Kaidah 课程总纲句——与 12-18 词组 kata baku dan kata serapan 例句 3（实测原文：\"Dokumen resmi harus memakai kata baku, bukan bentuk tidak bakunya.\"）同义，本句以 **wajib** 替换 harus、以 **menggunakan** 替换 memakai，语气更强（规章令 vs 一般应然）。","synonyms":["Dokumen resmi harus memakai kata baku.（正式文件须用规范词——harus 版，库内 12-18 例句同义）"],"antonyms":["Dokumen tidak resmi boleh memakai bahasa sehari-hari.（非正式文件可用日常语言。）"],"examples":[{"scene":"用户原句","id":"Dokumen resmi wajib menggunakan kata baku.","cn":"（正式文件必须使用规范词。）"},{"scene":"商务仿写","id":"Kontrak kerja wajib menggunakan bahasa yang jelas dan tidak ambigu.","cn":"（劳动合同必须使用明确无歧义的语言。）"},{"scene":"园区仿写","id":"Laporan insiden resmi wajib menggunakan istilah teknis baku.","cn":"（正式事故报告必须使用规范技术术语。）"}]}
+"Dokumen resmi wajib menggunakan kata baku.": {"word":"Dokumen resmi wajib menggunakan kata baku.","pos":"句型","ipa":"","cn":"正式文件必须使用规范词。","en":"Official documents must use standard words.","root":"dokumen（文件·库内已收·借词）+ resmi（正式）+ wajib（必须·库内已收）+ menggunakan（使用·meN- + gunakan，**g→ng** 同化——库内已收）+ kata baku（规范词·库内已收）","forms":[{"form":"dokumen resmi","pos":"名短","mean":"正式文件"},{"form":"dokumen tidak resmi","pos":"名短","mean":"非正式文件"},{"form":"wajib","pos":"形/助动","mean":"必须"},{"form":"dilarang","pos":"被动动","mean":"被禁止（规章对举）"},{"form":"menggunakan","pos":"及物动","mean":"使用（库内已收）"},{"form":"kata baku","pos":"名短","mean":"规范词（库内已收）"},{"form":"kata tidak baku","pos":"名短","mean":"非规范词"}],"formsNote":"规章判断句骨架：主语 + wajib + 动词原形——wajib 直接支配动词（wajib lapor 必须报告、wajib menggunakan 必须使用），无须助动词；语域梯度：wajib（强令）> harus（必须）> disarankan（建议）；对举 dilarang（禁止）。","note":"Kaidah 课程总纲句——与 12-18 词组 kata baku dan kata serapan 例句 3（实测原文：\"Dokumen resmi harus memakai kata baku, bukan bentuk tidak bakunya.\"）同义，本句以 **wajib** 替换 harus、以 **menggunakan** 替换 memakai，语气更强（规章令 vs 一般应然）。","synonyms":["Dokumen resmi harus memakai kata baku.（正式文件须用规范词——harus 版，库内 12-18 例句同义）"],"antonyms":["Dokumen tidak resmi boleh memakai bahasa sehari-hari.（非正式文件可用日常语言。）"],"examples":[{"scene":"用户原句","id":"Dokumen resmi wajib menggunakan kata baku.","cn":"（正式文件必须使用规范词。）"},{"scene":"商务仿写","id":"Kontrak kerja wajib menggunakan bahasa yang jelas dan tidak ambigu.","cn":"（劳动合同必须使用明确无歧义的语言。）"},{"scene":"园区仿写","id":"Laporan insiden resmi wajib menggunakan istilah teknis baku.","cn":"（正式事故报告必须使用规范技术术语。）"}]},
+  "mengajar": {"word":"mengajar","pos":"及物动词","ipa":"/məŋ.ˈa.dʒar/","cn":"教；讲授；教书","en":"to teach; to give lessons","root":"ajar（教·词根）+ meN- → mengajar（ajar 元音起首，meN- 固定为 meng-，无同化脱落）","forms":[{"form":"ajar","pos":"动/词根","mean":"教（词根形——格言/固定语：mengajar 更常用）"},{"form":"mengajar","pos":"及物动","mean":"教；讲授（词条词）"},{"form":"mengajarkan","pos":"及物动","mean":"教（某内容）；把……教给（-kan 致使：mengajarkan matematika 教数学）"},{"form":"diajarkan","pos":"被动","mean":"被教；被讲授"},{"form":"pengajar","pos":"名","mean":"教师；授课人（peN-）"},{"form":"pengajaran","pos":"名","mean":"教学；授课（活动）"},{"form":"ajaran","pos":"名","mean":"学说；教义（-an：ajaran agama 教义）"},{"form":"pelajaran","pos":"名","mean":"课程；功课；教训（pe-…-an）"},{"form":"belajar","pos":"不及物动","mean":"学习（ber-——教/学对举）"},{"form":"pelajar","pos":"名","mean":"学生（pe-…-an）"},{"form":"pembelajaran","pos":"名","mean":"学习过程；教学化应用（教育学术语）"}],"formsNote":"meN- + ajar → mengajar（元音起首词根，meN- 固定作 meng-，同 atur→mengatur）；-kan 表\"教某内容/向某人教\"；词族四分：ajar（根）/mengajar（教）/belajar（学）/pelajaran（课）——教学场景全词族。","note":"教/学对举词族核心：guru mengajar（老师教）↔ murid belajar（学生学）；mengajarkan + 内容（mengajarkan bahasa Indonesia 教印尼语）、mengajar + 场合/人（mengajar di sekolah 在学校教书）；园区培训高频：pengajar pelatihan HSE 培训讲师、program pengajaran 教学计划。","synonyms":["mendidik（教育——更宏观）","melatih（训练——技能向）","memberi pelajaran（给予课程——描述式）"],"antonyms":["belajar（学习——教/学对举）"],"examples":[{"scene":"教学","id":"Bu Sari mengajar matematika di sekolah menengah itu selama dua puluh tahun.","cn":"（萨莉女士在那所中学教了二十年数学。）"},{"scene":"园区","id":"Pengajar dari dinas ketenagakerjaan mengajarkan prosedur keselamatan kepada pekerja baru.","cn":"（劳工部门的讲师向新员工讲授安全规程。）"},{"scene":"语法","id":"Kata kerja \"mengajar\" memerlukan objek berupa pelajaran atau murid.","cn":"（动词 mengajar 需要以课程或学生作宾语。）"}]},
+  "macam": {"word":"macam","pos":"名词","ipa":"/ma.tʃam/","cn":"种；类；式样","en":"kind; sort; type","root":"macam（借词——有阿拉伯语通道之说 [语源待核实]，保守不拆）","forms":[{"form":"macam","pos":"名","mean":"种；类（词条词）"},{"form":"macam-macam","pos":"名/形","mean":"各种各样；多种多样（重叠）"},{"form":"bermacam-macam","pos":"形","mean":"各种各样的（ber- 状态化）"},{"form":"bermacam","pos":"形","mean":"多种的（较正式：bermacam ragam）"}],"formsNote":"重叠 macam-macam 表\"种类繁多\"；bermacam-macam 作定语（bermacam-macam alat 各种各样的工具）；口语疑问 macam apa? 什么样的？（正式语写 jenis apa）。","note":"近义三词：macam / jenis / tipe 常互换——jenis 最通用正式、tipe 偏技术借词风、macam 口语与书面皆常见（bermacam-macam 为固定搭配）；⚠️ 勿与马来语 macam mana（= 印尼语 bagaimana\"怎么样\"）混——印尼语口语受马来语影响偶见，规范印尼语不用。","synonyms":["jenis（种类——最通用正式）","tipe（类型——借词）","ragam（样式——同义）"],"antonyms":["—"],"examples":[{"scene":"日常","id":"Ada macam-macam buah di pasar pagi itu.","cn":"（那个早市上有各种各样的水果。）"},{"scene":"商务","id":"Kami menyediakan bermacam-macam layanan perawatan mesin.","cn":"（我们提供各种各样的机器保养服务。）"},{"scene":"园区","id":"Gudang menyimpan bermacam-macam suku cadang dari berbagai merek.","cn":"（仓库存放着来自多个品牌的各种各样的备件。）"}]},
+  "lembab": {"word":"lembab","pos":"形容词","ipa":"/ləm.bab/","cn":"潮湿的；湿润的","en":"damp; humid; moist","root":"lembab（词根即本词，无词缀；KBBI 立目规范变体 lembap——同义）","forms":[{"form":"lembab","pos":"形","mean":"潮湿的（词条词）"},{"form":"lembap","pos":"形","mean":"潮湿的（规范变体——KBBI 立目）"},{"form":"kelembaban","pos":"名","mean":"湿度；含湿量（ke-…-an——气象/技术高频）"},{"form":"kelembapan","pos":"名","mean":"湿度（kelembaban 的变体形式）"},{"form":"melembabkan","pos":"及物动","mean":"使湿润（meN-…-kan）"},{"form":"melembapkan","pos":"及物动","mean":"使湿润；保湿（变体形式——护肤品广告高频）"}],"formsNote":"双形并存：lembab/lembap 同义皆规范，派生同理 kelembaban/kelembapan、melembabkan/melembapkan；气象与工程语域用 kelembaban（kelembaban udara 空气湿度、kelembaban relatif 相对湿度）。","note":"湿度程度对别：lembab（潮湿——微湿）< basah（湿——明显有水）< becek（泥泞/湿漉漉——贬义）；园区语境 kelembaban 为环境控制参数（仓库防霉、原料干燥）；日常 melembapkan kulit 保湿为广告高频。","synonyms":["lembap（同义规范变体）"],"antonyms":["kering（干燥）","garing（干透）"],"examples":[{"scene":"气候","id":"Musim hujan membuat dinding gudang terasa lembab.","cn":"（雨季让仓库墙壁摸起来很潮。）"},{"scene":"技术","id":"Kelembaban udara di ruang panel listrik harus dijaga di bawah enam puluh persen.","cn":"（配电室的空气湿度必须保持在百分之六十以下。）"},{"scene":"日常","id":"Tanaman itu suka tanah yang lembab, bukan tanah yang tergenang air.","cn":"（那种植物喜欢湿润的土壤，而不是积水的土壤。）"}]},
+  "rancangan": {"word":"rancangan","pos":"名词","ipa":"/ran.tʃa.ŋan/","cn":"设计；方案；草案；图样","en":"design; plan; draft; blueprint","root":"rancang（设计·词根）+ -an → rancangan","forms":[{"form":"rancang","pos":"动/词根","mean":"设计；筹划（词根形）"},{"form":"merancang","pos":"及物/不及物动","mean":"设计；规划（meN-）"},{"form":"rancangan","pos":"名","mean":"设计；方案；草案（词条词）"},{"form":"dirancang","pos":"被动","mean":"被设计；被规划"},{"form":"perancang","pos":"名","mean":"设计师；规划者（peN-）"},{"form":"perancangan","pos":"名","mean":"设计工作；规划过程（peN-…-an）"},{"form":"rancangan undang-undang (RUU)","pos":"名短","mean":"法律草案（新闻固定搭配/缩写）"}],"formsNote":"meN- + rancang → merancang（r 前鼻音保留，无同化——同 raih→meraih）；-an 名词化；新闻固定缩写 RUU = rancangan undang-undang（法案）。","note":"rancangan vs rencana 辨析：rencana（计划——目标/步骤安排，宏观通用）/ rancangan（设计、草案——带\"成形方案、图样\"义，工程/立法/媒体语境）；rancangan acara 节目策划（电视制作）、rancangan bangunan 建筑设计图；园区：rancangan tata letak pabrik 厂区平面布置设计。","synonyms":["desain（设计——借词）","rencana（计划——近义，辨析见 note）"],"antonyms":["hasil jadi（成品——阶段对举）"],"examples":[{"scene":"工程","id":"Tim insinyur sedang menyusun rancangan sistem konveyor baru.","cn":"（工程师团队正在编制新输送系统的设计方案。）"},{"scene":"新闻","id":"Rancangan undang-undang tentang energi terbarukan sedang dibahas DPR.","cn":"（可再生能源法案正在国会审议。）"},{"scene":"媒体","id":"Rancangan acara itu disetujui setelah tiga kali revisi.","cn":"（那档节目策划在三次修改后获得通过。）"}]},
+  "populer": {"word":"populer","pos":"形容词","ipa":"/po.pu.ˈler/","cn":"流行的；普及的；受欢迎的","en":"popular; widespread; well-liked","root":"populer（荷兰语 populair 借词·KBBI 立目，无本土词缀派生——保守不拆）","forms":[{"form":"populer","pos":"形","mean":"流行的；受欢迎的（词条词）"},{"form":"terpopuler","pos":"形","mean":"最流行的；最受欢迎的（ter- 最高级化）"},{"form":"mempopulerkan","pos":"及物动","mean":"使普及；推广（meN-…-kan）"},{"form":"dipopulerkan","pos":"被动","mean":"被推广；被普及"},{"form":"popularitas","pos":"名","mean":"人气；流行度（-itas 学术借词后缀）"}],"formsNote":"借词派生有限：mempopulerkan（推广）、popularitas（人气——媒体/学术）；最高级 terpopuler；媒体偶见 populerisasi，KBBI 未立目 [待核实]，正式写作宜用 pempopuleran。","note":"populer vs terkenal vs terpopuler：terkenal（著名——知名度）/ populer（流行、受欢迎——大众喜爱度）/ terpopuler（最流行——最高级）；popularitas 为媒体高频（popularitas artis 艺人的人气）；用法：aplikasi yang populer di kalangan pekerja 在工人中流行的应用。","synonyms":["terkenal（著名——辨析见 note）","digemari（受喜爱的）"],"antonyms":["tidak populer（不流行的）","tidak dikenal（无人知晓的）"],"examples":[{"scene":"日常","id":"Musik dangdut sangat populer di kalangan pekerja pabrik.","cn":"（dangdut 音乐在工厂工人中非常流行。）"},{"scene":"媒体","id":"Serial itu menjadi acara terpopuler di bulan Ramadan.","cn":"（那部剧集成为斋月期间最受欢迎的节目。）"},{"scene":"商务","id":"Perusahaan mempopulerkan penggunaan helm melalui kampanye keselamatan.","cn":"（公司通过安全宣传活动普及头盔的使用。）"}]},
+  "salah sapa": {"word":"salah sapa","pos":"词组（固定搭配）","ipa":"/ˈsa.lah ˈsa.pə/","cn":"叫错（人）；称呼错；认错人","en":"to misname; to greet the wrong person; wrong form of address","root":"salah（错误·库已收）+ sapa（称呼/打招呼·库已收，12-20 修复）——偏正结构：错误的称呼","forms":[{"form":"salah sapa","pos":"动短","mean":"叫错人；称呼错（词条词组）"},{"form":"salah sebut","pos":"动短","mean":"叫错名字（sebut 说/称呼）"},{"form":"salah ucap","pos":"动短","mean":"说错/失言（ucap 话语）"},{"form":"salah tulis","pos":"动短","mean":"写错（Kaidah 改错语境）"},{"form":"salah ketik","pos":"动短","mean":"打错字（办公高频）"}],"formsNote":"salah + 动词 构成高频纠错词组族：salah sapa / sebut / ucap / tulis / ketik——日常纠错与 Kaidah 改错题型共用构式。","note":"社交场景：把甲叫成乙（Maaf, saya salah sapa. 抱歉我认错人了）；职场礼节：对上级/客户 salah sapa（头衔叫错）应立即道歉纠正；与 salah sebut（叫错名字）近义——sapa 侧重\"打招呼/称呼\"动作本身；今日与库内 sapa 词条联动。","synonyms":["salah sebut（叫错名——近义）"],"antonyms":["menyapa dengan benar（正确地称呼）"],"examples":[{"scene":"社交","id":"Maaf, saya tadi salah sapa; saya kira Anda kakak saya.","cn":"（抱歉，我刚才认错人了，我以为您是我姐姐。）"},{"scene":"职场","id":"Dia panik setelah salah sapa direktur dengan nama atasan lamanya.","cn":"（他把董事错叫成以前上司的名字，慌了一下。）"},{"scene":"学习","id":"Ungkapan \"selamat pagi, Pak Bu\" adalah contoh salah sapa yang lucu.","cn":"（\"早上好，先生女士\"是个好笑的错误称呼例子。）"}]},
+  "tanda kutip": {"word":"tanda kutip","pos":"词组（标点术语）","ipa":"/ˈtan.da ˈku.tip/","cn":"引号；双引号（\" \"）","en":"quotation marks (double)","root":"tanda（记号·词根）+ kutip（引用·库已收）——字面\"引用记号\"","forms":[{"form":"tanda kutip","pos":"名短","mean":"引号/双引号（词条词组）"},{"form":"tanda kutip ganda","pos":"名短","mean":"双引号（明确说法）"},{"form":"tanda kutip tunggal","pos":"名短","mean":"单引号（= tanda petik）"}],"formsNote":"PUEBI 引号规范：直接引语/特别强调用双引号；引号内再引用用单引号（tanda petik / tanda kutip tunggal）；印尼语引号开闭同形（\"…\"），无英语弯引号之分。","note":"Kaidah 标点核心术语：kutipan langsung harus diapit tanda kutip（直接引语必须用引号括起——库内 kutip 词条已立此规则）；辨析：tanda kutip = 双引号（主引号）vs tanda petik = 单引号（嵌套引号）；12-20 标点主题核心词。","synonyms":["tanda kutip ganda（双引号——全称）"],"antonyms":["—"],"examples":[{"scene":"Kaidah","id":"Kutipan langsung dalam laporan harus diapit tanda kutip.","cn":"（报告中的直接引语必须用引号括起。）"},{"scene":"写作","id":"Ia menulis kata \"efisien\" dengan tanda kutip untuk menandai ironi.","cn":"（他给\"高效\"一词加上引号以标示反讽。）"},{"scene":"新闻","id":"Judul berita itu mengapit pernyataan menteri dengan tanda kutip.","cn":"（那条新闻的标题给部长的讲话加了引号。）"}]},
+  "tanda petik": {"word":"tanda petik","pos":"词组（标点术语）","ipa":"/ˈtan.da pə.ˈtik/","cn":"单引号（' '）","en":"single quotation marks","root":"tanda（记号）+ petik（摘引·petik 词根\"采摘/摘引\"，KBBI 立目，与 kutip 同域）","forms":[{"form":"tanda petik","pos":"名短","mean":"单引号（词条词组）"},{"form":"tanda kutip tunggal","pos":"名短","mean":"单引号（同义术语）"},{"form":"tanda kutip ganda","pos":"名短","mean":"双引号（对举——见词组 tanda kutip）"}],"formsNote":"PUEBI：单引号用于引号之内再引用（嵌套）：Dia berkata, \"Dia titip pesan, 'jangan lupa'.\"；日常/媒体常笼统称 tanda kutip，严格区分时 kutip = 双、petik = 单。","note":"与 tanda kutip 构成主/嵌套引号对：外层双引号、内层单引号；petik 与 kutip 近义——petik 偏\"摘引字面\"，kutip 更通用（另含\"报价\"义，库内已收）；Kaidah 标点考点。","synonyms":["tanda kutip tunggal（同义）"],"antonyms":["—"],"examples":[{"scene":"Kaidah","id":"Kutipan di dalam kutipan ditulis dengan tanda petik.","cn":"（引语中的引语用单引号书写。）"},{"scene":"写作","id":"Penulis menandai makna khusus kata itu dengan tanda petik.","cn":"（作者用单引号标示那个词的特殊含义。）"},{"scene":"学习","id":"Perhatikan perbedaan tanda kutip dan tanda petik dalam teks itu.","cn":"（注意那段文字中双引号与单引号的区别。）"}]},
+  "tanda setrip": {"word":"tanda setrip","pos":"词组（标点术语）","ipa":"/ˈtan.da ˈsə.trip/","cn":"连字符；连接号（-）","en":"hyphen","root":"tanda（记号）+ setrip（借词 ← 荷兰语 streep\"条痕\"——用户中文注释\"条痕\"即本义）","forms":[{"form":"tanda setrip","pos":"名短","mean":"连字符（词条词组）"},{"form":"setrip","pos":"名","mean":"条痕；长条（本义）"},{"form":"tanda pisah","pos":"名短","mean":"破折号（—— 对举术语，勿混）"}],"formsNote":"⚠️ 辨析：tanda setrip（连字符 -，连接词素/复合词/转行断词）vs tanda pisah（破折号 ——，句中插入/强调）；PUEBI 用例：重叠变音词（sayur-mayur）、区间（halaman 10-15）、行末断词。","note":"用户注释\"条痕\"对应 setrip 本义（荷兰语 streep）；Kaidah 三用：①重叠变音词 sayur-mayur / turun-temurun ②数字与页码区间 ③行末长词断行；与 tanda pisah（破折号）长度、功能皆不同——写作勿混。","synonyms":["tanda hubung（连字符——描述式旧称）"],"antonyms":["tanda pisah（破折号——对举辨析）"],"examples":[{"scene":"Kaidah","id":"Kata ulang \"sayur-mayur\" ditulis dengan tanda setrip.","cn":"（重叠词\"sayur-mayur\"用连字符书写。）"},{"scene":"写作","id":"Dalam daftar pustaka, rentang halaman ditulis \"10-15\" dengan tanda setrip.","cn":"（在参考文献中，页码区间用连字符写作\"10-15\"。）"},{"scene":"编辑","id":"Kata yang terlalu panjang di akhir baris dipotong dengan tanda setrip.","cn":"（行末过长的词用连字符断开转行。）"}]},
+  "kata serapan": {"word":"kata serapan","pos":"词组（语言学术语）","ipa":"/ˈka.ta sə.ˈra.pan/","cn":"外来词；借词","en":"loanword; borrowed word","root":"kata（词·库内已收）+ serapan（吸收；外来·库内已收：serap + -an）","forms":[{"form":"kata serapan","pos":"名短","mean":"外来词（词条词组）"},{"form":"kata pinjaman","pos":"名短","mean":"外来词（同义术语）"},{"form":"bahasa sumber","pos":"名短","mean":"源语言"},{"form":"penyerapan kata","pos":"名短","mean":"词汇借用（过程）"}],"formsNote":"serapan 库内已收（12-19 复用，字段齐全）；kata serapan 进入印尼语后拼写按 PUEBI 调整（KBBI 为据）；TBBI 学术讨论高频。","note":"12-19 词组 kata baku dan kata serapan 的组成成员单独成条；Kaidah 核心概念：外来词须按正字法印尼语化（例：reduction→reduksi）；主要源语：荷兰语、英语、阿拉伯语、梵语、汉语（闽南语通道：teh 茶、cincau 凉粉）；与 kata baku（规范词）互为标准判定对象。","synonyms":["kata pinjaman（同义）","serapan（简式——库已收）"],"antonyms":["kata asli（本族词——对举）"],"examples":[{"scene":"Kaidah","id":"Kata \"sistem\" adalah kata serapan dari bahasa Belanda.","cn":"（\"sistem\"一词是来自荷兰语的外来词。）"},{"scene":"学习","id":"Sebutkan tiga kata serapan dari bahasa Arab dalam teks itu.","cn":"（请说出那段文字中三个来自阿拉伯语的外来词。）"},{"scene":"商务","id":"Istilah \"faktur\" adalah kata serapan yang sudah menjadi kata baku.","cn":"（\"faktur\"一词是已成为规范词的外来词。）"}]},
+  "lalu buka topik yang bersesuaian melalui daftar isi": {"word":"lalu buka topik yang bersesuaian melalui daftar isi","pos":"句型（教材操作指令）","ipa":"","cn":"然后通过目录打开相应的话题","en":"then open the corresponding topic through the table of contents","root":"lalu（然后·连/副）+ buka（打开·祈使）+ topik（话题·借词）+ yang bersesuaian（相应的·yang 关系从句：bersesuaian 与……相符）+ melalui（通过·介词）+ daftar isi（目录：daftar 清单 + isi 内容）","forms":[{"form":"lalu","pos":"连/副","mean":"然后；随后（程序步骤连接词）"},{"form":"buka / bukalah","pos":"动","mean":"打开（祈使/命令式）"},{"form":"topik yang bersesuaian","pos":"名短","mean":"相应的话题（yang 关系化）"},{"form":"bersesuaian dengan","pos":"形短","mean":"与……相符"},{"form":"melalui","pos":"介","mean":"通过；经由"},{"form":"daftar isi","pos":"名短","mean":"目录；目次"}],"formsNote":"教材操作指令句式骨架：lalu + 动词祈使 + 宾语 + yang + 形容词 + melalui + 途径——学习平台/电子书导航指令高频；bersesuaian 为 sesuai（相符）的 ber- 状态化派生。","note":"用户教材原句（Kaidah/Membaca 教辅操作指引）；程序指令语域：lalu 连接步骤、buka 祈使、melalui 引出途径；daftar isi 为书籍/文档固定术语（≠ daftar pustaka 参考文献）；与库内 sesuatu/sesuai 词族联动（bersesuaian = ber- + sesuai）。","synonyms":["kemudian buka ...（然后打开……——kemudian 更正式）"],"antonyms":["—"],"examples":[{"scene":"用户原句","id":"Lalu buka topik yang bersesuaian melalui daftar isi.","cn":"（然后通过目录打开相应的话题。）"},{"scene":"学习仿写","id":"Lalu buka bagian yang bersesuaian melalui indeks di akhir buku.","cn":"（然后通过书末索引打开相应的部分。）"},{"scene":"工作仿写","id":"Lalu buka dokumen yang bersesuaian melalui sistem manajemen berkas.","cn":"（然后通过文件管理系统打开相应的文档。）"}]}
 };
 
 function getTopicForDate(ds) {
@@ -311303,8 +312771,9 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.61.1 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.61.2 / Versi</span></div>
     <div style="padding:16px;">
+<div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.2 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📝 <strong>12-20 日报笔记（BIT 初稿 → BIO 终审定稿）</strong>：用户 12-20 学习清单（Kaidah 标点/句法主题）25 条全收录——新建 11 条（mengajar/macam/lembab/rancangan/populer + 词组 salah sapa/tanda kutip/tanda petik/tanda setrip/kata serapan + 句型"lalu buka topik…melalui daftar isi"）；修复 6 条：sapa/saling/favorit/hangat 例句 scene-id 互换畸形还原补至 3 例，spasi 补 ipa/formsNote，kata ganti terikat 补 pos/ipa；复用 8 条（tanda koma 等，库已收）。⚠️ 注入里程碑：BIT 实测纠错任务书查重基线（任务书称 22 新建，实测 14 已在库，防住 13 个重复键）；BIO 终审定稿并重建 fix 块为零覆盖口径（库原样+授权字段）；注入中发现并处置库内 kata ganti terikat 旧重复词条（格式漂移），手术全程逐出现处回验。</div></div>
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.1 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>排课模块五连修（用户使用中反馈）</strong>：① 默认时段按星期自动——周一至周五 20:00-22:00、周六周日 10:00-17:00（抽屉新建/日历同步/换日期自动跟随）；② 讲师名册全量可见——授课/代课下拉不再过滤管理员与停用人员（带标注），用户名被占用时提示直接点名占用人；③ 整页印中双语——页签/KPI/表单/状态/出勤/按钮全部双标，课程主题按课程族自动补印尼语行（Hari N · Keterampilan Membaca 等），老师（印尼人）可直接使用；④ 月历格子主题换行显示（原单行截断看不清），空格子显示"无排课/Kosong"占位；⑤ 下拉菜单配色根治——补定义 --panel 变量 + select 强制深色底白字 + 去原生外观（原白底浅灰字不可读）。</div></div>
       <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.14 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>排课表 V2 · 页内交互编辑</strong>：编辑模式下直接添加排课/点改老师/状态出勤点击循环/替班备注/删行 · 本地草稿(localStorage) + 「导出给Leo」归档双保险 · 老师「只看我的」保留 · 放弃飞书多维表格迁移（app权限墙+机房IP风控双重封锁）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.15 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🔧 <strong>修复排课表入口失效</strong>：主页📅卡片 hash 格式与路由解析不一致（#/schedule→/schedule 落入主页兜底），改 #schedule · 该 bug 自 V4.58.13 起存在（RCO 线上审核 UX 自查项"入口可达性"漏检，已补）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.16 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>补排课表入口：CA 进阶课页头部右侧新增「📅 排课表」按钮</strong>（按用户原始需求"CA 进阶课右侧"补齐；此前仅主页卡片可达）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.17 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🔧 <strong>修复「✏️编辑模式」按钮无反应</strong>：按钮 onclick 改为 schedToggleEdit() 辅助函数（原 attr 内嵌三元拼接在 Chrome 实际编译产物中异常）· 无头浏览器 3 连击实测通过</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.59.0 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🔄 <strong>排课模块 V3 全面重做</strong>：周视图卡片式课表 + 点击卡片弹出抽屉编辑表单（日期/时段/主题/内容/讲师下拉+手写/代课/状态/出勤/备注/确认）+ 讲师名册 CRUD + 出勤统计表 + 变更日志留痕 + JSON 备份导出/导入 + 身份切换（管理员/讲师视角）。全部改为 addEventListener 事件绑定，生成 HTML 零内联 onclick（根治 V4.58.17 按钮失效类问题）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
       <div style="font-size:13px;font-weight:800;color:var(--success);margin-bottom:6px"><div style=\"margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)\">\n      <div style=\"font-size:13px;font-weight:800;color:var(--success);margin-bottom:6px\">V4.61.0（2026-12-20）UKBI Membaca·Bab2–4 整周课程 12-21~12-27</div>\n      <div style=\"font-size:12px;color:var(--text-dim);line-height:1.9\">① 新增整周课程：Bab2 Membaca 2.1–2.6 + Bab3 Menulis 3.1–3.5 + Bab4 Berbicara 4.1–4.2；C6 主课 Day1–7（84 核心词、63 题、双场景对话+朗读篇）+ CA 进阶 Day1–7（六字段、60 题、词缀 201–228）。<br>\n      ② 62 个新词入 bitVocabDB（形态/同反义/例句齐全），vocabDB 核心词全量带 ukbi_membaca 标签，主页词卡与百词斩取词直通。<br>\n      ③ 测验题含教材 Latihan Mandiri 原题改编，答案分布均布 20–30%。</div>\n    </div>\n    \nV4.61.0（2026-12-20）排课 V4 · 月历视图 + 学习日历双向同步</div>
