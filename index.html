@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.59.0</title>
+<title>LEO-BIR V4.60.0</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.59.0 · 每周排课表(主页📅·考勤累计) + 12-19日记(11新+21复用) · 12-19</div>
+    <div class="ver">V4.60.0 · 每周排课表(主页📅·考勤累计) + 12-19日记(11新+21复用) · 12-19</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -5478,6 +5478,8 @@ function schedInjectCss(){
 /* ---------- 主渲染 ---------- */
 function renderSchedule(c){
   schedInjectCss();
+  schedInjectCssV4();
+  schedSyncFromCalendar();
   var s = schedLoad();
   var u = schedCurUser();
   c.innerHTML = '';
@@ -5561,7 +5563,7 @@ function schedRenderMain(wrap){
   /* 面板 */
   var body=wrap._schedBody; body.innerHTML='';
   var tab=s.activeTab||'schedule';
-  if(tab==='schedule') schedRenderWeek(body);
+  if(tab==='schedule') schedRenderCal(body);
   else if(tab==='roster') schedRenderRoster(body);
   else if(tab==='stats') schedRenderStats(body);
   else schedRenderLogs(body);
@@ -5570,21 +5572,7 @@ function schedRenderMain(wrap){
 /* ---------- 周课表 ---------- */
 function schedRenderWeek(body){
   var s=schedLoad(), u=schedCurUser(), admin=schedIsAdmin();
-  var bar=document.createElement('div'); bar.className='sched-weekbar';
-  function mkBtn(txt, fn, pri){ var b=document.createElement('button'); b.className='sched-btn'+(pri?' pri':'')+' tiny'; b.textContent=txt; b.addEventListener('click',fn); return b; }
-  bar.appendChild(mkBtn('← 上一周', function(){ s.weekOffset=(s.weekOffset||0)-1; schedSave(); schedRenderMain(body.parentElement); }));
-  bar.appendChild(mkBtn('本周', function(){ s.weekOffset=0; schedSave(); schedRenderMain(body.parentElement); }));
-  bar.appendChild(mkBtn('下一周 →', function(){ s.weekOffset=(s.weekOffset||0)+1; schedSave(); schedRenderMain(body.parentElement); }));
-  var wl=document.createElement('span'); wl.className='sched-wlabel';
   var days=schedWeekDays(s.weekOffset||0);
-  wl.textContent=schedISO(days[0])+' ~ '+schedISO(days[6]);
-  bar.appendChild(wl);
-  var tag=document.createElement('span'); tag.className='sched-wtag';
-  tag.textContent=(s.weekOffset||0)===0?'本周':((s.weekOffset||0)===1?'下周':((s.weekOffset||0)===-1?'上周':'第 '+(s.weekOffset||0)+' 周'));
-  bar.appendChild(tag);
-  var addB=mkBtn(admin?'+ 新增排课':'+ 自行排课', function(){ schedOpenDrawer(null, (s.weekOffset||0)===0?schedToday():schedISO(days[0])); }, true);
-  addB.style.marginLeft='auto'; bar.appendChild(addB);
-  body.appendChild(bar);
 
   var hint=document.createElement('div'); hint.className='sched-hint';
   hint.textContent= admin
@@ -5793,7 +5781,9 @@ function schedOpenDrawer(courseId, presetDate){
   del.onclick=function(){
     if(schedPendingDelete!==schedEditingId){ schedPendingDelete=schedEditingId; del.textContent='再点一次确认删除'; return; }
     var cc=null; for(var i=0;i<s.courses.length;i++){ if(s.courses[i].id===schedEditingId){ cc=s.courses[i]; break; } }
-    if(cc){ s.courses=s.courses.filter(function(x){ return x.id!==schedEditingId; }); schedAddLog('删除排课', cc.date+' '+cc.slot+'《'+cc.title+'》已移除', false); schedSave(); schedToast('已删除'); }
+    if(cc){
+      if(cc.src && cc.src.indexOf('cal:')===0){ try{ var _del=JSON.parse(localStorage.getItem('bir_sched_caldel')||'{}'); _del[cc.src.slice(4)]=1; localStorage.setItem('bir_sched_caldel', JSON.stringify(_del)); }catch(e){} }
+      s.courses=s.courses.filter(function(x){ return x.id!==schedEditingId; }); schedAddLog('删除排课', cc.date+' '+cc.slot+'《'+cc.title+'》已移除', false); schedSave(); schedToast('已删除'); }
     schedCloseDrawer();
     var wrap=document.querySelector('.sched-wrap'); if(wrap) schedRenderMain(wrap);
   };
@@ -5835,8 +5825,8 @@ function schedRenderRoster(body){
   body.appendChild(p1);
 
   var p2=document.createElement('div'); p2.className='spanel';
-  var title=schedEditingRosterId?'编辑讲师':'新增讲师';
-  p2.innerHTML='<h3 id="srTitle">'+title+'</h3><p class="desc">用户名用于身份切换与“只看自己课表”的识别，建议用拼音或工号。</p>';
+  var title=schedEditingRosterId?'编辑讲师':'讲师录入窗口';
+  p2.innerHTML='<h3 id="srTitle">'+title+'</h3><p class="desc">在这里录入一次，排课与代课下拉即全部可调用。用户名用于身份切换与“只看自己课表”的识别，建议用拼音或工号。</p>';
   var grid=document.createElement('div'); grid.className='sform-grid';
   var fName=schedInput('text', window._schedRName||'', '如：林知远');
   var fUser=schedInput('text', window._schedRUser||'', '如：linzhiyuan');
@@ -5947,6 +5937,147 @@ function schedExportFile(){
   setTimeout(function(){ URL.revokeObjectURL(url); },1500);
   schedToast('已导出备份文件');
 }
+/* ---------- V4：月历视图 + 日历同步 ---------- */
+function schedInjectCssV4(){
+  if(document.getElementById('schedCssV4')) return;
+  var st=document.createElement('style'); st.id='schedCssV4';
+  st.textContent=''
+  +'.smon-wrap{overflow-x:auto}'
+  +'.smon-head{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:2px 0 6px;min-width:720px}'
+  +'.smon-head span{text-align:center;font-size:12px;color:var(--text-dim);padding:4px 0;font-weight:700}'
+  +'.smon-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;min-width:720px}'
+  +'.smon-cell{background:rgba(128,148,190,.06);border:1px solid rgba(128,148,190,.13);border-radius:12px;padding:6px 7px;min-height:116px;display:flex;flex-direction:column;gap:4px}'
+  +'.smon-cell.dim{opacity:.35}'
+  +'.smon-cell.today{border-color:rgba(34,197,94,.7);box-shadow:0 0 0 1px rgba(34,197,94,.55) inset}'
+  +'.smc-top{display:flex;justify-content:space-between;align-items:center;gap:4px}'
+  +'.smc-date{font-size:13px;font-weight:800;color:var(--text)}'
+  +'.smc-count{font-size:10px;color:var(--text-dim)}'
+  +'.smc-list{display:flex;flex-direction:column;gap:4px;overflow-y:auto;flex:1;min-height:0}'
+  +'.smc-ev{border-radius:7px;padding:3px 7px;cursor:pointer;background:rgba(255,255,255,.04);border-left:3px solid var(--text-dim);font-size:11px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+  +'.smc-ev:hover{background:rgba(255,255,255,.1)}'
+  +'.smc-ev .t{color:var(--text-dim);font-size:10px;font-weight:700;margin-right:5px}'
+  +'.smc-add{margin-top:auto}'
+  +'.smc-add button{width:100%;border:1px dashed rgba(128,148,190,.3);background:transparent;color:var(--text-dim);border-radius:8px;font-size:11px;font-weight:700;padding:3px 0;cursor:pointer;font-family:inherit}'
+  +'.smc-add button:hover{color:#22c55e;border-color:#22c55e}';
+  document.head.appendChild(st);
+}
+function schedSyncFromCalendar(){
+  try{
+    if(typeof topicCalendar!=='object' || !topicCalendar) return;
+    var s=schedLoad();
+    var del={};
+    try{ del=JSON.parse(localStorage.getItem('bir_sched_caldel')||'{}'); }catch(e){}
+    var tdy=schedToday(), changed=false;
+    Object.keys(topicCalendar).forEach(function(date){
+      var ev=topicCalendar[date]; if(!ev||!ev.label) return;
+      var src='cal:'+date, ex=null, orphan=null;
+      for(var i=0;i<s.courses.length;i++){
+        var c=s.courses[i];
+        if(c.src===src){ ex=c; break; }
+        if(!orphan && !c.src && c.date===date) orphan=c;
+      }
+      if(ex){ if(ex.title!==ev.label){ ex.title=ev.label; ex.topic=ev.label; ex.updatedAt=schedStamp(); changed=true; } return; }
+      if(del[date]) return;
+      if(orphan){ orphan.src=src; orphan.title=ev.label; orphan.topic=ev.label; orphan.updatedAt=schedStamp(); changed=true; return; }
+      s.courses.push({ id:schedUid(), src:src, date:date, slot:'19:00-20:30', title:ev.label, topic:ev.label,
+        teacherId:(s.users[0]&&s.users[0].id)||null, teacherName:null, subTeacherId:null,
+        status: date<tdy?'已完成':(date===tdy?'已排':'待排'), attendance:'', confirmed: date<=tdy,
+        note:'', updatedBy:'日历同步', updatedAt:schedStamp() });
+      changed=true;
+    });
+    if(changed){ schedAddLog('日历同步','学习日历课程已同步进排课表',false); schedSave(); }
+  }catch(e){}
+}
+function schedRenderCal(body){
+  var s=schedLoad(), u=schedCurUser(), admin=schedIsAdmin();
+  var bar=document.createElement('div'); bar.className='sched-weekbar'; bar.style.flexWrap='wrap';
+  function mkBtn(txt, fn, pri){ var b=document.createElement('button'); b.className='sched-btn'+(pri?' pri':'')+' tiny'; b.textContent=txt; b.addEventListener('click',fn); return b; }
+  var mode=s.calMode||'month';
+  if(mode==='month'){
+    var mo=s.monthOffset||0;
+    bar.appendChild(mkBtn('← 上一月', function(){ s.monthOffset=mo-1; schedSave(); schedRenderMain(body.parentElement); }));
+    bar.appendChild(mkBtn('今天', function(){ s.monthOffset=0; s.weekOffset=0; schedSave(); schedRenderMain(body.parentElement); }));
+    bar.appendChild(mkBtn('下一月 →', function(){ s.monthOffset=mo+1; schedSave(); schedRenderMain(body.parentElement); }));
+    var n0=new Date(); var b0=new Date(n0.getFullYear(), n0.getMonth()+mo, 1);
+    var wl=document.createElement('span'); wl.className='sched-wlabel';
+    wl.textContent=b0.getFullYear()+'年'+(b0.getMonth()+1)+'月'; bar.appendChild(wl);
+    var tag=document.createElement('span'); tag.className='sched-wtag';
+    tag.textContent=mo===0?'本月':(mo===1?'下月':(mo===-1?'上月':(mo>0?'+'+mo+' 月':mo+' 月'))); bar.appendChild(tag);
+  }else{
+    var wo=s.weekOffset||0;
+    bar.appendChild(mkBtn('← 上一周', function(){ s.weekOffset=wo-1; schedSave(); schedRenderMain(body.parentElement); }));
+    bar.appendChild(mkBtn('今天', function(){ s.weekOffset=0; s.monthOffset=0; schedSave(); schedRenderMain(body.parentElement); }));
+    bar.appendChild(mkBtn('下一周 →', function(){ s.weekOffset=wo+1; schedSave(); schedRenderMain(body.parentElement); }));
+    var d0=schedWeekDays(wo);
+    var wl2=document.createElement('span'); wl2.className='sched-wlabel';
+    wl2.textContent=schedISO(d0[0])+' ~ '+schedISO(d0[6]); bar.appendChild(wl2);
+    var tag2=document.createElement('span'); tag2.className='sched-wtag';
+    tag2.textContent=wo===0?'本周':(wo===1?'下周':(wo===-1?'上周':'第 '+wo+' 周')); bar.appendChild(tag2);
+  }
+  var seg=document.createElement('div'); seg.style.cssText='display:flex;background:rgba(128,148,190,.08);border:1px solid rgba(128,148,190,.15);border-radius:10px;padding:3px;margin-left:8px';
+  [['month','月历'],['week','周视图']].forEach(function(v){
+    var b=document.createElement('button'); b.textContent=v[1]; b.className='sched-btn tiny';
+    if(mode===v[0]){ b.style.cssText='background:rgba(34,197,94,.16);color:#22c55e;border-color:transparent'; }
+    b.addEventListener('click', function(){ var st=schedLoad(); if((st.calMode||'month')!==v[0]){ st.calMode=v[0]; schedSave(); schedRenderMain(body.parentElement); } });
+    seg.appendChild(b);
+  });
+  bar.appendChild(seg);
+  var addB=mkBtn(admin?'+ 新增排课':'+ 自行排课', function(){
+    var preset=schedToday();
+    if(mode==='month'){ var n2=new Date(); var bb=new Date(n2.getFullYear(), n2.getMonth()+(s.monthOffset||0), 1); preset=schedISO(bb); }
+    else{ var d2=schedWeekDays(s.weekOffset||0); preset=(s.weekOffset||0)===0?schedToday():schedISO(d2[0]); }
+    schedOpenDrawer(null, preset);
+  }, true);
+  addB.style.marginLeft='auto'; bar.appendChild(addB);
+  body.appendChild(bar);
+  var hint=document.createElement('div'); hint.className='sched-hint';
+  hint.textContent= admin
+    ? '管理员视角：课程从学习日历自动同步（改日历即改这里）；点课程编辑，点格内「＋排课」当天快速加课。'
+    : '讲师视角：只显示你自己的课；点自己的课可修改内容、确认上课，状态改为「请假」即提交请假。';
+  body.appendChild(hint);
+  if(mode==='month') schedRenderMonth(body, s, u, admin);
+  else schedRenderWeek(body);
+}
+function schedRenderMonth(body, s, u, admin){
+  var now=new Date();
+  var first=new Date(now.getFullYear(), now.getMonth()+(s.monthOffset||0), 1);
+  var y=first.getFullYear(), m=first.getMonth();
+  var pad=(first.getDay()+6)%7;
+  var tdy=schedToday();
+  var wrap=document.createElement('div'); wrap.className='smon-wrap';
+  var head=document.createElement('div'); head.className='smon-head';
+  ['周一','周二','周三','周四','周五','周六','周日'].forEach(function(w){ var sp=document.createElement('span'); sp.textContent=w; head.appendChild(sp); });
+  wrap.appendChild(head);
+  var grid=document.createElement('div'); grid.className='smon-grid';
+  var total=pad+new Date(y,m+1,0).getDate();
+  var cells=Math.ceil(total/7)*7;
+  for(var i=0;i<cells;i++){
+    var d=new Date(y,m,1+i-pad);
+    var iso=schedISO(d);
+    var inMonth=d.getMonth()===m;
+    (function(iso2, inMonth2){
+      var cell=document.createElement('div'); cell.className='smon-cell'+(inMonth2?'':' dim')+(iso2===tdy?' today':'');
+      var top=document.createElement('div'); top.className='smc-top';
+      var dt=document.createElement('span'); dt.className='smc-date'; dt.textContent=(parseInt(iso2.slice(5,7),10))+'/'+parseInt(iso2.slice(8,10),10); top.appendChild(dt);
+      var list=s.courses.filter(function(c){ return c.date===iso2 && (admin||schedIsMine(c,u)); }).sort(function(a,b){ return (a.slot||'').localeCompare(b.slot||''); });
+      var cnt=document.createElement('span'); cnt.className='smc-count'; cnt.textContent=list.length?list.length+'节':''; top.appendChild(cnt);
+      cell.appendChild(top);
+      var box=document.createElement('div'); box.className='smc-list';
+      list.forEach(function(c){ (function(c2){ var ev=document.createElement('div'); ev.className='smc-ev '+(SCHED_STATUS_CLS[c2.status]||''); var tm=document.createElement('span'); tm.className='t'; tm.textContent=(c2.slot||'').slice(0,5); var nm=document.createElement('span'); nm.textContent=c2.title||'（未填主题）'; ev.appendChild(tm); ev.appendChild(nm); ev.addEventListener('click', function(){ schedOpenDrawer(c2.id); }); box.appendChild(ev); })(c); });
+      cell.appendChild(box);
+      if(admin && inMonth2){
+        var adw=document.createElement('div'); adw.className='smc-add';
+        var ab=document.createElement('button'); ab.type='button'; ab.textContent='＋ 排课';
+        ab.addEventListener('click', function(){ schedOpenDrawer(null, iso2); });
+        adw.appendChild(ab); cell.appendChild(adw);
+      }
+      grid.appendChild(cell);
+    })(iso, inMonth);
+  }
+  wrap.appendChild(grid);
+  body.appendChild(wrap);
+}
+
 
 /* ---------- 出勤统计 ---------- */
 function schedRenderStats(body){
@@ -311008,9 +311139,16 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.59.0 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.60.0 / Versi</span></div>
     <div style="padding:16px;">
       <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.14 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>排课表 V2 · 页内交互编辑</strong>：编辑模式下直接添加排课/点改老师/状态出勤点击循环/替班备注/删行 · 本地草稿(localStorage) + 「导出给Leo」归档双保险 · 老师「只看我的」保留 · 放弃飞书多维表格迁移（app权限墙+机房IP风控双重封锁）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.15 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🔧 <strong>修复排课表入口失效</strong>：主页📅卡片 hash 格式与路由解析不一致（#/schedule→/schedule 落入主页兜底），改 #schedule · 该 bug 自 V4.58.13 起存在（RCO 线上审核 UX 自查项"入口可达性"漏检，已补）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.16 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>补排课表入口：CA 进阶课页头部右侧新增「📅 排课表」按钮</strong>（按用户原始需求"CA 进阶课右侧"补齐；此前仅主页卡片可达）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.17 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🔧 <strong>修复「✏️编辑模式」按钮无反应</strong>：按钮 onclick 改为 schedToggleEdit() 辅助函数（原 attr 内嵌三元拼接在 Chrome 实际编译产物中异常）· 无头浏览器 3 连击实测通过</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.59.0 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🔄 <strong>排课模块 V3 全面重做</strong>：周视图卡片式课表 + 点击卡片弹出抽屉编辑表单（日期/时段/主题/内容/讲师下拉+手写/代课/状态/出勤/备注/确认）+ 讲师名册 CRUD + 出勤统计表 + 变更日志留痕 + JSON 备份导出/导入 + 身份切换（管理员/讲师视角）。全部改为 addEventListener 事件绑定，生成 HTML 零内联 onclick（根治 V4.58.17 按钮失效类问题）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
+      <div style="font-size:13px;font-weight:800;color:var(--success);margin-bottom:6px">V4.60.0（2026-12-20）排课 V4 · 月历视图 + 学习日历双向同步</div>
+      <div style="font-size:12px;color:var(--text-dim);line-height:1.9">① 新增<b>月历视图</b>：整月格子直接看课节，点课节进抽屉，格内「＋排课」当天快速加课；月历/周视图一键切换，支持翻月/今天。<br>
+      ② <b>学习日历自动同步</b>：话题日历（topicCalendar）的课程自动进入排课表，日历更新 → 排课同步更新；用户删除过的日历课不再复活。<br>
+      ③ <b>讲师录入窗口</b>：名册页签顶部大表单，录入一次，排课/代课下拉全部调用。<br>
+      ④ 抽屉删除改二次点击确认，防止误删。</div>
+    </div>
+    
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.13 (2026-12-19)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>每周排课表V1</strong>：主页CA进阶课右侧新增入口 · 本周实际+下周待排 · 管理全览/老师过滤双视角 · 考勤(缺勤/迟到/替班)累积 · 飞书多维表格版待权限开通迁移<br>📓 <strong>12-19日记</strong>：BIT 11新+21库已收 → BIO 11/11 PASS（8 FAIL当场修正，含 Rp 金额写法考点勘误）· 词域：发票/分类/选词/查词典/金额规范/缩写规则<br>🔧 keliru formsNote 空值修补 · 词库 3826→3837</div></div>
                                 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.13 (2026-12-19)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">ukbi_kaidah Day3 演讲短文补齐：🗂️ 公文写作的有效句（87 词 · 朗读+中文翻译），与 Day1/Day2 三卡对齐，修复 RCO 复核 warn9（speeches 缺失提示）。</div></div><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.13 (2026-12-19)</div>
                 <div style="font-size:13px;color:var(--text-dim);line-height:1.7">ukbi_kaidah Day3 上线（latihan 1.5-1.9 词缀/选词/连词/句构/有效句；CA day3；bitVocabDB +9；vocabDB +11；修复 caLvNorm 中文 level 徽章 undefined 与统计 NaN）</div>
