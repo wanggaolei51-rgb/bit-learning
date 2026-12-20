@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.58.16</title>
+<title>LEO-BIR V4.58.17</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.58.16 · 每周排课表(主页📅·考勤累计) + 12-19日记(11新+21复用) · 12-19</div>
+    <div class="ver">V4.58.17 · 每周排课表(主页📅·考勤累计) + 12-19日记(11新+21复用) · 12-19</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -5302,7 +5302,7 @@ function renderSchedule(c){
   '<input id="schedNameInput" placeholder="老师视角：输入你的名字，只看自己的课" value="'+filterName.replace(/"/g,'')+'" style="flex:1;min-width:180px;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);font-size:13px">'+
   '<button onclick="localStorage.setItem(\'schedName\',document.getElementById(\'schedNameInput\').value.trim());location.reload()" class="btn-sm" style="padding:8px 14px;border-radius:8px;border:1px solid var(--primary);background:var(--primary-dim);color:#fff;cursor:pointer">只看我的</button>'+
   '<button onclick="localStorage.removeItem(\'schedName\');localStorage.setItem(\'schedView\',\'all\');location.reload()" class="btn-sm" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);cursor:pointer">看全部</button>'+
-  '<button onclick="localStorage.setItem(\'schedEdit\',\'"+(editMode?"0":"1")+"\');location.reload()" class="btn-sm" style="padding:8px 14px;border-radius:8px;border:1px solid '+(editMode?'var(--danger)':'var(--success)')+';background:'+(editMode?'rgba(239,68,68,.15)':'rgba(34,197,94,.15)')+';color:var(--text);cursor:pointer;font-weight:700">'+(editMode?'✅ 退出编辑':'✏️ 编辑模式')+'</button>'+
+  '<button onclick="schedToggleEdit()" class="btn-sm" style="padding:8px 14px;border-radius:8px;border:1px solid '+(editMode?'var(--danger)':'var(--success)')+';background:'+(editMode?'rgba(239,68,68,.15)':'rgba(34,197,94,.15)')+';color:var(--text);cursor:pointer;font-weight:700">'+(editMode?'✅ 退出编辑':'✏️ 编辑模式')+'</button>'+
   '<button onclick="schedExport()" class="btn-sm" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);cursor:pointer">📤 导出给Leo</button>'+
   '<button onclick="schedReset()" class="btn-sm" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);cursor:pointer">↩️ 恢复线上版</button>'+
   '</div>'+
@@ -5336,6 +5336,7 @@ function renderSchedule(c){
   '<div style="margin-top:16px;font-size:12px;color:var(--text-dim)">累计 '+rows.length+' 条 · 线上基线更新于 '+scheduleDB.updated+(localStorage.getItem('schedRows')?' · <span style="color:var(--accent)">本机有未归档草稿</span>':'')+'</div>'+
   '</div></div>';
 }
+function schedToggleEdit(){try{localStorage.setItem('schedEdit',localStorage.getItem('schedEdit')==='1'?'0':'1');}catch(e){}location.reload();}
 function schedGetRows(){try{const s=localStorage.getItem('schedRows');if(s){const a=JSON.parse(s);if(Array.isArray(a)&&a.length)return a;}}catch(e){}return (scheduleDB.rows||[]).slice();}
 function schedSave(rows){localStorage.setItem('schedRows',JSON.stringify(rows));}
 function schedReset(){if(confirm('放弃本机全部修改，恢复为线上基线版本？')){localStorage.removeItem('schedRows');location.reload();}}
@@ -310339,9 +310340,9 @@ function renderAbout(c){
 }
 
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.16 / Versi</span></div>
+  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.58.17 / Versi</span></div>
     <div style="padding:16px;">
-      <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.14 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>排课表 V2 · 页内交互编辑</strong>：编辑模式下直接添加排课/点改老师/状态出勤点击循环/替班备注/删行 · 本地草稿(localStorage) + 「导出给Leo」归档双保险 · 老师「只看我的」保留 · 放弃飞书多维表格迁移（app权限墙+机房IP风控双重封锁）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.15 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🔧 <strong>修复排课表入口失效</strong>：主页📅卡片 hash 格式与路由解析不一致（#/schedule→/schedule 落入主页兜底），改 #schedule · 该 bug 自 V4.58.13 起存在（RCO 线上审核 UX 自查项"入口可达性"漏检，已补）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.16 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>补排课表入口：CA 进阶课页头部右侧新增「📅 排课表」按钮</strong>（按用户原始需求"CA 进阶课右侧"补齐；此前仅主页卡片可达）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
+      <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.14 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>排课表 V2 · 页内交互编辑</strong>：编辑模式下直接添加排课/点改老师/状态出勤点击循环/替班备注/删行 · 本地草稿(localStorage) + 「导出给Leo」归档双保险 · 老师「只看我的」保留 · 放弃飞书多维表格迁移（app权限墙+机房IP风控双重封锁）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.15 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🔧 <strong>修复排课表入口失效</strong>：主页📅卡片 hash 格式与路由解析不一致（#/schedule→/schedule 落入主页兜底），改 #schedule · 该 bug 自 V4.58.13 起存在（RCO 线上审核 UX 自查项"入口可达性"漏检，已补）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.16 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>补排课表入口：CA 进阶课页头部右侧新增「📅 排课表」按钮</strong>（按用户原始需求"CA 进阶课右侧"补齐；此前仅主页卡片可达）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.17 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🔧 <strong>修复「✏️编辑模式」按钮无反应</strong>：按钮 onclick 改为 schedToggleEdit() 辅助函数（原 attr 内嵌三元拼接在 Chrome 实际编译产物中异常）· 无头浏览器 3 连击实测通过</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.13 (2026-12-19)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>每周排课表V1</strong>：主页CA进阶课右侧新增入口 · 本周实际+下周待排 · 管理全览/老师过滤双视角 · 考勤(缺勤/迟到/替班)累积 · 飞书多维表格版待权限开通迁移<br>📓 <strong>12-19日记</strong>：BIT 11新+21库已收 → BIO 11/11 PASS（8 FAIL当场修正，含 Rp 金额写法考点勘误）· 词域：发票/分类/选词/查词典/金额规范/缩写规则<br>🔧 keliru formsNote 空值修补 · 词库 3826→3837</div></div>
                                 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.13 (2026-12-19)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">ukbi_kaidah Day3 演讲短文补齐：🗂️ 公文写作的有效句（87 词 · 朗读+中文翻译），与 Day1/Day2 三卡对齐，修复 RCO 复核 warn9（speeches 缺失提示）。</div></div><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.13 (2026-12-19)</div>
                 <div style="font-size:13px;color:var(--text-dim);line-height:1.7">ukbi_kaidah Day3 上线（latihan 1.5-1.9 词缀/选词/连词/句构/有效句；CA day3；bitVocabDB +9；vocabDB +11；修复 caLvNorm 中文 level 徽章 undefined 与统计 NaN）</div>
