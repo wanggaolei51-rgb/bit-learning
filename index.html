@@ -5518,7 +5518,7 @@ function renderSchedule(c){
     var b=document.createElement('button'); b.className='sched-tab'; b.dataset.tab=k;
     b.textContent={schedule:'周课表',roster:'讲师名册',stats:'出勤统计',logs:'变更记录'}[k];
     if((s.activeTab||'schedule')===k) b.classList.add('on');
-    b.addEventListener('click', function(){ s.activeTab=k; schedSave(); schedRenderMain(wrap); });
+    b.addEventListener('click', function(){ var st=schedLoad(); st.activeTab=k; schedSave(); schedRenderMain(wrap); });
     tabs.appendChild(b);
   });
 
