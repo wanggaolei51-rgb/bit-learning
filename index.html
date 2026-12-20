@@ -5483,6 +5483,7 @@ function renderSchedule(c){
   c.innerHTML = '';
   var wrap = document.createElement('div'); wrap.className='sched-wrap';
   c.appendChild(wrap);
+  var oldDrawer=document.getElementById('schedDrawer'); if(oldDrawer) oldDrawer.remove();
 
   /* 顶栏：身份切换 + KPI + 页签 + 周导航 + 数据操作 */
   var top = document.createElement('div'); top.className='sched-top';
@@ -5867,10 +5868,11 @@ function schedRenderRoster(body){
       schedToast('已加入名册');
     }
     schedEditingRosterId=null;
+    window._schedRName=''; window._schedRUser=''; window._schedRSub=''; window._schedRType='internal'; window._schedRRole='teacher';
     schedSave(); schedRenderMain(body.parentElement);
   });
   var cancelB=document.createElement('button'); cancelB.className='sched-btn'; cancelB.textContent='取消编辑';
-  cancelB.addEventListener('click', function(){ schedEditingRosterId=null; schedRenderMain(body.parentElement); });
+  cancelB.addEventListener('click', function(){ schedEditingRosterId=null; window._schedRName=''; window._schedRUser=''; window._schedRSub=''; window._schedRType='internal'; window._schedRRole='teacher'; schedRenderMain(body.parentElement); });
   bwrap.appendChild(saveB); bwrap.appendChild(cancelB);
   p2.appendChild(bwrap);
   body.appendChild(p2);
