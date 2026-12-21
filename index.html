@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.61.2</title>
+<title>LEO-BIR V4.61.3</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.61.2 · 12-20日报笔记(11新+6修+25条日记) + 排课五连修 · 12-21</div>
+    <div class="ver">V4.61.3 · 排课V4增强(基线149条+自定义时段+1-3师多段) + 任务书区间化 + 版本累计看板 · 12-21</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -5382,13 +5382,16 @@ function updateNav(){document.querySelectorAll(".nav-list li").forEach(li=>{li.c
 /* ================= 排课 V3 =================
    周视图卡片 + 抽屉编辑表单 + 讲师名册 + 出勤统计 + 变更日志 + JSON备份导入导出
    架构纪律：所有事件一律 addEventListener 绑定，生成的 HTML 中禁止内联 onclick */
-const SCHED_LS_KEY = 'bir_sched_v3';
+const SCHED_LS_KEY = 'bir_sched_v4';
 const SCHED_SLOTS = ['08:00-09:30','10:00-11:30','13:00-14:30','15:00-16:30','19:00-20:30','20:00-22:00','10:00-17:00'];
 const SCHED_STATUS = ['待排','已排','已完成','请假','取消'];
 const SCHED_STATUS_CLS = { '待排':'sched-st-planned','已排':'sched-st-booked','已完成':'sched-st-done','请假':'sched-st-leave','取消':'sched-st-cancel' };
 const SCHED_ATT = ['','正常','缺勤','迟到'];
 const SCHED_ATT_CLS = { '正常':'sched-at-ok','缺勤':'sched-at-bad','迟到':'sched-at-late' };
 var schedStateCache = null;
+/* ---------- 线上基线：用户备份导入 2026-12-21（4 讲师 + 149 条排课 2026-07-15→12-27） ---------- */
+const SCHED_BASELINE = {"users":[{"id":"u_admin","name":"Lei","username":"lei","subject":"统筹排课","role":"admin","type":"internal","active":true},{"id":"u6ya04","name":"Ela","username":"Guru","subject":"BAHASA","role":"teacher","type":"internal","active":true},{"id":"ukf8vq","name":"Guru Dian","username":"Dian","subject":"—","role":"teacher","type":"internal","active":true},{"id":"ufnu1t","name":"Guru Vanessa","username":"Vanessa","subject":"Bahasa","role":"teacher","type":"internal","active":true}],"courses":[{"id":"cuj5bkjt","date":"2026-12-16","slot":"","title":"📐 Kaidah Bab1 · Day1 大写斜体+介词合成词","topic":"📐 Kaidah Bab1 · Day1 大写斜体+介词合成词","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"系统迁移","updatedAt":"2026-12-21 00:31","src":"cal:2026-12-16"},{"id":"c8xu0nf5","date":"2026-12-17","slot":"","title":"📐 Kaidah Bab1 · Day2 标点数字+标准词借词","topic":"📐 Kaidah Bab1 · Day2 标点数字+标准词借词","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"系统迁移","updatedAt":"2026-12-21 00:31","src":"cal:2026-12-17"},{"id":"c08hcdmp","date":"2026-12-19","slot":"","title":"📐 Kaidah Bab1 · Day3 词缀选词连词句构有效句","topic":"📐 Kaidah Bab1 · Day3 词缀选词连词句构有效句","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"系统迁移","updatedAt":"2026-12-21 00:31","src":"cal:2026-12-19"},{"id":"cinf8zg7","date":"2026-12-21","slot":"","title":"📖 Membaca Bab2 · Day1 主题主旨与作者意图","topic":"📖 Membaca Bab2 · Day1 主题主旨与作者意图","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"待排","attendance":"","confirmed":false,"note":"","updatedBy":"系统迁移","updatedAt":"2026-12-21 00:31","src":"cal:2026-12-21"},{"id":"cq28h3bv","date":"2026-12-22","slot":"","title":"📖 Membaca Bab2 · Day2 明示信息与释义改写","topic":"📖 Membaca Bab2 · Day2 明示信息与释义改写","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"待排","attendance":"","confirmed":false,"note":"","updatedBy":"系统迁移","updatedAt":"2026-12-21 00:31","src":"cal:2026-12-22"},{"id":"clc6s0ka","date":"2026-12-23","slot":"","title":"📖 Membaca Bab2 · Day3 词义代词与指代","topic":"📖 Membaca Bab2 · Day3 词义代词与指代","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"待排","attendance":"","confirmed":false,"note":"","updatedBy":"系统迁移","updatedAt":"2026-12-21 00:31","src":"cal:2026-12-23"},{"id":"ch6u6u8y","date":"2026-12-24","slot":"19:00-20:30","title":"📖 Membaca Bab2 · Day4 文本结构与段际关系","topic":"📖 Membaca Bab2 · Day4 文本结构与段际关系","teacherId":"ufnu1t","teacherName":null,"subTeacherId":null,"status":"已排","attendance":"","confirmed":false,"note":"","updatedBy":"Lei","updatedAt":"2026-12-21 00:40","src":"cal:2026-12-24"},{"id":"crn55glh","date":"2026-12-25","slot":"","title":"📖 Membaca Bab2 · Day5 推断结论与事实观点","topic":"📖 Membaca Bab2 · Day5 推断结论与事实观点","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"待排","attendance":"","confirmed":false,"note":"","updatedBy":"系统迁移","updatedAt":"2026-12-21 00:31","src":"cal:2026-12-25"},{"id":"crwvz61t","date":"2026-12-26","slot":"","title":"📖 Menulis Bab3 · Day6 审题段落与有效句","topic":"📖 Menulis Bab3 · Day6 审题段落与有效句","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"待排","attendance":"","confirmed":false,"note":"","updatedBy":"系统迁移","updatedAt":"2026-12-21 00:31","src":"cal:2026-12-26"},{"id":"c146ucmv","src":"cal:2026-07-15","date":"2026-07-15","slot":"19:00-20:30","title":"第2课 · 场景对话","topic":"第2课 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cdizwzg5","src":"cal:2026-07-16","date":"2026-07-16","slot":"19:00-20:30","title":"第3课-冶炼 · 演讲+复习","topic":"第3课-冶炼 · 演讲+复习","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cak70krf","src":"cal:2026-07-17","date":"2026-07-17","slot":"19:00-20:30","title":"词汇+语法+语型","topic":"词汇+语法+语型","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cl5eyqb5","src":"cal:2026-07-18","date":"2026-07-18","slot":"19:00-20:30","title":"复习+语型+对话","topic":"复习+语型+对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cnqyvtod","src":"cal:2026-07-19","date":"2026-07-19","slot":"19:00-20:30","title":"复习+演讲","topic":"复习+演讲","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cs63lj4v","src":"cal:2026-07-20","date":"2026-07-20","slot":"19:00-20:30","title":"词汇+语法+问路基础","topic":"词汇+语法+问路基础","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c1div2mm","src":"cal:2026-07-21","date":"2026-07-21","slot":"19:00-20:30","title":"复习+指路对话+地图阅读","topic":"复习+指路对话+地图阅读","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cerppyc8","src":"cal:2026-07-22","date":"2026-07-22","slot":"19:00-20:30","title":"复习+演讲+印尼地理","topic":"复习+演讲+印尼地理","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c5qfolxf","src":"cal:2026-07-23","date":"2026-07-23","slot":"19:00-20:30","title":"🗺️ 全球镍产业地图","topic":"🗺️ 全球镍产业地图","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c2eab6us","src":"cal:2026-07-24","date":"2026-07-24","slot":"19:00-20:30","title":"🏭 镍产业基础词汇","topic":"🏭 镍产业基础词汇","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cgcs0al4","src":"cal:2026-07-25","date":"2026-07-25","slot":"19:00-20:30","title":"💼 商务对话","topic":"💼 商务对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c440b1ix","src":"cal:2026-07-26","date":"2026-07-26","slot":"19:00-20:30","title":"📊 高级应用+测试","topic":"📊 高级应用+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c7k0naee","src":"cal:2026-07-27","date":"2026-07-27","slot":"19:00-20:30","title":"💬 常用句 · 词汇+语法","topic":"💬 常用句 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cv2zjnb4","src":"cal:2026-07-28","date":"2026-07-28","slot":"19:00-20:30","title":"💬 常用句 · 场景对话","topic":"💬 常用句 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cawoeimj","src":"cal:2026-07-29","date":"2026-07-29","slot":"19:00-20:30","title":"💬 常用句 · 演讲+测试","topic":"💬 常用句 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cpn3jjs4","src":"cal:2026-07-30","date":"2026-07-30","slot":"19:00-20:30","title":"🌤️ 天气 · 词汇+语法","topic":"🌤️ 天气 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"co3nzr7f","src":"cal:2026-07-31","date":"2026-07-31","slot":"19:00-20:30","title":"🌤️ 天气 · 场景对话","topic":"🌤️ 天气 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"ciz86m4d","src":"cal:2026-08-01","date":"2026-08-01","slot":"19:00-20:30","title":"🌤️ 天气 · 演讲+测试","topic":"🌤️ 天气 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c3nt6wy1","src":"cal:2026-08-02","date":"2026-08-02","slot":"19:00-20:30","title":"🏥 就医 · 词汇+语法","topic":"🏥 就医 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cc7stmkl","src":"cal:2026-08-03","date":"2026-08-03","slot":"19:00-20:30","title":"🏥 就医 · 场景对话","topic":"🏥 就医 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cc1iziow","src":"cal:2026-08-04","date":"2026-08-04","slot":"19:00-20:30","title":"🏥 就医 · 演讲+测试","topic":"🏥 就医 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c1eviruo","src":"cal:2026-08-05","date":"2026-08-05","slot":"19:00-20:30","title":"🛒 购物·综合","topic":"🛒 购物·综合","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c010wdfb","src":"cal:2026-08-06","date":"2026-08-06","slot":"19:00-20:30","title":"📮 地址·综合","topic":"📮 地址·综合","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"chvrjp8y","src":"cal:2026-08-07","date":"2026-08-07","slot":"19:00-20:30","title":"🛒 超市·综合","topic":"🛒 超市·综合","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"crin1sll","src":"cal:2026-08-09","date":"2026-08-09","slot":"19:00-20:30","title":"📜 UKBI 5级 · 语法+词汇","topic":"📜 UKBI 5级 · 语法+词汇","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c68ld7hf","src":"cal:2026-08-10","date":"2026-08-10","slot":"19:00-20:30","title":"📜 UKBI 5级 · 听力+阅读","topic":"📜 UKBI 5级 · 听力+阅读","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"ctpum2t5","src":"cal:2026-08-11","date":"2026-08-11","slot":"19:00-20:30","title":"📜 UKBI 5级 · 口语+写作","topic":"📜 UKBI 5级 · 口语+写作","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cgilv9gl","src":"cal:2026-08-12","date":"2026-08-12","slot":"19:00-20:30","title":"📜 UKBI 5级 · 核心思维导图","topic":"📜 UKBI 5级 · 核心思维导图","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"ca9lctxx","src":"cal:2026-08-13","date":"2026-08-13","slot":"19:00-20:30","title":"📖 Day 1 · Bab 1-3 观点·经历·比较","topic":"📖 Day 1 · Bab 1-3 观点·经历·比较","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cyriy5ex","src":"cal:2026-08-14","date":"2026-08-14","slot":"19:00-20:30","title":"📖 Day 2 · Bab 4-6 连接词·职场·礼貌","topic":"📖 Day 2 · Bab 4-6 连接词·职场·礼貌","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"ccmjuetk","src":"cal:2026-08-15","date":"2026-08-15","slot":"19:00-20:30","title":"📖 Day 3 · Bab 7-9 阅读·口语·综合","topic":"📖 Day 3 · Bab 7-9 阅读·口语·综合","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cxmryh7g","src":"cal:2026-08-16","date":"2026-08-16","slot":"19:00-20:30","title":"📜 UKBI 5级 · 真题模拟日","topic":"📜 UKBI 5级 · 真题模拟日","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c4dfgngz","src":"cal:2026-08-17","date":"2026-08-17","slot":"19:00-20:30","title":"💝 情感及生活 · Day 1","topic":"💝 情感及生活 · Day 1","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cobu4iat","src":"cal:2026-08-18","date":"2026-08-18","slot":"19:00-20:30","title":"💝 情感及生活 · Day 2","topic":"💝 情感及生活 · Day 2","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"co7og6jk","src":"cal:2026-08-19","date":"2026-08-19","slot":"19:00-20:30","title":"💝 情感及生活 · Day 3","topic":"💝 情感及生活 · Day 3","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c94d98ir","src":"cal:2026-08-20","date":"2026-08-20","slot":"19:00-20:30","title":"❓ 问题 · Day 1 · 词汇+语法","topic":"❓ 问题 · Day 1 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c8biddda","src":"cal:2026-08-21","date":"2026-08-21","slot":"19:00-20:30","title":"❓ 问题 · Day 2 · 场景对话","topic":"❓ 问题 · Day 2 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cagfoooi","src":"cal:2026-08-22","date":"2026-08-22","slot":"19:00-20:30","title":"❓ 问题 · Day 3 · 演讲+测试","topic":"❓ 问题 · Day 3 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"csbzghg7","src":"cal:2026-08-23","date":"2026-08-23","slot":"19:00-20:30","title":"🚗 交通 · Day 1 · 词汇+语法","topic":"🚗 交通 · Day 1 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c9bsw042","src":"cal:2026-08-24","date":"2026-08-24","slot":"19:00-20:30","title":"🚗 交通 · Day 2 · 场景对话","topic":"🚗 交通 · Day 2 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c7zvycqw","src":"cal:2026-08-25","date":"2026-08-25","slot":"19:00-20:30","title":"🚗 交通 · Day 3 · 演讲+测试","topic":"🚗 交通 · Day 3 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c8yaprk9","src":"cal:2026-08-26","date":"2026-08-26","slot":"19:00-20:30","title":"🛍️ 购物 · Day 1 · 词汇+语法","topic":"🛍️ 购物 · Day 1 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c2me9zz0","src":"cal:2026-08-27","date":"2026-08-27","slot":"19:00-20:30","title":"🛍️ 购物 · Day 2 · 场景对话","topic":"🛍️ 购物 · Day 2 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cyeu0epb","src":"cal:2026-08-28","date":"2026-08-28","slot":"19:00-20:30","title":"🛍️ 购物 · Day 3 · 演讲+测试","topic":"🛍️ 购物 · Day 3 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"ciyfzmga","src":"cal:2026-08-29","date":"2026-08-29","slot":"19:00-20:30","title":"🍽️ 饮食 · Day 1 · 词汇+语法","topic":"🍽️ 饮食 · Day 1 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c2u0v0el","src":"cal:2026-08-30","date":"2026-08-30","slot":"19:00-20:30","title":"🍽️ 饮食 · Day 2 · 场景对话","topic":"🍽️ 饮食 · Day 2 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cspwoke7","src":"cal:2026-08-31","date":"2026-08-31","slot":"19:00-20:30","title":"🍽️ 饮食 · Day 3 · 演讲+测试","topic":"🍽️ 饮食 · Day 3 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c3nxx7r5","src":"cal:2026-09-01","date":"2026-09-01","slot":"19:00-20:30","title":"🏨 住宿 · Day 1 · 词汇+语法","topic":"🏨 住宿 · Day 1 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c7nvy8xa","src":"cal:2026-09-02","date":"2026-09-02","slot":"19:00-20:30","title":"🏨 住宿 · Day 2 · 场景对话","topic":"🏨 住宿 · Day 2 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c1ik6s73","src":"cal:2026-09-03","date":"2026-09-03","slot":"19:00-20:30","title":"🏨 住宿 · Day 3 · 演讲+测试","topic":"🏨 住宿 · Day 3 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c7i77kf1","src":"cal:2026-09-04","date":"2026-09-04","slot":"19:00-20:30","title":"✈️ 旅行 · Day 1 · 词汇+语法","topic":"✈️ 旅行 · Day 1 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cl9jo5hv","src":"cal:2026-09-05","date":"2026-09-05","slot":"19:00-20:30","title":"✈️ 旅行 · Day 2 · 场景对话","topic":"✈️ 旅行 · Day 2 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cmoetrw7","src":"cal:2026-09-06","date":"2026-09-06","slot":"19:00-20:30","title":"✈️ 旅行 · Day 3 · 演讲+测试","topic":"✈️ 旅行 · Day 3 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cowiv6hw","src":"cal:2026-09-07","date":"2026-09-07","slot":"19:00-20:30","title":"🏫 学校·教育·时间日期 · Day 1 · 词汇+语法","topic":"🏫 学校·教育·时间日期 · Day 1 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"crkvc9ts","src":"cal:2026-09-08","date":"2026-09-08","slot":"19:00-20:30","title":"🏫 学校·教育·时间日期 · Day 2 · 场景对话","topic":"🏫 学校·教育·时间日期 · Day 2 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c76nxds7","src":"cal:2026-09-09","date":"2026-09-09","slot":"19:00-20:30","title":"🏫 学校·教育·时间日期 · Day 3 · 演讲+测试","topic":"🏫 学校·教育·时间日期 · Day 3 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"caaak320","src":"cal:2026-09-10","date":"2026-09-10","slot":"19:00-20:30","title":"🏃 运动·身体 · Day 1 · 词汇+语法","topic":"🏃 运动·身体 · Day 1 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"clgjpty9","src":"cal:2026-09-11","date":"2026-09-11","slot":"19:00-20:30","title":"🏃 运动·身体 · Day 2 · 场景对话","topic":"🏃 运动·身体 · Day 2 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"co6s1jgl","src":"cal:2026-09-12","date":"2026-09-12","slot":"19:00-20:30","title":"🏃 运动·身体 · Day 3 · 演讲+测试","topic":"🏃 运动·身体 · Day 3 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c1r3xajd","src":"cal:2026-09-13","date":"2026-09-13","slot":"19:00-20:30","title":"🏃 身体·运动 · 综合","topic":"🏃 身体·运动 · 综合","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cfgm66jm","src":"cal:2026-09-14","date":"2026-09-14","slot":"19:00-20:30","title":"💼 面试 · Day 1 · 词汇+语法","topic":"💼 面试 · Day 1 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"csx4hkqg","src":"cal:2026-09-15","date":"2026-09-15","slot":"19:00-20:30","title":"💼 面试 · Day 2 · 场景对话","topic":"💼 面试 · Day 2 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cvr46djt","src":"cal:2026-09-16","date":"2026-09-16","slot":"19:00-20:30","title":"💼 面试 · Day 3 · 演讲+测试","topic":"💼 面试 · Day 3 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"coq98te8","src":"cal:2026-09-17","date":"2026-09-17","slot":"19:00-20:30","title":"🏢 办公室工作 · Day 1 · 词汇+语法","topic":"🏢 办公室工作 · Day 1 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cgu5hh3u","src":"cal:2026-09-18","date":"2026-09-18","slot":"19:00-20:30","title":"🏢 办公室工作 · Day 2 · 场景对话","topic":"🏢 办公室工作 · Day 2 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cyux3se6","src":"cal:2026-09-19","date":"2026-09-19","slot":"19:00-20:30","title":"🏢 办公室工作 · Day 3 · 演讲+测试","topic":"🏢 办公室工作 · Day 3 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cpen87cp","src":"cal:2026-09-20","date":"2026-09-20","slot":"19:00-20:30","title":"🏭 现场工作 · Day 1 · 词汇+语法","topic":"🏭 现场工作 · Day 1 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cuk96sly","src":"cal:2026-09-21","date":"2026-09-21","slot":"19:00-20:30","title":"🏭 现场工作 · Day 2 · 场景对话","topic":"🏭 现场工作 · Day 2 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"csomo5ji","src":"cal:2026-09-22","date":"2026-09-22","slot":"19:00-20:30","title":"🏭 现场工作 · Day 3 · 演讲+测试","topic":"🏭 现场工作 · Day 3 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cmei8syx","src":"cal:2026-09-23","date":"2026-09-23","slot":"19:00-20:30","title":"✈️ 出差工作 · Day 1 · 词汇+语法","topic":"✈️ 出差工作 · Day 1 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cyj6lx7q","src":"cal:2026-09-24","date":"2026-09-24","slot":"19:00-20:30","title":"✈️ 出差工作 · Day 2 · 场景对话","topic":"✈️ 出差工作 · Day 2 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cu1wfe7f","src":"cal:2026-09-25","date":"2026-09-25","slot":"19:00-20:30","title":"✈️ 出差工作 · Day 3 · 演讲+测试","topic":"✈️ 出差工作 · Day 3 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cxiz2894","src":"cal:2026-09-26","date":"2026-09-26","slot":"19:00-20:30","title":"🤝 工作谈判 · Day 1 · 词汇+语法","topic":"🤝 工作谈判 · Day 1 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"col18zvv","src":"cal:2026-09-27","date":"2026-09-27","slot":"19:00-20:30","title":"🤝 工作谈判 · Day 2 · 场景对话","topic":"🤝 工作谈判 · Day 2 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cd2bpb5d","src":"cal:2026-09-28","date":"2026-09-28","slot":"19:00-20:30","title":"🤝 工作谈判 · Day 3 · 演讲+测试","topic":"🤝 工作谈判 · Day 3 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cs8qctyk","src":"cal:2026-09-29","date":"2026-09-29","slot":"19:00-20:30","title":"词汇+语法+语型","topic":"词汇+语法+语型","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c6zbi38x","src":"cal:2026-09-30","date":"2026-09-30","slot":"19:00-20:30","title":"第2课 · 场景对话","topic":"第2课 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cuaxwany","src":"cal:2026-10-01","date":"2026-10-01","slot":"19:00-20:30","title":"第3课 · 演讲+复习","topic":"第3课 · 演讲+复习","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c9f59o1u","src":"cal:2026-10-02","date":"2026-10-02","slot":"19:00-20:30","title":"词汇+语法+语型","topic":"词汇+语法+语型","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c0x6ct5r","src":"cal:2026-10-03","date":"2026-10-03","slot":"19:00-20:30","title":"第2课 · 场景对话","topic":"第2课 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cub0xhyr","src":"cal:2026-10-04","date":"2026-10-04","slot":"19:00-20:30","title":"第3课 · 演讲+复习","topic":"第3课 · 演讲+复习","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c0ad1406","src":"cal:2026-10-05","date":"2026-10-05","slot":"19:00-20:30","title":"词汇+语法+语型","topic":"词汇+语法+语型","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"crqivdtz","src":"cal:2026-10-06","date":"2026-10-06","slot":"19:00-20:30","title":"第2课 · 场景对话","topic":"第2课 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cmy2hd76","src":"cal:2026-10-07","date":"2026-10-07","slot":"19:00-20:30","title":"第3课 · 演讲+复习","topic":"第3课 · 演讲+复习","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"crbgqabj","src":"cal:2026-10-08","date":"2026-10-08","slot":"19:00-20:30","title":"词汇+语法+语型","topic":"词汇+语法+语型","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cu1sq1am","src":"cal:2026-10-09","date":"2026-10-09","slot":"19:00-20:30","title":"第2课 · 场景对话","topic":"第2课 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cu460iby","src":"cal:2026-10-10","date":"2026-10-10","slot":"19:00-20:30","title":"第3课 · 演讲+复习","topic":"第3课 · 演讲+复习","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c4nxswp4","src":"cal:2026-10-11","date":"2026-10-11","slot":"19:00-20:30","title":"📊 周汇报 · 第1课 · 语法+词汇","topic":"📊 周汇报 · 第1课 · 语法+词汇","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cz45cuqd","src":"cal:2026-10-12","date":"2026-10-12","slot":"19:00-20:30","title":"📊 周汇报 · 第2课 · 场景对话","topic":"📊 周汇报 · 第2课 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cpgc7q3b","src":"cal:2026-10-13","date":"2026-10-13","slot":"19:00-20:30","title":"📊 周汇报 · 第3课 · 演讲+测试","topic":"📊 周汇报 · 第3课 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"csd69kzm","src":"cal:2026-10-14","date":"2026-10-14","slot":"19:00-20:30","title":"📈 月报汇报 · 第1课 · 语法+词汇","topic":"📈 月报汇报 · 第1课 · 语法+词汇","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c0cjq8o5","src":"cal:2026-10-15","date":"2026-10-15","slot":"19:00-20:30","title":"📈 月报汇报 · 第2课 · 场景对话","topic":"📈 月报汇报 · 第2课 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cytcziq4","src":"cal:2026-10-16","date":"2026-10-16","slot":"19:00-20:30","title":"📈 月报汇报 · 第3课 · 演讲+测试","topic":"📈 月报汇报 · 第3课 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cwqs6olj","src":"cal:2026-10-17","date":"2026-10-17","slot":"19:00-20:30","title":"🎓 UKBI认证 · 第1课 · 词汇+语法","topic":"🎓 UKBI认证 · 第1课 · 词汇+语法","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c2urnmlp","src":"cal:2026-10-18","date":"2026-10-18","slot":"19:00-20:30","title":"🎓 UKBI认证 · 第2课 · 场景对话","topic":"🎓 UKBI认证 · 第2课 · 场景对话","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c4h727ah","src":"cal:2026-10-19","date":"2026-10-19","slot":"19:00-20:30","title":"🎓 UKBI认证 · 第3课 · 演讲+测试","topic":"🎓 UKBI认证 · 第3课 · 演讲+测试","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"czezmocl","src":"cal:2026-10-20","date":"2026-10-20","slot":"19:00-20:30","title":"🎯 UKBI实战 · 第1课 · 听力+语法反应","topic":"🎯 UKBI实战 · 第1课 · 听力+语法反应","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cxkxrcht","src":"cal:2026-10-21","date":"2026-10-21","slot":"19:00-20:30","title":"🎯 UKBI实战 · 第2课 · 阅读+写作","topic":"🎯 UKBI实战 · 第2课 · 阅读+写作","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cysknwea","src":"cal:2026-10-22","date":"2026-10-22","slot":"19:00-20:30","title":"🎯 UKBI实战 · 第3课 · 口语+套餐+等级","topic":"🎯 UKBI实战 · 第3课 · 口语+套餐+等级","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cuyq3za1","src":"cal:2026-10-23","date":"2026-10-23","slot":"19:00-20:30","title":"⚡ UKBI冲刺 · 第1课 · 模拟训练+时间管理","topic":"⚡ UKBI冲刺 · 第1课 · 模拟训练+时间管理","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c1psr5w8","src":"cal:2026-10-24","date":"2026-10-24","slot":"19:00-20:30","title":"⚡ UKBI冲刺 · 第2课 · 心理调适+应急方案","topic":"⚡ UKBI冲刺 · 第2课 · 心理调适+应急方案","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cqpr23su","src":"cal:2026-10-25","date":"2026-10-25","slot":"19:00-20:30","title":"⚡ UKBI冲刺 · 第3课 · 成绩分析+重考规划","topic":"⚡ UKBI冲刺 · 第3课 · 成绩分析+重考规划","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cg1sk4of","src":"cal:2026-10-26","date":"2026-10-26","slot":"19:00-20:30","title":"🎧 UKBI复盘一 · 第1课 · 听力策略+节奏","topic":"🎧 UKBI复盘一 · 第1课 · 听力策略+节奏","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"ctafuqa7","src":"cal:2026-10-27","date":"2026-10-27","slot":"19:00-20:30","title":"🎧 UKBI复盘一 · 第2课 · 阅读策略+结构分析","topic":"🎧 UKBI复盘一 · 第2课 · 阅读策略+结构分析","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c6tbd3kb","src":"cal:2026-10-28","date":"2026-10-28","slot":"19:00-20:30","title":"🎧 UKBI复盘一 · 第3课 · 模考复盘+心理调适","topic":"🎧 UKBI复盘一 · 第3课 · 模考复盘+心理调适","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"caf18j4k","src":"cal:2026-10-29","date":"2026-10-29","slot":"19:00-20:30","title":"✍️ UKBI复盘二 · 第1课 · 写作框架+论证","topic":"✍️ UKBI复盘二 · 第1课 · 写作框架+论证","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c9boyc3l","src":"cal:2026-10-30","date":"2026-10-30","slot":"19:00-20:30","title":"✍️ UKBI复盘二 · 第2课 · 口语模拟+表达","topic":"✍️ UKBI复盘二 · 第2课 · 口语模拟+表达","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"ct9suc8x","src":"cal:2026-10-31","date":"2026-10-31","slot":"19:00-20:30","title":"✍️ UKBI复盘二 · 第3课 · 成绩评估+决策","topic":"✍️ UKBI复盘二 · 第3课 · 成绩评估+决策","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cvp9aari","src":"cal:2026-11-10","date":"2026-11-10","slot":"19:00-20:30","title":"🎓 UKBI 5级 · 第1课 · Madya目标与备考规划","topic":"🎓 UKBI 5级 · 第1课 · Madya目标与备考规划","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cfz7lgay","src":"cal:2026-11-11","date":"2026-11-11","slot":"19:00-20:30","title":"🎓 UKBI 5级 · 第2课 · 弱项强化与模考","topic":"🎓 UKBI 5级 · 第2课 · 弱项强化与模考","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c6u4a319","src":"cal:2026-11-12","date":"2026-11-12","slot":"19:00-20:30","title":"🎓 UKBI 5级 · 第3课 · 出分解读与证书规划","topic":"🎓 UKBI 5级 · 第3课 · 出分解读与证书规划","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c3a6hm4w","src":"cal:2026-11-13","date":"2026-11-13","slot":"19:00-20:30","title":"🎓 UKBI B套 · 第1课 · 听力专项模拟","topic":"🎓 UKBI B套 · 第1课 · 听力专项模拟","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c3448ivu","src":"cal:2026-11-14","date":"2026-11-14","slot":"19:00-20:30","title":"🎓 UKBI B套 · 第2课 · 阅读与写作专项","topic":"🎓 UKBI B套 · 第2课 · 阅读与写作专项","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"clysefw6","src":"cal:2026-11-15","date":"2026-11-15","slot":"19:00-20:30","title":"🎓 UKBI B套 · 第3课 · 口语临场与成绩规划","topic":"🎓 UKBI B套 · 第3课 · 口语临场与成绩规划","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cfh63lws","src":"cal:2026-11-16","date":"2026-11-16","slot":"19:00-20:30","title":"🎓 UKBI C套 · 第1课 · 听力题型精讲","topic":"🎓 UKBI C套 · 第1课 · 听力题型精讲","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cs70wxqc","src":"cal:2026-11-17","date":"2026-11-17","slot":"19:00-20:30","title":"🎓 UKBI C套 · 第2课 · 应用文阅读与写作","topic":"🎓 UKBI C套 · 第2课 · 应用文阅读与写作","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cdivr1l9","src":"cal:2026-11-18","date":"2026-11-18","slot":"19:00-20:30","title":"🎓 UKBI C套 · 第3课 · 报名放榜与证书规划","topic":"🎓 UKBI C套 · 第3课 · 报名放榜与证书规划","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cq43f6e5","src":"cal:2026-11-19","date":"2026-11-19","slot":"19:00-20:30","title":"🎓 UKBI D套 · 第1课 · 全真模考与时间管理","topic":"🎓 UKBI D套 · 第1课 · 全真模考与时间管理","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cy6y7y5m","src":"cal:2026-11-20","date":"2026-11-20","slot":"19:00-20:30","title":"🎓 UKBI D套 · 第2课 · 陷阱题与干扰项攻坚","topic":"🎓 UKBI D套 · 第2课 · 陷阱题与干扰项攻坚","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cb28ortt","src":"cal:2026-11-21","date":"2026-11-21","slot":"19:00-20:30","title":"🎓 UKBI D套 · 第3课 · 提分冲刺与临场策略","topic":"🎓 UKBI D套 · 第3课 · 提分冲刺与临场策略","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"ctbfjv74","src":"cal:2026-11-22","date":"2026-11-22","slot":"19:00-20:30","title":"🎓 UKBI E套 · 第1课 · 听力推断：态度与语气","topic":"🎓 UKBI E套 · 第1课 · 听力推断：态度与语气","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"ci3fd16g","src":"cal:2026-11-25","date":"2026-11-25","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day1 听力对话20题","topic":"🅿️1 UKBI第1套 · Day1 听力对话20题","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"caba4xku","src":"cal:2026-11-26","date":"2026-11-26","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day2 听力独白20题","topic":"🅿️1 UKBI第1套 · Day2 听力独白20题","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cik42noi","src":"cal:2026-11-27","date":"2026-11-27","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day3 语法25题","topic":"🅿️1 UKBI第1套 · Day3 语法25题","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"czfjzycq","src":"cal:2026-11-28","date":"2026-11-28","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day4 阅读24题","topic":"🅿️1 UKBI第1套 · Day4 阅读24题","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cn1o2bl0","src":"cal:2026-11-29","date":"2026-11-29","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day5 写作口语+复盘","topic":"🅿️1 UKBI第1套 · Day5 写作口语+复盘","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c9yf64zx","src":"cal:2026-11-23","date":"2026-11-23","slot":"19:00-20:30","title":"🎓 UKBI E套 · 第2课 · 长难句与指代追踪","topic":"🎓 UKBI E套 · 第2课 · 长难句与指代追踪","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c9pi5el9","src":"cal:2026-11-24","date":"2026-11-24","slot":"19:00-20:30","title":"🎓 UKBI E套 · 第3课 · 写作风格与叙述连贯","topic":"🎓 UKBI E套 · 第3课 · 写作风格与叙述连贯","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cc7u7lb6","src":"cal:2026-12-01","date":"2026-12-01","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day6 听力对话二刷","topic":"🅿️1 UKBI第1套 · Day6 听力对话二刷","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cqwguz0f","src":"cal:2026-12-02","date":"2026-12-02","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day7 听力独白二刷","topic":"🅿️1 UKBI第1套 · Day7 听力独白二刷","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c2jku9d5","src":"cal:2026-12-03","date":"2026-12-03","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day8 语法二刷","topic":"🅿️1 UKBI第1套 · Day8 语法二刷","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cofii0ef","src":"cal:2026-12-04","date":"2026-12-04","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day9 阅读二刷","topic":"🅿️1 UKBI第1套 · Day9 阅读二刷","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"ce79cw7a","src":"cal:2026-12-05","date":"2026-12-05","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day10 写作口语二刷+全真复盘","topic":"🅿️1 UKBI第1套 · Day10 写作口语二刷+全真复盘","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c9f7abvg","src":"cal:2026-12-08","date":"2026-12-08","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day11 听力对话三刷","topic":"🅿️1 UKBI第1套 · Day11 听力对话三刷","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cs0q1nlc","src":"cal:2026-12-09","date":"2026-12-09","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day12 听力独白三刷","topic":"🅿️1 UKBI第1套 · Day12 听力独白三刷","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"casamxtm","src":"cal:2026-12-10","date":"2026-12-10","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day13 语法专项三刷","topic":"🅿️1 UKBI第1套 · Day13 语法专项三刷","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"cgh8jju0","src":"cal:2026-12-11","date":"2026-12-11","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day14 阅读专项三刷","topic":"🅿️1 UKBI第1套 · Day14 阅读专项三刷","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"c62pc3lr","src":"cal:2026-12-12","date":"2026-12-12","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day15 写作口语三刷","topic":"🅿️1 UKBI第1套 · Day15 写作口语三刷","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"ci6z8rxo","src":"cal:2026-12-13","date":"2026-12-13","slot":"19:00-20:30","title":"🅿️1 UKBI第1套 · Day16 全真复盘","topic":"🅿️1 UKBI第1套 · Day16 全真复盘","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"已完成","attendance":"","confirmed":true,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"},{"id":"crxbje24","src":"cal:2026-12-27","date":"2026-12-27","slot":"19:00-20:30","title":"📖 Menulis·Berbicara · Day7 成段写作与口头表达","topic":"📖 Menulis·Berbicara · Day7 成段写作与口头表达","teacherId":"u_admin","teacherName":null,"subTeacherId":null,"status":"待排","attendance":"","confirmed":false,"note":"","updatedBy":"日历同步","updatedAt":"2026-12-21 00:31"}]};
+
 
 function schedEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function schedPad(n){ return String(n).padStart(2,'0'); }
@@ -5417,6 +5420,11 @@ function schedBaselineRows(){
   return [];
 }
 function schedMigrateBaseline(){
+  if(typeof SCHED_BASELINE==='object' && SCHED_BASELINE && Array.isArray(SCHED_BASELINE.users) && Array.isArray(SCHED_BASELINE.courses)){
+    return { users:JSON.parse(JSON.stringify(SCHED_BASELINE.users)), courses:JSON.parse(JSON.stringify(SCHED_BASELINE.courses)),
+      logs:[{ ts:schedStamp(), actor:'系统', action:'载入线上基线', detail:'共 '+SCHED_BASELINE.courses.length+' 条排课记录（含用户备份导入）', sub:false }],
+      weekOffset:0, activeTab:'schedule' };
+  }
   var rows = schedBaselineRows();
   var users = [{ id:'u_admin', name:'Leo_kimi', username:'admin', subject:'统筹排课', role:'admin', type:'internal', active:true }];
   var courses = [];
@@ -5768,9 +5776,17 @@ function schedOpenDrawer(courseId, presetDate){
 
   var fDate=schedInput('date', c?c.date:(presetDate||schedToday()));
   body.appendChild(schedField('上课日期 / Tanggal', fDate));
+  var multiMode=(admin&&isNew), multiRows=null;
   var slotSel=schedSelect(SCHED_SLOTS.map(function(x){ return {v:x,t:x}; }), (c&&c.slot)||schedDefaultSlot(c?c.date:(presetDate||schedToday())));
-  body.appendChild(schedField('上课时段 / Jam', slotSel));
-  if(isNew){ fDate.addEventListener('change', function(){ slotSel.value=schedDefaultSlot(fDate.value); }); }
+  var oc=document.createElement('option'); oc.value='__custom'; oc.textContent='自定义 / Kustom'; slotSel.appendChild(oc);
+  if(c && c.slot && SCHED_SLOTS.indexOf(c.slot)<0) slotSel.value='__custom';
+  var slotCustom=schedInput('text', (c&&c.slot&&SCHED_SLOTS.indexOf(c.slot)<0)?c.slot:'', '如 19:30-21:00');
+  var slotCustomWrap=schedField('自定义时间 / Jam Kustom', slotCustom);
+  slotCustomWrap.style.display=slotSel.value==='__custom'?'':'none';
+  slotSel.addEventListener('change', function(){ slotCustomWrap.style.display=slotSel.value==='__custom'?'':'none'; });
+  if(!multiMode) body.appendChild(schedField('上课时段 / Jam', slotSel));
+  body.appendChild(slotCustomWrap);
+  if(isNew){ fDate.addEventListener('change', function(){ if(slotSel.value!=='__custom') slotSel.value=schedDefaultSlot(fDate.value); multiResetSlots(); }); }
   var fTitle=schedInput('text', c?(c.title||''):'', '如：阅读第二课 / Membaca Bab 2（建议双语填写）');
   body.appendChild(schedField('课程主题 / Judul', fTitle));
   var fTopic=schedTextarea(c?(c.topic||''):'', '这节课要讲的具体内容、讨论话题');
@@ -5795,12 +5811,14 @@ function schedOpenDrawer(courseId, presetDate){
     teacherSel.disabled=false;
     if(c && !c.teacherId){ teacherSel.value='__free'; } else if(c && c.teacherId){ teacherSel.value=c.teacherId; }
   }
-  body.appendChild(schedField('授课讲师 / Pengajar', teacherSel));
-  freeIn=schedInput('text', (c&&c.teacherName)?c.teacherName:'', '如：石工（外聘临时）');
-  freeWrap=schedField('手写讲师（不在名册）/ Nama Luar', freeIn);
-  freeWrap.style.display=(teacherSel.value==='__free')?'':'none';
-  teacherSel.addEventListener('change', function(){ freeWrap.style.display=(teacherSel.value==='__free')?'':'none'; });
-  body.appendChild(freeWrap);
+  if(!multiMode){
+    body.appendChild(schedField('授课讲师 / Pengajar', teacherSel));
+    freeIn=schedInput('text', (c&&c.teacherName)?c.teacherName:'', '如：石工（外聘临时）');
+    freeWrap=schedField('手写讲师（不在名册）/ Nama Luar', freeIn);
+    freeWrap.style.display=(teacherSel.value==='__free')?'':'none';
+    teacherSel.addEventListener('change', function(){ freeWrap.style.display=(teacherSel.value==='__free')?'':'none'; });
+    body.appendChild(freeWrap);
+  }
 
   var subSel=schedSelect([], null);
   function rebuildSubSel(){
@@ -5812,9 +5830,84 @@ function schedOpenDrawer(courseId, presetDate){
     });
     subSel.disabled=!admin;
   }
-  rebuildSubSel();
-  if(c&&c.subTeacherId) subSel.value=c.subTeacherId;
-  body.appendChild(schedField('代课人 / Pengganti', subSel));
+  if(multiMode){
+    var mWrap=document.createElement('div'); mWrap.className='sf';
+    var ml=document.createElement('label'); ml.textContent='授课讲师（勾选 1-3 位，各带独立时段）/ Pengajar'; mWrap.appendChild(ml);
+    var chips=document.createElement('div'); chips.className='mchips';
+    var rowsBox=document.createElement('div');
+    multiRows={};
+    function mkSlotRow(name){
+      var row=document.createElement('div'); row.className='mrow';
+      if(name){ var nm=document.createElement('span'); nm.className='mname'; nm.textContent=name; row.appendChild(nm); }
+      var ss=schedSelect(SCHED_SLOTS.map(function(x){ return {v:x,t:x}; }), schedDefaultSlot(fDate.value));
+      var co=document.createElement('option'); co.value='__custom'; co.textContent='自定义'; ss.appendChild(co);
+      var ci=schedInput('text','','如 19:30-21:00');
+      var cw=document.createElement('span'); cw.style.display='none'; cw.appendChild(ci);
+      ss.addEventListener('change', function(){ cw.style.display=ss.value==='__custom'?'':'none'; });
+      row.appendChild(ss); row.appendChild(cw);
+      rowsBox.appendChild(row);
+      return {row:row, ss:ss, ci:ci, cw:cw};
+    }
+    s.users.forEach(function(x){
+      var lb=document.createElement('label'); lb.className='mchip';
+      var cb=document.createElement('input'); cb.type='checkbox'; cb.value=x.id;
+      var tx=document.createElement('span'); tx.textContent=x.name+(x.role==='admin'?'（管理员）':'')+(x.active===false?'（停用）':'');
+      lb.appendChild(cb); lb.appendChild(tx);
+      cb.addEventListener('change', function(){
+        if(cb.checked){
+          if(Object.keys(multiRows).length>=3){ cb.checked=false; schedToast('最多 3 位老师 / Maksimal 3 pengajar'); return; }
+          lb.classList.add('on'); multiRows[x.id]=mkSlotRow(x.name);
+        }else{
+          lb.classList.remove('on');
+          if(multiRows[x.id]){ rowsBox.removeChild(multiRows[x.id].row); delete multiRows[x.id]; }
+        }
+      });
+      chips.appendChild(lb);
+    });
+    var flb=document.createElement('label'); flb.className='mchip';
+    var fcb=document.createElement('input'); fcb.type='checkbox'; fcb.value='__free';
+    var ftx=document.createElement('span'); ftx.textContent='＋ 手写名册外讲师';
+    flb.appendChild(fcb); flb.appendChild(ftx);
+    fcb.addEventListener('change', function(){
+      if(fcb.checked){
+        if(Object.keys(multiRows).length>=3){ fcb.checked=false; schedToast('最多 3 位老师 / Maksimal 3 pengajar'); return; }
+        flb.classList.add('on');
+        var r=mkSlotRow(null);
+        var ni=schedInput('text','','讲师姓名 / Nama pengajar');
+        r.row.insertBefore(ni, r.row.firstChild);
+        r.nameIn=ni;
+        multiRows['__free']=r;
+      }else{
+        flb.classList.remove('on');
+        if(multiRows['__free']){ rowsBox.removeChild(multiRows['__free'].row); delete multiRows['__free']; }
+      }
+    });
+    chips.appendChild(flb);
+    mWrap.appendChild(chips); mWrap.appendChild(rowsBox); body.appendChild(mWrap);
+  }
+  function multiResetSlots(){ if(!multiRows) return; Object.keys(multiRows).forEach(function(k){ var r=multiRows[k]; if(r.ss.value!=='__custom') r.ss.value=schedDefaultSlot(fDate.value); }); }
+  function multiCollect(){
+    var keys=Object.keys(multiRows||{});
+    if(!keys.length){ schedToast('请勾选至少 1 位老师 / Pilih pengajar'); return null; }
+    var out=[];
+    for(var i=0;i<keys.length;i++){
+      var r=multiRows[keys[i]], slot=r.ss.value;
+      if(slot==='__custom'){ slot=(r.ci.value||'').trim().replace(/\s*-\s*/,'-'); if(!/^\d{2}:\d{2}-\d{2}:\d{2}$/.test(slot)){ schedToast('自定义时间格式如 19:30-21:00 / Format jam salah'); return null; } }
+      if(keys[i]==='__free'){
+        var nm=((r.nameIn&&r.nameIn.value)||'').trim();
+        if(!nm){ schedToast('请填写手写讲师姓名 / Isi nama'); return null; }
+        out.push({teacherId:null, teacherName:nm, slot:slot});
+      }else{
+        out.push({teacherId:keys[i], teacherName:null, slot:slot});
+      }
+    }
+    return out;
+  }
+  if(!multiMode){
+    rebuildSubSel();
+    if(c&&c.subTeacherId) subSel.value=c.subTeacherId;
+    body.appendChild(schedField('代课人 / Pengganti', subSel));
+  }
 
   var statusSegWrap=document.createElement('div'); statusSegWrap.className='sf';
   var sl1=document.createElement('label'); sl1.textContent='课程状态 / Status'; statusSegWrap.appendChild(sl1);
@@ -5838,10 +5931,26 @@ function schedOpenDrawer(courseId, presetDate){
   body.appendChild(perm);
 
   document.getElementById('sdSave').onclick=function(){
-    var date=fDate.value||schedToday(), slot=slotSel.value||SCHED_SLOTS[0];
+    var date=fDate.value||schedToday();
     var title=fTitle.value.trim();
     if(!title){ schedToast('请先填写课程主题 / Isi judul'); return; }
     var topic=fTopic.value.trim(), note=fNote.value.trim(), confirmed=chk.checked;
+    if(multiMode){
+      var picks=multiCollect();
+      if(!picks) return;
+      for(var pi=0; pi<picks.length; pi++){
+        var pk=picks[pi];
+        s.courses.push({ id:schedUid(), date:date, slot:pk.slot, title:title, topic:topic, teacherId:pk.teacherId, teacherName:pk.teacherName,
+          subTeacherId:null, status:schedDraftStatus, attendance:schedDraftAtt, confirmed:confirmed, note:note, updatedBy:u.name, updatedAt:schedStamp() });
+      }
+      schedAddLog('统一排课（'+picks.length+' 位老师）', date+'《'+title+'》：'+picks.map(function(p){ return (p.teacherName||((schedUserById(p.teacherId)||{}).name||''))+' ['+p.slot+']'; }).join('；'), false);
+      schedToast('已新增 '+picks.length+' 节排课 / Ditambahkan '+picks.length);
+      schedSave(); schedCloseDrawer();
+      var _w0=document.querySelector('.sched-wrap'); if(_w0) schedRenderMain(_w0);
+      return;
+    }
+    var slot=slotSel.value||SCHED_SLOTS[0];
+    if(slot==='__custom'){ slot=(slotCustom.value||'').trim().replace(/\s*-\s*/,'-'); if(!/^\d{2}:\d{2}-\d{2}:\d{2}$/.test(slot)){ schedToast('自定义时间格式如 19:30-21:00 / Format jam salah'); return; } }
     var teacherId=null, teacherName=null;
     if(!admin){ teacherId=u.id; }
     else if(teacherSel.value==='__free'){ teacherName=freeIn.value.trim()||'名册外讲师'; }
@@ -6059,7 +6168,14 @@ function schedInjectCssV4(){
   +'.smc-add{margin-top:auto}'
   +'.smc-add button{width:100%;border:1px dashed rgba(128,148,190,.3);background:transparent;color:var(--text-dim);border-radius:8px;font-size:11px;font-weight:700;padding:3px 0;cursor:pointer;font-family:inherit}'
   +'.smc-add button:hover{color:#22c55e;border-color:#22c55e}'
-  +'.smc-empty{font-size:10px;color:rgba(128,148,190,.4);text-align:center;padding:10px 0 2px;font-style:italic}';
+  +'.smc-empty{font-size:10px;color:rgba(128,148,190,.4);text-align:center;padding:10px 0 2px;font-style:italic}'
+  +'.mchips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}'
+  +'.mchip{display:flex;align-items:center;gap:6px;border:1px solid rgba(128,148,190,.25);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;background:rgba(128,148,190,.06);color:var(--text)}'
+  +'.mchip.on{background:rgba(255,193,7,.14);border-color:var(--primary);color:var(--primary);font-weight:700}'
+  +'.mrow{display:flex;gap:8px;align-items:center;margin:6px 0 2px 8px;flex-wrap:wrap}'
+  +'.mrow .mname{min-width:110px;font-size:13px;font-weight:700;color:var(--text)}'
+  +'.mrow select{background:#1a2236;color:var(--text);border:1px solid rgba(128,148,190,.25);border-radius:8px;padding:6px 8px;font-size:13px}'
+  +'.mrow input{background:#1a2236;color:var(--text);border:1px solid rgba(128,148,190,.25);border-radius:8px;padding:6px 9px;font-size:13px}';
   document.head.appendChild(st);
 }
 function schedSyncFromCalendar(){
@@ -312386,7 +312502,7 @@ const wbBlankTpls = {
 let wbC = null;
 const wb = {
   mode: 'course', courseType: 'joint', caSource: 'same_day',
-  date: '', day: 1, source: 'UKBI 真题包·第1套',
+  dateFrom: '', dateTo: '', source: 'UKBI 真题包·第1套',
   chain: 'full', topic: '', qtext: '', note: '', seqText: '',
   attach: null, excerpt: '',
   vocabN: 10, quizN: 8, ruleN: 4,
@@ -312400,13 +312516,15 @@ function wbToday() {
 }
 function wbNewId() {
   const p = wb.mode === 'course' ? 'T01' : 'BUG';
-  const d = (wb.mode === 'course' ? wb.date : wb.bugDate) || wbToday();
+  const d = (wb.mode === 'course' ? wb.dateFrom : wb.bugDate) || wbToday();
   return 'BIR-' + p + '-' + d.replace(/-/g, '') + '-' + String(Math.floor(Math.random() * 900) + 100);
 }
 function wbSet(k, v) {
-  if (['day', 'vocabN', 'quizN', 'ruleN'].indexOf(k) >= 0) v = parseInt(v, 10) || 0;
+  if (['vocabN', 'quizN', 'ruleN'].indexOf(k) >= 0) v = parseInt(v, 10) || 0;
   wb[k] = v;
-  if (k === 'mode' || k === 'date' || k === 'bugDate') wb.tid = wbNewId();
+  if (k === 'dateFrom' && (!wb.dateTo || wb.dateTo < v)) wb.dateTo = v;
+  if (k === 'dateTo' && v && v < wb.dateFrom) wb.dateFrom = v;
+  if (k === 'mode' || k === 'dateFrom' || k === 'bugDate') wb.tid = wbNewId();
   if (k === 'courseType') {
     const d = document.getElementById('wbCond'); if (d) d.innerHTML = wbCondHtml();
     const f = document.getElementById('wbFlow'); if (f) f.innerHTML = wbFlowHtml();
@@ -312486,10 +312604,10 @@ function wbCourseForm() {
   return '<div style="display:flex;gap:12px;flex-wrap:wrap">'
     + '<div style="flex:1;min-width:170px"><div class="wb-lab">课程类型</div>'
     + wbSel('courseType', [['joint', '联合课程 C6→CA→百词斩（常用）'], ['ca_ukbi', 'CA_UKBI 进阶单课'], ['c6', 'C6 主题单课'], ['c', 'C 直出题单课']]) + '</div>'
-    + '<div><div class="wb-lab">📅 日历日期</div>'
-    + '<input type="date" class="wb-in" value="' + wb.date + '" onchange="wbSet(\'date\',this.value)"></div>'
-    + '<div style="width:84px"><div class="wb-lab">Day 序号</div>'
-    + '<input type="number" min="1" class="wb-in" style="width:100%" value="' + wb.day + '" oninput="wbSet(\'day\',this.value)"></div>'
+    + '<div><div class="wb-lab">📅 开始日期</div>'
+    + '<input type="date" class="wb-in" value="' + wb.dateFrom + '" onchange="wbSet(\'dateFrom\',this.value)"></div>'
+    + '<div><div class="wb-lab">📅 结束日期</div>'
+    + '<input type="date" class="wb-in" value="' + wb.dateTo + '" onchange="wbSet(\'dateTo\',this.value)"></div>'
     + '</div>'
     + '<div id="wbCond">' + wbCondHtml() + '</div>'
     + '<div class="wb-fld"><div class="wb-lab">📎 附件（可选）</div>'
@@ -312548,14 +312666,24 @@ function wbAttachLines(L) {
     if (wb.excerpt) L.push('  摘录：' + wb.excerpt);
   }
 }
+function wbDaysN() {
+  var a = new Date((wb.dateFrom || wbToday()) + 'T00:00:00'), b = new Date(((wb.dateTo && wb.dateTo >= wb.dateFrom) ? wb.dateTo : (wb.dateFrom || wbToday())) + 'T00:00:00');
+  var n = Math.round((b - a) / 86400000) + 1;
+  return n > 0 ? n : 1;
+}
+function wbWinLine() {
+  var n = wbDaysN();
+  var to = (wb.dateTo && wb.dateTo >= wb.dateFrom) ? wb.dateTo : (wb.dateFrom || wbToday());
+  return '· 排课窗口：从 ' + (wb.dateFrom || wbToday()) + ' 到 ' + to + (n > 1 ? '（共 ' + n + ' 天）' : '（单日）');
+}
 function wbJointBrief() {
   const line = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
   const L = [line,
     '📋 联合课程任务书  「' + wb.tid + '」',
-    'C6 → CA 进阶 → 百词斩 → 日记同步 · ' + wb.date,
+    'C6 → CA 进阶 → 百词斩 → 日记同步 · ' + wb.dateFrom + ((wb.dateTo && wb.dateTo !== wb.dateFrom) ? ' ~ ' + wb.dateTo : ''),
     line, '',
     '一、任务定位',
-    '· 日历日期：' + wb.date + ' · day ' + wb.day,
+    wbWinLine(),
     '· 生成模式：联合课程（四段流水线，一次派发全链执行）',
     '· 当日话题：「' + (wb.topic || '（待填）') + '」',
     '· CA 来源逻辑：' + (wb.caSource === 'same_day' ? 'A · 基于当日 C6 话题深化' : 'B · 基于前序话题序列推进')];
@@ -312601,7 +312729,7 @@ function wbCourseBrief() {
     '当日日历课程内容生成 · ' + (ctMap[wb.courseType] || ''),
     line, '',
     '一、任务定位',
-    '· 日历日期：' + wb.date + ' · day ' + wb.day,
+    wbWinLine(),
     '· 课程类型：' + (ctMap[wb.courseType] || wb.courseType)];
   if (wb.courseType === 'ca_ukbi') L.push('· 内容来源：' + wb.source);
   else if (wb.courseType === 'c6') L.push('· 内容来源：用户指定话题「' + (wb.topic || '（待填）') + '」');
@@ -312675,7 +312803,7 @@ function wbReroll() { wb.tid = wbNewId(); wbRefresh(); }
 /* ---------- 页面渲染 ---------- */
 function renderTemplates(c) {
   wbC = c;
-  if (!wb.date) { wb.date = wbToday(); wb.bugDate = wbToday(); wb.tid = wbNewId(); }
+  if (!wb.dateFrom) { wb.dateFrom = wbToday(); wb.dateTo = wbToday(); wb.bugDate = wbToday(); wb.tid = wbNewId(); }
   const segOn = 'background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 10px rgba(0,0,0,.18)';
   const segOff = 'background:var(--bg-elev);color:var(--text-dim);border-color:var(--border)';
   let h = '<style>'
@@ -312770,8 +312898,35 @@ function renderAbout(c){
   </div>`;
 }
 
+function verDashHtml(vc){
+  function kn(o){ try{ if(typeof o==='object' && o) return Object.keys(o).length; }catch(e){} return 0; }
+  var bv=0, vv=0, tc=0, cc=0, dn=0, sc=0;
+  try{ bv=kn(bitVocabDB); }catch(e){}
+  try{ vv=kn(vocabDB); }catch(e){}
+  try{ tc=kn(topicCalendar); }catch(e){}
+  try{ cc=kn(caCalendar); }catch(e){}
+  try{ dn=Array.isArray(dailyNotesDB)?dailyNotesDB.length:kn(dailyNotesDB); }catch(e){}
+  try{ sc=(typeof SCHED_BASELINE==='object'&&SCHED_BASELINE&&Array.isArray(SCHED_BASELINE.courses))?SCHED_BASELINE.courses.length:0; }catch(e){}
+  function item(icon,val,cn,sub){
+    return '<div style="text-align:center;background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:10px 6px">'
+      +'<div style="font-size:19px;line-height:1.2">'+icon+'</div>'
+      +'<div style="font-size:21px;font-weight:800;color:var(--text);line-height:1.3;font-variant-numeric:tabular-nums">'+val+'</div>'
+      +'<div style="font-size:11px;color:var(--text);font-weight:700">'+cn+'</div>'
+      +(sub?'<div style="font-size:10px;color:var(--text-dim)">'+sub+'</div>':'')
+      +'</div>';
+  }
+  return '<div style="margin-bottom:16px;padding:15px;background:rgba(59,130,246,.08);border-radius:12px;border-left:4px solid var(--primary)">'
+    +'<div style="font-size:15px;font-weight:800;color:var(--primary);margin-bottom:10px">📊 累计看板 / Total Kumulatif <span style="font-size:10px;font-weight:600;color:var(--text-dim)">（每次更新自动刷新 · Diperbarui otomatis）</span></div>'
+    +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:9px">'
+    + item('🚀', vc, '累计版本 / Versi')
+    + item('📖', bv+vv, '累计词条 / Kata', 'bitVocabDB '+bv+' · vocabDB '+vv)
+    + item('📅', tc+cc, '课程天数 / Hari', 'topicCalendar '+tc+' · caCalendar '+cc)
+    + item('📓', dn, '日记笔记 / Catatan')
+    + item('📋', sc, '排课记录 / Jadwal')
+    +'</div></div>';
+}
 function renderVersion(c){
-  c.innerHTML=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.61.2 / Versi</span></div>
+  var _vh=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.61.3 / Versi</span></div>
     <div style="padding:16px;">
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.2 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📝 <strong>12-20 日报笔记（BIT 初稿 → BIO 终审定稿）</strong>：用户 12-20 学习清单（Kaidah 标点/句法主题）25 条全收录——新建 11 条（mengajar/macam/lembab/rancangan/populer + 词组 salah sapa/tanda kutip/tanda petik/tanda setrip/kata serapan + 句型"lalu buka topik…melalui daftar isi"）；修复 6 条：sapa/saling/favorit/hangat 例句 scene-id 互换畸形还原补至 3 例，spasi 补 ipa/formsNote，kata ganti terikat 补 pos/ipa；复用 8 条（tanda koma 等，库已收）。⚠️ 注入里程碑：BIT 实测纠错任务书查重基线（任务书称 22 新建，实测 14 已在库，防住 13 个重复键）；BIO 终审定稿并重建 fix 块为零覆盖口径（库原样+授权字段）；注入中发现并处置库内 kata ganti terikat 旧重复词条（格式漂移），手术全程逐出现处回验。</div></div>
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.1 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>排课模块五连修（用户使用中反馈）</strong>：① 默认时段按星期自动——周一至周五 20:00-22:00、周六周日 10:00-17:00（抽屉新建/日历同步/换日期自动跟随）；② 讲师名册全量可见——授课/代课下拉不再过滤管理员与停用人员（带标注），用户名被占用时提示直接点名占用人；③ 整页印中双语——页签/KPI/表单/状态/出勤/按钮全部双标，课程主题按课程族自动补印尼语行（Hari N · Keterampilan Membaca 等），老师（印尼人）可直接使用；④ 月历格子主题换行显示（原单行截断看不清），空格子显示"无排课/Kosong"占位；⑤ 下拉菜单配色根治——补定义 --panel 变量 + select 强制深色底白字 + 去原生外观（原白底浅灰字不可读）。</div></div>
@@ -314045,6 +314200,8 @@ function renderVersion(c){
       </div>
     </div>
   </div>`;
+  _vh=_vh.replace('<div style="padding:16px;">', '<div style="padding:16px;">'+verDashHtml((_vh.match(/V\d+\.\d+\.\d+/g)||[]).length)+'\n<div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.3 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📊 <strong>版本累计看板上线</strong>：版本页最顶部实时汇总累计版本/词条（bitVocabDB+vocabDB 双库）/课程天数（topicCalendar+caCalendar）/日记笔记/排课记录，每次更新自动刷新；📅 <strong>排课系统增强</strong>：用户备份 4 位老师 + 149 条排课烘焙进 SCHED_BASELINE 线上基线（存储键升 bir_sched_v4 全员自动重迁移）；上课时段新增「自定义 / Kustom」自由输入（HH:MM-HH:MM 校验，编辑旧非标时段自动识别回填）；管理员新建排课支持勾选 1-3 位老师各带独立时段一次生成多条；📝 <strong>任务工作台 T-01 模板窗口区间化</strong>：「日历日期+day N」改为「排课窗口：从 X 到 Y（共 N 天）」，根除单日锚点。</div></div>');
+  c.innerHTML=_vh;
 }
 
 
