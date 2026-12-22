@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.61.4</title>
+<title>LEO-BIR V4.61.5</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.61.3 · 排课V4增强(基线149条+自定义时段+1-3师多段) + 任务书区间化 + 版本累计看板 · 12-21</div>
+    <div class="ver">V4.61.5 · 排课V4.4：付款三态+标题分层点击+展示舱 + 任务书区间化 + 版本累计看板 · 12-22</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -5623,9 +5623,9 @@ function renderSchedule(c){
   document.body.appendChild(drawer);
   document.getElementById('sdClose').addEventListener('click', schedCloseDrawer);
 
-  ['schedule','roster','stats','logs'].forEach(function(k){
+  ['schedule','roster','stats','logs','showcase'].forEach(function(k){
     var b=document.createElement('button'); b.className='sched-tab'; b.dataset.tab=k;
-    b.textContent={schedule:'周课表 / Mingguan',roster:'讲师名册 / Pengajar',stats:'出勤统计 / Statistik',logs:'变更记录 / Log'}[k];
+    b.textContent={schedule:'周课表 / Mingguan',roster:'讲师名册 / Pengajar',stats:'出勤统计 / Statistik',logs:'变更记录 / Log',showcase:'展示舱 / Panggung'}[k];
     if((s.activeTab||'schedule')===k) b.classList.add('on');
     b.addEventListener('click', function(){ var st=schedLoad(); st.activeTab=k; schedSave(); schedRenderMain(wrap); });
     tabs.appendChild(b);
@@ -5673,7 +5673,8 @@ function schedRenderMain(wrap){
   if(tab==='schedule') schedRenderCal(body);
   else if(tab==='roster') schedRenderRoster(body);
   else if(tab==='stats') schedRenderStats(body);
-  else schedRenderLogs(body);
+  else if(tab==='logs') schedRenderLogs(body);
+  else schedRenderShowcase(body);
 }
 
 /* ---------- 周课表 ---------- */
@@ -5713,6 +5714,13 @@ function schedRenderWeek(body){
   });
   body.appendChild(grid);
 }
+function schedGoLearn(c){
+  try{ schedCloseDrawer(); }catch(e){}
+  try{
+    if(typeof navigate==='function' && c && c.date){ navigate('date', c.date); }
+    else{ schedOpenDrawer(c.id); }
+  }catch(e){ try{ schedOpenDrawer(c.id); }catch(e2){} }
+}
 function schedBuildCard(c, admin){
   var card=document.createElement('div'); card.className='sched-card '+(SCHED_STATUS_CLS[c.status]||'');
   var top=document.createElement('div'); top.className='sc-top';
@@ -5736,7 +5744,15 @@ function schedBuildCard(c, admin){
   var cf=document.createElement('span'); cf.className='sched-mini'+(c.confirmed?' ok':' warn'); cf.textContent=c.confirmed?'已确认 ✓':'待确认 ⏳';
   foot.appendChild(cf);
   if(c.note){ var nt=document.createElement('span'); nt.className='sched-mini'; nt.textContent='有备注'; foot.appendChild(nt); }
+  /* V4.61.5 付款徽标：paid 三态 + payAmount */
+  var tdy0=schedToday();
+  if(c.paid===true){ var pb=document.createElement('span'); pb.className='sched-mini sc-pay ok'; pb.textContent='已付款 ✓ / Lunas'; foot.appendChild(pb); }
+  else if(c.paid===false){ var pb=document.createElement('span'); pb.className='sched-mini sc-pay bad'; pb.textContent='未付款 ⚠️ / Belum'; foot.appendChild(pb); }
+  else if(c.date>=tdy0){ var pb=document.createElement('span'); pb.className='sched-mini sc-pay dp'; pb.textContent='预付 / DP'; foot.appendChild(pb); }
+  if(c.paid!==true){ var _d3=new Date(); _d3.setDate(_d3.getDate()-3); var _iso3=schedISO(_d3); var _tm=new Date(); _tm.setDate(_tm.getDate()+1); var _isoT=schedISO(_tm); if((c.date<=tdy0 && c.date>=_iso3) || c.date===tdy0 || c.date===_isoT) foot.classList.add('sc-pay-due'); }
   card.appendChild(foot);
+  /* V4.61.5 标题分层点击：sc-top / sc-title 直达学习页 */
+  [top, tt].forEach(function(z){ z.classList.add('sc-learn'); z.title='点击开始学习这节课 / Klik untuk belajar'; z.addEventListener('click', function(ev){ ev.stopPropagation(); schedGoLearn(c); }); });
   card.addEventListener('click', function(){ schedOpenDrawer(c.id); });
   return card;
 }
@@ -5917,6 +5933,17 @@ function schedOpenDrawer(courseId, presetDate){
   var sl2=document.createElement('label'); sl2.textContent='出勤结果 / Kehadiran'; attSegWrap.appendChild(sl2);
   attSegWrap.appendChild(schedSeg(SCHED_ATT, schedDraftAtt, SCHED_ATT_ID, function(v){ schedDraftAtt=v; }));
   body.appendChild(attSegWrap);
+  /* V4.61.5 付款 / Pembayaran（仅管理员可见） */
+  var schedDraftPaid = c ? (c.paid===true?'已付款':(c.paid===false?'未付款':'未录入')) : '未录入';
+  var fPay = null;
+  if(admin){
+    var paySegWrap=document.createElement('div'); paySegWrap.className='sf';
+    var pl1=document.createElement('label'); pl1.textContent='付款 / Pembayaran'; paySegWrap.appendChild(pl1);
+    paySegWrap.appendChild(schedSeg(['未录入','已付款','未付款'], schedDraftPaid, null, function(v){ schedDraftPaid=v; }));
+    body.appendChild(paySegWrap);
+    fPay=schedInput('number', c?(c.payAmount||''):'', '本节课结算金额 / Jumlah');
+    body.appendChild(schedField('结算金额 / Jumlah (¥)', fPay));
+  }
 
   var fNote=schedTextarea(c?(c.note||''):'', '如：迟到 12 分钟；临时由某人代课');
   body.appendChild(schedField('备注 / Catatan', fNote));
@@ -5941,7 +5968,7 @@ function schedOpenDrawer(courseId, presetDate){
       for(var pi=0; pi<picks.length; pi++){
         var pk=picks[pi];
         s.courses.push({ id:schedUid(), date:date, slot:pk.slot, title:title, topic:topic, teacherId:pk.teacherId, teacherName:pk.teacherName,
-          subTeacherId:null, status:schedDraftStatus, attendance:schedDraftAtt, confirmed:confirmed, note:note, updatedBy:u.name, updatedAt:schedStamp() });
+          subTeacherId:null, status:schedDraftStatus, attendance:schedDraftAtt, confirmed:confirmed, note:note, paid:undefined, payAmount:undefined, updatedBy:u.name, updatedAt:schedStamp() });
       }
       schedAddLog('统一排课（'+picks.length+' 位老师）', date+'《'+title+'》：'+picks.map(function(p){ return (p.teacherName||((schedUserById(p.teacherId)||{}).name||''))+' ['+p.slot+']'; }).join('；'), false);
       schedToast('已新增 '+picks.length+' 节排课 / Ditambahkan '+picks.length);
@@ -5972,6 +5999,14 @@ function schedOpenDrawer(courseId, presetDate){
       if((cc.attendance||'')!==schedDraftAtt) changes.push('出勤 '+(cc.attendance||'无')+'→'+(schedDraftAtt||'无'));
       if(!!cc.confirmed!==confirmed) changes.push(confirmed?'讲师已确认':'取消确认');
       if(cc.note!==note) changes.push('备注已更新');
+      if(admin){
+        var newPaid = schedDraftPaid==='已付款'?true:(schedDraftPaid==='未付款'?false:undefined);
+        var newPayAmt = (fPay && parseFloat(fPay.value)>0) ? parseFloat(fPay.value) : null;
+        var oldPaidLbl = cc.paid===true?'已付款':(cc.paid===false?'未付款':'未录入');
+        if(oldPaidLbl!==schedDraftPaid) changes.push('付款 '+oldPaidLbl+'→'+schedDraftPaid+(newPayAmt?' ¥'+newPayAmt:''));
+        else if((cc.payAmount||null)!==newPayAmt) changes.push('金额 ¥'+(cc.payAmount||'—')+'→¥'+(newPayAmt||'—'));
+        cc.paid=newPaid; cc.payAmount=newPayAmt;
+      }
       cc.date=date; cc.slot=slot; cc.title=title; cc.topic=topic; cc.note=note;
       cc.teacherId=teacherId; cc.teacherName=teacherName; cc.subTeacherId=subTeacherId;
       cc.status=schedDraftStatus; cc.attendance=schedDraftAtt; cc.confirmed=confirmed;
@@ -5980,7 +6015,7 @@ function schedOpenDrawer(courseId, presetDate){
       schedToast('已保存修改 / Tersimpan');
     }else{
       s.courses.push({ id:schedUid(), date:date, slot:slot, title:title, topic:topic, teacherId:teacherId, teacherName:teacherName,
-        subTeacherId:subTeacherId, status:schedDraftStatus, attendance:schedDraftAtt, confirmed:confirmed, note:note, updatedBy:u.name, updatedAt:schedStamp() });
+        subTeacherId:subTeacherId, status:schedDraftStatus, attendance:schedDraftAtt, confirmed:confirmed, note:note, paid:(admin?(schedDraftPaid==='已付款'?true:(schedDraftPaid==='未付款'?false:undefined)):undefined), payAmount:(admin&&fPay&&parseFloat(fPay.value)>0)?parseFloat(fPay.value):null, updatedBy:u.name, updatedAt:schedStamp() });
       schedAddLog(admin?'统一排课':'讲师自行排课', date+' '+slot+'《'+title+'》 讲师：'+(teacherId?((schedUserById(teacherId)||{}).name||''):(teacherName||'')), !!subTeacherId);
       schedToast('已新增排课 / Ditambahkan');
     }
@@ -6175,7 +6210,19 @@ function schedInjectCssV4(){
   +'.mrow{display:flex;gap:8px;align-items:center;margin:6px 0 2px 8px;flex-wrap:wrap}'
   +'.mrow .mname{min-width:110px;font-size:13px;font-weight:700;color:var(--text)}'
   +'.mrow select{background:#1a2236;color:var(--text);border:1px solid rgba(128,148,190,.25);border-radius:8px;padding:6px 8px;font-size:13px}'
-  +'.mrow input{background:#1a2236;color:var(--text);border:1px solid rgba(128,148,190,.25);border-radius:8px;padding:6px 9px;font-size:13px}';
+  +'.mrow input{background:#1a2236;color:var(--text);border:1px solid rgba(128,148,190,.25);border-radius:8px;padding:6px 9px;font-size:13px}'
+  +'.sched-mini.sc-pay.ok{background:rgba(16,185,129,.12);color:#34d399;border-color:rgba(16,185,129,.3)}'
+  +'.sched-mini.sc-pay.bad{background:rgba(239,68,68,.12);color:#f87171;border-color:rgba(239,68,68,.3)}'
+  +'.sched-mini.sc-pay.dp{background:rgba(59,130,246,.12);color:#60a5fa;border-color:rgba(59,130,246,.3)}'
+  +'@keyframes scPayPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}50%{box-shadow:0 0 0 3px rgba(239,68,68,.35)}}'
+  +'.sc-foot.sc-pay-due{border:1px solid rgba(239,68,68,.6);border-radius:9px;padding:2px 4px;animation:scPayPulse 1.7s ease-in-out infinite}'
+  +'.sc-learn{cursor:pointer;border-radius:6px;transition:background .15s}'
+  +'.sc-top.sc-learn:hover,.sc-title.sc-learn:hover{background:rgba(34,197,94,.10)}'
+  +'.smc-ev{position:relative}'
+  +'.smc-ed{position:absolute;right:3px;top:2px;font-size:9px;color:var(--text-dim);cursor:pointer;padding:1px 4px;border-radius:4px;background:rgba(128,148,190,.18);line-height:1.2;z-index:1}'
+  +'.smc-ed:hover{color:#22c55e;background:rgba(34,197,94,.15)}'
+  +'.smc-nm{cursor:pointer}'
+  +'.sf input[type=number]{width:100%;border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-size:14px;color:#e8ecf1;background:#1a2236;outline:none;font-family:inherit;-webkit-appearance:none;appearance:none}';
   document.head.appendChild(st);
 }
 function schedSyncFromCalendar(){
@@ -6280,7 +6327,7 @@ function schedRenderMonth(body, s, u, admin){
       var cnt=document.createElement('span'); cnt.className='smc-count'; cnt.textContent=list.length?list.length+'节/Kls':''; top.appendChild(cnt);
       cell.appendChild(top);
       var box=document.createElement('div'); box.className='smc-list';
-      list.forEach(function(c){ (function(c2){ var ev=document.createElement('div'); ev.className='smc-ev '+(SCHED_STATUS_CLS[c2.status]||''); var tm=document.createElement('span'); tm.className='t'; tm.textContent=(c2.slot||'').slice(0,5); var _t2=c2.title||c2.topic||''; var _ti=schedTopicId(_t2); var nm=document.createElement('span'); nm.textContent=(_t2||'（未填 / Kosong）')+(_ti?' \u00b7 '+_ti:''); ev.appendChild(tm); ev.appendChild(nm); ev.addEventListener('click', function(){ schedOpenDrawer(c2.id); }); box.appendChild(ev); })(c); });
+      list.forEach(function(c){ (function(c2){ var ev=document.createElement('div'); ev.className='smc-ev '+(SCHED_STATUS_CLS[c2.status]||''); var tm=document.createElement('span'); tm.className='t'; tm.textContent=(c2.slot||'').slice(0,5); var _t2=c2.title||c2.topic||''; var _ti=schedTopicId(_t2); var nm=document.createElement('span'); nm.textContent=(_t2||'（未填 / Kosong）')+(_ti?' \u00b7 '+_ti:''); nm.className='smc-nm'; ev.appendChild(tm); ev.appendChild(nm); tm.addEventListener('click', function(ev2){ ev2.stopPropagation(); schedGoLearn(c2); }); nm.addEventListener('click', function(ev2){ ev2.stopPropagation(); schedGoLearn(c2); }); var ed=document.createElement('span'); ed.className='smc-ed'; ed.textContent='✎'; ed.title='编辑 / Edit'; ed.addEventListener('click', function(ev2){ ev2.stopPropagation(); schedOpenDrawer(c2.id); }); ev.appendChild(ed); box.appendChild(ev); })(c); });
       if(!list.length && inMonth2){ var em2=document.createElement('div'); em2.className='smc-empty'; em2.textContent='无排课 / Kosong'; box.appendChild(em2); }
       cell.appendChild(box);
       if(admin && inMonth2){
@@ -6360,6 +6407,76 @@ function schedRenderLogs(body){
   }
   p.appendChild(tl);
   body.appendChild(p);
+}
+
+/* ---------- 展示舱 / Panggung V4.61.5 ---------- */
+function schedRenderShowcase(body){
+  var s=schedLoad();
+  var tdy=schedToday();
+  function slotMins(sl){ if(!sl) return 0; var m=String(sl).match(/^(\d{2}):(\d{2})-(\d{2}):(\d{2})$/); if(!m) return 0; var v=(parseInt(m[3],10)*60+parseInt(m[4],10))-(parseInt(m[1],10)*60+parseInt(m[2],10)); return v>0?v:0; }
+  function fmtHMI(mn){ return Math.floor(mn/60)+'小时'+(mn%60)+'分'; }
+  /* KPI 计算 */
+  var done=0, doneMins=0;
+  s.courses.forEach(function(c){ if(c.status==='已完成'){ done++; doneMins+=slotMins(c.slot); } });
+  var unN=0, unAmt=0;
+  s.courses.forEach(function(c){ if(c.paid!==true && c.date<tdy){ unN++; if(typeof c.payAmount==='number') unAmt+=c.payAmount; } });
+  var tchN=s.users.filter(function(x){ return x.role!=='admin'; }).length;
+  /* 老师归组（含名册外，按实际授课人姓名） */
+  var byName={};
+  s.courses.forEach(function(c){
+    var nm=schedActualName(c);
+    if(!byName[nm]) byName[nm]={name:nm, taught:0, mins:0, pay:0, leave:0, absent:0, late:0};
+    var r=byName[nm];
+    var actualId=c.subTeacherId||c.teacherId;
+    if(actualId && c.status!=='请假' && c.status!=='取消'){ r.taught++; r.mins+=slotMins(c.slot); if(typeof c.payAmount==='number') r.pay+=c.payAmount; }
+    if(c.status==='请假') r.leave++;
+    if(c.attendance==='缺勤') r.absent++;
+    if(c.attendance==='迟到') r.late++;
+  });
+  var rows=Object.keys(byName).map(function(k){ return byName[k]; }).sort(function(a,b){ return b.taught-a.taught; });
+  /* 榜单 */
+  function topOf(key){ if(!rows.length) return null; var mx=-1; rows.forEach(function(r){ if(r[key]>mx) mx=r[key]; }); if(mx<=0) return null; return {n:rows.filter(function(r){ return r[key]===mx; }).map(function(r){ return r.name; }).join('、'), v:mx}; }
+  var t1=topOf('taught'), t2=topOf('leave'), t3=topOf('late');
+  /* 渲染 */
+  var p0=document.createElement('div'); p0.className='spanel';
+  p0.innerHTML='<h3>展示舱 / Panggung</h3><p class="desc">全部数据实时从排课记录计算 / Dihitung langsung dari jadwal。</p>';
+  var kpis=document.createElement('div'); kpis.className='sched-kpis';
+  [{l:'累计已完成课时 / Selesai', v:done, k:doneMins?('累计时长 '+fmtHMI(doneMins)):'—'},
+   {l:'未结清 / Belum Lunas', v:unN, k:unAmt?('¥'+unAmt+'（'+unN+'笔）'):(unN+'笔')},
+   {l:'讲师人数 / Pengajar', v:tchN, k:'名册内非管理员'}].forEach(function(x){
+    var d=document.createElement('div'); d.className='sched-kpi';
+    d.innerHTML='<div class="kl">'+schedEsc(x.l)+'</div><div class="kv">'+x.v+'</div><div class="ks">'+schedEsc(x.k)+'</div>';
+    kpis.appendChild(d);
+  });
+  p0.appendChild(kpis);
+  /* 榜单三卡 */
+  var bd=document.createElement('div'); bd.className='sched-kpis';
+  [{ic:'🏆', l:'教课最多 / Terbanyak', t:t1, c:'#34d399'},
+   {ic:'⚠️', l:'请假最多 / Izin', t:t2, c:'#c4b5fd'},
+   {ic:'🕐', l:'迟到最多 / Telat', t:t3, c:'#fbbf24'}].forEach(function(x){
+    var d=document.createElement('div'); d.className='sched-kpi';
+    d.innerHTML='<div class="kl">'+x.ic+' '+schedEsc(x.l)+'</div><div class="kv" style="font-size:20px;color:'+x.c+'">'+(x.t?schedEsc(x.t.n):'—')+'</div><div class="ks">'+(x.t?(x.v+' 次/kali'):'暂无数据')+'</div>';
+    bd.appendChild(d);
+  });
+  p0.appendChild(bd);
+  /* 老师明细表 */
+  var tw=document.createElement('div'); tw.style.cssText='overflow-x:auto';
+  var tb=document.createElement('table'); tb.className='sgrid-table';
+  tb.innerHTML='<thead><tr><th>讲师 / Pengajar</th><th>已教课时 / Sesi</th><th>累计时长 / Durasi</th><th>结转金额 / Jumlah</th><th>请假 / Izin</th><th>缺勤 / Absen</th><th>迟到 / Telat</th></tr></thead>';
+  var tbody=document.createElement('tbody');
+  rows.forEach(function(r){
+    var tr=document.createElement('tr');
+    var nmTd=document.createElement('td'); nmTd.textContent=r.name; tr.appendChild(nmTd);
+    [[r.taught,''],[r.mins?fmtHMI(r.mins):'—',''],[r.pay?('¥'+r.pay):'—',''],[r.leave,r.leave?'color:#c4b5fd':''],[r.absent,r.absent?'color:#fca5a5':''],[r.late,r.late?'color:#fbbf24':'']].forEach(function(cell){
+      var td=document.createElement('td'); td.className='snum'; td.style.cssText=cell[1]; td.textContent=cell[0]; tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  if(!rows.length){ var em=document.createElement('tr'); var emt=document.createElement('td'); emt.colSpan=7; emt.textContent='暂无数据 / Belum ada'; em.appendChild(emt); tbody.appendChild(em); }
+  tb.appendChild(tbody);
+  tw.appendChild(tb);
+  p0.appendChild(tw);
+  body.appendChild(p0);
 }
 
 function renderHome(c){
@@ -315899,7 +316016,7 @@ function verDashHtml(vc){
     +'</div></div>';
 }
 function renderVersion(c){
-  var _vh=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.61.4 / Versi</span></div>
+  var _vh=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.61.5 / Versi</span></div>
     <div style="padding:16px;">
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.2 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📝 <strong>12-20 日报笔记（BIT 初稿 → BIO 终审定稿）</strong>：用户 12-20 学习清单（Kaidah 标点/句法主题）25 条全收录——新建 11 条（mengajar/macam/lembab/rancangan/populer + 词组 salah sapa/tanda kutip/tanda petik/tanda setrip/kata serapan + 句型"lalu buka topik…melalui daftar isi"）；修复 6 条：sapa/saling/favorit/hangat 例句 scene-id 互换畸形还原补至 3 例，spasi 补 ipa/formsNote，kata ganti terikat 补 pos/ipa；复用 8 条（tanda koma 等，库已收）。⚠️ 注入里程碑：BIT 实测纠错任务书查重基线（任务书称 22 新建，实测 14 已在库，防住 13 个重复键）；BIO 终审定稿并重建 fix 块为零覆盖口径（库原样+授权字段）；注入中发现并处置库内 kata ganti terikat 旧重复词条（格式漂移），手术全程逐出现处回验。</div></div>
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.1 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>排课模块五连修（用户使用中反馈）</strong>：① 默认时段按星期自动——周一至周五 20:00-22:00、周六周日 10:00-17:00（抽屉新建/日历同步/换日期自动跟随）；② 讲师名册全量可见——授课/代课下拉不再过滤管理员与停用人员（带标注），用户名被占用时提示直接点名占用人；③ 整页印中双语——页签/KPI/表单/状态/出勤/按钮全部双标，课程主题按课程族自动补印尼语行（Hari N · Keterampilan Membaca 等），老师（印尼人）可直接使用；④ 月历格子主题换行显示（原单行截断看不清），空格子显示"无排课/Kosong"占位；⑤ 下拉菜单配色根治——补定义 --panel 变量 + select 强制深色底白字 + 去原生外观（原白底浅灰字不可读）。</div></div>
@@ -317173,7 +317290,7 @@ function renderVersion(c){
       </div>
     </div>
   </div>`;
-  _vh=_vh.replace('<div style="padding:16px;">', '<div style="padding:16px;">'+verDashHtml((_vh.match(/V\d+\.\d+\.\d+/g)||[]).length)+'\n<div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.4 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📓 <strong>12-21 日报笔记全链闭环</strong>：BIT 初稿（23 词+7 词组+3 句型=33 条）→ BIO 终审 PASS → 注入 bitVocabDB 新建 18（3 句型按句型词条入库）+ 修复补缺 13（含 berupa/menceritakan 例句 scene/id 互换还原）→ dailyNotesDB 33 条。遗留：cerita 未建条、alternatif/fitur forms 空数组（BIO 列入遗留清单）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.3 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📊 <strong>版本累计看板上线</strong>：版本页最顶部实时汇总累计版本/词条（bitVocabDB+vocabDB 双库）/课程天数（topicCalendar+caCalendar）/日记笔记/排课记录，每次更新自动刷新；📅 <strong>排课系统增强</strong>：用户备份 4 位老师 + 149 条排课烘焙进 SCHED_BASELINE 线上基线（存储键升 bir_sched_v4 全员自动重迁移）；上课时段新增「自定义 / Kustom」自由输入（HH:MM-HH:MM 校验，编辑旧非标时段自动识别回填）；管理员新建排课支持勾选 1-3 位老师各带独立时段一次生成多条；📝 <strong>任务工作台 T-01 模板窗口区间化</strong>：「日历日期+day N」改为「排课窗口：从 X 到 Y（共 N 天）」，根除单日锚点。</div></div>');
+  _vh=_vh.replace('<div style="padding:16px;">', '<div style="padding:16px;">'+verDashHtml((_vh.match(/V\d+\.\d+\.\d+/g)||[]).length)+'\n<div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.5 (2026-12-22)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">💰 <strong>排课V4.4：付款三态+标题分层点击+展示舱</strong>：①付款——课程新增 paid 三态（已付款/未付款/未录入）+ payAmount 金额；周视图卡片 foot 显示付款徽标（绿 Lunas / 红 Belum / 蓝 DP），历史课豁免不刷屏；刚上完未结清 / 将上未预付红色脉冲提醒；管理员抽屉新增「付款 / Pembayaran」区（三态+金额），变更留痕进 Log。②标题分层点击——卡片 sc-top / sc-title 点击直达当日学习页（navigate date），其余区域仍开编辑抽屉；月历事件点时间戳/标题点击学习，行内「✎」保留编辑入口。③展示舱 / Panggung——第 5 页签：KPI 三卡（累计课时+时长 / 未结清笔数+金额 / 讲师人数）+ 老师明细表（含名册外）+ 🏆教课最多 ⚠️请假最多 🕐迟到最多榜单，全部实时从排课记录计算。</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.4 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📓 <strong>12-21 日报笔记全链闭环</strong>：BIT 初稿（23 词+7 词组+3 句型=33 条）→ BIO 终审 PASS → 注入 bitVocabDB 新建 18（3 句型按句型词条入库）+ 修复补缺 13（含 berupa/menceritakan 例句 scene/id 互换还原）→ dailyNotesDB 33 条。遗留：cerita 未建条、alternatif/fitur forms 空数组（BIO 列入遗留清单）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.3 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📊 <strong>版本累计看板上线</strong>：版本页最顶部实时汇总累计版本/词条（bitVocabDB+vocabDB 双库）/课程天数（topicCalendar+caCalendar）/日记笔记/排课记录，每次更新自动刷新；📅 <strong>排课系统增强</strong>：用户备份 4 位老师 + 149 条排课烘焙进 SCHED_BASELINE 线上基线（存储键升 bir_sched_v4 全员自动重迁移）；上课时段新增「自定义 / Kustom」自由输入（HH:MM-HH:MM 校验，编辑旧非标时段自动识别回填）；管理员新建排课支持勾选 1-3 位老师各带独立时段一次生成多条；📝 <strong>任务工作台 T-01 模板窗口区间化</strong>：「日历日期+day N」改为「排课窗口：从 X 到 Y（共 N 天）」，根除单日锚点。</div></div>');
   c.innerHTML=_vh;
 }
 
