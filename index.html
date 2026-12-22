@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.61.7</title>
+<title>LEO-BIR V4.61.8</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.61.7 · 翻译中心双库未命中自动收录生词本 + C6说明块双语可点 + 排课V4.4 · 12-22</div>
+    <div class="ver">V4.61.8 · 12-22每日笔记17条入库(12词+5词组,2库伤修复) + 翻译中心自动收录 + C6说明块双语可点 + 排课V4.4 · 12-22</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -2067,7 +2067,7 @@ const vocabDB = {
   'perwakilan':{ipa:'/perwakilan/',cn:'rwakilan的人/物',en:'rwakilan person',root:'rwakilan + pe-',tag:'常用词'},
   'pesanannya':{ipa:'/pesanannya/',cn:'sanannya的人/物',en:'sanannya person',root:'sanannya + pe-',tag:'常用词'},
   'pesawat':{ipa:'/pesawat/',cn:'sawat的人/物',en:'sawat person',root:'sawat + pe-',tag:'常用词'},
-  'pihak':{ipa:'/pihak/',cn:'诉说',en:'pihak',root:'pihak',tag:'常用词'},
+'pihak':{ipa:'/pihak/',cn:'方；方面',en:'party, side',root:'pihak',tag:'常用词'},
   'plat':{ipa:'/plat/',cn:'板',en:'plat',root:'plat',tag:'常用词'},
   'poin':{ipa:'/poin/',cn:'积分',en:'poin',root:'poin',tag:'常用词'},
   'pokok':{ipa:'/pokok/',cn:'树',en:'pokok',root:'pokok',tag:'常用词'},
@@ -2155,7 +2155,7 @@ const vocabDB = {
   'ternyata':{ipa:'/ternyata/',cn:'最nyata',en:'most nyata',root:'nyata + ter-',tag:'常用词'},
   'terutama':{ipa:'/terutama/',cn:'最utama',en:'most utama',root:'utama + ter-',tag:'常用词'},
 'tetangga':{ipa:'-',cn:'邻居',en:'neighbor',root:'tetangga',tag:'名词'},
-'tetap':{ipa:'-',cn:'固定/仍然',en:'fixed / still',root:'tetap',tag:'形容词'},
+'tetap':{ipa:'/tə.ˈtap/',cn:'固定/仍然',en:'fixed / still',root:'tetap',tag:'形容词'},
 'tidur':{ipa:'-',cn:'睡觉',en:'to sleep',root:'tidur',tag:'基础动词'},
   'timbangannya':{ipa:'/timbangannya/',cn:'秤/天平(他的)',en:'his/her timbangan',root:'timbangan + -nya',tag:'常用词'},
 'tinggal':{ipa:'-',cn:'住/留下',en:'to live / stay',root:'tinggal',tag:'基础动词'},
@@ -149569,6 +149569,132 @@ const dailyNotesDB = {
         ]
       }
     ]
+  },
+  "2026-12-22": {
+    "date": "2026-12-22",
+    "topicKey": "dailynote",
+    "source": "C6 Day2 Membaca 2.2 明示信息与改述 · 每日笔记（12 词 + 5 词组）",
+    "entries": [
+      {
+        "word": "menyatakannya",
+        "pos": "动词+代词",
+        "ipa": "/mə.nja.ˈta.kan.ja/",
+        "cn": "表述它；声明这一点",
+        "note": "〔12-22 新建〕me- + nyata + -kan + -nya；N 遇 ny- 同化为 meny-（非 k 脱落），-nya 回指\"它/这一点\""
+      },
+      {
+        "word": "menjamin",
+        "pos": "动词",
+        "ipa": "/mən.dʒa.ˈmin/",
+        "cn": "保证；保障",
+        "note": "〔12-22 新建〕jamin + meN-（遇 j 为 men-）；jaminan/dijamin/terjamin/penjamin"
+      },
+      {
+        "word": "matras",
+        "pos": "名词",
+        "ipa": "/ˈmat.ras/",
+        "cn": "垫子；床垫；（瑜伽/体操/体育）垫",
+        "note": "〔12-22 新建〕荷兰语 materas 借词，与英语 mattress 同源；无本土派生"
+      },
+      {
+        "word": "patah tulang",
+        "pos": "名词（固定搭配）",
+        "ipa": "/ˈpa.tah ˈtu.laŋ/",
+        "cn": "骨折（固定搭配）",
+        "note": "〔12-22 新建〕patah（折断）+ tulang（骨头）；tulang punggung 比喻顶梁柱；K3 事故高频"
+      },
+      {
+        "word": "tersirat",
+        "pos": "形容词",
+        "ipa": "/tər.ˈsi.rat/",
+        "cn": "暗含的；隐含的",
+        "note": "〔库已收·本日补缺 pos/root〕sirat 粘着词根（与 sisir/syarat 无同源）；tersurat↔tersirat 明说↔暗含"
+      },
+      {
+        "word": "parafrasa",
+        "pos": "名词",
+        "ipa": "/pa.ˈra.fra.sa/",
+        "cn": "改述；释义（换说法保原意）",
+        "note": "〔库已收〕UKBI 2.2 铁律：换措辞但守住 fakta、hubungan、lingkup 三不变"
+      },
+      {
+        "word": "maknanya",
+        "pos": "名词+代词",
+        "ipa": "/ˈmak.na.nja/",
+        "cn": "它的含义；其意义",
+        "note": "〔12-22 新建〕makna（阿拉伯语 maʿnā，书面语体；口语 arti）+ -nya；bermakna/memaknai"
+      },
+      {
+        "word": "lingkupnya",
+        "pos": "名词+代词",
+        "ipa": "/ˈliŋ.kup.nja/",
+        "cn": "它的范围；其范畴",
+        "note": "〔12-22 新建〕lingkup（与 lingkar「环」同源）+ -nya；melingkupi 涵盖"
+      },
+      {
+        "word": "lingkup",
+        "pos": "名词",
+        "ipa": "/ˈliŋ.kup/",
+        "cn": "范围；界限",
+        "note": "〔库已收〕UKBI 2.2 三守恒之一：lingkup 不可放大缩小（sebagian ≠ semua）"
+      },
+      {
+        "word": "cakupan",
+        "pos": "名词",
+        "ipa": "/tʃa.ˈku.pan/",
+        "cn": "覆盖范围、涵盖面",
+        "note": "〔库已收·本日补缺 pos/ipa/例句清残〕cakup + -an；mencakup/tercakup；与 lingkup 常互换"
+      },
+      {
+        "word": "tetap",
+        "pos": "副词/形容词",
+        "ipa": "/tə.ˈtap/",
+        "cn": "仍然；依旧；固定",
+        "note": "〔库已收·本日补缺 pos/ipa〕本日课文取\"仍然\"义；ketetapan/menetapkan/penetapan"
+      },
+      {
+        "word": "pihak",
+        "pos": "名词",
+        "ipa": "/pihak/",
+        "cn": "方；方面",
+        "note": "〔库已收·本日补缺 pos/例句重排〕pihak ketiga 第三方、pihak berwenang 当局；berpihak 偏袒"
+      },
+      {
+        "word": "menyampaikan kembali",
+        "pos": "动词短语",
+        "ipa": "/mən.jam.ˈpa.i.kan kəm.ˈba.li/",
+        "cn": "重新传达；转述（换措辞重新表达）",
+        "note": "〔12-22 新建·空格键〕menyampaikan + kembali；UKBI 2.2 改述的操作性定义"
+      },
+      {
+        "word": "mempertahankan fakta",
+        "pos": "动词短语",
+        "ipa": "/məm.pər.ta.ˈha.nan ˈfak.ta/",
+        "cn": "守住事实；保持事实（不变）",
+        "note": "〔12-22 新建·空格键〕per-tahan-kan + fakta；三守恒之 fakta 守恒"
+      },
+      {
+        "word": "waspadai perubahan jumlah",
+        "pos": "动词短语（祈使）",
+        "ipa": "/was.ˈpa.dai pə.ru.ˈba.han ˈdʒum.lah/",
+        "cn": "警惕数量的变化",
+        "note": "〔12-22 新建·空格键〕waspada + -i；陷阱题头号信号：sebagian→semua"
+      },
+      {
+        "word": "pihak yang melakukan tindakan",
+        "pos": "名词短语",
+        "ipa": "/ˈpi.hak jaŋ mə.ˈla.ku.dən tin.ˈda.kan/",
+        "cn": "采取行动的一方；行为主体",
+        "note": "〔12-22 新建·空格键〕yang 关系从句；明示信息题第一步找主语"
+      },
+      {
+        "word": "menyatakan kewajiban",
+        "pos": "动词短语",
+        "ipa": "/mə.nja.ˈta.kan kə.wa.ˈdʒi.ban/",
+        "cn": "声明义务；表述（某种）义务",
+        "note": "〔12-22 新建·空格键〕ke-…-an：wajib→kewajiban；harus/wajib 为义务信号词"
+      }
+    ]
   }
 
 };
@@ -184395,6 +184521,8 @@ const bitVocabDB = {
   },
   "tetap": {
     "word": "tetap",
+    "pos": "副词/形容词",
+    "ipa": "/tə.ˈtap/",
     "cn": "仍然;依旧;固定",
     "en": "still, remain, fixed",
     "root": "[马来语固有词,保守不拆]",
@@ -214862,6 +214990,7 @@ const bitVocabDB = {
   },
   "pihak": {
     "word": "pihak",
+    "pos": "名词",
     "ipa": "/pihak/",
     "cn": "方；方面",
     "en": "party, side",
@@ -214882,9 +215011,24 @@ const bitVocabDB = {
     "antonyms": [],
     "examples": [
       {
-        "scene": "Pihak perusahaan akan membayar kompensasi.",
-        "id": "pihak",
-        "cn": "公司方将支付赔偿。"
+        "scene": "商务",
+        "id": "Pihak perusahaan akan membayar kompensasi.",
+        "cn": "（公司方将支付赔偿。）"
+      },
+      {
+        "scene": "商务",
+        "id": "Pihak penjual setuju menurunkan harga lima persen.",
+        "cn": "（卖方同意降价百分之五。）"
+      },
+      {
+        "scene": "法律",
+        "id": "Sengketa itu akhirnya diselesaikan oleh pihak ketiga.",
+        "cn": "（该纠纷最终由第三方解决。）"
+      },
+      {
+        "scene": "变形",
+        "id": "Penyidik tidak boleh berpihak pada salah satu pihak.",
+        "cn": "（调查员不得偏袒任何一方。）"
       }
     ]
   },
@@ -233617,6 +233761,8 @@ const bitVocabDB = {
   },
   "cakupan": {
     "word": "cakupan",
+    "pos": "名词",
+    "ipa": "/tʃa.ˈku.pan/",
     "cn": "覆盖范围、涵盖面",
     "en": "coverage, scope (of cover)",
     "root": "cakup（盖住、罩住，动词根）+ -an（名物化）",
@@ -233649,8 +233795,18 @@ const bitVocabDB = {
     "examples": [
       {
         "scene": "商务",
-        "id": "Asuransi ini **cakupan**nya sampai kecelakaan kerja berat.",
-        "cn": "这份保险覆盖到重大工伤。"
+        "id": "Cakupan asuransi ini meliputi kecelakaan kerja berat.",
+        "cn": "（这份保险的覆盖范围包括重大工伤。）"
+      },
+      {
+        "scene": "园区工作",
+        "id": "Cakupan asuransi karyawan mencakup rawat inap dan kecelakaan kerja.",
+        "cn": "（员工保险的覆盖范围包括住院和工伤。）"
+      },
+      {
+        "scene": "变形",
+        "id": "Seluruh area gudang tercakup dalam patroli keamanan malam.",
+        "cn": "（整个仓库区都涵盖在夜间安保巡逻范围内。）"
       }
     ]
   },
@@ -291199,9 +291355,10 @@ const bitVocabDB = {
   },
   "tersirat": {
     "word": "tersirat",
+    "pos": "形容词",
     "cn": "暗含的；隐含的",
     "en": "implied; implicit",
-    "root": "sirat（词根，[待核实]）→ ter-sirat 状态被动",
+    "root": "sirat（粘着词根，不单用；KBBI 未收独立词条，与 sisir「梳子」、阿拉伯语 syarat「条件」均无同源）→ ter- + sirat 状态被动",
     "ipa": "/tər.ˈsi.rat/",
     "forms": [
       {
@@ -314599,6 +314756,669 @@ const bitVocabDB = {
         "cn": "（提供实时监控所需权限。——SOP 条目）"
       }
     ]
+  },
+  "menyatakannya": {
+    "word": "menyatakannya",
+    "pos": "动词+代词",
+    "ipa": "/mə.nja.ˈta.kan.ja/",
+    "cn": "表述它；声明这一点",
+    "en": "to state it; to declare it (menyatakan + clitic -nya)",
+    "root": "me- + nyata（明确的）+ -kan + -nya；meN- 遇 ny- 同化为 meny-（非 k 脱落），-nya 为回指附着代词",
+    "forms": [
+      {
+        "form": "menyatakannya",
+        "pos": "动+代",
+        "mean": "表述它/声明这一点（本条）"
+      },
+      {
+        "form": "menyatakan",
+        "pos": "动",
+        "mean": "声明、表述"
+      },
+      {
+        "form": "dinyatakan",
+        "pos": "动被",
+        "mean": "被声明、被表述"
+      },
+      {
+        "form": "pernyataan",
+        "pos": "名",
+        "mean": "声明（名词）"
+      }
+    ],
+    "formsNote": "me- + nyata + -kan 使动框；per-…-an 名词化",
+    "synonyms": [
+      "mengatakannya（说出它）",
+      "menjelaskannya（说明它）"
+    ],
+    "antonyms": [
+      "menyembunyikannya（隐瞒它）",
+      "menyangkalnya（否认它）"
+    ],
+    "examples": [
+      {
+        "scene": "阅读学习",
+        "id": "Penulis menyatakannya dengan tegas di paragraf pembuka.",
+        "cn": "（作者在开头段明确表述了这一点。）"
+      },
+      {
+        "scene": "商务",
+        "id": "Perusahaan menyatakannya dalam kontrak bahwa harga tetap berlaku.",
+        "cn": "（公司在合同中声明价格保持不变。）"
+      },
+      {
+        "scene": "日常",
+        "id": "Kalau dia tidak setuju, dia akan mengatakannya langsung.",
+        "cn": "（如果他不同意，他会直接说出来。）"
+      },
+      {
+        "scene": "反义",
+        "id": "Fakta tidak bisa disembunyikannya dari auditor.",
+        "cn": "（事实无法对审计员隐瞒。）"
+      }
+    ],
+    "note": "meN- 同化重点词：N 遇 ny- 变 meny-，勿误判为 k 脱落；-nya 回指代词是 UKBI 2.2 明示信息定位考点",
+    "_src": "c6",
+    "tag": "ukbi_membaca"
+  },
+  "menjamin": {
+    "word": "menjamin",
+    "pos": "动词",
+    "ipa": "/mən.dʒa.ˈmin/",
+    "cn": "保证；保障",
+    "en": "to guarantee; to ensure",
+    "root": "jamin（担保，名词兼动词根）+ meN- → menjamin（meN- 遇 j 为 men-，无进一步同化）",
+    "forms": [
+      {
+        "form": "menjamin",
+        "pos": "动",
+        "mean": "保证、保障（本条）"
+      },
+      {
+        "form": "jaminan",
+        "pos": "名",
+        "mean": "保证、担保"
+      },
+      {
+        "form": "dijamin",
+        "pos": "动被",
+        "mean": "被保证"
+      },
+      {
+        "form": "terjamin",
+        "pos": "形",
+        "mean": "得到保障的"
+      },
+      {
+        "form": "penjamin",
+        "pos": "名",
+        "mean": "保证人、担保方"
+      }
+    ],
+    "formsNote": "peN- 施事名词化 → penjamin（担保方）",
+    "synonyms": [
+      "menggaransi（担保——现代商务借词）",
+      "meyakinkan（使确信）"
+    ],
+    "antonyms": [
+      "meragukan（使怀疑）",
+      "menyangkal（否认）"
+    ],
+    "examples": [
+      {
+        "scene": "商务",
+        "id": "Kontraktor menjamin kualitas pekerjaan selama dua tahun.",
+        "cn": "（承包商保证两年内的工程质量。）"
+      },
+      {
+        "scene": "园区工作",
+        "id": "Sistem interlock ganda menjamin keselamatan operator.",
+        "cn": "（双联锁系统保障操作员安全。）"
+      },
+      {
+        "scene": "日常",
+        "id": "Cuaca cerah tidak menjamin penerbangan tepat waktu.",
+        "cn": "（天气晴朗也不保证航班准时。）"
+      },
+      {
+        "scene": "变形",
+        "id": "Sertifikat jaminan ditandatangani kedua belah pihak.",
+        "cn": "（质保证书由双方签署。）"
+      },
+      {
+        "scene": "变形",
+        "id": "Dengan prosedur baru, kualitas produksi terjamin.",
+        "cn": "（有了新流程，产品质量得到保障。）"
+      }
+    ],
+    "note": "meN- 遇 j 不双写不误同化为 meng-；terjamin 为状态形容词（ter- 状态被动）",
+    "_src": "c6",
+    "tag": "ukbi_membaca"
+  },
+  "matras": {
+    "word": "matras",
+    "pos": "名词",
+    "ipa": "/ˈmat.ras/",
+    "cn": "垫子；床垫；（瑜伽/体操/体育）垫",
+    "en": "mat; mattress; (yoga/gym/sports) mat",
+    "root": "荷兰语借词 materas → matras（床垫），与英语 mattress 同源；无本土词缀派生",
+    "forms": [
+      {
+        "form": "matras",
+        "pos": "名",
+        "mean": "垫子、床垫（本条）"
+      },
+      {
+        "form": "matras tidur",
+        "pos": "名短",
+        "mean": "床垫"
+      },
+      {
+        "form": "matras yoga",
+        "pos": "名短",
+        "mean": "瑜伽垫"
+      },
+      {
+        "form": "matras senam",
+        "pos": "名短",
+        "mean": "体操垫"
+      },
+      {
+        "form": "matras keselamatan",
+        "pos": "名短",
+        "mean": "安全垫（K3 语境）"
+      }
+    ],
+    "formsNote": "借词无 me-/di-/pe- 派生，以常用搭配列表呈现",
+    "synonyms": [
+      "kasur（床垫——日常用语）",
+      "tilam（床垫——马来语变体）"
+    ],
+    "antonyms": [],
+    "examples": [
+      {
+        "scene": "日常",
+        "id": "Dia berolahraga yoga di atas matras setiap pagi.",
+        "cn": "（他每天早上在垫子上练瑜伽。）"
+      },
+      {
+        "scene": "园区工作（K3）",
+        "id": "Matras keselamatan harus dipasang di bawah area kerja ketinggian.",
+        "cn": "（高处作业区下方必须铺设安全垫。）"
+      },
+      {
+        "scene": "商务采购",
+        "id": "Departemen pengadaan memesan seratus matras untuk asrama pekerja.",
+        "cn": "（采购部门为工人宿舍订购了一百张床垫。）"
+      },
+      {
+        "scene": "同义",
+        "id": "Kasur baru itu empuk dan tebal.",
+        "cn": "（新床垫又软又厚。）"
+      }
+    ],
+    "note": "荷兰语 materas 借词；matras keselamatan 为 K3 高处作业标准配置词",
+    "_src": "c6",
+    "tag": "ukbi_membaca"
+  },
+  "patah tulang": {
+    "word": "patah tulang",
+    "pos": "名词（固定搭配）",
+    "ipa": "/ˈpa.tah ˈtu.laŋ/",
+    "cn": "骨折（固定搭配）",
+    "en": "bone fracture (fixed collocation)",
+    "root": "patah（折断，形/动）+ tulang（骨头，名）——形+名固定搭配，整体作名词性短语",
+    "forms": [
+      {
+        "form": "patah tulang",
+        "pos": "名短",
+        "mean": "骨折（本条）"
+      },
+      {
+        "form": "mematahkan",
+        "pos": "动",
+        "mean": "折断（meN-…-kan 使动）"
+      },
+      {
+        "form": "patahan",
+        "pos": "名",
+        "mean": "断口；断层（地质）"
+      },
+      {
+        "form": "bertulang",
+        "pos": "形",
+        "mean": "有骨头的（ber- 形容词化）"
+      },
+      {
+        "form": "tulang belakang",
+        "pos": "名短",
+        "mean": "脊椎"
+      },
+      {
+        "form": "tulang punggung",
+        "pos": "名短",
+        "mean": "脊梁；顶梁柱（比喻）"
+      }
+    ],
+    "formsNote": "patah 与 tulang 各自派生列于上；tulang punggung 为高频比喻",
+    "synonyms": [
+      "fraktur（骨折——医学借词）",
+      "retak tulang（骨裂——程度较轻）"
+    ],
+    "antonyms": [],
+    "examples": [
+      {
+        "scene": "日常健康",
+        "id": "Dia jatuh dari motor dan mengalami patah tulang lengan.",
+        "cn": "（他从摩托车上摔下，手臂骨折。）"
+      },
+      {
+        "scene": "园区工作（K3）",
+        "id": "Insiden itu menyebabkan satu pekerja mengalami patah tulang dan dua pekerja lain luka ringan.",
+        "cn": "（那起事故造成一名工人骨折、另两名工人轻伤。）"
+      },
+      {
+        "scene": "商务保险",
+        "id": "Klaim patah tulang tercakup dalam asuransi kecelakaan kerja.",
+        "cn": "（工伤事故保险涵盖骨折理赔。）"
+      },
+      {
+        "scene": "比喻",
+        "id": "Dia tulang punggung keluarganya.",
+        "cn": "（他是家里的顶梁柱。）"
+      }
+    ],
+    "note": "K3 事故报告高频词组；tulang punggung 比喻义须与字面义区分",
+    "_src": "c6",
+    "tag": "ukbi_membaca"
+  },
+  "maknanya": {
+    "word": "maknanya",
+    "pos": "名词+代词",
+    "ipa": "/ˈmak.na.nja/",
+    "cn": "它的含义；其意义",
+    "en": "its meaning",
+    "root": "makna（意义，阿拉伯语 maʿnā 借词——书面/学术语体，口语分层为 arti）+ -nya（回指附着代词）",
+    "forms": [
+      {
+        "form": "maknanya",
+        "pos": "名+代",
+        "mean": "它的含义（本条）"
+      },
+      {
+        "form": "makna",
+        "pos": "名",
+        "mean": "意义、含义"
+      },
+      {
+        "form": "bermakna",
+        "pos": "形",
+        "mean": "有意义的（ber- 状态化）"
+      },
+      {
+        "form": "memaknai",
+        "pos": "动",
+        "mean": "解读、赋予意义（meN- + -i）"
+      }
+    ],
+    "formsNote": "-nya 附着代词使名词带上回指义；bermakna baik = 寓意吉祥",
+    "synonyms": [
+      "artinya（它的意思——口语）",
+      "signifikansinya（其意义——学术借词）"
+    ],
+    "antonyms": [],
+    "examples": [
+      {
+        "scene": "阅读学习",
+        "id": "Parafrasa yang baik tidak mengubah maknanya.",
+        "cn": "（好的改述不会改变原文的含义。）"
+      },
+      {
+        "scene": "日常",
+        "id": "Kata \"libur\" maknanya sangat jelas.",
+        "cn": "（\"libur\"这个词的含义很明确。）"
+      },
+      {
+        "scene": "园区工作",
+        "id": "Warna hijau pada logo itu maknanya keselamatan dan efisiensi.",
+        "cn": "（标志上绿色的含义是安全与高效。）"
+      },
+      {
+        "scene": "变形",
+        "id": "Upacara puncak HUT perusahaan bermakna simbolis.",
+        "cn": "（公司周年庆典具有象征意义。）"
+      }
+    ],
+    "note": "makna（书面）/ arti（口语）语体分层；UKBI 2.2 改述题三守恒对象之一",
+    "_src": "c6",
+    "tag": "ukbi_membaca"
+  },
+  "lingkupnya": {
+    "word": "lingkupnya",
+    "pos": "名词+代词",
+    "ipa": "/ˈliŋ.kup.nja/",
+    "cn": "它的范围；其范畴",
+    "en": "its scope",
+    "root": "lingkup（范围，本族词，与 lingkar「环」同源）+ -nya（回指附着代词）",
+    "forms": [
+      {
+        "form": "lingkupnya",
+        "pos": "名+代",
+        "mean": "它的范围（本条）"
+      },
+      {
+        "form": "lingkup",
+        "pos": "名",
+        "mean": "范围、界限"
+      },
+      {
+        "form": "melingkupi",
+        "pos": "动",
+        "mean": "涵盖、包围（me-…-i）"
+      },
+      {
+        "form": "selingkup",
+        "pos": "名",
+        "mean": "同一圈子（沿用库形）"
+      }
+    ],
+    "formsNote": "lingkup → me-lingkup-i 及物化；selingkup 见遗留审计",
+    "synonyms": [
+      "cakupannya（其覆盖范围）",
+      "jangkauannya（其跨度）"
+    ],
+    "antonyms": [],
+    "examples": [
+      {
+        "scene": "阅读学习",
+        "id": "Parafrasa boleh mengganti kata, tetapi lingkupnya tidak boleh berubah.",
+        "cn": "（改述可以换词，但其范围不能改变。）"
+      },
+      {
+        "scene": "商务",
+        "id": "Kontrak ini lingkupnya hanya mencakup konstruksi, bukan operasi.",
+        "cn": "（本合同范围只涵盖建设，不含运营。）"
+      },
+      {
+        "scene": "园区工作",
+        "id": "SOP itu lingkupnya berlaku untuk seluruh area smelter.",
+        "cn": "（那套 SOP 的范围适用于整个冶炼厂区。）"
+      },
+      {
+        "scene": "同义",
+        "id": "Cakupannya meluas ke tiga kabupaten.",
+        "cn": "（它的覆盖范围扩展到三个县。）"
+      }
+    ],
+    "note": "UKBI 2.2 三守恒之一：lingkup 不可放大缩小（sebagian ≠ semua）",
+    "_src": "c6",
+    "tag": "ukbi_membaca"
+  },
+  "menyampaikan kembali": {
+    "word": "menyampaikan kembali",
+    "pos": "动词短语",
+    "ipa": "/mən.jam.ˈpa.i.kan kəm.ˈba.li/",
+    "cn": "重新传达；转述（换措辞重新表达）",
+    "en": "to convey again; to restate",
+    "root": "meN-（遇 s 同化为 meny-）+ sampai（到达）+ -kan（使到达→传达）+ kembali（再、回）——字面\"使（信息）再次到达\"，即转述/重述",
+    "forms": [
+      {
+        "form": "menyampaikan kembali",
+        "pos": "动短",
+        "mean": "重新传达、转述（本条）"
+      },
+      {
+        "form": "menyampaikan",
+        "pos": "动",
+        "mean": "传达、转达"
+      },
+      {
+        "form": "sampai",
+        "pos": "动",
+        "mean": "到达"
+      },
+      {
+        "form": "kembali",
+        "pos": "副",
+        "mean": "再、回"
+      }
+    ],
+    "formsNote": "menyampaikan（REP2C 批次已收）+ kembali 动补组合",
+    "synonyms": [
+      "mengemukakan kembali（重新提出——近义）"
+    ],
+    "antonyms": [],
+    "examples": [
+      {
+        "scene": "阅读学习",
+        "id": "Parafrasa adalah cara menyampaikan kembali gagasan dengan susunan kata yang berbeda.",
+        "cn": "（改述就是用不同的措辞重新传达想法。）"
+      },
+      {
+        "scene": "园区工作",
+        "id": "Setelah rapat, supervisor menyampaikan kembali instruksi kepada regu malam.",
+        "cn": "（会后，主管向夜班班组重新传达了指示。）"
+      },
+      {
+        "scene": "日常",
+        "id": "Tolong sampaikan kembali pesan saya kepada manajernya.",
+        "cn": "（请把我的话再转达给他的经理。）"
+      }
+    ],
+    "note": "UKBI 2.2 改述的操作性定义：menyampaikan kembali = parafrasa 的动宾表达",
+    "_src": "c6",
+    "tag": "ukbi_membaca"
+  },
+  "mempertahankan fakta": {
+    "word": "mempertahankan fakta",
+    "pos": "动词短语",
+    "ipa": "/məm.pər.ta.ˈha.nan ˈfak.ta/",
+    "cn": "守住事实；保持事实（不变）",
+    "en": "to keep the facts (unchanged)",
+    "root": "meN-（遇 p 同化为 mem-）+ per-…-kan（使保持框）+ tahan（保持）+ fakta（事实，阿拉伯语借词经荷兰语定型）",
+    "forms": [
+      {
+        "form": "mempertahankan fakta",
+        "pos": "动短",
+        "mean": "守住事实（本条）"
+      },
+      {
+        "form": "mempertahankan",
+        "pos": "动",
+        "mean": "保持、维持"
+      },
+      {
+        "form": "fakta",
+        "pos": "名",
+        "mean": "事实"
+      }
+    ],
+    "formsNote": "per-tahan-kan 使动框；fakta（ukbi_membaca 批次已收）",
+    "synonyms": [
+      "menjaga akurasi data（保持数据准确——近义）"
+    ],
+    "antonyms": [
+      "mengubah fakta（篡改事实）"
+    ],
+    "examples": [
+      {
+        "scene": "阅读学习",
+        "id": "Tugas parafrasa adalah menyampaikan kembali isi bacaan sambil mempertahankan fakta.",
+        "cn": "（改述的任务是重新表达文章内容，同时守住事实。）"
+      },
+      {
+        "scene": "商务",
+        "id": "Dalam laporan resmi, penulis harus mempertahankan fakta tanpa tambahan opini.",
+        "cn": "（在正式报告中，作者必须守住事实，不附加观点。）"
+      },
+      {
+        "scene": "园区工作",
+        "id": "Investigasi insiden wajib mempertahankan fakta sesuai data log.",
+        "cn": "（事故调查必须依据日志数据守住事实。）"
+      }
+    ],
+    "note": "UKBI 2.2 三守恒之 fakta 守恒；陷阱题为在改述中偷换数字与主语",
+    "_src": "c6",
+    "tag": "ukbi_membaca"
+  },
+  "waspadai perubahan jumlah": {
+    "word": "waspadai perubahan jumlah",
+    "pos": "动词短语（祈使）",
+    "ipa": "/was.ˈpa.dai pə.ru.ˈba.han ˈdʒum.lah/",
+    "cn": "警惕数量的变化",
+    "en": "beware of changes in quantity/number",
+    "root": "waspada（警惕）+ -i（及物化）+ per-…-an（名词化框）+ ubah（改变）→ perubahan（变化）+ jumlah（数量，阿拉伯语借词）",
+    "forms": [
+      {
+        "form": "waspadai perubahan jumlah",
+        "pos": "动短",
+        "mean": "警惕数量的变化（本条）"
+      },
+      {
+        "form": "waspada",
+        "pos": "形",
+        "mean": "警惕的"
+      },
+      {
+        "form": "perubahan",
+        "pos": "名",
+        "mean": "变化"
+      },
+      {
+        "form": "jumlah",
+        "pos": "名",
+        "mean": "数量"
+      }
+    ],
+    "formsNote": "waspada + -i 及物化 → waspadai；per-ubah-an 名词化",
+    "synonyms": [
+      "mengawasi perubahan angka（监控数值变动——近义）"
+    ],
+    "antonyms": [],
+    "examples": [
+      {
+        "scene": "阅读学习",
+        "id": "Waspadai perubahan jumlah: \"sebagian\" yang berubah menjadi \"semua\" adalah tanda parafrasa keliru.",
+        "cn": "（警惕数量变化：\"部分\"被改成\"全部\"就是错误改述的信号。）"
+      },
+      {
+        "scene": "园区工作",
+        "id": "Supervisor waspadai perubahan jumlah pekerja harian tanpa pemberitahuan resmi.",
+        "cn": "（主管警惕未经正式通知的日结工人数变动。）"
+      },
+      {
+        "scene": "商务审计",
+        "id": "Auditor waspadai perubahan jumlah stok yang tidak tercatat.",
+        "cn": "（审计员警惕未被记录的库存数量变动。）"
+      }
+    ],
+    "note": "Membaca 2.2 陷阱题头号信号：sebagian→semua 属 jumlah 被偷改",
+    "_src": "c6",
+    "tag": "ukbi_membaca"
+  },
+  "pihak yang melakukan tindakan": {
+    "word": "pihak yang melakukan tindakan",
+    "pos": "名词短语",
+    "ipa": "/ˈpi.hak jaŋ mə.ˈla.ku.dən tin.ˈda.kan/",
+    "cn": "采取行动的一方；行为主体",
+    "en": "the party taking action; the acting party",
+    "root": "pihak（方）+ yang（关系代词）+ meN-（遇 l 同化为 mel-）+ laku + -kan → melakukan（实施）+ tindak + -an → tindakan（行动、措施）",
+    "forms": [
+      {
+        "form": "pihak yang melakukan tindakan",
+        "pos": "名短",
+        "mean": "行为主体（本条）"
+      },
+      {
+        "form": "melakukan",
+        "pos": "动",
+        "mean": "做、实施"
+      },
+      {
+        "form": "tindakan",
+        "pos": "名",
+        "mean": "行动、措施"
+      }
+    ],
+    "formsNote": "yang 关系从句后置修饰 pihak；pihak/tindakan 均已在库",
+    "synonyms": [
+      "pelaku tindakan（行为实施者——同义）"
+    ],
+    "antonyms": [
+      "objek tindakan（行为对象——对举）"
+    ],
+    "examples": [
+      {
+        "scene": "阅读学习",
+        "id": "Cari subjek kalimat untuk menentukan pihak yang melakukan tindakan.",
+        "cn": "（找句子主语来确定行为主体。）"
+      },
+      {
+        "scene": "法律商务",
+        "id": "Pihak yang melakukan tindakan pelanggaran kontrak wajib membayar ganti rugi.",
+        "cn": "（实施违约行为的一方必须支付赔偿金。）"
+      },
+      {
+        "scene": "园区工作",
+        "id": "Setiap laporan insiden harus mencatat pihak yang melakukan tindakan pertama.",
+        "cn": "（每份事故报告必须记录首先采取行动的一方。）"
+      }
+    ],
+    "note": "确定行为主体是明示信息题的第一步：先找主语（subjek）",
+    "_src": "c6",
+    "tag": "ukbi_membaca"
+  },
+  "menyatakan kewajiban": {
+    "word": "menyatakan kewajiban",
+    "pos": "动词短语",
+    "ipa": "/mə.nja.ˈta.kan kə.wa.ˈdʒi.ban/",
+    "cn": "声明义务；表述（某种）义务",
+    "en": "to state an obligation",
+    "root": "meN-（遇 ny- 同化为 meny-）+ nyata（明确）+ -kan（使明确→声明）+ ke-…-an（名词化框）+ wajib（必须的）→ kewajiban（义务）",
+    "forms": [
+      {
+        "form": "menyatakan kewajiban",
+        "pos": "动短",
+        "mean": "声明义务（本条）"
+      },
+      {
+        "form": "menyatakan",
+        "pos": "动",
+        "mean": "声明、表述"
+      },
+      {
+        "form": "kewajiban",
+        "pos": "名",
+        "mean": "义务"
+      }
+    ],
+    "formsNote": "ke-…-an 名词化框：wajib → kewajiban；menyatakan/kewajiban 均已在库",
+    "synonyms": [
+      "menegaskan kewajiban（强调义务——近义）"
+    ],
+    "antonyms": [
+      "menyatakan hak（声明权利——对举）"
+    ],
+    "examples": [
+      {
+        "scene": "阅读学习",
+        "id": "Kata \"harus\" dalam teks biasanya menyatakan kewajiban.",
+        "cn": "（文中的\"harus\"一词通常表述义务。）"
+      },
+      {
+        "scene": "商务",
+        "id": "Klausul itu menyatakan kewajiban kedua belah pihak untuk menjaga kerahasiaan.",
+        "cn": "（该条款声明双方负有保密义务。）"
+      },
+      {
+        "scene": "园区工作",
+        "id": "SOP itu menyatakan kewajiban setiap pekerja untuk memakai APD lengkap.",
+        "cn": "（那套 SOP 声明每位工人有义务全套佩戴防护装备。）"
+      }
+    ],
+    "note": "harus/wajib/diwajibkan 为义务信号词；明示信息题常考义务归属方",
+    "_src": "c6",
+    "tag": "ukbi_membaca"
   }
 
 };
@@ -316045,7 +316865,7 @@ function verDashHtml(vc){
     +'</div></div>';
 }
 function renderVersion(c){
-  var _vh=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.61.7 / Versi</span></div>
+  var _vh=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.61.8 / Versi</span></div>
     <div style="padding:16px;">
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.2 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📝 <strong>12-20 日报笔记（BIT 初稿 → BIO 终审定稿）</strong>：用户 12-20 学习清单（Kaidah 标点/句法主题）25 条全收录——新建 11 条（mengajar/macam/lembab/rancangan/populer + 词组 salah sapa/tanda kutip/tanda petik/tanda setrip/kata serapan + 句型"lalu buka topik…melalui daftar isi"）；修复 6 条：sapa/saling/favorit/hangat 例句 scene-id 互换畸形还原补至 3 例，spasi 补 ipa/formsNote，kata ganti terikat 补 pos/ipa；复用 8 条（tanda koma 等，库已收）。⚠️ 注入里程碑：BIT 实测纠错任务书查重基线（任务书称 22 新建，实测 14 已在库，防住 13 个重复键）；BIO 终审定稿并重建 fix 块为零覆盖口径（库原样+授权字段）；注入中发现并处置库内 kata ganti terikat 旧重复词条（格式漂移），手术全程逐出现处回验。</div></div>
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.1 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>排课模块五连修（用户使用中反馈）</strong>：① 默认时段按星期自动——周一至周五 20:00-22:00、周六周日 10:00-17:00（抽屉新建/日历同步/换日期自动跟随）；② 讲师名册全量可见——授课/代课下拉不再过滤管理员与停用人员（带标注），用户名被占用时提示直接点名占用人；③ 整页印中双语——页签/KPI/表单/状态/出勤/按钮全部双标，课程主题按课程族自动补印尼语行（Hari N · Keterampilan Membaca 等），老师（印尼人）可直接使用；④ 月历格子主题换行显示（原单行截断看不清），空格子显示"无排课/Kosong"占位；⑤ 下拉菜单配色根治——补定义 --panel 变量 + select 强制深色底白字 + 去原生外观（原白底浅灰字不可读）。</div></div>
@@ -317319,7 +318139,7 @@ function renderVersion(c){
       </div>
     </div>
   </div>`;
-  _vh=_vh.replace('<div style="padding:16px;">', '<div style="padding:16px;">'+verDashHtml((_vh.match(/V\d+\.\d+\.\d+/g)||[]).length)+'\n<div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.7 (2026-12-22)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🌐 <strong>翻译中心双库未命中自动收录生词本</strong>（用户点名）：单词列——vocabDB/bitVocabDB/词缀拆解三层均未命中的词（在线API兜底或完全未找到）查询即自动入生词本，cn 存在线译文（非中文方向存"待补充"），tag「翻译中心」；词组列——bitVocabDB 复合键未命中走在线兜底的自动收录 tag「翻译中心·词组」；句型列——在线翻译的自动收录 tag「翻译中心·句型」。新增 addWBAuto 静默函数：复用 addWB 去重/补全逻辑、批量不刷屏、结束汇总提示。历史手动按钮保留不动。</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.6 (2026-12-22)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📖 <strong>C6 课程说明块双语可点</strong>：UKBI Membaca/Menulis/Berbicara（12-22~12-27，Day2-Day7）每日「📖 说明」块升级——①每条要点印尼语 detail 全文 wrapClickableWords 拆词，单击任意词弹词义窗（复用对话版块成熟机制，零新组件）；②每条新增 trans 中文翻译（🇨🇳 样式对齐 dialogue-trans），33 条全部注入；③要点名称与正文分行排版（原 name—detail 一行混排）。旧数据零影响：无 trans 字段的日期不显示空行，字符串型 rule 兼容。Day1（12-21）按用户要求不动。</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.5 (2026-12-22)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">💰 <strong>排课V4.4：付款三态+标题分层点击+展示舱</strong>：①付款——课程新增 paid 三态（已付款/未付款/未录入）+ payAmount 金额；周视图卡片 foot 显示付款徽标（绿 Lunas / 红 Belum / 蓝 DP），历史课豁免不刷屏；刚上完未结清 / 将上未预付红色脉冲提醒；管理员抽屉新增「付款 / Pembayaran」区（三态+金额），变更留痕进 Log。②标题分层点击——卡片 sc-top / sc-title 点击直达当日学习页（navigate date），其余区域仍开编辑抽屉；月历事件点时间戳/标题点击学习，行内「✎」保留编辑入口。③展示舱 / Panggung——第 5 页签：KPI 三卡（累计课时+时长 / 未结清笔数+金额 / 讲师人数）+ 老师明细表（含名册外）+ 🏆教课最多 ⚠️请假最多 🕐迟到最多榜单，全部实时从排课记录计算。</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.4 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📓 <strong>12-21 日报笔记全链闭环</strong>：BIT 初稿（23 词+7 词组+3 句型=33 条）→ BIO 终审 PASS → 注入 bitVocabDB 新建 18（3 句型按句型词条入库）+ 修复补缺 13（含 berupa/menceritakan 例句 scene/id 互换还原）→ dailyNotesDB 33 条。遗留：cerita 未建条、alternatif/fitur forms 空数组（BIO 列入遗留清单）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.3 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📊 <strong>版本累计看板上线</strong>：版本页最顶部实时汇总累计版本/词条（bitVocabDB+vocabDB 双库）/课程天数（topicCalendar+caCalendar）/日记笔记/排课记录，每次更新自动刷新；📅 <strong>排课系统增强</strong>：用户备份 4 位老师 + 149 条排课烘焙进 SCHED_BASELINE 线上基线（存储键升 bir_sched_v4 全员自动重迁移）；上课时段新增「自定义 / Kustom」自由输入（HH:MM-HH:MM 校验，编辑旧非标时段自动识别回填）；管理员新建排课支持勾选 1-3 位老师各带独立时段一次生成多条；📝 <strong>任务工作台 T-01 模板窗口区间化</strong>：「日历日期+day N」改为「排课窗口：从 X 到 Y（共 N 天）」，根除单日锚点。</div></div>');
+  _vh=_vh.replace('<div style="padding:16px;">', '<div style="padding:16px;">'+verDashHtml((_vh.match(/V\d+\.\d+\.\d+/g)||[]).length)+'\n<div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.8 (2026-12-22)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📒 <strong>12-22 每日笔记入库</strong>：BIT/BIO 双审定稿 17 条（12 单词+5 词组）——bitVocabDB 新建 11（menyatakannya/menjamin/matras/patah tulang/maknanya/lingkupnya+5 词组空格键）+补缺 4（tersirat/cakupan/tetap/pihak）+vocabDB 修 2（pihak 中文误译「诉说」→「方；方面」）；BIO 终裁词组空格键（连字符键必然查空，防 12-07 类空弹窗）；tersirat 词根终裁（粘着词根，与 sisir/syarat 无同源）；12-22 日记面板同步。学习源：C6 ukbi_membaca Day2 Membaca 2.2。</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.7 (2026-12-22)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🌐 <strong>翻译中心双库未命中自动收录生词本</strong>（用户点名）：单词列——vocabDB/bitVocabDB/词缀拆解三层均未命中的词（在线API兜底或完全未找到）查询即自动入生词本，cn 存在线译文（非中文方向存"待补充"），tag「翻译中心」；词组列——bitVocabDB 复合键未命中走在线兜底的自动收录 tag「翻译中心·词组」；句型列——在线翻译的自动收录 tag「翻译中心·句型」。新增 addWBAuto 静默函数：复用 addWB 去重/补全逻辑、批量不刷屏、结束汇总提示。历史手动按钮保留不动。</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.6 (2026-12-22)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📖 <strong>C6 课程说明块双语可点</strong>：UKBI Membaca/Menulis/Berbicara（12-22~12-27，Day2-Day7）每日「📖 说明」块升级——①每条要点印尼语 detail 全文 wrapClickableWords 拆词，单击任意词弹词义窗（复用对话版块成熟机制，零新组件）；②每条新增 trans 中文翻译（🇨🇳 样式对齐 dialogue-trans），33 条全部注入；③要点名称与正文分行排版（原 name—detail 一行混排）。旧数据零影响：无 trans 字段的日期不显示空行，字符串型 rule 兼容。Day1（12-21）按用户要求不动。</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.5 (2026-12-22)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">💰 <strong>排课V4.4：付款三态+标题分层点击+展示舱</strong>：①付款——课程新增 paid 三态（已付款/未付款/未录入）+ payAmount 金额；周视图卡片 foot 显示付款徽标（绿 Lunas / 红 Belum / 蓝 DP），历史课豁免不刷屏；刚上完未结清 / 将上未预付红色脉冲提醒；管理员抽屉新增「付款 / Pembayaran」区（三态+金额），变更留痕进 Log。②标题分层点击——卡片 sc-top / sc-title 点击直达当日学习页（navigate date），其余区域仍开编辑抽屉；月历事件点时间戳/标题点击学习，行内「✎」保留编辑入口。③展示舱 / Panggung——第 5 页签：KPI 三卡（累计课时+时长 / 未结清笔数+金额 / 讲师人数）+ 老师明细表（含名册外）+ 🏆教课最多 ⚠️请假最多 🕐迟到最多榜单，全部实时从排课记录计算。</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.4 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📓 <strong>12-21 日报笔记全链闭环</strong>：BIT 初稿（23 词+7 词组+3 句型=33 条）→ BIO 终审 PASS → 注入 bitVocabDB 新建 18（3 句型按句型词条入库）+ 修复补缺 13（含 berupa/menceritakan 例句 scene/id 互换还原）→ dailyNotesDB 33 条。遗留：cerita 未建条、alternatif/fitur forms 空数组（BIO 列入遗留清单）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.3 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📊 <strong>版本累计看板上线</strong>：版本页最顶部实时汇总累计版本/词条（bitVocabDB+vocabDB 双库）/课程天数（topicCalendar+caCalendar）/日记笔记/排课记录，每次更新自动刷新；📅 <strong>排课系统增强</strong>：用户备份 4 位老师 + 149 条排课烘焙进 SCHED_BASELINE 线上基线（存储键升 bir_sched_v4 全员自动重迁移）；上课时段新增「自定义 / Kustom」自由输入（HH:MM-HH:MM 校验，编辑旧非标时段自动识别回填）；管理员新建排课支持勾选 1-3 位老师各带独立时段一次生成多条；📝 <strong>任务工作台 T-01 模板窗口区间化</strong>：「日历日期+day N」改为「排课窗口：从 X 到 Y（共 N 天）」，根除单日锚点。</div></div>');
   c.innerHTML=_vh;
 }
 
