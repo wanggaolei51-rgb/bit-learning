@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.61.6</title>
+<title>LEO-BIR V4.61.7</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.61.6 · C6说明块双语可点：要点印尼语点击弹词窗+中文翻译（12-22~27 Membaca/Menulis/Berbicara）+ 排课V4.4 · 12-22</div>
+    <div class="ver">V4.61.7 · 翻译中心双库未命中自动收录生词本 + C6说明块双语可点 + 排课V4.4 · 12-22</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -6698,6 +6698,7 @@ async function doPhraseTrans(){if(!checkAccess("翻译"))return;
   if(!dst){showToast("翻译失败:本地词库无记录且在线服务不可用");return;}
   const arr=getT3Store("phrase");
   if(!arr.some(x=>x.src.toLowerCase()===text.toLowerCase())){arr.push({src:text,dst,from,to,ts:Date.now(),bit:bitKey});setT3Store("phrase",arr);}
+  if(!hit&&addWBAuto(text,"-",to==="zh"?dst:"待补充",to==="en"?dst:"-","-","翻译中心·词组")==="added")showToast("已自动收录词组到生词本");
   inp.value="";renderT3List("phrase");t3Count();
   const ds=new Date().toISOString().slice(0,10);if(!learningHistory[ds])learningHistory[ds]={vocabNew:[],vocabReview:[],translations:0,notes:""};learningHistory[ds].translations++;saveHistory();updateStats();
 }
@@ -6710,6 +6711,7 @@ async function doSentTrans(){if(!checkAccess("翻译"))return;
   if(!dst){showToast("翻译失败:在线服务不可用");return;}
   const arr=getT3Store("sent");
   if(!arr.some(x=>x.src.toLowerCase()===text.toLowerCase())){arr.push({src:text,dst,from,to,ts:Date.now()});setT3Store("sent",arr);}
+  if(addWBAuto(text,"-",to==="zh"?dst:"待补充",to==="en"?dst:"-","-","翻译中心·句型")==="added")showToast("已自动收录句型到生词本");
   inp.value="";renderT3List("sent");t3Count();
   const ds=new Date().toISOString().slice(0,10);if(!learningHistory[ds])learningHistory[ds]={vocabNew:[],vocabReview:[],translations:0,notes:""};learningHistory[ds].translations++;saveHistory();updateStats();
 }
@@ -6761,7 +6763,7 @@ async function doTranslate(){if(!checkAccess("翻译"))return;
   if(!fresh.length){showToast("这些单词都已在下方列表中,无需重复翻译");return;}
   if(store.length>=50){showToast("单词已达50条上限,请先清理");return;}
   showToast("翻译中,请稍候...");
-  let tc=0;
+  let tc=0,autoWB=0;
   const room=50-store.length,overflow=fresh.length-room;
   for(const word of fresh){
     if(store.length>=50)break;
@@ -6775,12 +6777,13 @@ async function doTranslate(){if(!checkAccess("翻译"))return;
     for(const a of aff){const rv=vocabDB[a.root]||vocabDB[a.root.charAt(0).toUpperCase()+a.root.slice(1)];if(rv){hitAff={a,rv};break;}}
     if(hitAff){store.push({src:word,cn:hitAff.rv.cn||"",en:hitAff.rv.en||"",ipa:hitAff.rv.ipa||"",root:hitAff.rv.root||"",tag:hitAff.rv.tag||"",dst:"",affix:hitAff.a.affix+"+"+hitAff.a.root+"("+hitAff.a.type+")",bit:"",src2:"词缀拆解",from:fromLang,to:toLang,ts:Date.now()});tc++;continue;}
     const gt=await gTrans(word,fromLang,toLang);
-    if(gt){store.push({src:word,cn:"",en:"",ipa:"",root:"",tag:"",dst:gt,affix:"",bit:"",src2:"在线翻译API",from:fromLang,to:toLang,ts:Date.now()});tc++;}
-    else{store.push({src:word,cn:"",en:"",ipa:"",root:"",tag:"",dst:"",affix:"",bit:"",src2:"未找到",from:fromLang,to:toLang,ts:Date.now()});}
+    if(gt){store.push({src:word,cn:"",en:"",ipa:"",root:"",tag:"",dst:gt,affix:"",bit:"",src2:"在线翻译API",from:fromLang,to:toLang,ts:Date.now()});tc++;if(addWBAuto(word,"-",toLang==="zh"?gt:"待补充",toLang==="en"?gt:"-","-","翻译中心")==="added")autoWB++;}
+    else{store.push({src:word,cn:"",en:"",ipa:"",root:"",tag:"",dst:"",affix:"",bit:"",src2:"未找到",from:fromLang,to:toLang,ts:Date.now()});if(addWBAuto(word,"-","待补充","-","-","翻译中心")==="added")autoWB++;}
   }
   setWordStore(store);
   inputEl.value="";
   renderWordList();wCount();
+  if(autoWB>0)showToast("已自动收录 "+autoWB+" 个生词到生词本");
   if(overflow>0)showToast("已达50条上限,"+overflow+" 个词未录入,请先清理列表");
   if(tc>0){const ds=new Date().toISOString().slice(0,10);if(!learningHistory[ds])learningHistory[ds]={vocabNew:[],vocabReview:[],translations:0,notes:""};learningHistory[ds].translations+=tc;saveHistory();updateStats();}
 }
@@ -7221,6 +7224,23 @@ function loadCustomTopics() {
 // 页面启动时调用
 loadCustomTopics();
 
+function addWBAuto(word,ipa,cn,en,root,tag){
+  // V4.61.7: addWB 静默版——双库未命中自动收录,全程不 showToast,返回值供调用方计数
+  if(!checkAccess("添加生词"))return 'denied';
+  const existing=wordBank.find(w=>w.word.toLowerCase()===word.toLowerCase());
+  if(existing){let updated=false;
+    if(ipa&&ipa!=="-"&&ipa!==""){existing.ipa=ipa;updated=true;}
+    if(cn&&cn!=="-"&&cn!=="待补充"&&cn!==""){existing.cn=cn;updated=true;}
+    if(en&&en!=="-"&&en!==""){existing.en=en;updated=true;}
+    if(root&&root!=="-"&&root!==""){existing.root=root;updated=true;}
+    if(tag&&tag!=="-"&&tag!==""){existing.tag=tag;updated=true;}
+    if(updated){saveWB();updateStats();return 'updated';}
+    return 'exists';
+  }
+  wordBank.unshift({word,ipa:ipa||"-",cn:cn||"-",en:en||"-",root:root||"-",tag:tag||"-",date:new Date().toISOString().slice(0,10),passed:{id2zh:false,zh2id:false,spell:false}});
+  saveWB();updateStats();
+  return 'added';
+}
 function addWB(word,ipa,cn,en,root,tag){if(!checkAccess("添加生词"))return;const existing=wordBank.find(w=>w.word.toLowerCase()===word.toLowerCase());if(existing){let updated=false;if(ipa&&ipa!=="-"&&ipa!==""){existing.ipa=ipa;updated=true;}if(cn&&cn!=="-"&&cn!=="待补充"&&cn!==""){existing.cn=cn;updated=true;}if(en&&en!=="-"&&en!==""){existing.en=en;updated=true;}if(root&&root!=="-"&&root!==""){existing.root=root;updated=true;}if(tag&&tag!=="-"&&tag!==""){existing.tag=tag;updated=true;}if(updated){saveWB();showToast("「"+word+"」翻译已同步更新");updateStats();}else{showToast("已在生词本");}return;}wordBank.unshift({word,ipa:ipa||"-",cn:cn||"-",en:en||"-",root:root||"-",tag:tag||"-",date:new Date().toISOString().slice(0,10),passed:{id2zh:false,zh2id:false,spell:false}});saveWB();showToast("「"+word+"」已保存");updateStats();}
 function toggleWB(i){wordBank[i].mastered=!wordBank[i].mastered;saveWB();renderWBList();updateStats();}
 function removeMasteredWB(i) {
@@ -316025,7 +316045,7 @@ function verDashHtml(vc){
     +'</div></div>';
 }
 function renderVersion(c){
-  var _vh=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.61.6 / Versi</span></div>
+  var _vh=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.61.7 / Versi</span></div>
     <div style="padding:16px;">
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.2 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📝 <strong>12-20 日报笔记（BIT 初稿 → BIO 终审定稿）</strong>：用户 12-20 学习清单（Kaidah 标点/句法主题）25 条全收录——新建 11 条（mengajar/macam/lembab/rancangan/populer + 词组 salah sapa/tanda kutip/tanda petik/tanda setrip/kata serapan + 句型"lalu buka topik…melalui daftar isi"）；修复 6 条：sapa/saling/favorit/hangat 例句 scene-id 互换畸形还原补至 3 例，spasi 补 ipa/formsNote，kata ganti terikat 补 pos/ipa；复用 8 条（tanda koma 等，库已收）。⚠️ 注入里程碑：BIT 实测纠错任务书查重基线（任务书称 22 新建，实测 14 已在库，防住 13 个重复键）；BIO 终审定稿并重建 fix 块为零覆盖口径（库原样+授权字段）；注入中发现并处置库内 kata ganti terikat 旧重复词条（格式漂移），手术全程逐出现处回验。</div></div>
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.1 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>排课模块五连修（用户使用中反馈）</strong>：① 默认时段按星期自动——周一至周五 20:00-22:00、周六周日 10:00-17:00（抽屉新建/日历同步/换日期自动跟随）；② 讲师名册全量可见——授课/代课下拉不再过滤管理员与停用人员（带标注），用户名被占用时提示直接点名占用人；③ 整页印中双语——页签/KPI/表单/状态/出勤/按钮全部双标，课程主题按课程族自动补印尼语行（Hari N · Keterampilan Membaca 等），老师（印尼人）可直接使用；④ 月历格子主题换行显示（原单行截断看不清），空格子显示"无排课/Kosong"占位；⑤ 下拉菜单配色根治——补定义 --panel 变量 + select 强制深色底白字 + 去原生外观（原白底浅灰字不可读）。</div></div>
@@ -317299,7 +317319,7 @@ function renderVersion(c){
       </div>
     </div>
   </div>`;
-  _vh=_vh.replace('<div style="padding:16px;">', '<div style="padding:16px;">'+verDashHtml((_vh.match(/V\d+\.\d+\.\d+/g)||[]).length)+'\n<div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.6 (2026-12-22)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📖 <strong>C6 课程说明块双语可点</strong>：UKBI Membaca/Menulis/Berbicara（12-22~12-27，Day2-Day7）每日「📖 说明」块升级——①每条要点印尼语 detail 全文 wrapClickableWords 拆词，单击任意词弹词义窗（复用对话版块成熟机制，零新组件）；②每条新增 trans 中文翻译（🇨🇳 样式对齐 dialogue-trans），33 条全部注入；③要点名称与正文分行排版（原 name—detail 一行混排）。旧数据零影响：无 trans 字段的日期不显示空行，字符串型 rule 兼容。Day1（12-21）按用户要求不动。</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.5 (2026-12-22)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">💰 <strong>排课V4.4：付款三态+标题分层点击+展示舱</strong>：①付款——课程新增 paid 三态（已付款/未付款/未录入）+ payAmount 金额；周视图卡片 foot 显示付款徽标（绿 Lunas / 红 Belum / 蓝 DP），历史课豁免不刷屏；刚上完未结清 / 将上未预付红色脉冲提醒；管理员抽屉新增「付款 / Pembayaran」区（三态+金额），变更留痕进 Log。②标题分层点击——卡片 sc-top / sc-title 点击直达当日学习页（navigate date），其余区域仍开编辑抽屉；月历事件点时间戳/标题点击学习，行内「✎」保留编辑入口。③展示舱 / Panggung——第 5 页签：KPI 三卡（累计课时+时长 / 未结清笔数+金额 / 讲师人数）+ 老师明细表（含名册外）+ 🏆教课最多 ⚠️请假最多 🕐迟到最多榜单，全部实时从排课记录计算。</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.4 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📓 <strong>12-21 日报笔记全链闭环</strong>：BIT 初稿（23 词+7 词组+3 句型=33 条）→ BIO 终审 PASS → 注入 bitVocabDB 新建 18（3 句型按句型词条入库）+ 修复补缺 13（含 berupa/menceritakan 例句 scene/id 互换还原）→ dailyNotesDB 33 条。遗留：cerita 未建条、alternatif/fitur forms 空数组（BIO 列入遗留清单）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.3 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📊 <strong>版本累计看板上线</strong>：版本页最顶部实时汇总累计版本/词条（bitVocabDB+vocabDB 双库）/课程天数（topicCalendar+caCalendar）/日记笔记/排课记录，每次更新自动刷新；📅 <strong>排课系统增强</strong>：用户备份 4 位老师 + 149 条排课烘焙进 SCHED_BASELINE 线上基线（存储键升 bir_sched_v4 全员自动重迁移）；上课时段新增「自定义 / Kustom」自由输入（HH:MM-HH:MM 校验，编辑旧非标时段自动识别回填）；管理员新建排课支持勾选 1-3 位老师各带独立时段一次生成多条；📝 <strong>任务工作台 T-01 模板窗口区间化</strong>：「日历日期+day N」改为「排课窗口：从 X 到 Y（共 N 天）」，根除单日锚点。</div></div>');
+  _vh=_vh.replace('<div style="padding:16px;">', '<div style="padding:16px;">'+verDashHtml((_vh.match(/V\d+\.\d+\.\d+/g)||[]).length)+'\n<div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.7 (2026-12-22)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🌐 <strong>翻译中心双库未命中自动收录生词本</strong>（用户点名）：单词列——vocabDB/bitVocabDB/词缀拆解三层均未命中的词（在线API兜底或完全未找到）查询即自动入生词本，cn 存在线译文（非中文方向存"待补充"），tag「翻译中心」；词组列——bitVocabDB 复合键未命中走在线兜底的自动收录 tag「翻译中心·词组」；句型列——在线翻译的自动收录 tag「翻译中心·句型」。新增 addWBAuto 静默函数：复用 addWB 去重/补全逻辑、批量不刷屏、结束汇总提示。历史手动按钮保留不动。</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.6 (2026-12-22)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📖 <strong>C6 课程说明块双语可点</strong>：UKBI Membaca/Menulis/Berbicara（12-22~12-27，Day2-Day7）每日「📖 说明」块升级——①每条要点印尼语 detail 全文 wrapClickableWords 拆词，单击任意词弹词义窗（复用对话版块成熟机制，零新组件）；②每条新增 trans 中文翻译（🇨🇳 样式对齐 dialogue-trans），33 条全部注入；③要点名称与正文分行排版（原 name—detail 一行混排）。旧数据零影响：无 trans 字段的日期不显示空行，字符串型 rule 兼容。Day1（12-21）按用户要求不动。</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.5 (2026-12-22)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">💰 <strong>排课V4.4：付款三态+标题分层点击+展示舱</strong>：①付款——课程新增 paid 三态（已付款/未付款/未录入）+ payAmount 金额；周视图卡片 foot 显示付款徽标（绿 Lunas / 红 Belum / 蓝 DP），历史课豁免不刷屏；刚上完未结清 / 将上未预付红色脉冲提醒；管理员抽屉新增「付款 / Pembayaran」区（三态+金额），变更留痕进 Log。②标题分层点击——卡片 sc-top / sc-title 点击直达当日学习页（navigate date），其余区域仍开编辑抽屉；月历事件点时间戳/标题点击学习，行内「✎」保留编辑入口。③展示舱 / Panggung——第 5 页签：KPI 三卡（累计课时+时长 / 未结清笔数+金额 / 讲师人数）+ 老师明细表（含名册外）+ 🏆教课最多 ⚠️请假最多 🕐迟到最多榜单，全部实时从排课记录计算。</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.4 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📓 <strong>12-21 日报笔记全链闭环</strong>：BIT 初稿（23 词+7 词组+3 句型=33 条）→ BIO 终审 PASS → 注入 bitVocabDB 新建 18（3 句型按句型词条入库）+ 修复补缺 13（含 berupa/menceritakan 例句 scene/id 互换还原）→ dailyNotesDB 33 条。遗留：cerita 未建条、alternatif/fitur forms 空数组（BIO 列入遗留清单）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.3 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📊 <strong>版本累计看板上线</strong>：版本页最顶部实时汇总累计版本/词条（bitVocabDB+vocabDB 双库）/课程天数（topicCalendar+caCalendar）/日记笔记/排课记录，每次更新自动刷新；📅 <strong>排课系统增强</strong>：用户备份 4 位老师 + 149 条排课烘焙进 SCHED_BASELINE 线上基线（存储键升 bir_sched_v4 全员自动重迁移）；上课时段新增「自定义 / Kustom」自由输入（HH:MM-HH:MM 校验，编辑旧非标时段自动识别回填）；管理员新建排课支持勾选 1-3 位老师各带独立时段一次生成多条；📝 <strong>任务工作台 T-01 模板窗口区间化</strong>：「日历日期+day N」改为「排课窗口：从 X 到 Y（共 N 天）」，根除单日锚点。</div></div>');
   c.innerHTML=_vh;
 }
 
