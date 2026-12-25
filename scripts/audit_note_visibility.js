@@ -45,6 +45,24 @@ const topicCalendar = eval('(' + extractDB('topicCalendar') + ')');
 const caCalendar = eval('(' + extractBrace(src.indexOf('caCalendar = {')) + ')');
 const learningHistory = {};
 
+// —— 渲染期类型断言（V4.61.10 RCO 立规）——
+// 事故链: 12-24 批次日记 entries 的 forms/examples/synonyms/antonyms 为字符串型，三件套全绿灯但
+// buildNoteEntryHtml 的 .map() 上线即 TypeError 白屏（12-26 RCO FATAL 拦截）。
+// 防线: 凡渲染器 .map 消费的字段，存在时必须为数组，否则 FATAL 部署阻断。
+const TYPE_FIELDS = ['forms', 'synonyms', 'antonyms', 'examples'];
+let typeFail = [];
+for (const [dt, e] of Object.entries(dailyNotesDB)) {
+  for (const en of (e.entries || [])) {
+    for (const f of TYPE_FIELDS) {
+      if (en[f] !== undefined && !Array.isArray(en[f])) typeFail.push(dt + '·' + (en.word || '?') + '·' + f + '=' + typeof en[f]);
+    }
+  }
+}
+if (typeFail.length) {
+  console.log('渲染期类型断言: FAIL [' + typeFail.join(' | ') + ']');
+  process.exit(1);
+}
+
 const cut = src.indexOf('function renderDateDetail');
 const funcs = src.slice(cut, src.indexOf('function renderTranslate', cut));
 const els = {};
