@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO-BIR V4.61.8</title>
+<title>LEO-BIR V4.61.9</title>
 <style>
 :root{--primary:#00d4aa;--primary-dim:#00a884;--bg:#0a0e17;--bg-elev:#121929;--bg-card:#1a2236;--border:#2a3550;--text:#e8ecf1;--text-dim:#8b95a8;--accent:#f59e0b;--danger:#ef4444;--success:#22c55e;--info:#3b82f6;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -276,7 +276,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',s
   <div class="sidebar-header">
     <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
     <h1>LEO-BIR</h1>
-    <div class="ver">V4.61.8 · 12-22每日笔记17条入库(12词+5词组,2库伤修复) + 翻译中心自动收录 + C6说明块双语可点 + 排课V4.4 · 12-22</div>
+    <div class="ver">V4.61.9 · 12-25每日笔记35条入库(26词+8词组+1句型:20新建+14补缺) + 12-22日记全字段回填 + · 12-25</div>
   </div>
   <div class="sidebar-section">
     <h3>📊 学习统计</h3>
@@ -149571,128 +149571,2989 @@ const dailyNotesDB = {
     ]
   },
   "2026-12-22": {
-    "date": "2026-12-22",
-    "topicKey": "dailynote",
-    "source": "C6 Day2 Membaca 2.2 明示信息与改述 · 每日笔记（12 词 + 5 词组）",
+  "date": "2026-12-22",
+  "topicKey": "dailynote",
+  "source": "C6 Day2 Membaca 2.2 明示信息与改述 · 每日笔记（12 词 + 5 词组）",
+  "entries": [
+    {
+      "word": "menyatakannya",
+      "pos": "动词+代词",
+      "ipa": "/mə.nja.ˈta.kan.ja/",
+      "cn": "表述它；声明这一点",
+      "en": "to state it; to declare it (menyatakan + clitic -nya)",
+      "root": "me- + nyata（明确的）+ -kan + -nya；meN- 遇 ny- 同化为 meny-（非 k 脱落），-nya 为回指附着代词",
+      "forms": [
+        {
+          "form": "menyatakannya",
+          "pos": "动+代",
+          "mean": "表述它/声明这一点（本条）"
+        },
+        {
+          "form": "menyatakan",
+          "pos": "动",
+          "mean": "声明、表述"
+        },
+        {
+          "form": "dinyatakan",
+          "pos": "动被",
+          "mean": "被声明、被表述"
+        },
+        {
+          "form": "pernyataan",
+          "pos": "名",
+          "mean": "声明（名词）"
+        }
+      ],
+      "formsNote": "me- + nyata + -kan 使动框；per-…-an 名词化",
+      "note": "〔12-22 新建〕me- + nyata + -kan + -nya；N 遇 ny- 同化为 meny-（非 k 脱落），-nya 回指\"它/这一点\"",
+      "synonyms": [
+        "mengatakannya（说出它）",
+        "menjelaskannya（说明它）"
+      ],
+      "antonyms": [
+        "menyembunyikannya（隐瞒它）",
+        "menyangkalnya（否认它）"
+      ],
+      "examples": [
+        {
+          "scene": "阅读学习",
+          "id": "Penulis menyatakannya dengan tegas di paragraf pembuka.",
+          "cn": "（作者在开头段明确表述了这一点。）"
+        },
+        {
+          "scene": "商务",
+          "id": "Perusahaan menyatakannya dalam kontrak bahwa harga tetap berlaku.",
+          "cn": "（公司在合同中声明价格保持不变。）"
+        },
+        {
+          "scene": "日常",
+          "id": "Kalau dia tidak setuju, dia akan mengatakannya langsung.",
+          "cn": "（如果他不同意，他会直接说出来。）"
+        },
+        {
+          "scene": "反义",
+          "id": "Fakta tidak bisa disembunyikannya dari auditor.",
+          "cn": "（事实无法对审计员隐瞒。）"
+        }
+      ]
+    },
+    {
+      "word": "menjamin",
+      "pos": "动词",
+      "ipa": "/mən.dʒa.ˈmin/",
+      "cn": "保证；保障",
+      "en": "to guarantee; to ensure",
+      "root": "jamin（担保，名词兼动词根）+ meN- → menjamin（meN- 遇 j 为 men-，无进一步同化）",
+      "forms": [
+        {
+          "form": "menjamin",
+          "pos": "动",
+          "mean": "保证、保障（本条）"
+        },
+        {
+          "form": "jaminan",
+          "pos": "名",
+          "mean": "保证、担保"
+        },
+        {
+          "form": "dijamin",
+          "pos": "动被",
+          "mean": "被保证"
+        },
+        {
+          "form": "terjamin",
+          "pos": "形",
+          "mean": "得到保障的"
+        },
+        {
+          "form": "penjamin",
+          "pos": "名",
+          "mean": "保证人、担保方"
+        }
+      ],
+      "formsNote": "peN- 施事名词化 → penjamin（担保方）",
+      "note": "〔12-22 新建〕jamin + meN-（遇 j 为 men-）；jaminan/dijamin/terjamin/penjamin",
+      "synonyms": [
+        "menggaransi（担保——现代商务借词）",
+        "meyakinkan（使确信）"
+      ],
+      "antonyms": [
+        "meragukan（使怀疑）",
+        "menyangkal（否认）"
+      ],
+      "examples": [
+        {
+          "scene": "商务",
+          "id": "Kontraktor menjamin kualitas pekerjaan selama dua tahun.",
+          "cn": "（承包商保证两年内的工程质量。）"
+        },
+        {
+          "scene": "园区工作",
+          "id": "Sistem interlock ganda menjamin keselamatan operator.",
+          "cn": "（双联锁系统保障操作员安全。）"
+        },
+        {
+          "scene": "日常",
+          "id": "Cuaca cerah tidak menjamin penerbangan tepat waktu.",
+          "cn": "（天气晴朗也不保证航班准时。）"
+        },
+        {
+          "scene": "变形",
+          "id": "Sertifikat jaminan ditandatangani kedua belah pihak.",
+          "cn": "（质保证书由双方签署。）"
+        },
+        {
+          "scene": "变形",
+          "id": "Dengan prosedur baru, kualitas produksi terjamin.",
+          "cn": "（有了新流程，产品质量得到保障。）"
+        }
+      ]
+    },
+    {
+      "word": "matras",
+      "pos": "名词",
+      "ipa": "/ˈmat.ras/",
+      "cn": "垫子；床垫；（瑜伽/体操/体育）垫",
+      "en": "mat; mattress; (yoga/gym/sports) mat",
+      "root": "荷兰语借词 materas → matras（床垫），与英语 mattress 同源；无本土词缀派生",
+      "forms": [
+        {
+          "form": "matras",
+          "pos": "名",
+          "mean": "垫子、床垫（本条）"
+        },
+        {
+          "form": "matras tidur",
+          "pos": "名短",
+          "mean": "床垫"
+        },
+        {
+          "form": "matras yoga",
+          "pos": "名短",
+          "mean": "瑜伽垫"
+        },
+        {
+          "form": "matras senam",
+          "pos": "名短",
+          "mean": "体操垫"
+        },
+        {
+          "form": "matras keselamatan",
+          "pos": "名短",
+          "mean": "安全垫（K3 语境）"
+        }
+      ],
+      "formsNote": "借词无 me-/di-/pe- 派生，以常用搭配列表呈现",
+      "note": "〔12-22 新建〕荷兰语 materas 借词，与英语 mattress 同源；无本土派生",
+      "synonyms": [
+        "kasur（床垫——日常用语）",
+        "tilam（床垫——马来语变体）"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "scene": "日常",
+          "id": "Dia berolahraga yoga di atas matras setiap pagi.",
+          "cn": "（他每天早上在垫子上练瑜伽。）"
+        },
+        {
+          "scene": "园区工作（K3）",
+          "id": "Matras keselamatan harus dipasang di bawah area kerja ketinggian.",
+          "cn": "（高处作业区下方必须铺设安全垫。）"
+        },
+        {
+          "scene": "商务采购",
+          "id": "Departemen pengadaan memesan seratus matras untuk asrama pekerja.",
+          "cn": "（采购部门为工人宿舍订购了一百张床垫。）"
+        },
+        {
+          "scene": "同义",
+          "id": "Kasur baru itu empuk dan tebal.",
+          "cn": "（新床垫又软又厚。）"
+        }
+      ]
+    },
+    {
+      "word": "patah tulang",
+      "pos": "名词（固定搭配）",
+      "ipa": "/ˈpa.tah ˈtu.laŋ/",
+      "cn": "骨折（固定搭配）",
+      "en": "bone fracture (fixed collocation)",
+      "root": "patah（折断，形/动）+ tulang（骨头，名）——形+名固定搭配，整体作名词性短语",
+      "forms": [
+        {
+          "form": "patah tulang",
+          "pos": "名短",
+          "mean": "骨折（本条）"
+        },
+        {
+          "form": "mematahkan",
+          "pos": "动",
+          "mean": "折断（meN-…-kan 使动）"
+        },
+        {
+          "form": "patahan",
+          "pos": "名",
+          "mean": "断口；断层（地质）"
+        },
+        {
+          "form": "bertulang",
+          "pos": "形",
+          "mean": "有骨头的（ber- 形容词化）"
+        },
+        {
+          "form": "tulang belakang",
+          "pos": "名短",
+          "mean": "脊椎"
+        },
+        {
+          "form": "tulang punggung",
+          "pos": "名短",
+          "mean": "脊梁；顶梁柱（比喻）"
+        }
+      ],
+      "formsNote": "patah 与 tulang 各自派生列于上；tulang punggung 为高频比喻",
+      "note": "〔12-22 新建〕patah（折断）+ tulang（骨头）；tulang punggung 比喻顶梁柱；K3 事故高频",
+      "synonyms": [
+        "fraktur（骨折——医学借词）",
+        "retak tulang（骨裂——程度较轻）"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "scene": "日常健康",
+          "id": "Dia jatuh dari motor dan mengalami patah tulang lengan.",
+          "cn": "（他从摩托车上摔下，手臂骨折。）"
+        },
+        {
+          "scene": "园区工作（K3）",
+          "id": "Insiden itu menyebabkan satu pekerja mengalami patah tulang dan dua pekerja lain luka ringan.",
+          "cn": "（那起事故造成一名工人骨折、另两名工人轻伤。）"
+        },
+        {
+          "scene": "商务保险",
+          "id": "Klaim patah tulang tercakup dalam asuransi kecelakaan kerja.",
+          "cn": "（工伤事故保险涵盖骨折理赔。）"
+        },
+        {
+          "scene": "比喻",
+          "id": "Dia tulang punggung keluarganya.",
+          "cn": "（他是家里的顶梁柱。）"
+        }
+      ]
+    },
+    {
+      "word": "tersirat",
+      "pos": "形容词",
+      "ipa": "/tər.ˈsi.rat/",
+      "cn": "暗含的；隐含的",
+      "en": "implied; implicit",
+      "root": "sirat（粘着词根，不单用；KBBI 未收独立词条，与 sisir「梳子」、阿拉伯语 syarat「条件」均无同源）→ ter- + sirat 状态被动",
+      "forms": [
+        {
+          "form": "tersirat",
+          "pos": "形容词/动词",
+          "mean": "暗含的；隐含的"
+        },
+        {
+          "form": "menyiratkan",
+          "pos": "使动动词",
+          "mean": "暗示；意味着"
+        },
+        {
+          "form": "tersurat",
+          "pos": "形容词",
+          "mean": "明说的（反义对）"
+        },
+        {
+          "form": "makna tersirat",
+          "pos": "名词短语",
+          "mean": "言外之意"
+        }
+      ],
+      "formsNote": "",
+      "note": "〔库已收·本日补缺 pos/root〕sirat 粘着词根（与 sisir/syarat 无同源）；tersurat↔tersirat 明说↔暗含",
+      "synonyms": [
+        "tersimpan（暗藏）"
+      ],
+      "antonyms": [
+        "tersurat（明说的）",
+        "tegas（明确的）"
+      ],
+      "examples": [
+        {
+          "scene": "提问句型",
+          "id": "Apa makna yang tersirat dari paragraf terakhir?",
+          "cn": "（最后一段有什么言外之意？）"
+        },
+        {
+          "scene": "语气判断",
+          "id": "Senyumnya menyiratkan keraguan, bukan persetujuan.",
+          "cn": "（他的微笑暗含疑虑，而非同意。）"
+        },
+        {
+          "scene": "阅读区分",
+          "id": "Soal jebakan sering mencampur fakta tersurat dengan opini tersirat.",
+          "cn": "（陷阱题常把明述事实和暗含观点混在一起。）"
+        }
+      ]
+    },
+    {
+      "word": "parafrasa",
+      "pos": "名词",
+      "ipa": "/pa.ˈra.fra.sa/",
+      "cn": "改述；释义（换说法保原意）",
+      "en": "paraphrase",
+      "root": "借词←荷兰语 paraphrase←希腊语 paraphrasis（para- 旁 + phrasis 说法）",
+      "forms": [
+        {
+          "form": "parafrasa",
+          "pos": "名",
+          "mean": "改述；释义"
+        },
+        {
+          "form": "memarafrasakan",
+          "pos": "动",
+          "mean": "对…进行改述"
+        },
+        {
+          "form": "parafrase",
+          "pos": "名",
+          "mean": "改述（异体拼写）"
+        }
+      ],
+      "formsNote": "para-（旁、另）+ frasa（说法）——“换一种说法”",
+      "note": "〔库已收〕UKBI 2.2 铁律：换措辞但守住 fakta、hubungan、lingkup 三不变",
+      "synonyms": [
+        "perumusan ulang（重新表述——同义）",
+        "susunan lain（另一种说法——同义）"
+      ],
+      "antonyms": [
+        "kutipan langsung（直接引用——对举）"
+      ],
+      "examples": [
+        {
+          "scene": "教材例句",
+          "id": "Parafrasa menyampaikan kembali gagasan dengan susunan atau kosakata lain.",
+          "cn": "（改述用不同结构或措辞重新表达想法。）"
+        },
+        {
+          "scene": "改述练习",
+          "id": "“Petugas menerima permohonan hingga Jumat” dapat diparafrasakan menjadi “Jumat merupakan hari terakhir penerimaan permohonan.”",
+          "cn": "（“工作人员受理申请至周五”可改述为“周五是受理申请的最后一天”。）"
+        },
+        {
+          "scene": "公文写作",
+          "id": "Parafrasa yang baik mempertahankan fakta, hubungan, dan lingkupnya.",
+          "cn": "（好的改述守住事实、关系和范围。）"
+        }
+      ]
+    },
+    {
+      "word": "maknanya",
+      "pos": "名词+代词",
+      "ipa": "/ˈmak.na.nja/",
+      "cn": "它的含义；其意义",
+      "en": "its meaning",
+      "root": "makna（意义，阿拉伯语 maʿnā 借词——书面/学术语体，口语分层为 arti）+ -nya（回指附着代词）",
+      "forms": [
+        {
+          "form": "maknanya",
+          "pos": "名+代",
+          "mean": "它的含义（本条）"
+        },
+        {
+          "form": "makna",
+          "pos": "名",
+          "mean": "意义、含义"
+        },
+        {
+          "form": "bermakna",
+          "pos": "形",
+          "mean": "有意义的（ber- 状态化）"
+        },
+        {
+          "form": "memaknai",
+          "pos": "动",
+          "mean": "解读、赋予意义（meN- + -i）"
+        }
+      ],
+      "formsNote": "-nya 附着代词使名词带上回指义；bermakna baik = 寓意吉祥",
+      "note": "〔12-22 新建〕makna（阿拉伯语 maʿnā，书面语体；口语 arti）+ -nya；bermakna/memaknai",
+      "synonyms": [
+        "artinya（它的意思——口语）",
+        "signifikansinya（其意义——学术借词）"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "scene": "阅读学习",
+          "id": "Parafrasa yang baik tidak mengubah maknanya.",
+          "cn": "（好的改述不会改变原文的含义。）"
+        },
+        {
+          "scene": "日常",
+          "id": "Kata \"libur\" maknanya sangat jelas.",
+          "cn": "（\"libur\"这个词的含义很明确。）"
+        },
+        {
+          "scene": "园区工作",
+          "id": "Warna hijau pada logo itu maknanya keselamatan dan efisiensi.",
+          "cn": "（标志上绿色的含义是安全与高效。）"
+        },
+        {
+          "scene": "变形",
+          "id": "Upacara puncak HUT perusahaan bermakna simbolis.",
+          "cn": "（公司周年庆典具有象征意义。）"
+        }
+      ]
+    },
+    {
+      "word": "lingkupnya",
+      "pos": "名词+代词",
+      "ipa": "/ˈliŋ.kup.nja/",
+      "cn": "它的范围；其范畴",
+      "en": "its scope",
+      "root": "lingkup（范围，本族词，与 lingkar「环」同源）+ -nya（回指附着代词）",
+      "forms": [
+        {
+          "form": "lingkupnya",
+          "pos": "名+代",
+          "mean": "它的范围（本条）"
+        },
+        {
+          "form": "lingkup",
+          "pos": "名",
+          "mean": "范围、界限"
+        },
+        {
+          "form": "melingkupi",
+          "pos": "动",
+          "mean": "涵盖、包围（me-…-i）"
+        },
+        {
+          "form": "selingkup",
+          "pos": "名",
+          "mean": "同一圈子（沿用库形）"
+        }
+      ],
+      "formsNote": "lingkup → me-lingkup-i 及物化；selingkup 见遗留审计",
+      "note": "〔12-22 新建〕lingkup（与 lingkar「环」同源）+ -nya；melingkupi 涵盖",
+      "synonyms": [
+        "cakupannya（其覆盖范围）",
+        "jangkauannya（其跨度）"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "scene": "阅读学习",
+          "id": "Parafrasa boleh mengganti kata, tetapi lingkupnya tidak boleh berubah.",
+          "cn": "（改述可以换词，但其范围不能改变。）"
+        },
+        {
+          "scene": "商务",
+          "id": "Kontrak ini lingkupnya hanya mencakup konstruksi, bukan operasi.",
+          "cn": "（本合同范围只涵盖建设，不含运营。）"
+        },
+        {
+          "scene": "园区工作",
+          "id": "SOP itu lingkupnya berlaku untuk seluruh area smelter.",
+          "cn": "（那套 SOP 的范围适用于整个冶炼厂区。）"
+        },
+        {
+          "scene": "同义",
+          "id": "Cakupannya meluas ke tiga kabupaten.",
+          "cn": "（它的覆盖范围扩展到三个县。）"
+        }
+      ]
+    },
+    {
+      "word": "lingkup",
+      "pos": "名词",
+      "ipa": "/ˈliŋ.kup/",
+      "cn": "范围；界限",
+      "en": "scope; coverage",
+      "root": "lingkup（圈定范围·本族词，与 lingkar 环同源）",
+      "forms": [
+        {
+          "form": "lingkup",
+          "pos": "名",
+          "mean": "范围"
+        },
+        {
+          "form": "melingkupi",
+          "pos": "动",
+          "mean": "涵盖"
+        },
+        {
+          "form": "selingkup",
+          "pos": "名",
+          "mean": "同一圈子"
+        }
+      ],
+      "formsNote": "lingkup → me-lingkup-i（及物动词“涵盖”）",
+      "note": "〔库已收〕UKBI 2.2 三守恒之一：lingkup 不可放大缩小（sebagian ≠ semua）",
+      "synonyms": [
+        "cakupan（覆盖范围——同义）",
+        "jangkauan（跨度——近义）"
+      ],
+      "antonyms": [
+        "detail（细部——对举）"
+      ],
+      "examples": [
+        {
+          "scene": "教材例句",
+          "id": "Parafrasa mempertahankan lingkup gagasan aslinya.",
+          "cn": "（改述守住原想法的范围。）"
+        },
+        {
+          "scene": "数据审核",
+          "id": "Lingkup data hanya mencakup dua minggu pertama.",
+          "cn": "（数据范围只涵盖前两周。）"
+        },
+        {
+          "scene": "阅读训练",
+          "id": "Ubah “sebagian” menjadi “semua” berarti melampaui lingkup.",
+          "cn": "（把“部分”改成“全部”意味着越界。）"
+        }
+      ]
+    },
+    {
+      "word": "cakupan",
+      "pos": "名词",
+      "ipa": "/tʃa.ˈku.pan/",
+      "cn": "覆盖范围、涵盖面",
+      "en": "coverage, scope (of cover)",
+      "root": "cakup（盖住、罩住，动词根）+ -an（名物化）",
+      "forms": [
+        {
+          "form": "mencakup",
+          "pos": "动词",
+          "mean": "涵盖、覆盖、包括（me- + cakup，c 起首同化为 men-，非 mengcakup）"
+        },
+        {
+          "form": "cakupan luas",
+          "pos": "名词词组",
+          "mean": "覆盖面广"
+        },
+        {
+          "form": "tercakup",
+          "pos": "被动形容词",
+          "mean": "被涵盖在内的"
+        }
+      ],
+      "formsNote": "",
+      "note": "〔库已收·本日补缺 pos/ipa/例句清残〕cakup + -an；mencakup/tercakup；与 lingkup 常互换",
+      "synonyms": [
+        "ruang lingkup（范围）",
+        "jangkauan（可及范围）"
+      ],
+      "antonyms": [
+        "di luar cakupan（在范围外）"
+      ],
+      "examples": [
+        {
+          "scene": "商务",
+          "id": "Cakupan asuransi ini meliputi kecelakaan kerja berat.",
+          "cn": "（这份保险的覆盖范围包括重大工伤。）"
+        },
+        {
+          "scene": "园区工作",
+          "id": "Cakupan asuransi karyawan mencakup rawat inap dan kecelakaan kerja.",
+          "cn": "（员工保险的覆盖范围包括住院和工伤。）"
+        },
+        {
+          "scene": "变形",
+          "id": "Seluruh area gudang tercakup dalam patroli keamanan malam.",
+          "cn": "（整个仓库区都涵盖在夜间安保巡逻范围内。）"
+        }
+      ]
+    },
+    {
+      "word": "tetap",
+      "pos": "副词/形容词",
+      "ipa": "/tə.ˈtap/",
+      "cn": "仍然;依旧;固定",
+      "en": "still, remain, fixed",
+      "root": "[马来语固有词,保守不拆]",
+      "forms": [
+        {
+          "form": "tetap",
+          "pos": "副/形",
+          "mean": "仍然/固定的"
+        },
+        {
+          "form": "ketetapan",
+          "pos": "名",
+          "mean": "决定/规定"
+        },
+        {
+          "form": "menetapkan",
+          "pos": "动",
+          "mean": "规定/决定"
+        },
+        {
+          "form": "ditetapkan",
+          "pos": "动被",
+          "mean": "被规定"
+        },
+        {
+          "form": "penetapan",
+          "pos": "名",
+          "mean": "规定/指定"
+        }
+      ],
+      "formsNote": "",
+      "note": "〔库已收·本日补缺 pos/ipa〕本日课文取\"仍然\"义；ketetapan/menetapkan/penetapan",
+      "synonyms": [
+        "masih, konsisten"
+      ],
+      "antonyms": [
+        "berubah, berhenti"
+      ],
+      "examples": [
+        {
+          "scene": "项目管理",
+          "id": "Meski ada kendala, jadwal utama tetap tidak berubah.",
+          "cn": "（尽管有障碍,主进度计划仍然没有改变。）"
+        },
+        {
+          "scene": "园区运维",
+          "id": "Pabrik tetap beroperasi selama perbaikan boiler berlangsung.",
+          "cn": "（锅炉检修期间工厂持续运行。）"
+        },
+        {
+          "scene": "学习笔记",
+          "id": "Dia tetap belajar setiap malam meski sibuk.",
+          "cn": "（尽管忙,他仍然每晚坚持学习。）"
+        }
+      ]
+    },
+    {
+      "word": "pihak",
+      "pos": "名词",
+      "ipa": "/pihak/",
+      "cn": "方；方面",
+      "en": "party, side",
+      "root": "pihak",
+      "forms": [
+        {
+          "form": "berpihak",
+          "pos": "v",
+          "mean": "站在…一边；偏袒"
+        }
+      ],
+      "formsNote": "ber- 动词化",
+      "note": "〔库已收·本日补缺 pos/例句重排〕pihak ketiga 第三方、pihak berwenang 当局；berpihak 偏袒",
+      "synonyms": [
+        "kubu",
+        "sisi"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "scene": "商务",
+          "id": "Pihak perusahaan akan membayar kompensasi.",
+          "cn": "（公司方将支付赔偿。）"
+        },
+        {
+          "scene": "商务",
+          "id": "Pihak penjual setuju menurunkan harga lima persen.",
+          "cn": "（卖方同意降价百分之五。）"
+        },
+        {
+          "scene": "法律",
+          "id": "Sengketa itu akhirnya diselesaikan oleh pihak ketiga.",
+          "cn": "（该纠纷最终由第三方解决。）"
+        },
+        {
+          "scene": "变形",
+          "id": "Penyidik tidak boleh berpihak pada salah satu pihak.",
+          "cn": "（调查员不得偏袒任何一方。）"
+        }
+      ]
+    },
+    {
+      "word": "menyampaikan kembali",
+      "pos": "动词短语",
+      "ipa": "/mən.jam.ˈpa.i.kan kəm.ˈba.li/",
+      "cn": "重新传达；转述（换措辞重新表达）",
+      "en": "to convey again; to restate",
+      "root": "meN-（遇 s 同化为 meny-）+ sampai（到达）+ -kan（使到达→传达）+ kembali（再、回）——字面\"使（信息）再次到达\"，即转述/重述",
+      "forms": [
+        {
+          "form": "menyampaikan kembali",
+          "pos": "动短",
+          "mean": "重新传达、转述（本条）"
+        },
+        {
+          "form": "menyampaikan",
+          "pos": "动",
+          "mean": "传达、转达"
+        },
+        {
+          "form": "sampai",
+          "pos": "动",
+          "mean": "到达"
+        },
+        {
+          "form": "kembali",
+          "pos": "副",
+          "mean": "再、回"
+        }
+      ],
+      "formsNote": "menyampaikan（REP2C 批次已收）+ kembali 动补组合",
+      "note": "〔12-22 新建·空格键〕menyampaikan + kembali；UKBI 2.2 改述的操作性定义",
+      "synonyms": [
+        "mengemukakan kembali（重新提出——近义）"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "scene": "阅读学习",
+          "id": "Parafrasa adalah cara menyampaikan kembali gagasan dengan susunan kata yang berbeda.",
+          "cn": "（改述就是用不同的措辞重新传达想法。）"
+        },
+        {
+          "scene": "园区工作",
+          "id": "Setelah rapat, supervisor menyampaikan kembali instruksi kepada regu malam.",
+          "cn": "（会后，主管向夜班班组重新传达了指示。）"
+        },
+        {
+          "scene": "日常",
+          "id": "Tolong sampaikan kembali pesan saya kepada manajernya.",
+          "cn": "（请把我的话再转达给他的经理。）"
+        }
+      ]
+    },
+    {
+      "word": "mempertahankan fakta",
+      "pos": "动词短语",
+      "ipa": "/məm.pər.ta.ˈha.nan ˈfak.ta/",
+      "cn": "守住事实；保持事实（不变）",
+      "en": "to keep the facts (unchanged)",
+      "root": "meN-（遇 p 同化为 mem-）+ per-…-kan（使保持框）+ tahan（保持）+ fakta（事实，阿拉伯语借词经荷兰语定型）",
+      "forms": [
+        {
+          "form": "mempertahankan fakta",
+          "pos": "动短",
+          "mean": "守住事实（本条）"
+        },
+        {
+          "form": "mempertahankan",
+          "pos": "动",
+          "mean": "保持、维持"
+        },
+        {
+          "form": "fakta",
+          "pos": "名",
+          "mean": "事实"
+        }
+      ],
+      "formsNote": "per-tahan-kan 使动框；fakta（ukbi_membaca 批次已收）",
+      "note": "〔12-22 新建·空格键〕per-tahan-kan + fakta；三守恒之 fakta 守恒",
+      "synonyms": [
+        "menjaga akurasi data（保持数据准确——近义）"
+      ],
+      "antonyms": [
+        "mengubah fakta（篡改事实）"
+      ],
+      "examples": [
+        {
+          "scene": "阅读学习",
+          "id": "Tugas parafrasa adalah menyampaikan kembali isi bacaan sambil mempertahankan fakta.",
+          "cn": "（改述的任务是重新表达文章内容，同时守住事实。）"
+        },
+        {
+          "scene": "商务",
+          "id": "Dalam laporan resmi, penulis harus mempertahankan fakta tanpa tambahan opini.",
+          "cn": "（在正式报告中，作者必须守住事实，不附加观点。）"
+        },
+        {
+          "scene": "园区工作",
+          "id": "Investigasi insiden wajib mempertahankan fakta sesuai data log.",
+          "cn": "（事故调查必须依据日志数据守住事实。）"
+        }
+      ]
+    },
+    {
+      "word": "waspadai perubahan jumlah",
+      "pos": "动词短语（祈使）",
+      "ipa": "/was.ˈpa.dai pə.ru.ˈba.han ˈdʒum.lah/",
+      "cn": "警惕数量的变化",
+      "en": "beware of changes in quantity/number",
+      "root": "waspada（警惕）+ -i（及物化）+ per-…-an（名词化框）+ ubah（改变）→ perubahan（变化）+ jumlah（数量，阿拉伯语借词）",
+      "forms": [
+        {
+          "form": "waspadai perubahan jumlah",
+          "pos": "动短",
+          "mean": "警惕数量的变化（本条）"
+        },
+        {
+          "form": "waspada",
+          "pos": "形",
+          "mean": "警惕的"
+        },
+        {
+          "form": "perubahan",
+          "pos": "名",
+          "mean": "变化"
+        },
+        {
+          "form": "jumlah",
+          "pos": "名",
+          "mean": "数量"
+        }
+      ],
+      "formsNote": "waspada + -i 及物化 → waspadai；per-ubah-an 名词化",
+      "note": "〔12-22 新建·空格键〕waspada + -i；陷阱题头号信号：sebagian→semua",
+      "synonyms": [
+        "mengawasi perubahan angka（监控数值变动——近义）"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "scene": "阅读学习",
+          "id": "Waspadai perubahan jumlah: \"sebagian\" yang berubah menjadi \"semua\" adalah tanda parafrasa keliru.",
+          "cn": "（警惕数量变化：\"部分\"被改成\"全部\"就是错误改述的信号。）"
+        },
+        {
+          "scene": "园区工作",
+          "id": "Supervisor waspadai perubahan jumlah pekerja harian tanpa pemberitahuan resmi.",
+          "cn": "（主管警惕未经正式通知的日结工人数变动。）"
+        },
+        {
+          "scene": "商务审计",
+          "id": "Auditor waspadai perubahan jumlah stok yang tidak tercatat.",
+          "cn": "（审计员警惕未被记录的库存数量变动。）"
+        }
+      ]
+    },
+    {
+      "word": "pihak yang melakukan tindakan",
+      "pos": "名词短语",
+      "ipa": "/ˈpi.hak jaŋ mə.ˈla.ku.dən tin.ˈda.kan/",
+      "cn": "采取行动的一方；行为主体",
+      "en": "the party taking action; the acting party",
+      "root": "pihak（方）+ yang（关系代词）+ meN-（遇 l 同化为 mel-）+ laku + -kan → melakukan（实施）+ tindak + -an → tindakan（行动、措施）",
+      "forms": [
+        {
+          "form": "pihak yang melakukan tindakan",
+          "pos": "名短",
+          "mean": "行为主体（本条）"
+        },
+        {
+          "form": "melakukan",
+          "pos": "动",
+          "mean": "做、实施"
+        },
+        {
+          "form": "tindakan",
+          "pos": "名",
+          "mean": "行动、措施"
+        }
+      ],
+      "formsNote": "yang 关系从句后置修饰 pihak；pihak/tindakan 均已在库",
+      "note": "〔12-22 新建·空格键〕yang 关系从句；明示信息题第一步找主语",
+      "synonyms": [
+        "pelaku tindakan（行为实施者——同义）"
+      ],
+      "antonyms": [
+        "objek tindakan（行为对象——对举）"
+      ],
+      "examples": [
+        {
+          "scene": "阅读学习",
+          "id": "Cari subjek kalimat untuk menentukan pihak yang melakukan tindakan.",
+          "cn": "（找句子主语来确定行为主体。）"
+        },
+        {
+          "scene": "法律商务",
+          "id": "Pihak yang melakukan tindakan pelanggaran kontrak wajib membayar ganti rugi.",
+          "cn": "（实施违约行为的一方必须支付赔偿金。）"
+        },
+        {
+          "scene": "园区工作",
+          "id": "Setiap laporan insiden harus mencatat pihak yang melakukan tindakan pertama.",
+          "cn": "（每份事故报告必须记录首先采取行动的一方。）"
+        }
+      ]
+    },
+    {
+      "word": "menyatakan kewajiban",
+      "pos": "动词短语",
+      "ipa": "/mə.nja.ˈta.kan kə.wa.ˈdʒi.ban/",
+      "cn": "声明义务；表述（某种）义务",
+      "en": "to state an obligation",
+      "root": "meN-（遇 ny- 同化为 meny-）+ nyata（明确）+ -kan（使明确→声明）+ ke-…-an（名词化框）+ wajib（必须的）→ kewajiban（义务）",
+      "forms": [
+        {
+          "form": "menyatakan kewajiban",
+          "pos": "动短",
+          "mean": "声明义务（本条）"
+        },
+        {
+          "form": "menyatakan",
+          "pos": "动",
+          "mean": "声明、表述"
+        },
+        {
+          "form": "kewajiban",
+          "pos": "名",
+          "mean": "义务"
+        }
+      ],
+      "formsNote": "ke-…-an 名词化框：wajib → kewajiban；menyatakan/kewajiban 均已在库",
+      "note": "〔12-22 新建·空格键〕ke-…-an：wajib→kewajiban；harus/wajib 为义务信号词",
+      "synonyms": [
+        "menegaskan kewajiban（强调义务——近义）"
+      ],
+      "antonyms": [
+        "menyatakan hak（声明权利——对举）"
+      ],
+      "examples": [
+        {
+          "scene": "阅读学习",
+          "id": "Kata \"harus\" dalam teks biasanya menyatakan kewajiban.",
+          "cn": "（文中的\"harus\"一词通常表述义务。）"
+        },
+        {
+          "scene": "商务",
+          "id": "Klausul itu menyatakan kewajiban kedua belah pihak untuk menjaga kerahasiaan.",
+          "cn": "（该条款声明双方负有保密义务。）"
+        },
+        {
+          "scene": "园区工作",
+          "id": "SOP itu menyatakan kewajiban setiap pekerja untuk memakai APD lengkap.",
+          "cn": "（那套 SOP 声明每位工人有义务全套佩戴防护装备。）"
+        }
+      ]
+    }
+  ]
+},
+  "2026-12-25": {
+    "date": "2026-12-25",
+    "topicKey": "ukbi_membaca",
+    "source": "C6 ukbi_membaca Day4 「Membaca Bab2 · Day4 文本结构与段际关系」（用户补 12-24 的课）",
     "entries": [
       {
-        "word": "menyatakannya",
-        "pos": "动词+代词",
-        "ipa": "/mə.nja.ˈta.kan.ja/",
-        "cn": "表述它；声明这一点",
-        "note": "〔12-22 新建〕me- + nyata + -kan + -nya；N 遇 ny- 同化为 meny-（非 k 脱落），-nya 回指\"它/这一点\""
+        "word": "saling",
+        "pos": "代词/前置词（互指）",
+        "ipa": "/ˈsaliŋ/",
+        "cn": "相互；彼此",
+        "en": "mutual, each other, one another",
+        "root": "saling（根词·互指限定词）",
+        "forms": [
+          {
+            "form": "saling",
+            "pos": "pron/prep",
+            "mean": "相互（词条词）"
+          }
+        ],
+        "formsNote": "置于动词前表示互指，不与 di-/me- 共现：saling + 动词原形",
+        "note": "〔12-25 库已收·缺 pos/antonyms→已补〕B1-B2 高频：saling membantu（互相帮助）、saling menghormati（互相尊重）",
+        "synonyms": [
+          "satu sama lain（彼此——短语级）"
+        ],
+        "antonyms": [
+          "—（互指本身无反义）"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Mereka saling membantu.",
+            "cn": "（他们互相帮助。）"
+          },
+          {
+            "scene": "日常",
+            "id": "Kita harus saling menghormati.",
+            "cn": "（我们应该互相尊重。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Para pihak saling menguntungkan dalam perjanjian itu.",
+            "cn": "（各方在那份协议中互利共赢。）"
+          },
+          {
+            "scene": "文本结构",
+            "id": "Paragraf-paragraf itu saling menguatkan melalui rujukan berulang.",
+            "cn": "（各段通过重复指代相互支撑。）"
+          },
+          {
+            "scene": "园区工作",
+            "id": "Insinyur dan operator saling berkoordinasi sebelum start-up.",
+            "cn": "（开车前工程师与操作员互相协调。）"
+          }
+        ]
       },
       {
-        "word": "menjamin",
-        "pos": "动词",
-        "ipa": "/mən.dʒa.ˈmin/",
-        "cn": "保证；保障",
-        "note": "〔12-22 新建〕jamin + meN-（遇 j 为 men-）；jaminan/dijamin/terjamin/penjamin"
-      },
-      {
-        "word": "matras",
+        "word": "peran",
         "pos": "名词",
-        "ipa": "/ˈmat.ras/",
-        "cn": "垫子；床垫；（瑜伽/体操/体育）垫",
-        "note": "〔12-22 新建〕荷兰语 materas 借词，与英语 mattress 同源；无本土派生"
+        "ipa": "/ˈpɛran/",
+        "cn": "角色；作用",
+        "en": "role, part",
+        "root": "peran（根词·借词 [语源待核实]，ber- 构成动词）",
+        "forms": [
+          {
+            "form": "peran",
+            "pos": "名词",
+            "mean": "角色；作用（词条词）"
+          },
+          {
+            "form": "berperan",
+            "pos": "动词",
+            "mean": "扮演角色/起作用（ber-）"
+          },
+          {
+            "form": "berperan sebagai",
+            "pos": "词组",
+            "mean": "担任…角色"
+          },
+          {
+            "form": "pemeran",
+            "pos": "名词",
+            "mean": "演员/担任者（pe-）"
+          }
+        ],
+        "formsNote": "ber- 构成动词 berperan；pe- 施事 pemeran",
+        "note": "〔12-25 库已收·缺 pos/antonyms→已补；examples 结构错位已修〕peran penting（重要作用）；peran utama 主角；pemeran utama 主演",
+        "synonyms": [
+          "peranan（角色——同根异体）",
+          "fungsi（功能）",
+          "tugas（职责）"
+        ],
+        "antonyms": [
+          "—（无直接反义）"
+        ],
+        "examples": [
+          {
+            "scene": "日常健康",
+            "id": "Bawang putih berperan sebagai obat tradisional.",
+            "cn": "（大蒜起着传统药物的作用。）"
+          },
+          {
+            "scene": "影视娱乐",
+            "id": "Pemeran utamanya adalah aktor ternama.",
+            "cn": "（主演是一位著名演员。）"
+          },
+          {
+            "scene": "文本结构",
+            "id": "Peran paragraf pembuka adalah memperkenalkan topik.",
+            "cn": "（开头段的作用是引入主题。）"
+          }
+        ]
       },
       {
-        "word": "patah tulang",
-        "pos": "名词（固定搭配）",
-        "ipa": "/ˈpa.tah ˈtu.laŋ/",
-        "cn": "骨折（固定搭配）",
-        "note": "〔12-22 新建〕patah（折断）+ tulang（骨头）；tulang punggung 比喻顶梁柱；K3 事故高频"
+        "word": "menyetir",
+        "pos": "及物动词",
+        "ipa": "/mə.ˈɲa.tir/",
+        "cn": "驾驶；开车",
+        "en": "to drive (a vehicle)",
+        "root": "setir（方向盘；驾驶·荷兰语 stuur 借词）+ meN-（遇 s 同化为 meny-）→ menyetir",
+        "forms": [
+          {
+            "form": "setir",
+            "pos": "名词",
+            "mean": "方向盘"
+          },
+          {
+            "form": "menyetir",
+            "pos": "及物动词",
+            "mean": "驾驶（词条词）"
+          },
+          {
+            "form": "disetir",
+            "pos": "被动",
+            "mean": "被驾驶"
+          },
+          {
+            "form": "kemudi",
+            "pos": "名词",
+            "mean": "舵；操控（本土同义词）"
+          }
+        ],
+        "formsNote": "setir（借词名词）→ menyetir（meN- 同化 s→ny）；disetir（di- 被动）；本土对应词 kemudi",
+        "note": "〔12-25 新建〕menyetir mobil/motor 开车/骑摩托；园区语境 menyetir forklift 需持 sertifikat；「menyetir alur bisnis」比喻操盘业务走向",
+        "synonyms": [
+          "mengemudi（驾驶——正式）",
+          "mengendarai（驾驶/骑乘——通用）"
+        ],
+        "antonyms": [
+          "berhenti（停下）",
+          "berjalan kaki（步行——对举）"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Dia belajar menyetir di sekolah mengemudi minggu lalu.",
+            "cn": "（他上周在驾校学开车。）"
+          },
+          {
+            "scene": "园区安全",
+            "id": "Hanya operator bersertifikat yang boleh menyetir forklift di area gudang.",
+            "cn": "（只有持证操作员才能在库区驾驶叉车。）"
+          },
+          {
+            "scene": "商务出行",
+            "id": "Sopir perusahaan menyetir dengan hati-hati di jalan tambang.",
+            "cn": "（公司司机在矿区道路上谨慎驾驶。）"
+          }
+        ]
       },
       {
-        "word": "tersirat",
+        "word": "alur",
+        "pos": "名词",
+        "ipa": "/ˈa.lur/",
+        "cn": "情节；流程；脉络；槽沟",
+        "en": "plot; flow; storyline; course",
+        "root": "alur（根词，本义\"槽、沟\"，引申为水流路径→故事线索→工作流程；词源 [待核实]）",
+        "forms": [
+          {
+            "form": "alur",
+            "pos": "名词",
+            "mean": "情节；流程；纹路（词条词）"
+          },
+          {
+            "form": "alurnya",
+            "pos": "名词",
+            "mean": "该情节；其流程（-nya 指称化）"
+          },
+          {
+            "form": "mengalir",
+            "pos": "动词",
+            "mean": "流动；顺畅进行（同源词根 alir）"
+          },
+          {
+            "form": "aliran",
+            "pos": "名词",
+            "mean": "流派；流程分支（同源词根 alir）"
+          }
+        ],
+        "formsNote": "〔12-25 补〕名词根，自身派生有限，常加 -nya 指称化（alurnya）；mengalir/aliran 属同源词族 alir（流动）",
+        "note": "〔12-25 库已收·缺 pos/ipa/formsNote→已补〕核心搭配「alur cerita」故事情节、「alur proses/produksi」流程、「mengalir lancar」进展顺利；UKBI 写作「alur karangan」文章行文脉络；无固定反义词",
+        "synonyms": [
+          "jalan（进程——alur jalan cerita）",
+          "aliran（流派）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "UKBI备考",
+            "id": "Ringkasan yang baik mempertahankan alur teks sumber.",
+            "cn": "（好的复述要保持源文本的脉络。）"
+          },
+          {
+            "scene": "商务沟通",
+            "id": "Alur presentasi perlu disusun runtut agar investor mudah memahaminya.",
+            "cn": "（演示逻辑要编排连贯，投资人才能看懂。）"
+          },
+          {
+            "scene": "项目管理",
+            "id": "Alur proses produksi kami telah melalui audit ketat.",
+            "cn": "（我们的生产流程已通过严格审计。）"
+          },
+          {
+            "scene": "文本结构",
+            "id": "Urutan yang baik menjaga alur gagasan tetap runtut.",
+            "cn": "（合理的顺序保证思路脉络连贯。）"
+          }
+        ]
+      },
+      {
+        "word": "wastafel",
+        "pos": "名词",
+        "ipa": "/was.ta.ˈfɛl/",
+        "cn": "洗手池；洗漱台",
+        "en": "washbasin; sink",
+        "root": "荷兰语 wastafel 借词（was=洗 + tafel=台），无本土词缀派生",
+        "forms": [
+          {
+            "form": "wastafel",
+            "pos": "名词",
+            "mean": "洗手池（词条词）"
+          },
+          {
+            "form": "wastafel dapur",
+            "pos": "词组",
+            "mean": "厨房水槽"
+          },
+          {
+            "form": "wastafel kamar mandi",
+            "pos": "词组",
+            "mean": "卫生间洗手台"
+          },
+          {
+            "form": "keran wastafel",
+            "pos": "词组",
+            "mean": "洗手池龙头"
+          }
+        ],
+        "formsNote": "借词无 meN-/di-/pe- 派生；搭配域固定（卫浴/厨房）",
+        "note": "〔12-25 新建〕宿舍/办公室高频：wastafel cuci tangan 洗手池；keran 为荷兰语 kraan 借词",
+        "synonyms": [
+          "bak cuci（水槽——更通用）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Air keran wastafel mengalir deras setelah pipa diperbaiki.",
+            "cn": "（水管修好后洗手池水流很大。）"
+          },
+          {
+            "scene": "园区宿舍",
+            "id": "Setiap kamar asrama dilengkapi wastafel dan shower.",
+            "cn": "（每间宿舍都配有洗手池和淋浴。）"
+          },
+          {
+            "scene": "卫生规范",
+            "id": "Cuci tangan di wastafel sebelum masuk ruang produksi.",
+            "cn": "（进生产车间前要在洗手池洗手。）"
+          }
+        ]
+      },
+      {
+        "word": "alir",
+        "pos": "动词（词根）",
+        "ipa": "/ˈa.lir/",
+        "cn": "流（词根义：流动）",
+        "en": "to flow (root)",
+        "root": "alir（根词·本义\"流动\"）；与 alur 同源关系 [待核实]",
+        "forms": [
+          {
+            "form": "alir",
+            "pos": "词根",
+            "mean": "流动（词根）"
+          },
+          {
+            "form": "mengalir",
+            "pos": "不及物动",
+            "mean": "流动；顺畅进行"
+          },
+          {
+            "form": "mengalirkan",
+            "pos": "及物动",
+            "mean": "使流动；疏导"
+          },
+          {
+            "form": "aliran",
+            "pos": "名词",
+            "mean": "流动；流派；电流"
+          }
+        ],
+        "formsNote": "alir → mengalir（meN-）→ mengalirkan（-kan 使动）；aliran（-an 名词化）",
+        "note": "〔12-25 新建〕课文原句：buka keran, air mengalir keluar 打开龙头水流出来；比喻义 gagasan mengalir bebas 想法自由流动",
+        "synonyms": [
+          "mengucur（流淌——液体连续流出）"
+        ],
+        "antonyms": [
+          "tersumbat（堵塞）",
+          "menggenang（淤积）"
+        ],
+        "examples": [
+          {
+            "scene": "课文原句",
+            "id": "Buka keran, air mengalir keluar.",
+            "cn": "（打开水龙头，水流出来。）"
+          },
+          {
+            "scene": "比喻（讨论）",
+            "id": "Diskusi berjalan lancar, gagasan mengalir bebas.",
+            "cn": "（讨论很顺利，想法自由流动。）"
+          },
+          {
+            "scene": "园区环保",
+            "id": "Limbah cair dialirkan ke IPAL untuk diolah.",
+            "cn": "（废水被导入污水处理厂处理。）"
+          }
+        ]
+      },
+      {
+        "word": "rangkum",
+        "pos": "动词（根/祈使）/及物",
+        "ipa": "/ˈraŋ.kum/",
+        "cn": "总结；概括；归纳",
+        "en": "to summarize; to condense",
+        "root": "rangkum（根词，本义\"归纳\" [词源待核实]）",
+        "forms": [
+          {
+            "form": "rangkum",
+            "pos": "动词",
+            "mean": "总结（祈使/不定式·词条词）"
+          },
+          {
+            "form": "merangkum",
+            "pos": "动词",
+            "mean": "总结（meN-）"
+          },
+          {
+            "form": "rangkuman",
+            "pos": "名词",
+            "mean": "摘要；概括（-an）"
+          },
+          {
+            "form": "dirangkum",
+            "pos": "被动",
+            "mean": "被总结（di-）"
+          },
+          {
+            "form": "merangkumnya",
+            "pos": "动词",
+            "mean": "将其总结（-nya 附着）"
+          }
+        ],
+        "formsNote": "〔12-25 补〕meN- → merangkum；-an → rangkuman；di- → dirangkum；-nya 附着 → merangkumnya",
+        "note": "〔12-25 库已收·缺 pos/ipa/formsNote→已补〕与 merangkum 同根；UKBI 转述任务核心动作；商务 rangkum hasil rapat 汇总会议要点；库已收复合学习键 merangkum-seluruh-gagasan-tanpa-menambah-hal-baru",
+        "synonyms": [
+          "meringkas（概括）",
+          "menyimpulkan（归纳）",
+          "rekap（汇总）"
+        ],
+        "antonyms": [
+          "menguraikan（详述）",
+          "mengembangkan（展开）"
+        ],
+        "examples": [
+          {
+            "scene": "UKBI备考",
+            "id": "Rangkumlah teks itu dalam satu paragraf pendek.",
+            "cn": "（请把那段文本总结成一小段。）"
+          },
+          {
+            "scene": "商务沟通",
+            "id": "Sekretaris merangkum poin penting dari diskusi telekonferensi.",
+            "cn": "（秘书汇总了电话会议的要点。）"
+          },
+          {
+            "scene": "项目管理",
+            "id": "Risiko proyek dirangkum dalam matriks probabilitas-dampak.",
+            "cn": "（项目风险汇总在概率-影响矩阵中。）"
+          },
+          {
+            "scene": "文本结构",
+            "id": "Sebelum menjawab soal, rangkumlah dulu gagasan tiap paragraf.",
+            "cn": "（答题前先归纳每段大意。）"
+          }
+        ]
+      },
+      {
+        "word": "mengenali",
+        "pos": "及物动词",
+        "ipa": "/mə.ɡə.ˈna.li/",
+        "cn": "识别出；认清",
+        "en": "to recognize; to identify",
+        "root": "kenal（认识·词根）→ mengenal（认识）→ mengenali（彻底认清·meN-…-i）",
+        "forms": [
+          {
+            "form": "kenal",
+            "pos": "词根/形",
+            "mean": "认识；熟悉"
+          },
+          {
+            "form": "mengenal",
+            "pos": "及物动",
+            "mean": "认识"
+          },
+          {
+            "form": "mengenali",
+            "pos": "及物动",
+            "mean": "识别出；认清（词条词）"
+          },
+          {
+            "form": "dikenal",
+            "pos": "被动",
+            "mean": "被认识；闻名"
+          },
+          {
+            "form": "dikenali",
+            "pos": "被动",
+            "mean": "被识别出"
+          },
+          {
+            "form": "pengenalan",
+            "pos": "名词",
+            "mean": "认识；识别（peN-…-an）"
+          }
+        ],
+        "formsNote": "kenal → mengenal（meN-）→ mengenali（-i 彻底化）；dikenal/dikenali 被动；pengenalan 名词化",
+        "note": "〔12-25 新建〕UKBI 读前策略：mengenali jenis teks 识别文本类型；园区：mengenali tanda bahaya 识别危险标识",
+        "synonyms": [
+          "mengidentifikasi（识别——正式借词）",
+          "mengetahui（知道）"
+        ],
+        "antonyms": [
+          "mengabaikan（无视）",
+          "melewatkan（错过）"
+        ],
+        "examples": [
+          {
+            "scene": "阅读策略",
+            "id": "Langkah pertama mengenali teks adalah membaca judul dan ilustrasi.",
+            "cn": "（识别文本的第一步是读标题和插图。）"
+          },
+          {
+            "scene": "园区安全",
+            "id": "Operator harus mengenali tanda bahaya sebelum memulai pekerjaan.",
+            "cn": "（开工前操作员必须识别危险标识。）"
+          },
+          {
+            "scene": "技术系统",
+            "id": "Sistem alarm membantu mengenali kebocoran gas lebih cepat.",
+            "cn": "（警报系统帮助更快识别气体泄漏。）"
+          }
+        ]
+      },
+      {
+        "word": "tanda",
+        "pos": "名词",
+        "ipa": "/ˈtan.da/",
+        "cn": "标记；符号；迹象",
+        "en": "mark, sign, symbol",
+        "root": "tanda（梵语借词，保守不拆）",
+        "forms": [
+          {
+            "form": "tanda",
+            "pos": "名",
+            "mean": "标记/符号（词条词）"
+          },
+          {
+            "form": "bertanda",
+            "pos": "形",
+            "mean": "有标记的（ber-）"
+          },
+          {
+            "form": "menandai",
+            "pos": "动",
+            "mean": "做标记（meN-…-i）"
+          },
+          {
+            "form": "tanda baca",
+            "pos": "名短",
+            "mean": "标点符号"
+          },
+          {
+            "form": "tanda tangan",
+            "pos": "名短",
+            "mean": "签名"
+          }
+        ],
+        "formsNote": "〔12-25 补〕ber- 形容词化 bertanda；meN-…-i menandai；固定复合 tanda baca/tanda tangan",
+        "note": "〔12-25 库已收·缺 pos/ipa/formsNote→已补〕站内已收 tanda-baca（标点）；本条为本词总项；「tanda \"AWAS\"」安全标识高频",
+        "synonyms": [
+          "simbol",
+          "lambang"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "阅读策略",
+            "id": "Tanda baca yang tepat membuat kalimat mudah dipahami.",
+            "cn": "（标点得当让句子易懂。）"
+          },
+          {
+            "scene": "园区安全",
+            "id": "Tanda \"AWAS\" terpasang di setiap area berbahaya.",
+            "cn": "（每个危险区都设有\"当心\"标识。）"
+          },
+          {
+            "scene": "考试指令",
+            "id": "Berikan tanda centang pada jawaban yang benar.",
+            "cn": "（在正确答案上打勾。）"
+          },
+          {
+            "scene": "文本结构",
+            "id": "Tanda hubung antar-paragraf sering berupa kata ganti seperti \"itu\".",
+            "cn": "（段际衔接标记常是\"itu\"这类代词。）"
+          }
+        ]
+      },
+      {
+        "word": "tanpa",
+        "pos": "介词",
+        "ipa": "/ˈtam.pa/",
+        "cn": "没有；不带",
+        "en": "without",
+        "root": "基础否定介词（与 dengan 构成反义对）",
+        "forms": [
+          {
+            "form": "tanpa",
+            "pos": "介词",
+            "mean": "没有；不带（功能介词，无派生形态·词条词）"
+          }
+        ],
+        "formsNote": "—（无派生形态；功能介词：tanpa + 名词）",
+        "note": "〔12-25 库已收·缺 pos/forms→已补〕饮食禁忌与应试双重高频：tanpa gula/pedas/santan（无糖/不辣/无椰浆）；tanpa membuang waktu 不浪费时间",
+        "synonyms": [
+          "bebas dari（免于）",
+          "tiada（无·书面）"
+        ],
+        "antonyms": [
+          "dengan（带有）"
+        ],
+        "examples": [
+          {
+            "scene": "点餐禁忌",
+            "id": "Bisa dibuat rendang tanpa santan?",
+            "cn": "（能做不加椰浆的仁当吗？）"
+          },
+          {
+            "scene": "健康饮食",
+            "id": "Kopi tanpa gula lebih baik untuk penderita gerd.",
+            "cn": "（无糖咖啡对反流患者更好。）"
+          },
+          {
+            "scene": "应试策略",
+            "id": "Kerjakan dulu soal mudah tanpa terpaku pada soal berat.",
+            "cn": "（先做简单题，不要卡在难题上。）"
+          },
+          {
+            "scene": "文本结构",
+            "id": "Paragraf yang baik tidak berpindah topik tanpa penghubung.",
+            "cn": "（好段落不会在没有衔接的情况下跑题。）"
+          }
+        ]
+      },
+      {
+        "word": "muncul",
+        "pos": "不及物动词",
+        "ipa": "/ˈmun.tʃul/",
+        "cn": "出现；浮现",
+        "en": "to appear; to emerge; to arise",
+        "root": "muncul（本词·根词）",
+        "forms": [
+          {
+            "form": "muncul",
+            "pos": "动",
+            "mean": "出现（词条词）"
+          },
+          {
+            "form": "kemunculan",
+            "pos": "名",
+            "mean": "出现（ke-…-an）"
+          },
+          {
+            "form": "memunculkan",
+            "pos": "动",
+            "mean": "使出现·提出（me-…-kan）"
+          }
+        ],
+        "formsNote": "ke-...-an 名词化：muncul → kemunculan；me-...-kan 使动：memunculkan（提出观点）",
+        "note": "〔12-25 库已收·缺 pos→已补〕D套陷阱题：opsi pengecoh sering muncul dengan kata mirip（干扰项常冒近形词）；症状语境 gejala muncul（症状出现）",
+        "synonyms": [
+          "timbul（浮现）",
+          "tampak（显现）"
+        ],
+        "antonyms": [
+          "hilang（消失）",
+          "lenyap（消散）"
+        ],
+        "examples": [
+          {
+            "scene": "陷阱题识别",
+            "id": "Opsi pengecoh sering muncul dengan kata yang mirip.",
+            "cn": "（干扰项常出现近形词。）"
+          },
+          {
+            "scene": "症状描述",
+            "id": "Gejala gerd biasanya muncul setelah makan besar.",
+            "cn": "（反流症状常在大餐后出现。）"
+          },
+          {
+            "scene": "会议场景",
+            "id": "Masalah logistik muncul tiba-tiba di hari kedua rapat.",
+            "cn": "（物流问题在会议第二天突然出现。）"
+          },
+          {
+            "scene": "文本结构",
+            "id": "Masalah baru muncul ketika urutan paragraf diubah.",
+            "cn": "（段落顺序一变，新问题就冒出来。）"
+          }
+        ]
+      },
+      {
+        "word": "muncrat",
+        "pos": "不及物动词（词根）",
+        "ipa": "/ˈmun.tʃrat/",
+        "cn": "（液体）喷出；涌出",
+        "en": "to spurt; to gush",
+        "root": "muncrat（根词·KBBI 立目，拟声根）[与 muncul 的语源关联待核实]",
+        "forms": [
+          {
+            "form": "muncrat",
+            "pos": "不及物动",
+            "mean": "喷出；涌出（词条词）"
+          },
+          {
+            "form": "memuncrat",
+            "pos": "不及物动",
+            "mean": "喷涌而出（meN-）"
+          },
+          {
+            "form": "memuncratkan",
+            "pos": "及物动",
+            "mean": "使喷出（meN-…-kan）"
+          }
+        ],
+        "formsNote": "muncrat → memuncrat（meN-）→ memuncratkan（meN-…-kan）",
+        "note": "〔12-25 新建〕勿与 muncul 混：muncul 表\"显现\"，muncrat 表\"喷射\"；比喻 ide muncrat saat brainstorming 点子喷涌",
+        "synonyms": [
+          "memancar（喷射）",
+          "menyembur（喷涌）"
+        ],
+        "antonyms": [
+          "mengalir tenang（平静流淌）",
+          "tersumbat（堵住）"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Air muncrat dari pipa yang pecah di dapur.",
+            "cn": "（厨房破管的水喷了出来。）"
+          },
+          {
+            "scene": "园区安全",
+            "id": "Minyak panas muncrat dari tangki dan melukai tangan pekerja.",
+            "cn": "（热油从罐中喷出烫伤了工人的手。）"
+          },
+          {
+            "scene": "比喻",
+            "id": "Ide-ide baru muncrat saat sesi brainstorming.",
+            "cn": "（头脑风暴环节新点子喷涌而出。）"
+          }
+        ]
+      },
+      {
+        "word": "atur",
+        "pos": "动词（词根）",
+        "ipa": "/ˈa.tur/",
+        "cn": "安排；调节（词根）",
+        "en": "to arrange; to regulate (root)",
+        "root": "atur（根词·本义\"排列、调节\"）",
+        "forms": [
+          {
+            "form": "atur",
+            "pos": "词根",
+            "mean": "安排；调节"
+          },
+          {
+            "form": "mengatur",
+            "pos": "及物动",
+            "mean": "安排；调节；管理（meN-）"
+          },
+          {
+            "form": "aturan",
+            "pos": "名词",
+            "mean": "规则；条例（-an）"
+          },
+          {
+            "form": "diatur",
+            "pos": "被动",
+            "mean": "被安排；被规定"
+          },
+          {
+            "form": "pengatur",
+            "pos": "名词",
+            "mean": "调节者；调节器（peN-）"
+          },
+          {
+            "form": "pengaturan",
+            "pos": "名词",
+            "mean": "管理；调节；安排（peN-…-an）"
+          },
+          {
+            "form": "teratur",
+            "pos": "形容词",
+            "mean": "有规律的；整齐的（ter- 状态）"
+          }
+        ],
+        "formsNote": "atur → mengatur（meN-）→ aturan（-an）→ diatur（di-）→ pengatur/pengaturan（peN-/peN-…-an）→ teratur（ter- 状态化）",
+        "note": "〔12-25 新建〕高频动词族：mengatur jadwal 排日程、aturan perusahaan 公司规章、pengaturan lalu lintas 交通调度、rapi dan teratur 整齐有序",
+        "synonyms": [
+          "mengelola（管理）",
+          "menata（整理——侧重摆放）",
+          "menjadwalkan（排期）"
+        ],
+        "antonyms": [
+          "mengacaukan（弄乱）",
+          "menyimpang（偏离）"
+        ],
+        "examples": [
+          {
+            "scene": "办公日常",
+            "id": "Sekretaris mengatur jadwal rapat minggu depan.",
+            "cn": "（秘书安排下周会议日程。）"
+          },
+          {
+            "scene": "园区运营",
+            "id": "Pengaturan lalu lintas di pelabuhan harus ketat.",
+            "cn": "（港口的交通调度必须严格。）"
+          },
+          {
+            "scene": "制度语境",
+            "id": "Jam kerja fleksibel diatur dalam peraturan perusahaan.",
+            "cn": "（弹性工作时间在公司规章中有规定。）"
+          },
+          {
+            "scene": "变形应用",
+            "id": "Semua dokumen tersusun rapi dan teratur.",
+            "cn": "（所有文件整齐有序。）"
+          }
+        ]
+      },
+      {
+        "word": "kontrol",
+        "pos": "名词/动词",
+        "ipa": "/kon.ˈtrol/",
+        "cn": "控制；管制",
+        "en": "control",
+        "root": "欧洲语言借词（荷 controle / 英 control）",
+        "forms": [
+          {
+            "form": "kontrol",
+            "pos": "名词/动词",
+            "mean": "控制（词条词）"
+          },
+          {
+            "form": "mengontrol",
+            "pos": "动词",
+            "mean": "控制（meN-）"
+          },
+          {
+            "form": "pengendalian",
+            "pos": "名词",
+            "mean": "控制（正式，过程）"
+          },
+          {
+            "form": "terkontrol",
+            "pos": "形容词",
+            "mean": "受控的（ter- 状态）"
+          },
+          {
+            "form": "kendali",
+            "pos": "名词",
+            "mean": "操控；控制权（本土同义词）"
+          }
+        ],
+        "formsNote": "〔12-25 补〕借词；搭配形态 mengontrol；正式名词化 pengendalian；本土同义 kendali；terkontrol 受控的（ter- 状态）",
+        "note": "〔12-25 库已收·缺 pos/ipa/formsNote→已补〕kontrol（通用/口语+技术）vs pengendalian（正式文件，pengendalian mutu 质量控制）；kendali 强调操控权（kendali mutu）",
+        "synonyms": [
+          "pengendalian（控制——正式）",
+          "kendali（操控）",
+          "pengawasan（监管）"
+        ],
+        "antonyms": [
+          "kekacauan（失控混乱）",
+          "pelepasan kendali（放弃控制）"
+        ],
+        "examples": [
+          {
+            "scene": "工作园区",
+            "id": "Kontrol kualitas dilakukan di setiap tahap produksi.",
+            "cn": "（每个生产阶段都进行质量控制。）"
+          },
+          {
+            "scene": "项目管理",
+            "id": "Kontrol perubahan（change control）menjamin perubahan lingkup terdokumentasi.",
+            "cn": "（变更控制确保范围变化有据可查。）"
+          },
+          {
+            "scene": "应试策略",
+            "id": "Kontrol ritme membaca sangat penting saat mengerjakan soal uraian panjang.",
+            "cn": "（做长篇简答题时，控制阅读节奏非常重要。）"
+          }
+        ]
+      },
+      {
+        "word": "tanggapan",
+        "pos": "名词",
+        "ipa": "/taŋ.ˈɡa.pan/",
+        "cn": "回应；对策",
+        "en": "response; feedback",
+        "root": "tanggap（反应敏捷·tanggung 承担 → tanggap）+ -an",
+        "forms": [
+          {
+            "form": "tanggapan",
+            "pos": "名",
+            "mean": "回应；对策（词条词）"
+          },
+          {
+            "form": "menanggapi",
+            "pos": "动",
+            "mean": "回应（meN-…-i）"
+          },
+          {
+            "form": "tanggap",
+            "pos": "形",
+            "mean": "反应快的"
+          }
+        ],
+        "formsNote": "tanggung → tanggap → tanggapan（-an）→ menanggapi（meN-...-i）",
+        "note": "〔12-25 库已收·字段齐全·直接复用〕UKBI 2.4：与 masalah 配对成段际关系；tanggapan 也可指听众/读者的反馈意见",
+        "synonyms": [
+          "respons（回应——同义·借词）",
+          "reaksi（反应——近义·借词）"
+        ],
+        "antonyms": [
+          "pertanyaan（提问——对举）"
+        ],
+        "examples": [
+          {
+            "scene": "教材例句",
+            "id": "Paragraf kedua menguraikan tanggapan terhadap masalah itu.",
+            "cn": "（第二段阐述对该问题的回应。）"
+          },
+          {
+            "scene": "会议现场",
+            "id": "Silakan berikan tanggapan atas usulan ini.",
+            "cn": "（请就该提案给出反馈。）"
+          },
+          {
+            "scene": "报告评审",
+            "id": "Tanggapan pembaca kami kumpulkan lewat formulir.",
+            "cn": "（我们通过表单收集读者反馈。）"
+          },
+          {
+            "scene": "文本结构",
+            "id": "Paragraf penilai selalu memuat tanggapan terhadap usulan sebelumnya.",
+            "cn": "（评价段总是包含对前述提案的回应。）"
+          }
+        ]
+      },
+      {
+        "word": "mengemukakan",
+        "pos": "及物动词",
+        "ipa": "/mə.ɡə.ˈmu.kan/",
+        "cn": "提出；阐述（观点、论据）",
+        "en": "to state; to put forward (ideas/arguments)",
+        "root": "muka（面/脸·词根）→ ke muka（向前→摆到台前）+ meN-（遇 k 同化为 meng-）+ -kan（使动）→ mengemukakan",
+        "forms": [
+          {
+            "form": "muka",
+            "pos": "名词",
+            "mean": "脸；面；表面"
+          },
+          {
+            "form": "kemuka",
+            "pos": "副词/形",
+            "mean": "向前的；显著的"
+          },
+          {
+            "form": "mengemukakan",
+            "pos": "及物动",
+            "mean": "提出；阐述（词条词）"
+          },
+          {
+            "form": "dikemukakan",
+            "pos": "被动",
+            "mean": "被提出（di-）"
+          }
+        ],
+        "formsNote": "muka → ke muka → mengemukakan（meN- + -kan 使动\"摆到台前\"）；dikemukakan 被动",
+        "note": "〔12-25 新建〕正式/学术语域：mengemukakan pendapat/alasan/argumen；与 menyampaikan 近义：mengemukakan 重\"提出供讨论\"，menyampaikan 重\"转达到位\"",
+        "synonyms": [
+          "mengajukan（提交/提出）",
+          "menyampaikan（传达）",
+          "menyatakan（声明）"
+        ],
+        "antonyms": [
+          "menahan（压住不提）",
+          "menyembunyikan（隐瞒）"
+        ],
+        "examples": [
+          {
+            "scene": "文本分析",
+            "id": "Penulis mengemukakan alasan penolakan di paragraf terakhir.",
+            "cn": "（作者在末段阐述拒绝的理由。）"
+          },
+          {
+            "scene": "商务谈判",
+            "id": "Pihak investor mengemukakan tiga syarat tambahan.",
+            "cn": "（投资方提出三项附加条件。）"
+          },
+          {
+            "scene": "园区协调会",
+            "id": "Dalam rapat koordinasi, tiap departemen mengemukakan masalahnya masing-masing.",
+            "cn": "（协调会上，各部门各自提出自己的问题。）"
+          },
+          {
+            "scene": "被动应用",
+            "id": "Sejumlah keberatan dikemukakan oleh serikat pekerja.",
+            "cn": "（工会提出了若干异议。）"
+          }
+        ]
+      },
+      {
+        "word": "menyampaikan",
+        "pos": "及物动词",
+        "ipa": "/mə.ɲam.ˈpai.kan/",
+        "cn": "传达；汇报",
+        "en": "to convey / to deliver",
+        "root": "sampai（到达）· meN--kan 使动缀",
+        "forms": [
+          {
+            "form": "menyampaikan",
+            "pos": "动词",
+            "mean": "传达（meN--kan·词条词）"
+          },
+          {
+            "form": "disampaikan",
+            "pos": "被动动词",
+            "mean": "被传达（di- 被动）"
+          },
+          {
+            "form": "penyampaian",
+            "pos": "名词",
+            "mean": "传达（peN--an 名词化）"
+          }
+        ],
+        "formsNote": "〔12-25 补〕sampai（到达）→ meN-…-kan menyampaikan（使到达→传达）；di- → disampaikan；peN-…-an → penyampaian",
+        "note": "〔12-25 库已收·缺 pos/ipa/formsNote→已补〕meN--kan 主动 / di- 被动 / peN--an 名词化 REP2C 原始词",
+        "synonyms": [
+          "melaporkan",
+          "menginformasikan"
+        ],
+        "antonyms": [
+          "menahan",
+          "menyembunyikan"
+        ],
+        "examples": [
+          {
+            "scene": "场景",
+            "id": "Saya menyampaikan hasil bulan September kepada manajemen.",
+            "cn": "（我向管理层传达九月成果。）"
+          },
+          {
+            "scene": "场景",
+            "id": "Pesan risiko disampaikan dalam rapat bulanan.",
+            "cn": "（风险提示在月度会上传达。）"
+          },
+          {
+            "scene": "文本结构",
+            "id": "Paragraf ketiga menyampaikan penilaian terhadap usulan itu.",
+            "cn": "（第三段传达了对该提案的评价。）"
+          }
+        ]
+      },
+      {
+        "word": "menyuarakan",
+        "pos": "及物动词",
+        "ipa": "/mə.ˈɲwa.ra.kan/",
+        "cn": "发出声音；表达（诉求、意见）",
+        "en": "to voice; to express (opinions/aspirations)",
+        "root": "suara（声音·词根）+ ber- → bersuara（发声）+ meN-（遇 s 同化为 meny-）+ -kan → menyuarakan",
+        "forms": [
+          {
+            "form": "suara",
+            "pos": "名词",
+            "mean": "声音"
+          },
+          {
+            "form": "bersuara",
+            "pos": "不及物动",
+            "mean": "发声；发表意见（ber-）"
+          },
+          {
+            "form": "menyuarakan",
+            "pos": "及物动",
+            "mean": "表达；喊出（词条词）"
+          },
+          {
+            "form": "disuarakan",
+            "pos": "被动",
+            "mean": "被表达（di-）"
+          }
+        ],
+        "formsNote": "suara → bersuara（ber- 不及物）→ menyuarakan（meN-…-kan 及物使动）；disuarakan 被动",
+        "note": "〔12-25 新建〕社会/职场语域：menyuarakan aspirasi/keluhan 表达诉求/抱怨",
+        "synonyms": [
+          "mengungkapkan（表达）",
+          "melontarkan（抛出——观点）"
+        ],
+        "antonyms": [
+          "diam（沉默）",
+          "mendiamkan（使沉默）"
+        ],
+        "examples": [
+          {
+            "scene": "社区诉求",
+            "id": "Warga menyuarakan kebutuhan rumah sakit daerah.",
+            "cn": "（居民表达了地区医院的需求。）"
+          },
+          {
+            "scene": "职场沟通",
+            "id": "Karyawan menyuarakan usulan perbaikan fasilitas melalui survei.",
+            "cn": "（员工通过调查表达了改善设施的诉求。）"
+          },
+          {
+            "scene": "变形应用",
+            "id": "Serikat pekerja bersuara lantang soal keselamatan kerja.",
+            "cn": "（工会在安全问题上发声响亮。）"
+          }
+        ]
+      },
+      {
+        "word": "lanjut",
+        "pos": "动词根/连接副词",
+        "ipa": "/lan.ˈdʒut/",
+        "cn": "继续；下一步",
+        "en": "continue; proceed",
+        "root": "lanjut（根词）",
+        "forms": [
+          {
+            "form": "lanjut",
+            "pos": "动词根",
+            "mean": "继续（词条词）"
+          },
+          {
+            "form": "melanjutkan",
+            "pos": "及物动",
+            "mean": "继续（某事）（meN-…-kan）"
+          },
+          {
+            "form": "dilanjutkan",
+            "pos": "被动",
+            "mean": "被继续（di-）"
+          },
+          {
+            "form": "kelanjutan",
+            "pos": "名词",
+            "mean": "后续；下文（ke-…-an）"
+          },
+          {
+            "form": "selanjutnya",
+            "pos": "副词",
+            "mean": "接下来（se-…-nya，正式过渡词）"
+          }
+        ],
+        "formsNote": "〔12-25 补〕meN- + lanjut → melanjutkan；di- → dilanjutkan；ke- + -an → kelanjutan；se- + lanjut + -nya → selanjutnya",
+        "note": "〔12-25 库已收·缺 pos/ipa/forms→已补〕会议和项目沟通高频词；selanjutnya（接下来）是商务邮件常用过渡词",
+        "synonyms": [
+          "terus",
+          "sambung",
+          "selanjutnya"
+        ],
+        "antonyms": [
+          "berhenti",
+          "henti"
+        ],
+        "examples": [
+          {
+            "scene": "商务",
+            "id": "Pembangunan tahap dua akan lanjut tahun depan.",
+            "cn": "（二期工程将于明年继续。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Silakan lanjut ke agenda berikutnya dalam rapat ini.",
+            "cn": "（会议中请进入下一项议程。）"
+          },
+          {
+            "scene": "文本结构",
+            "id": "Pembahasan selanjutnya menganalisis hubungan antar-paragraf.",
+            "cn": "（接下来的一节分析段际关系。）"
+          }
+        ]
+      },
+      {
+        "word": "menanganinya",
+        "pos": "及物动词+代词",
+        "ipa": "/mə.ˈna.ŋa.ni.nja/",
+        "cn": "处理它；应对它（menangani + -nya）",
+        "en": "to handle it; to deal with it",
+        "root": "tangan（手·词根）→ menangani（处理·meN-…-i）+ 附着代词 -nya（它）",
+        "forms": [
+          {
+            "form": "tangan",
+            "pos": "名词",
+            "mean": "手"
+          },
+          {
+            "form": "menangani",
+            "pos": "及物动",
+            "mean": "处理；应对（meN-…-i）"
+          },
+          {
+            "form": "menanganinya",
+            "pos": "及物动+代词",
+            "mean": "处理它（词条词）"
+          },
+          {
+            "form": "ditangani",
+            "pos": "被动",
+            "mean": "被处理"
+          },
+          {
+            "form": "penanganan",
+            "pos": "名词",
+            "mean": "处理（peN-…-an）"
+          }
+        ],
+        "formsNote": "tangan → menangani（meN- + -i）→ menanganinya（-nya 回指）；ditangani/penanganan 被动与名词化",
+        "note": "〔12-25 新建〕-nya 附着代词条：回指前文提到的问题/事务",
+        "synonyms": [
+          "mengatasinya（克服它）",
+          "mengurusnya（办理它）"
+        ],
+        "antonyms": [
+          "mengabaikannya（无视它）",
+          "menghindarinya（回避它）"
+        ],
+        "examples": [
+          {
+            "scene": "文本分析",
+            "id": "Paragraf berikut menanganinya dengan menguraikan solusi.",
+            "cn": "（下一段通过阐述解决方案来处理它。）"
+          },
+          {
+            "scene": "园区维修",
+            "id": "Kebocoran kecil itu bisa kita tangani sendiri tanpa memanggil kontraktor.",
+            "cn": "（那个小泄漏我们自己就能处理，不用叫承包商。）"
+          },
+          {
+            "scene": "变形应用",
+            "id": "Penanganan insiden harus cepat dan tepat.",
+            "cn": "（事故处理必须又快又准。）"
+          }
+        ]
+      },
+      {
+        "word": "urus",
+        "pos": "动词根",
+        "ipa": "/ˈu.rus/",
+        "cn": "处理；办理",
+        "en": "to take care of; to handle; to manage",
+        "root": "urus（根词）",
+        "forms": [
+          {
+            "form": "urus",
+            "pos": "动词根",
+            "mean": "处理；办理（词条词）"
+          },
+          {
+            "form": "mengurus",
+            "pos": "及物动",
+            "mean": "办理；处理（meN-）"
+          },
+          {
+            "form": "urusan",
+            "pos": "名词",
+            "mean": "事务（-an）"
+          },
+          {
+            "form": "pengurusan",
+            "pos": "名词",
+            "mean": "办理；管理（peN-…-an）"
+          },
+          {
+            "form": "diurus",
+            "pos": "被动",
+            "mean": "被办理（di-）"
+          }
+        ],
+        "formsNote": "〔12-25 补〕meN- 动词化：mengurus 办理；-an 名词化：urusan 事务；peN-an 名词化：pengurusan 办理/管理",
+        "note": "〔12-25 库已收·缺 pos/ipa/forms→已补〕常指办理手续、管理事务：mengurus visa（办签证）、mengurus dokumen（处理文件）",
+        "synonyms": [
+          "mengelola",
+          "menangani",
+          "memproses"
+        ],
+        "antonyms": [
+          "mengabaikan",
+          "menunda"
+        ],
+        "examples": [
+          {
+            "scene": "商务",
+            "id": "Tim hukum sedang mengurus izin ekspor untuk pengiriman pertama.",
+            "cn": "（法务团队正在为首批发货办理出口许可。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Semua urusan bea cukai diselesaikan melalui agen logistik resmi.",
+            "cn": "（所有海关事务均通过正规物流代理办理。）"
+          },
+          {
+            "scene": "园区工作",
+            "id": "Silakan urus izin masuk sebelum turun ke area smelter.",
+            "cn": "（下到冶炼区前请先办理入场许可。）"
+          }
+        ]
+      },
+      {
+        "word": "sempit",
         "pos": "形容词",
-        "ipa": "/tər.ˈsi.rat/",
-        "cn": "暗含的；隐含的",
-        "note": "〔库已收·本日补缺 pos/root〕sirat 粘着词根（与 sisir/syarat 无同源）；tersurat↔tersirat 明说↔暗含"
+        "ipa": "/səm.ˈpit/",
+        "cn": "狭窄的",
+        "en": "narrow, tight",
+        "root": "[古爪哇语，保守不拆]",
+        "forms": [
+          {
+            "form": "sempit",
+            "pos": "形",
+            "mean": "狭窄的（词条词）"
+          },
+          {
+            "form": "kesempitan",
+            "pos": "名",
+            "mean": "狭窄(度)"
+          },
+          {
+            "form": "menyempit",
+            "pos": "动",
+            "mean": "变窄"
+          },
+          {
+            "form": "menyempitkan",
+            "pos": "动",
+            "mean": "使变窄"
+          }
+        ],
+        "formsNote": "〔12-25 补〕ke-…-an 名词化：kesempitan；自变 menyempit；使动 menyempitkan",
+        "note": "〔12-25 库已收·缺 formsNote→已补〕物理+抽象：ruangan sempit 房间狭小/cakrawala sempit 眼界狭窄/ruang gerak sempit 活动空间小",
+        "synonyms": [
+          "picik"
+        ],
+        "antonyms": [
+          "luas",
+          "lebar"
+        ],
+        "examples": [
+          {
+            "scene": "园区环境",
+            "id": "Koridor menuju gudang cukup sempit untuk satu forklift saja.",
+            "cn": "（通往仓库的走廊窄得只容一辆叉车。）"
+          },
+          {
+            "scene": "时间安排",
+            "id": "Ruang gerak kita sempit karena tenggat waktu sudah dekat.",
+            "cn": "（由于截止日期临近，我们的回旋余地很小。）"
+          },
+          {
+            "scene": "视野比喻",
+            "id": "Jangan berpikir sempit, lihat peluang di luar proyek ini.",
+            "cn": "（不要思路狭隘，看看这个项目之外的机会。）"
+          },
+          {
+            "scene": "文本语境",
+            "id": "Arti kata tidak boleh ditafsirkan secara sempit dalam konteks wacana.",
+            "cn": "（词义在语篇语境中不能狭义理解。）"
+          }
+        ]
       },
       {
-        "word": "parafrasa",
+        "word": "coblos",
+        "pos": "动词（词根）",
+        "ipa": "/ˈtʃo.blos/",
+        "cn": "戳；刺穿；（选举中）投票",
+        "en": "to pierce; to punch; to vote",
+        "root": "coblos（根词·KBBI 立目\"tusuk\"·语源待核实——疑爪哇语通道）",
+        "forms": [
+          {
+            "form": "coblos",
+            "pos": "词根",
+            "mean": "戳；刺穿（词条词）"
+          },
+          {
+            "form": "mencoblos",
+            "pos": "及物动",
+            "mean": "戳穿；（选举）投票（meN-）"
+          },
+          {
+            "form": "pencoblos",
+            "pos": "名词",
+            "mean": "投票人；戳具（peN-）"
+          },
+          {
+            "form": "pencoblosan",
+            "pos": "名词",
+            "mean": "投票过程（peN-…-an）"
+          }
+        ],
+        "formsNote": "coblos → mencoblos（meN-）→ pencoblos/pencoblosan（peN-/peN-…-an）",
+        "note": "〔12-25 新建〕选举语域高频：mencoblos gambar calon 戳选候选人图像；口语 coblos aja = pilih saja 直接选",
+        "synonyms": [
+          "menusuk（刺）",
+          "memilih（选举——通用）"
+        ],
+        "antonyms": [
+          "golput（弃权不投——俚语）"
+        ],
+        "examples": [
+          {
+            "scene": "选举",
+            "id": "Warga mencoblos gambar calon pilihannya di bilik suara.",
+            "cn": "（选民在投票间戳选所选候选人的图像。）"
+          },
+          {
+            "scene": "课堂练习",
+            "id": "Untuk soal pilihan ganda, coblos satu jawaban yang paling tepat.",
+            "cn": "（选择题请选出最恰当的一项。）"
+          },
+          {
+            "scene": "口语",
+            "id": "Coblos aja yang kamu suka, jangan ragu-ragu.",
+            "cn": "（喜欢哪个就选哪个，别犹豫。）"
+          },
+          {
+            "scene": "新闻",
+            "id": "Pencoblosan ulang dilakukan di beberapa TPS karena ditemukan kecurangan.",
+            "cn": "（因发现舞弊，部分投票站重新投票。）"
+          }
+        ]
+      },
+      {
+        "word": "keterangan",
         "pos": "名词",
-        "ipa": "/pa.ˈra.fra.sa/",
-        "cn": "改述；释义（换说法保原意）",
-        "note": "〔库已收〕UKBI 2.2 铁律：换措辞但守住 fakta、hubungan、lingkup 三不变"
+        "ipa": "/kətəˈraŋan/",
+        "cn": "说明；注释；信息；备注",
+        "en": "information; explanation; note",
+        "root": "terang（明亮；清楚）+ ke-…-an 抽象名词化 → keterangan",
+        "forms": [
+          {
+            "form": "keterangan",
+            "pos": "名",
+            "mean": "说明；备注；信息（词条词）"
+          },
+          {
+            "form": "menerangkan",
+            "pos": "动",
+            "mean": "解释；说明（= menjelaskan）"
+          },
+          {
+            "form": "diterangkan",
+            "pos": "被动",
+            "mean": "被说明"
+          },
+          {
+            "form": "memberi keterangan",
+            "pos": "动短",
+            "mean": "提供说明；（警方）录口供"
+          },
+          {
+            "form": "keterangan saksi",
+            "pos": "名短",
+            "mean": "证人证言"
+          }
+        ],
+        "formsNote": "ke-…-an 名词化；表格最后一栏 Keterangan = 备注栏（固定用法）",
+        "note": "〔12-25 库已收·缺 pos→已补〕表格栏位义、新闻语境 keterangan saksi、KTP 栏目；新闻语域 meminta keterangan（要求回应/表态）为记者会高频",
+        "synonyms": [
+          "penjelasan（说明）",
+          "informasi（信息——借词）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "表格填写",
+            "id": "Di kolom keterangan, tuliskan alamat tempat tinggal.",
+            "cn": "（在备注栏填写居住地址。）"
+          },
+          {
+            "scene": "新闻语境",
+            "id": "Polisi mencatat keterangan lima saksi kejadian.",
+            "cn": "（警方记录了五名事件证人的证言。）"
+          },
+          {
+            "scene": "商务沟通",
+            "id": "Tanpa keterangan lebih lanjut, surat itu ditolak.",
+            "cn": "（没有进一步说明，该函件被拒收。）"
+          },
+          {
+            "scene": "园区",
+            "id": "Setiap insiden wajib dicatat beserta keterangan teknisnya.",
+            "cn": "（每起事件都必须连同技术说明一起记录。）"
+          },
+          {
+            "scene": "文本结构",
+            "id": "Beri tanda keterangan pada unsur yang dirujuk di teks.",
+            "cn": "（给文中被指涉的要素做注释标记。）"
+          }
+        ]
       },
       {
-        "word": "maknanya",
-        "pos": "名词+代词",
-        "ipa": "/ˈmak.na.nja/",
-        "cn": "它的含义；其意义",
-        "note": "〔12-22 新建〕makna（阿拉伯语 maʿnā，书面语体；口语 arti）+ -nya；bermakna/memaknai"
+        "word": "rajin",
+        "pos": "形容词",
+        "ipa": "/ra.ˈdʒin/",
+        "cn": "勤奋的；用功的",
+        "en": "diligent; hardworking",
+        "root": "rajin（根词·本族词，保守不拆）",
+        "forms": [
+          {
+            "form": "rajin",
+            "pos": "形容词",
+            "mean": "勤奋的（词条词）"
+          },
+          {
+            "form": "kerajinan",
+            "pos": "名词",
+            "mean": "勤奋；手工艺（ke-…-an；kerajinan tangan 手工艺品）"
+          },
+          {
+            "form": "rajin-rajin",
+            "pos": "短语",
+            "mean": "加把劲（重叠强调）"
+          }
+        ],
+        "formsNote": "rajin → kerajinan（ke-…-an 名词化）；重叠 rajin-rajin 表劝勉",
+        "note": "〔12-25 新建〕kerajinan 两义：①勤奋（ke-…-an 抽象义）；②手工艺（kerajinan tangan 手工艺品——印尼文化高频）",
+        "synonyms": [
+          "tekun（刻苦）",
+          "giat（积极）",
+          "ulem（勤恳——爪哇语借词）"
+        ],
+        "antonyms": [
+          "malas（懒惰）",
+          "pemalas（懒汉）"
+        ],
+        "examples": [
+          {
+            "scene": "学习习惯",
+            "id": "Dia rajin mengulang kosakata setiap pagi sebelum bekerja.",
+            "cn": "（他每天上班前坚持复习单词。）"
+          },
+          {
+            "scene": "职场表现",
+            "id": "Karyawan rajin mencatat setiap insiden kecil di lapangan.",
+            "cn": "（勤快的员工会记录现场每个小异常。）"
+          },
+          {
+            "scene": "变形应用",
+            "id": "Kerajinan adalah kunci keberhasilan belajar bahasa.",
+            "cn": "（勤奋是语言学习成功的关键。）"
+          }
+        ]
       },
       {
-        "word": "lingkupnya",
-        "pos": "名词+代词",
-        "ipa": "/ˈliŋ.kup.nja/",
-        "cn": "它的范围；其范畴",
-        "note": "〔12-22 新建〕lingkup（与 lingkar「环」同源）+ -nya；melingkupi 涵盖"
+        "word": "rinci",
+        "pos": "形容词",
+        "ipa": "/ˈrin.tʃi/",
+        "cn": "详细的；详尽的",
+        "en": "detailed; elaborate",
+        "root": "rinci（词根）",
+        "forms": [
+          {
+            "form": "rinci",
+            "pos": "形",
+            "mean": "详细的（词条词）"
+          },
+          {
+            "form": "rincian",
+            "pos": "名",
+            "mean": "明细（-an）"
+          },
+          {
+            "form": "merinci",
+            "pos": "动",
+            "mean": "详细说明（meN-）"
+          },
+          {
+            "form": "secara rinci",
+            "pos": "短语",
+            "mean": "详细地"
+          }
+        ],
+        "formsNote": "-an 名词化：rinci → rincian（明细/细目）",
+        "note": "〔12-25 库已收·缺 pos→已补〕细节题关键词：detail rinci；单据场景 rincian biaya（费用明细）商务高频",
+        "synonyms": [
+          "detail（细节·借词）",
+          "teliti（细致）"
+        ],
+        "antonyms": [
+          "ringkas（简要的）",
+          "umum（笼统的）"
+        ],
+        "examples": [
+          {
+            "scene": "阅读理解",
+            "id": "Soalnya meminta detail rinci dari wacana.",
+            "cn": "（题目要求语篇的详细细节。）"
+          },
+          {
+            "scene": "财务商务",
+            "id": "Minta rincian biaya sebelum tanda tangan kontrak.",
+            "cn": "（签字前要费用明细。）"
+          },
+          {
+            "scene": "工作汇报",
+            "id": "Laporkan kemajuan proyek secara rinci.",
+            "cn": "（详细汇报项目进展。）"
+          },
+          {
+            "scene": "考试说明",
+            "id": "Petunjuk pengerjaan soal dijelaskan secara rinci di halaman pertama.",
+            "cn": "（答题说明在第一页有详细解释。）"
+          }
+        ]
       },
       {
-        "word": "lingkup",
-        "pos": "名词",
-        "ipa": "/ˈliŋ.kup/",
-        "cn": "范围；界限",
-        "note": "〔库已收〕UKBI 2.2 三守恒之一：lingkup 不可放大缩小（sebagian ≠ semua）"
+        "word": "menyetir alur bisnis",
+        "pos": "动词词组（比喻）",
+        "ipa": "/mə.ˈɲa.tir ˈa.lur ˈbis.nis/",
+        "cn": "主导业务走向；操盘业务脉络",
+        "en": "to steer the course of business (figurative)",
+        "root": "menyetir（驾驶）+ alur（脉络/走向）+ bisnis（业务·借词）——比喻义：像驾驶一样把控业务方向",
+        "forms": [
+          {
+            "form": "menyetir alur bisnis",
+            "pos": "词组",
+            "mean": "操盘业务走向（词条词）"
+          }
+        ],
+        "formsNote": "比喻性动宾短语；alur 词条已注「alur bisnis」搭配域",
+        "note": "〔12-25 新建·词组〕现代商务口语形象表达；正式场合可用 mengarahkan bisnis / mengendalikan arah bisnis",
+        "synonyms": [
+          "mengarahkan bisnis（引导业务）",
+          "mengendalikan arah bisnis（把控业务方向）"
+        ],
+        "antonyms": [
+          "kehilangan kendali atas bisnis（失去对业务的掌控）"
+        ],
+        "examples": [
+          {
+            "scene": "商务演讲",
+            "id": "Dengan data pasar terkini, kita bisa menyetir alur bisnis ke arah yang lebih menguntungkan.",
+            "cn": "（借助最新市场数据，我们可以把业务导向更有利的方向。）"
+          },
+          {
+            "scene": "管理团队",
+            "id": "Manajer senior bertugas menyetir alur bisnis saat pasar bergejolak.",
+            "cn": "（市场动荡期由资深经理操盘业务走向。）"
+          },
+          {
+            "scene": "商务惯用语",
+            "id": "Sebagai direktur, dia terbiasa menyetir alur bisnis lewat rapat mingguan.",
+            "cn": "（作为总监，他习惯在周例会上把控业务走向。）"
+          }
+        ]
       },
       {
-        "word": "cakupan",
-        "pos": "名词",
-        "ipa": "/tʃa.ˈku.pan/",
-        "cn": "覆盖范围、涵盖面",
-        "note": "〔库已收·本日补缺 pos/ipa/例句清残〕cakup + -an；mencakup/tercakup；与 lingkup 常互换"
+        "word": "buka keran air mengalir keluar",
+        "pos": "动词词组（流程描述）",
+        "ipa": "/ˈbu.ka ˈkə.ran ˈa.ir mə.ŋa.ˈlir kə.ˈlu.ar/",
+        "cn": "打开水龙头，水就流出来",
+        "en": "open the tap and water flows out",
+        "root": "buka（打开）+ keran（水龙头·荷兰语 kraan 借词）+ air（水）+ mengalir（流出·alir）+ keluar（出来）",
+        "forms": [
+          {
+            "form": "buka keran",
+            "pos": "词组",
+            "mean": "打开龙头"
+          },
+          {
+            "form": "air mengalir keluar",
+            "pos": "词组",
+            "mean": "水流出来"
+          }
+        ],
+        "formsNote": "因果链最小范例：动作 buka → 结果 air mengalir",
+        "note": "〔12-25 新建·词组〕课文流程描述句；可作 sebab akibat（因果）教学的最简范例",
+        "synonyms": [
+          "buka kran, air mengucur（kran 为 keran 异体拼写）"
+        ],
+        "antonyms": [
+          "tutup keran, air berhenti（关上龙头，水停止）"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Anak itu senang bereksperimen: buka keran, air mengalir keluar; tutup keran, air berhenti.",
+            "cn": "（那孩子喜欢做实验：打开龙头水流出来，关上龙头水就停。）"
+          },
+          {
+            "scene": "因果教学",
+            "id": "Beginilah contoh sebab akibat sederhana: buka keran, air mengalir keluar.",
+            "cn": "（这就是最简单的因果例子：开龙头，水流出来。）"
+          },
+          {
+            "scene": "逻辑启蒙",
+            "id": "Anak kecil pun paham logika itu: buka keran, air mengalir keluar.",
+            "cn": "（小孩子都懂这个逻辑：开龙头，水就流出来。）"
+          }
+        ]
       },
       {
-        "word": "tetap",
-        "pos": "副词/形容词",
-        "ipa": "/tə.ˈtap/",
-        "cn": "仍然；依旧；固定",
-        "note": "〔库已收·本日补缺 pos/ipa〕本日课文取\"仍然\"义；ketetapan/menetapkan/penetapan"
+        "word": "sebab akibat",
+        "pos": "名词词组",
+        "ipa": "/sə.ˈbab ˈa.ki.bat/",
+        "cn": "因果（关系）",
+        "en": "cause and effect",
+        "root": "sebab（原因·本族词）+ akibat（结果·阿拉伯语借词经荷兰语）——并列复合名词",
+        "forms": [
+          {
+            "form": "sebab",
+            "pos": "名词/连词",
+            "mean": "原因；因为"
+          },
+          {
+            "form": "akibat",
+            "pos": "名词",
+            "mean": "结果"
+          },
+          {
+            "form": "sebab akibat",
+            "pos": "词组",
+            "mean": "因果关系（词条词）"
+          },
+          {
+            "form": "hubungan sebab akibat",
+            "pos": "词组",
+            "mean": "因果关系"
+          }
+        ],
+        "formsNote": "sebab 可作连词（= karena）；akibatnya 单独作过渡副词\"结果\"",
+        "note": "〔12-25 新建·词组〕文本结构高频：teks disusun dengan pola sebab akibat 因果结构行文",
+        "synonyms": [
+          "kausalitas（因果性——学术借词）",
+          "hubungan sebab akibat（因果关系）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "阅读学习",
+            "id": "Teks ilmiah sering disusun dengan pola sebab akibat.",
+            "cn": "（科普文常按因果结构展开。）"
+          },
+          {
+            "scene": "园区物流",
+            "id": "Keterlambatan kapal menjadi sebab, kenaikan biaya demurrage menjadi akibat.",
+            "cn": "（船期延误是因，滞期费上涨是果。）"
+          },
+          {
+            "scene": "园区安全",
+            "id": "Hujan deras menjadi sebab, genangan di area tambang menjadi akibat.",
+            "cn": "（暴雨是因，矿区积水是果。）"
+          }
+        ]
       },
       {
-        "word": "pihak",
-        "pos": "名词",
-        "ipa": "/pihak/",
-        "cn": "方；方面",
-        "note": "〔库已收·本日补缺 pos/例句重排〕pihak ketiga 第三方、pihak berwenang 当局；berpihak 偏袒"
+        "word": "terjadi tabrakan",
+        "pos": "动词词组",
+        "ipa": "/tər.ˈdʒa.di ta.ˈbra.kan/",
+        "cn": "发生碰撞",
+        "en": "a collision occurs",
+        "root": "terjadi（发生）+ tabrakan（碰撞·tabrak + -an）",
+        "forms": [
+          {
+            "form": "terjadi",
+            "pos": "不及物动",
+            "mean": "发生"
+          },
+          {
+            "form": "tabrakan",
+            "pos": "名词",
+            "mean": "碰撞（-an）"
+          },
+          {
+            "form": "terjadi tabrakan",
+            "pos": "词组",
+            "mean": "发生碰撞（词条词）"
+          }
+        ],
+        "formsNote": "terjadi + 名词：事件表述框架；tabrakan 词族 menabrak/ditabrak 库已收（9-16 批次）",
+        "note": "〔12-25 新建·词组〕事件叙述起步句：terjadi tabrakan/kebakaran/kebocoran…",
+        "synonyms": [
+          "ada tabrakan（有碰撞——口语）",
+          "benturan terjadi（发生撞击——倒装）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Tabrakan terjadi di persimpangan tanpa lampu lalu lintas.",
+            "cn": "（无信号灯路口发生了相撞。）"
+          },
+          {
+            "scene": "园区安全",
+            "id": "Jika prosedur operasi dilanggar, bisa terjadi tabrakan antar alat berat.",
+            "cn": "（若违反操作规程，重型设备之间可能发生碰撞。）"
+          },
+          {
+            "scene": "新闻报道",
+            "id": "Di tikungan tajam itu pernah terjadi tabrakan beruntun tiga kendaraan.",
+            "cn": "（那个急弯处曾发生三车连环相撞。）"
+          }
+        ]
       },
       {
-        "word": "menyampaikan kembali",
-        "pos": "动词短语",
-        "ipa": "/mən.jam.ˈpa.i.kan kəm.ˈba.li/",
-        "cn": "重新传达；转述（换措辞重新表达）",
-        "note": "〔12-22 新建·空格键〕menyampaikan + kembali；UKBI 2.2 改述的操作性定义"
+        "word": "usulan itu",
+        "pos": "名词词组（回指）",
+        "ipa": "/ˈu.su.lan ˈi.tu/",
+        "cn": "那个提案；该建议",
+        "en": "that proposal; the said suggestion",
+        "root": "usulan（提案·usul + -an）+ itu（指示代词\"那/该\"）——段落衔接回指范例",
+        "forms": [
+          {
+            "form": "usulan",
+            "pos": "名词",
+            "mean": "提案（-an）"
+          },
+          {
+            "form": "usul",
+            "pos": "词根",
+            "mean": "建议；提议"
+          },
+          {
+            "form": "usulan itu",
+            "pos": "词组",
+            "mean": "那个提案（词条词）"
+          }
+        ],
+        "formsNote": "usul → mengusulkan（meN-…-kan）→ usulan（-an）；itu 为指示限定词，构成回指短语",
+        "note": "〔12-25 新建·词组〕本课核心范例：\"usulan itu\" menghubungkan paragraf yang mengusul dengan paragraf yang menilai",
+        "synonyms": [
+          "proposal itu（该提案——借词）",
+          "gagasan itu（那个想法）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "课文语境",
+            "id": "\"Usulan itu\" menghubungkan paragraf yang mengusul dengan paragraf yang menilai.",
+            "cn": "（「该提案」连接提议段与评价段。）"
+          },
+          {
+            "scene": "商务",
+            "id": "Manajer menolak usulan itu tanpa penjelasan apa pun.",
+            "cn": "（经理没有任何解释就否决了那个提案。）"
+          },
+          {
+            "scene": "项目复盘",
+            "id": "Usulan itu diterima setelah direvisi dua kali.",
+            "cn": "（那个提案修改两次后获得采纳。）"
+          }
+        ]
       },
       {
-        "word": "mempertahankan fakta",
-        "pos": "动词短语",
-        "ipa": "/məm.pər.ta.ˈha.nan ˈfak.ta/",
-        "cn": "守住事实；保持事实（不变）",
-        "note": "〔12-22 新建·空格键〕per-tahan-kan + fakta；三守恒之 fakta 守恒"
+        "word": "coblos aja",
+        "pos": "动词词组（口语）",
+        "ipa": "/ˈtʃo.blos ˈa.dʒa/",
+        "cn": "直接选/戳就行",
+        "en": "just pick/punch it (colloquial)",
+        "root": "coblos（选/戳）+ aja（= saja，口语\"就/罢了\"）",
+        "forms": [
+          {
+            "form": "coblos aja",
+            "pos": "词组",
+            "mean": "直接选就行（词条词）"
+          },
+          {
+            "form": "coblos saja",
+            "pos": "词组",
+            "mean": "正式拼写变体"
+          }
+        ],
+        "formsNote": "aja 为 saja 的口语缩略，句尾随意语标记",
+        "note": "〔12-25 新建·词组〕口语高频劝语：coblos aja = pilih saja；正式写作用 saja",
+        "synonyms": [
+          "pilih aja（就选）",
+          "langsung pilih（直接选）"
+        ],
+        "antonyms": [
+          "jangan dipilih（别选）"
+        ],
+        "examples": [
+          {
+            "scene": "日常",
+            "id": "Bingung pilih menu? Coblos aja yang paling murah.",
+            "cn": "（不知道选什么？直接点最便宜的。）"
+          },
+          {
+            "scene": "选举",
+            "id": "Calonnya cuma dua, coblos aja sesuai hati nurani.",
+            "cn": "（候选只有两个，凭良心选就行。）"
+          },
+          {
+            "scene": "应试场景",
+            "id": "Nomor lima ragu-ragu? Coblos aja dulu, nanti diperiksa lagi.",
+            "cn": "（第五题拿不准？先选上，回头再检查。）"
+          }
+        ]
       },
       {
-        "word": "waspadai perubahan jumlah",
-        "pos": "动词短语（祈使）",
-        "ipa": "/was.ˈpa.dai pə.ru.ˈba.han ˈdʒum.lah/",
-        "cn": "警惕数量的变化",
-        "note": "〔12-22 新建·空格键〕waspada + -i；陷阱题头号信号：sebagian→semua"
+        "word": "unsur yang dirujuk",
+        "pos": "名词词组（语法术语）",
+        "ipa": "/ˈun.sur jaŋ di.ˈru.dʒuk/",
+        "cn": "被指涉的要素；所指成分",
+        "en": "the element being referred to",
+        "root": "unsur（要素）+ yang（关系代词\"…的\"）+ di-（被动）+ rujuk（指向·词根）→ dirujuk",
+        "forms": [
+          {
+            "form": "unsur",
+            "pos": "名词",
+            "mean": "要素"
+          },
+          {
+            "form": "rujuk",
+            "pos": "词根",
+            "mean": "指向；参考"
+          },
+          {
+            "form": "rujukan",
+            "pos": "名词",
+            "mean": "参考；指代（-an）"
+          },
+          {
+            "form": "dirujuk",
+            "pos": "被动",
+            "mean": "被指涉的"
+          },
+          {
+            "form": "unsur yang dirujuk",
+            "pos": "词组",
+            "mean": "所指成分（词条词）"
+          }
+        ],
+        "formsNote": "rujuk → merujuk（meN-）→ rujukan（-an）→ dirujuk（di- 被动）",
+        "note": "〔12-25 新建·词组〕文本衔接考点：kata ganti/kata tunjuk 的 unsur yang dirujuk 常在前一段出现",
+        "synonyms": [
+          "hal yang ditunjuk（所指之事）",
+          "acuan（所指）"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "阅读答题",
+            "id": "Cari unsur yang dirujuk kata ganti \"itu\" sebelum menjawab soal.",
+            "cn": "（答题前先找代词\"itu\"所指的对象。）"
+          },
+          {
+            "scene": "文本分析",
+            "id": "Unsur yang dirujuk biasanya muncul di paragraf sebelumnya.",
+            "cn": "（被指涉的要素通常出现在前一段。）"
+          },
+          {
+            "scene": "考试指令",
+            "id": "Soal nomor satu menanyakan unsur yang dirujuk pada paragraf kedua.",
+            "cn": "（第一题考查第二段中被指涉的要素。）"
+          }
+        ]
       },
       {
-        "word": "pihak yang melakukan tindakan",
-        "pos": "名词短语",
-        "ipa": "/ˈpi.hak jaŋ mə.ˈla.ku.dən tin.ˈda.kan/",
-        "cn": "采取行动的一方；行为主体",
-        "note": "〔12-22 新建·空格键〕yang 关系从句；明示信息题第一步找主语"
+        "word": "urutan yang baik",
+        "pos": "名词词组",
+        "ipa": "/ˈu.ru.tan jaŋ ˈba.ɪk/",
+        "cn": "合理的顺序",
+        "en": "a good order/sequence",
+        "root": "urutan（顺序·urut + -an）+ yang（关系代词）+ baik（好的）",
+        "forms": [
+          {
+            "form": "urut",
+            "pos": "词根/动",
+            "mean": "排顺序"
+          },
+          {
+            "form": "urutan",
+            "pos": "名词",
+            "mean": "顺序（-an）"
+          },
+          {
+            "form": "mengurutkan",
+            "pos": "及物动",
+            "mean": "排序（meN-…-kan）"
+          },
+          {
+            "form": "urutan yang baik",
+            "pos": "词组",
+            "mean": "合理的顺序（词条词）"
+          }
+        ],
+        "formsNote": "urut → mengurutkan（meN-…-kan）→ urutan（-an）；文本语域=段落/论述顺序",
+        "note": "〔12-25 新建·词组〕写作语域：menyusun paragraf dalam urutan yang baik 按合理顺序组织段落；与 runtut（连贯）联动",
+        "synonyms": [
+          "susunan yang logis（合乎逻辑的安排）",
+          "runtut（连贯）"
+        ],
+        "antonyms": [
+          "urutan yang kacau（混乱的顺序）"
+        ],
+        "examples": [
+          {
+            "scene": "写作",
+            "id": "Paragraf disusun dalam urutan yang baik: masalah, penyebab, lalu solusi.",
+            "cn": "（段落按\"问题—原因—方案\"的合理顺序展开。）"
+          },
+          {
+            "scene": "会议主持",
+            "id": "MC menjaga urutan yang baik dalam setiap sesi rapat.",
+            "cn": "（主持人把控每场会议的合理议程顺序。）"
+          },
+          {
+            "scene": "工程建设",
+            "id": "Pabrik dibangun dalam urutan yang baik: pondasi, struktur, lalu pemasangan mesin.",
+            "cn": "（工厂按合理顺序建设：地基、结构、然后设备安装。）"
+          }
+        ]
       },
       {
-        "word": "menyatakan kewajiban",
-        "pos": "动词短语",
-        "ipa": "/mə.nja.ˈta.kan kə.wa.ˈdʒi.ban/",
-        "cn": "声明义务；表述（某种）义务",
-        "note": "〔12-22 新建·空格键〕ke-…-an：wajib→kewajiban；harus/wajib 为义务信号词"
+        "word": "Periksa rujukan yang menjembatani paragraf, misalnya \"usulan itu\" menghubungkan paragraf yang mengusul dengan paragraf yang menilai.",
+        "pos": "句型（祈使句）",
+        "ipa": "/pə.ˈrik.sa ˈru.dʒu.kan jaŋ dʒəm.ˈba.ta.ni ˈpa.ra.ɡraf mis.ˈal.ŋa ˈu.su.lan ˈi.tu məŋ.ˈhu.buŋ.kan ˈpa.ra.ɡraf jaŋ məŋ.ˈu.sul dɛŋ.ˈan ˈpa.ra.ɡraf jaŋ mə.ˈni.lai/",
+        "cn": "检查承接段落的指代成分，例如\"usulan itu\"连接提出倡议的段落与作出评价的段落。",
+        "en": "Check the reference that bridges paragraphs, e.g. \"usulan itu\" connects the proposing paragraph with the evaluating one.",
+        "root": "Periksa（检查·periksa 祈使式）+ rujukan（指代·rujuk + -an）+ yang（关系代词）+ menjembatani（衔接·jembatan + meN-…-i\"搭桥\"）+ paragraf（段落·借词）+ misalnya（例如）+ menghubungkan（连接·hubung + meN-…-kan）",
+        "forms": [
+          {
+            "form": "periksa",
+            "pos": "动词",
+            "mean": "检查（词根 periksa）"
+          },
+          {
+            "form": "rujukan",
+            "pos": "名词",
+            "mean": "指代；参考"
+          },
+          {
+            "form": "menjembatani",
+            "pos": "及物动",
+            "mean": "衔接；架起桥梁（比喻）"
+          },
+          {
+            "form": "menghubungkan",
+            "pos": "及物动",
+            "mean": "连接"
+          }
+        ],
+        "formsNote": "句型骨架：Periksa + 名词 + yang + 动词（工具），misalnya + 具体例子——教学指令句式",
+        "note": "〔12-25 新建·句型〕本课 Day4 核心句型：段际关系检查动作之一——查指代 rujukan；menjembatani 与 jembatan（桥）同源",
+        "synonyms": [
+          "—"
+        ],
+        "antonyms": [
+          "—"
+        ],
+        "examples": [
+          {
+            "scene": "课文原句",
+            "id": "Periksa rujukan yang menjembatani paragraf, misalnya \"usulan itu\" menghubungkan paragraf yang mengusul dengan paragraf yang menilai.",
+            "cn": "（检查承接段落的指代成分，例如\"usulan itu\"连接提议段与评价段。）"
+          },
+          {
+            "scene": "句型变体",
+            "id": "Periksa kembali rujukan yang menjembatani kalimat, misalnya \"masalah itu\" mengaitkan keluhan dengan solusinya.",
+            "cn": "（再检查承接句子的指代，例如\"该问题\"把抱怨与解决方案联系起来。）"
+          },
+          {
+            "scene": "句型应用",
+            "id": "Periksa kata penghubung yang menyatukan paragraf, misalnya \"selain itu\" menambahkan argumen pendukung.",
+            "cn": "（检查连接段落的衔接词，例如\"此外\"用于补充支撑论据。）"
+          }
+        ]
       }
     ]
   }
@@ -170184,56 +173045,57 @@ const bitVocabDB = {
     ]
   },
   "muncul": {
-    "word": "muncul",
-    "ipa": "/ˈmun.tʃul/",
-    "cn": "出现；浮现",
-    "en": "to appear; to emerge; to arise",
-    "root": "muncul（本词）",
-    "forms": [
-      {
-        "form": "muncul",
-        "pos": "动",
-        "mean": "出现"
-      },
-      {
-        "form": "kemunculan",
-        "pos": "名",
-        "mean": "出现"
-      },
-      {
-        "form": "memunculkan",
-        "pos": "动",
-        "mean": "使出现·提出"
-      }
-    ],
-    "formsNote": "ke-...-an 名词化：muncul → kemunculan；me-...-kan 使动：memunculkan（提出观点）",
-    "note": "D套陷阱题：opsi pengecoh sering muncul dengan kata mirip（干扰项常冒近形词）；症状语境 gejala muncul（症状出现）",
-    "synonyms": [
-      "timbul（浮现）",
-      "tampak（显现）"
-    ],
-    "antonyms": [
-      "hilang（消失）",
-      "lenyap（消散）"
-    ],
-    "examples": [
-      {
-        "scene": "陷阱题识别",
-        "id": "Opsi pengecoh sering muncul dengan kata yang mirip.",
-        "cn": "（干扰项常出现近形词。）"
-      },
-      {
-        "scene": "症状描述",
-        "id": "Gejala gerd biasanya muncul setelah makan besar.",
-        "cn": "（反流症状常在大餐后出现。）"
-      },
-      {
-        "scene": "会议场景",
-        "id": "Masalah logistik muncul tiba-tiba di hari kedua rapat.",
-        "cn": "（物流问题在会议第二天突然出现。）"
-      }
-    ]
-  },
+  "word": "muncul",
+  "ipa": "/ˈmun.tʃul/",
+  "cn": "出现；浮现",
+  "en": "to appear; to emerge; to arise",
+  "root": "muncul（本词）",
+  "forms": [
+    {
+      "form": "muncul",
+      "pos": "动",
+      "mean": "出现"
+    },
+    {
+      "form": "kemunculan",
+      "pos": "名",
+      "mean": "出现"
+    },
+    {
+      "form": "memunculkan",
+      "pos": "动",
+      "mean": "使出现·提出"
+    }
+  ],
+  "formsNote": "ke-...-an 名词化：muncul → kemunculan；me-...-kan 使动：memunculkan（提出观点）",
+  "note": "D套陷阱题：opsi pengecoh sering muncul dengan kata mirip（干扰项常冒近形词）；症状语境 gejala muncul（症状出现）",
+  "synonyms": [
+    "timbul（浮现）",
+    "tampak（显现）"
+  ],
+  "antonyms": [
+    "hilang（消失）",
+    "lenyap（消散）"
+  ],
+  "examples": [
+    {
+      "scene": "陷阱题识别",
+      "id": "Opsi pengecoh sering muncul dengan kata yang mirip.",
+      "cn": "（干扰项常出现近形词。）"
+    },
+    {
+      "scene": "症状描述",
+      "id": "Gejala gerd biasanya muncul setelah makan besar.",
+      "cn": "（反流症状常在大餐后出现。）"
+    },
+    {
+      "scene": "会议场景",
+      "id": "Masalah logistik muncul tiba-tiba di hari kedua rapat.",
+      "cn": "（物流问题在会议第二天突然出现。）"
+    }
+  ],
+  "pos": "不及物动词"
+},
   "ulang": {
     "word": "ulang",
     "ipa": "/ˈulaŋ/",
@@ -189730,39 +192592,46 @@ const bitVocabDB = {
     ]
   },
   "tanpa": {
-    "word": "tanpa",
-    "ipa": "/ˈtam.pa/",
-    "cn": "没有；不带",
-    "en": "without",
-    "root": "基础否定介词（与 dengan 构成反义对）",
-    "forms": [],
-    "formsNote": "—（无派生形态；功能介词：tanpa + 名词）",
-    "note": "饮食禁忌与应试双重高频：tanpa gula/pedas/santan（无糖/不辣/无椰浆）；D套时间管理——tanpa membuang waktu di soal berat",
-    "synonyms": [
-      "bebas dari（免于）",
-      "tiada（无·书面）"
-    ],
-    "antonyms": [
-      "dengan（带有）"
-    ],
-    "examples": [
-      {
-        "scene": "点餐禁忌",
-        "id": "Bisa dibuat rendang tanpa santan?",
-        "cn": "（能做不加椰浆的仁当吗？）"
-      },
-      {
-        "scene": "健康饮食",
-        "id": "Kopi tanpa gula lebih baik untuk penderita gerd.",
-        "cn": "（无糖咖啡对反流患者更好。）"
-      },
-      {
-        "scene": "应试策略",
-        "id": "Kerjakan dulu soal mudah tanpa terpaku pada soal berat.",
-        "cn": "（先做简单题，不要卡在难题上。）"
-      }
-    ]
-  },
+  "word": "tanpa",
+  "ipa": "/ˈtam.pa/",
+  "cn": "没有；不带",
+  "en": "without",
+  "root": "基础否定介词（与 dengan 构成反义对）",
+  "forms": [
+    {
+      "form": "tanpa",
+      "pos": "介词",
+      "mean": "没有；不带（功能介词，无派生形态）"
+    }
+  ],
+  "formsNote": "—（无派生形态；功能介词：tanpa + 名词）",
+  "note": "饮食禁忌与应试双重高频：tanpa gula/pedas/santan（无糖/不辣/无椰浆）；D套时间管理——tanpa membuang waktu di soal berat",
+  "synonyms": [
+    "bebas dari（免于）",
+    "tiada（无·书面）"
+  ],
+  "antonyms": [
+    "dengan（带有）"
+  ],
+  "examples": [
+    {
+      "scene": "点餐禁忌",
+      "id": "Bisa dibuat rendang tanpa santan?",
+      "cn": "（能做不加椰浆的仁当吗？）"
+    },
+    {
+      "scene": "健康饮食",
+      "id": "Kopi tanpa gula lebih baik untuk penderita gerd.",
+      "cn": "（无糖咖啡对反流患者更好。）"
+    },
+    {
+      "scene": "应试策略",
+      "id": "Kerjakan dulu soal mudah tanpa terpaku pada soal berat.",
+      "cn": "（先做简单题，不要卡在难题上。）"
+    }
+  ],
+  "pos": "介词"
+},
   "timbangannya": {
     "word": "timbangannya",
     "ipa": "/tim.ba.ˈŋan.ja/",
@@ -191542,35 +194411,63 @@ const bitVocabDB = {
     ]
   },
   "lanjut": {
-    "word": "lanjut",
-    "cn": "继续；下一步",
-    "en": "continue; proceed",
-    "root": "lanjut",
-    "forms": [],
-    "formsNote": "lanjut、melanjutkan、dilanjutkan、kelanjutan、selanjutnya",
-    "note": "meN- + lanjut → melanjutkan（继续某事）；di- + lanjut → dilanjutkan（被继续）；ke- + -an → kelanjutan（后续）；se- + lanjut + -nya → selanjutnya（接下来） 会议和项目沟通高频词。selanjutnya（接下来）是商务邮件常用过渡词",
-    "synonyms": [
-      "terus",
-      "sambung",
-      "selanjutnya"
-    ],
-    "antonyms": [
-      "berhenti",
-      "henti"
-    ],
-    "examples": [
-      {
-        "scene": "商务",
-        "id": "Pembangunan tahap dua akan lanjut tahun depan.",
-        "cn": "二期工程将于明年继续。"
-      },
-      {
-        "scene": "商务",
-        "id": "Silakan lanjut ke agenda berikutnya dalam rapat ini.",
-        "cn": "会议中请进入下一项议程。"
-      }
-    ]
-  },
+  "word": "lanjut",
+  "cn": "继续；下一步",
+  "en": "continue; proceed",
+  "root": "lanjut",
+  "forms": [
+    {
+      "form": "lanjut",
+      "pos": "动词根",
+      "mean": "继续"
+    },
+    {
+      "form": "melanjutkan",
+      "pos": "及物动",
+      "mean": "继续（某事）（meN-…-kan）"
+    },
+    {
+      "form": "dilanjutkan",
+      "pos": "被动",
+      "mean": "被继续（di-）"
+    },
+    {
+      "form": "kelanjutan",
+      "pos": "名词",
+      "mean": "后续；下文（ke-…-an）"
+    },
+    {
+      "form": "selanjutnya",
+      "pos": "副词",
+      "mean": "接下来（se-…-nya，正式过渡词）"
+    }
+  ],
+  "formsNote": "lanjut、melanjutkan、dilanjutkan、kelanjutan、selanjutnya",
+  "note": "meN- + lanjut → melanjutkan（继续某事）；di- + lanjut → dilanjutkan（被继续）；ke- + -an → kelanjutan（后续）；se- + lanjut + -nya → selanjutnya（接下来） 会议和项目沟通高频词。selanjutnya（接下来）是商务邮件常用过渡词",
+  "synonyms": [
+    "terus",
+    "sambung",
+    "selanjutnya"
+  ],
+  "antonyms": [
+    "berhenti",
+    "henti"
+  ],
+  "examples": [
+    {
+      "scene": "商务",
+      "id": "Pembangunan tahap dua akan lanjut tahun depan.",
+      "cn": "二期工程将于明年继续。"
+    },
+    {
+      "scene": "商务",
+      "id": "Silakan lanjut ke agenda berikutnya dalam rapat ini.",
+      "cn": "会议中请进入下一项议程。"
+    }
+  ],
+  "pos": "动词根/连接副词",
+  "ipa": "/lan.ˈdʒut/"
+},
   "bahasa": {
     "word": "bahasa",
     "ipa": "/ˈbahasa/",
@@ -195028,7 +197925,9 @@ const bitVocabDB = {
   "synonyms": [
     "satu sama lain"
   ],
-  "antonyms": [],
+  "antonyms": [
+    "—（互指本身无反义）"
+  ],
   "examples": [
     {
       "scene": "日常",
@@ -195045,7 +197944,8 @@ const bitVocabDB = {
       "id": "Para pihak saling menguntungkan dalam perjanjian itu.",
       "cn": "（各方在那份协议中互利共赢。）"
     }
-  ]
+  ],
+  "pos": "代词/前置词（互指）"
 },
     "jadi": {
     "word": "jadi",
@@ -198345,61 +201245,61 @@ const bitVocabDB = {
     ]
   },
     "sempit": {
-    "word": "sempit",
-    "cn": "狭窄的",
-    "en": "narrow, tight",
-    "root": "[古爪哇语,保守不拆]",
-    "forms": [
-      {
-        "form": "sempit",
-        "pos": "形",
-        "mean": "狭窄的"
-      },
-      {
-        "form": "kesempitan",
-        "pos": "名",
-        "mean": "狭窄(度)"
-      },
-      {
-        "form": "menyempit",
-        "pos": "动",
-        "mean": "变窄"
-      },
-      {
-        "form": "menyempitkan",
-        "pos": "动",
-        "mean": "使变窄"
-      }
-    ],
-    "formsNote": "",
-    "note": "物理+抽象:ruangan sempit(房间狭小)/cakrawala sempit(眼界狭窄)/ruang gerak sempit(活动空间小)",
-    "synonyms": [
-      "picik"
-    ],
-    "antonyms": [
-      "luas",
-      "lebar"
-    ],
-    "examples": [
-      {
-        "scene": "园区环境",
-        "id": "Koridor menuju gudang cukup sempit untuk satu forklift saja.",
-        "cn": "（通往仓库的走廊窄得只容一辆叉车。）"
-      },
-      {
-        "scene": "时间安排",
-        "id": "Ruang gerak kita sempit karena tenggat waktu sudah dekat.",
-        "cn": "（由于截止日期临近，我们的回旋余地很小。）"
-      },
-      {
-        "scene": "视野比喻",
-        "id": "Jangan berpikir sempit, lihat peluang di luar proyek ini.",
-        "cn": "（不要思路狭隘，看看这个项目之外的机会。）"
-      }
-    ],
-    "pos": "形容词",
-    "ipa": "/səm.ˈpit/"
-  },
+  "word": "sempit",
+  "cn": "狭窄的",
+  "en": "narrow, tight",
+  "root": "[古爪哇语,保守不拆]",
+  "forms": [
+    {
+      "form": "sempit",
+      "pos": "形",
+      "mean": "狭窄的"
+    },
+    {
+      "form": "kesempitan",
+      "pos": "名",
+      "mean": "狭窄(度)"
+    },
+    {
+      "form": "menyempit",
+      "pos": "动",
+      "mean": "变窄"
+    },
+    {
+      "form": "menyempitkan",
+      "pos": "动",
+      "mean": "使变窄"
+    }
+  ],
+  "formsNote": "ke-…-an 名词化 kesempitan（狭窄）；自变 menyempit（变窄）；使动 menyempitkan（使变窄）",
+  "note": "物理+抽象:ruangan sempit(房间狭小)/cakrawala sempit(眼界狭窄)/ruang gerak sempit(活动空间小)",
+  "synonyms": [
+    "picik"
+  ],
+  "antonyms": [
+    "luas",
+    "lebar"
+  ],
+  "examples": [
+    {
+      "scene": "园区环境",
+      "id": "Koridor menuju gudang cukup sempit untuk satu forklift saja.",
+      "cn": "（通往仓库的走廊窄得只容一辆叉车。）"
+    },
+    {
+      "scene": "时间安排",
+      "id": "Ruang gerak kita sempit karena tenggat waktu sudah dekat.",
+      "cn": "（由于截止日期临近，我们的回旋余地很小。）"
+    },
+    {
+      "scene": "视野比喻",
+      "id": "Jangan berpikir sempit, lihat peluang di luar proyek ini.",
+      "cn": "（不要思路狭隘，看看这个项目之外的机会。）"
+    }
+  ],
+  "pos": "形容词",
+  "ipa": "/səm.ˈpit/"
+},
   "penegasan": {
     "word": "penegasan",
     "ipa": "/pə.nə.ˈga.san/",
@@ -204688,61 +207588,63 @@ const bitVocabDB = {
     ]
   },
   "kontrol": {
-    "word": "kontrol",
-    "cn": "控制；管制",
-    "en": "control",
-    "root": "欧洲语言借词（荷 controle / 英 control）",
-    "forms": [
-      {
-        "form": "kontrol",
-        "pos": "名词/动词",
-        "mean": "控制"
-      },
-      {
-        "form": "mengontrol",
-        "pos": "动词",
-        "mean": "控制"
-      },
-      {
-        "form": "pengendalian",
-        "pos": "名词",
-        "mean": "控制（正式，过程）"
-      },
-      {
-        "form": "terkontrol",
-        "pos": "形容词",
-        "mean": "受控的"
-      },
-      {
-        "form": "kendali",
-        "pos": "名词",
-        "mean": "操控；控制权（本土同义词）"
-      }
-    ],
-    "formsNote": "",
-    "note": "`kontrol`（通用/口语+技术）vs `pengendalian`（正式文件，如 pengendalian mutu 质量控制）；`kendali` 强调操控权（kendali mutu）。",
-    "synonyms": [
-      "pengendalian（控制——正式）",
-      "kendali（操控）",
-      "pengawasan（监管）"
-    ],
-    "antonyms": [
-      "kekacauan（失控混乱）",
-      "pelepasan kendali（放弃控制）"
-    ],
-    "examples": [
-      {
-        "scene": "工作园区",
-        "id": "Kontrol kualitas dilakukan di setiap tahap produksi.",
-        "cn": "（每个生产阶段都进行质量控制。）"
-      },
-      {
-        "scene": "项目管理",
-        "id": "Kontrol perubahan（change control）menjamin perubahan lingkup terdokumentasi.",
-        "cn": "（变更控制确保范围变化有据可查。）"
-      }
-    ]
-  },
+  "word": "kontrol",
+  "cn": "控制；管制",
+  "en": "control",
+  "root": "欧洲语言借词（荷 controle / 英 control）",
+  "forms": [
+    {
+      "form": "kontrol",
+      "pos": "名词/动词",
+      "mean": "控制"
+    },
+    {
+      "form": "mengontrol",
+      "pos": "动词",
+      "mean": "控制"
+    },
+    {
+      "form": "pengendalian",
+      "pos": "名词",
+      "mean": "控制（正式，过程）"
+    },
+    {
+      "form": "terkontrol",
+      "pos": "形容词",
+      "mean": "受控的"
+    },
+    {
+      "form": "kendali",
+      "pos": "名词",
+      "mean": "操控；控制权（本土同义词）"
+    }
+  ],
+  "formsNote": "借词（荷 controle/英 control）；搭配形态 mengontrol（控制）；正式名词化 pengendalian；本土同义 kendali；terkontrol 受控的（ter- 状态）",
+  "note": "`kontrol`（通用/口语+技术）vs `pengendalian`（正式文件，如 pengendalian mutu 质量控制）；`kendali` 强调操控权（kendali mutu）。",
+  "synonyms": [
+    "pengendalian（控制——正式）",
+    "kendali（操控）",
+    "pengawasan（监管）"
+  ],
+  "antonyms": [
+    "kekacauan（失控混乱）",
+    "pelepasan kendali（放弃控制）"
+  ],
+  "examples": [
+    {
+      "scene": "工作园区",
+      "id": "Kontrol kualitas dilakukan di setiap tahap produksi.",
+      "cn": "（每个生产阶段都进行质量控制。）"
+    },
+    {
+      "scene": "项目管理",
+      "id": "Kontrol perubahan（change control）menjamin perubahan lingkup terdokumentasi.",
+      "cn": "（变更控制确保范围变化有据可查。）"
+    }
+  ],
+  "pos": "名词/动词",
+  "ipa": "/kon.ˈtrol/"
+},
   "memantau": {
     "word": "memantau",
     "cn": "督办 / 监控 / 盯",
@@ -210410,49 +213312,57 @@ const bitVocabDB = {
     ]
   },
   "peran": {
-    "word": "peran",
-    "ipa": "/ˈpɛran/",
-    "cn": "角色/作用",
-    "en": "role, part",
-    "root": "peran",
-    "forms": [
-      {
-        "form": "berperan",
-        "pos": "v",
-        "mean": "扮演角色/起作用"
-      },
-      {
-        "form": "berperan sebagai",
-        "pos": "v",
-        "mean": "担任…角色"
-      },
-      {
-        "form": "pemeran",
-        "pos": "n",
-        "mean": "演员/担任者"
-      }
-    ],
-    "formsNote": "借词（源自梵语? 经 peran），ber- 构成动词",
-    "note": "peran penting（重要作用）；peran utama 主角；pemeran utama 主演",
-    "synonyms": [
-      "peranan",
-      "fungsi",
-      "tugas"
-    ],
-    "antonyms": [],
-    "examples": [
-      {
-        "scene": "Bawang putih berperan sebagai obat tradisional.",
-        "id": "peran",
-        "cn": "大蒜起着传统药物的作用。"
-      },
-      {
-        "scene": "Pemeran utamanya adalah aktor ternama.",
-        "id": "pemeran",
-        "cn": "主演是一位著名演员。"
-      }
-    ]
-  },
+  "word": "peran",
+  "ipa": "/ˈpɛran/",
+  "cn": "角色/作用",
+  "en": "role, part",
+  "root": "peran",
+  "forms": [
+    {
+      "form": "berperan",
+      "pos": "v",
+      "mean": "扮演角色/起作用"
+    },
+    {
+      "form": "berperan sebagai",
+      "pos": "v",
+      "mean": "担任…角色"
+    },
+    {
+      "form": "pemeran",
+      "pos": "n",
+      "mean": "演员/担任者"
+    }
+  ],
+  "formsNote": "借词（源自梵语? 经 peran），ber- 构成动词",
+  "note": "peran penting（重要作用）；peran utama 主角；pemeran utama 主演",
+  "synonyms": [
+    "peranan",
+    "fungsi",
+    "tugas"
+  ],
+  "antonyms": [
+    "—（无直接反义）"
+  ],
+  "examples": [
+    {
+      "scene": "日常健康",
+      "id": "Bawang putih berperan sebagai obat tradisional.",
+      "cn": "（大蒜起着传统药物的作用。）"
+    },
+    {
+      "scene": "影视娱乐",
+      "id": "Pemeran utamanya adalah aktor ternama.",
+      "cn": "（主演是一位著名演员。）"
+    },
+    {
+      "scene": "文本结构",
+      "id": "Peran paragraf pembuka adalah memperkenalkan topik.",
+      "cn": "（开头段的作用是引入主题。）"
+    }
+  ],
+  "pos": "名词"
+},
   "cuti": {
     "word": "cuti",
     "ipa": "/ˈtʃuti/",
@@ -223659,64 +226569,66 @@ const bitVocabDB = {
     ]
   },
   "tanda": {
-    "word": "tanda",
-    "cn": "标记；符号；迹象",
-    "en": "mark, sign, symbol",
-    "root": "tanda(梵语借词,保守不拆)",
-    "forms": [
-      {
-        "form": "tanda",
-        "pos": "名",
-        "mean": "标记/符号"
-      },
-      {
-        "form": "bertanda",
-        "pos": "形",
-        "mean": "有标记的"
-      },
-      {
-        "form": "menandai",
-        "pos": "动",
-        "mean": "做标记"
-      },
-      {
-        "form": "tanda baca",
-        "pos": "名短",
-        "mean": "标点符号"
-      },
-      {
-        "form": "tanda tangan",
-        "pos": "名短",
-        "mean": "签名"
-      }
-    ],
-    "formsNote": "",
-    "note": "站内已收 tanda-baca(标点);本条为本词总项;「tanda \"AWAS\"」安全标识高频",
-    "synonyms": [
-      "simbol",
-      "lambang"
-    ],
-    "antonyms": [
-      "—"
-    ],
-    "examples": [
-      {
-        "scene": "阅读策略",
-        "id": "Tanda baca yang tepat membuat kalimat mudah dipahami.",
-        "cn": "（标点得当让句子易懂。）"
-      },
-      {
-        "scene": "园区安全",
-        "id": "Tanda \"AWAS\" terpasang di setiap area berbahaya.",
-        "cn": "（每个危险区都设有\"当心\"标识。）"
-      },
-      {
-        "scene": "考试指令",
-        "id": "Berikan tanda centang pada jawaban yang benar.",
-        "cn": "（在正确答案上打勾。）"
-      }
-    ]
-  },
+  "word": "tanda",
+  "cn": "标记；符号；迹象",
+  "en": "mark, sign, symbol",
+  "root": "tanda(梵语借词,保守不拆)",
+  "forms": [
+    {
+      "form": "tanda",
+      "pos": "名",
+      "mean": "标记/符号"
+    },
+    {
+      "form": "bertanda",
+      "pos": "形",
+      "mean": "有标记的"
+    },
+    {
+      "form": "menandai",
+      "pos": "动",
+      "mean": "做标记"
+    },
+    {
+      "form": "tanda baca",
+      "pos": "名短",
+      "mean": "标点符号"
+    },
+    {
+      "form": "tanda tangan",
+      "pos": "名短",
+      "mean": "签名"
+    }
+  ],
+  "formsNote": "ber- 形容词化 bertanda（有标记的）；meN-…-i menandai（做标记）；固定复合 tanda baca（标点）/tanda tangan（签名）",
+  "note": "站内已收 tanda-baca(标点);本条为本词总项;「tanda \"AWAS\"」安全标识高频",
+  "synonyms": [
+    "simbol",
+    "lambang"
+  ],
+  "antonyms": [
+    "—"
+  ],
+  "examples": [
+    {
+      "scene": "阅读策略",
+      "id": "Tanda baca yang tepat membuat kalimat mudah dipahami.",
+      "cn": "（标点得当让句子易懂。）"
+    },
+    {
+      "scene": "园区安全",
+      "id": "Tanda \"AWAS\" terpasang di setiap area berbahaya.",
+      "cn": "（每个危险区都设有\"当心\"标识。）"
+    },
+    {
+      "scene": "考试指令",
+      "id": "Berikan tanda centang pada jawaban yang benar.",
+      "cn": "（在正确答案上打勾。）"
+    }
+  ],
+  "pos": "名词",
+  "ipa": "/ˈtan.da/"
+},
   "harap": {
     "word": "harap",
     "ipa": "/ˈha.rap/",
@@ -228183,50 +231095,52 @@ const bitVocabDB = {
     ]
   },
   "menyampaikan": {
-    "word": "menyampaikan",
-    "cn": "传达/汇报",
-    "en": "to convey / to deliver",
-    "root": "sampai（到达）· meN--kan 使动缀",
-    "forms": [
-      {
-        "form": "menyampaikan",
-        "pos": "动词",
-        "mean": "传达（meN--kan）"
-      },
-      {
-        "form": "disampaikan",
-        "pos": "被动动词",
-        "mean": "被传达（di- 被动）"
-      },
-      {
-        "form": "penyampaian",
-        "pos": "名词",
-        "mean": "传达（peN--an 名词化）"
-      }
-    ],
-    "formsNote": "",
-    "note": "meN--kan 主动 / di- 被动 / peN--an 名词化 REP2C 原始词",
-    "synonyms": [
-      "melaporkan",
-      "menginformasikan"
-    ],
-    "antonyms": [
-      "menahan",
-      "menyembunyikan"
-    ],
-    "examples": [
-      {
-        "scene": "场景",
-        "id": "Saya menyampaikan hasil bulan September kepada manajemen.",
-        "cn": "我向管理层传达九月成果。"
-      },
-      {
-        "scene": "场景",
-        "id": "Pesan risiko disampaikan dalam rapat bulanan.",
-        "cn": "风险提示在月度会上传达。"
-      }
-    ]
-  },
+  "word": "menyampaikan",
+  "cn": "传达/汇报",
+  "en": "to convey / to deliver",
+  "root": "sampai（到达）· meN--kan 使动缀",
+  "forms": [
+    {
+      "form": "menyampaikan",
+      "pos": "动词",
+      "mean": "传达（meN--kan）"
+    },
+    {
+      "form": "disampaikan",
+      "pos": "被动动词",
+      "mean": "被传达（di- 被动）"
+    },
+    {
+      "form": "penyampaian",
+      "pos": "名词",
+      "mean": "传达（peN--an 名词化）"
+    }
+  ],
+  "formsNote": "sampai（到达）→ meN-…-kan menyampaikan（使到达→传达）；di- → disampaikan；peN-…-an → penyampaian",
+  "note": "meN--kan 主动 / di- 被动 / peN--an 名词化 REP2C 原始词",
+  "synonyms": [
+    "melaporkan",
+    "menginformasikan"
+  ],
+  "antonyms": [
+    "menahan",
+    "menyembunyikan"
+  ],
+  "examples": [
+    {
+      "scene": "场景",
+      "id": "Saya menyampaikan hasil bulan September kepada manajemen.",
+      "cn": "我向管理层传达九月成果。"
+    },
+    {
+      "scene": "场景",
+      "id": "Pesan risiko disampaikan dalam rapat bulanan.",
+      "cn": "风险提示在月度会上传达。"
+    }
+  ],
+  "pos": "及物动词",
+  "ipa": "/mə.ɲam.ˈpai.kan/"
+},
   "impianku": {
     "word": "impianku",
     "ipa": "/ɪmˈpiankʊ/",
@@ -248922,35 +251836,63 @@ const bitVocabDB = {
     ]
   },
   "urus": {
-    "word": "urus",
-    "cn": "处理；办理",
-    "en": "to take care of; to handle; to manage",
-    "root": "urus",
-    "forms": [],
-    "formsNote": "urus、mengurus、urusan、pengurusan、diurus",
-    "note": "meN- 动词化：mengurus 办理；-an 名词化：urusan 事务；peN-an 名词化：pengurusan 办理/管理 常指办理手续、管理事务，如 mengurus visa（办签证）、mengurus dokumen（处理文件）",
-    "synonyms": [
-      "mengelola",
-      "menangani",
-      "memproses"
-    ],
-    "antonyms": [
-      "mengabaikan",
-      "menunda"
-    ],
-    "examples": [
-      {
-        "scene": "商务",
-        "id": "Tim hukum sedang mengurus izin ekspor untuk pengiriman pertama.",
-        "cn": "法务团队正在为首批发货办理出口许可。"
-      },
-      {
-        "scene": "商务",
-        "id": "Semua urusan bea cukai diselesaikan melalui agen logistik resmi.",
-        "cn": "所有海关事务均通过正规物流代理办理。"
-      }
-    ]
-  },
+  "word": "urus",
+  "cn": "处理；办理",
+  "en": "to take care of; to handle; to manage",
+  "root": "urus",
+  "forms": [
+    {
+      "form": "urus",
+      "pos": "动词根",
+      "mean": "处理；办理"
+    },
+    {
+      "form": "mengurus",
+      "pos": "及物动",
+      "mean": "办理；处理（meN-）"
+    },
+    {
+      "form": "urusan",
+      "pos": "名词",
+      "mean": "事务（-an）"
+    },
+    {
+      "form": "pengurusan",
+      "pos": "名词",
+      "mean": "办理；管理（peN-…-an）"
+    },
+    {
+      "form": "diurus",
+      "pos": "被动",
+      "mean": "被办理（di-）"
+    }
+  ],
+  "formsNote": "urus、mengurus、urusan、pengurusan、diurus",
+  "note": "meN- 动词化：mengurus 办理；-an 名词化：urusan 事务；peN-an 名词化：pengurusan 办理/管理 常指办理手续、管理事务，如 mengurus visa（办签证）、mengurus dokumen（处理文件）",
+  "synonyms": [
+    "mengelola",
+    "menangani",
+    "memproses"
+  ],
+  "antonyms": [
+    "mengabaikan",
+    "menunda"
+  ],
+  "examples": [
+    {
+      "scene": "商务",
+      "id": "Tim hukum sedang mengurus izin ekspor untuk pengiriman pertama.",
+      "cn": "法务团队正在为首批发货办理出口许可。"
+    },
+    {
+      "scene": "商务",
+      "id": "Semua urusan bea cukai diselesaikan melalui agen logistik resmi.",
+      "cn": "所有海关事务均通过正规物流代理办理。"
+    }
+  ],
+  "pos": "动词根",
+  "ipa": "/ˈu.rus/"
+},
   "perjanjian": {
     "word": "perjanjian",
     "cn": "协议；协定；合同",
@@ -256055,59 +258997,61 @@ const bitVocabDB = {
     ]
   },
   "alur": {
-    "word": "alur",
-    "cn": "情节；流程；脉络；槽沟",
-    "en": "plot; flow; storyline; course",
-    "root": "alur（根词，本义\"槽、沟\"，引申为水流路径→故事线索→工作流程；词源[待核实]）",
-    "forms": [
-      {
-        "form": "alur",
-        "pos": "名词",
-        "mean": "情节；流程；纹路"
-      },
-      {
-        "form": "alurnya",
-        "pos": "名词",
-        "mean": "该情节；其流程"
-      },
-      {
-        "form": "mengalir",
-        "pos": "动词",
-        "mean": "流动；顺畅进行（同源词根 alir）"
-      },
-      {
-        "form": "aliran",
-        "pos": "名词",
-        "mean": "流派；流程分支（同源词根 alir）"
-      }
-    ],
-    "formsNote": "",
-    "note": "alur 为名词根，自身派生能力有限，主要加 -nya 指称化；mengalir、aliran 属同源词族 alir（流动），语义网络固定，建议联动记忆。 核心搭配「alur cerita」（故事情节）、「alur proses/produksi」（流程）、「mengalir lancar」（进展顺利）；UKBI 写作中「alur karangan」指文章行文脉络，口语复述要保住「alur teks」不被打乱；无固定反义词。",
-    "synonyms": [
-      "jalan（进程——alur jalan cerita）",
-      "aliran（流派）"
-    ],
-    "antonyms": [
-      "—"
-    ],
-    "examples": [
-      {
-        "scene": "UKBI备考",
-        "id": "Ringkasan yang baik mempertahankan alur teks sumber.",
-        "cn": "好的复述要保持源文本的脉络。"
-      },
-      {
-        "scene": "商务沟通",
-        "id": "Alur presentasi perlu disusun runtut agar investor mudah memahaminya.",
-        "cn": "演示逻辑要编排连贯，投资人才能看懂。"
-      },
-      {
-        "scene": "项目管理",
-        "id": "Alur proses produksi kami telah melalui audit ketat.",
-        "cn": "我们的生产流程已通过严格审计。"
-      }
-    ]
-  },
+  "word": "alur",
+  "cn": "情节；流程；脉络；槽沟",
+  "en": "plot; flow; storyline; course",
+  "root": "alur（根词，本义\"槽、沟\"，引申为水流路径→故事线索→工作流程；词源[待核实]）",
+  "forms": [
+    {
+      "form": "alur",
+      "pos": "名词",
+      "mean": "情节；流程；纹路"
+    },
+    {
+      "form": "alurnya",
+      "pos": "名词",
+      "mean": "该情节；其流程"
+    },
+    {
+      "form": "mengalir",
+      "pos": "动词",
+      "mean": "流动；顺畅进行（同源词根 alir）"
+    },
+    {
+      "form": "aliran",
+      "pos": "名词",
+      "mean": "流派；流程分支（同源词根 alir）"
+    }
+  ],
+  "formsNote": "名词根，自身派生有限，常加 -nya 指称化（alurnya）；mengalir/aliran 属同源词族 alir（流动）",
+  "note": "alur 为名词根，自身派生能力有限，主要加 -nya 指称化；mengalir、aliran 属同源词族 alir（流动），语义网络固定，建议联动记忆。 核心搭配「alur cerita」（故事情节）、「alur proses/produksi」（流程）、「mengalir lancar」（进展顺利）；UKBI 写作中「alur karangan」指文章行文脉络，口语复述要保住「alur teks」不被打乱；无固定反义词。",
+  "synonyms": [
+    "jalan（进程——alur jalan cerita）",
+    "aliran（流派）"
+  ],
+  "antonyms": [
+    "—"
+  ],
+  "examples": [
+    {
+      "scene": "UKBI备考",
+      "id": "Ringkasan yang baik mempertahankan alur teks sumber.",
+      "cn": "好的复述要保持源文本的脉络。"
+    },
+    {
+      "scene": "商务沟通",
+      "id": "Alur presentasi perlu disusun runtut agar investor mudah memahaminya.",
+      "cn": "演示逻辑要编排连贯，投资人才能看懂。"
+    },
+    {
+      "scene": "项目管理",
+      "id": "Alur proses produksi kami telah melalui audit ketat.",
+      "cn": "我们的生产流程已通过严格审计。"
+    }
+  ],
+  "pos": "名词",
+  "ipa": "/ˈa.lur/"
+},
   "peristiwa": {
     "word": "peristiwa",
     "cn": "事件 / 事变",
@@ -277983,66 +280927,68 @@ const bitVocabDB = {
     ]
   },
   "rangkum": {
-    "word": "rangkum",
-    "cn": "总结；概括；归纳",
-    "en": "to summarize; to condense",
-    "root": "rangkum（根词，本义\"归纳\"[词源待核实]）",
-    "forms": [
-      {
-        "form": "rangkum",
-        "pos": "动词",
-        "mean": "总结（祈使/不定式）"
-      },
-      {
-        "form": "merangkum",
-        "pos": "动词",
-        "mean": "总结"
-      },
-      {
-        "form": "rangkuman",
-        "pos": "名词",
-        "mean": "摘要；概括"
-      },
-      {
-        "form": "dirangkum",
-        "pos": "被动",
-        "mean": "被总结"
-      },
-      {
-        "form": "merangkumnya",
-        "pos": "动词",
-        "mean": "将其总结"
-      }
-    ],
-    "formsNote": "",
-    "note": "meN- → merangkum，-an → rangkuman，di- → dirangkum。 与 merangkum 同根；UKBI 转述任务核心动作；商务 rangkum hasil rapat 汇总会议要点；rangkuman penting 要点摘要；昨日已收录复合学习键 merangkum-seluruh-gagasan-tanpa-menambah-hal-baru。",
-    "synonyms": [
-      "meringkas（概括）",
-      "menyimpulkan（归纳）",
-      "rekap（汇总）"
-    ],
-    "antonyms": [
-      "menguraikan（详述）",
-      "mengembangkan（展开）"
-    ],
-    "examples": [
-      {
-        "scene": "UKBI备考",
-        "id": "Rangkumlah teks itu dalam satu paragraf pendek.",
-        "cn": "请把那段文本总结成一小段。"
-      },
-      {
-        "scene": "商务沟通",
-        "id": "Sekretaris merangkum poin penting dari diskusi telekonferensi.",
-        "cn": "秘书汇总了电话会议的要点。"
-      },
-      {
-        "scene": "项目管理",
-        "id": "Risiko proyek dirangkum dalam matriks probabilitas-dampak.",
-        "cn": "项目风险汇总在概率-影响矩阵中。"
-      }
-    ]
-  },
+  "word": "rangkum",
+  "cn": "总结；概括；归纳",
+  "en": "to summarize; to condense",
+  "root": "rangkum（根词，本义\"归纳\"[词源待核实]）",
+  "forms": [
+    {
+      "form": "rangkum",
+      "pos": "动词",
+      "mean": "总结（祈使/不定式）"
+    },
+    {
+      "form": "merangkum",
+      "pos": "动词",
+      "mean": "总结"
+    },
+    {
+      "form": "rangkuman",
+      "pos": "名词",
+      "mean": "摘要；概括"
+    },
+    {
+      "form": "dirangkum",
+      "pos": "被动",
+      "mean": "被总结"
+    },
+    {
+      "form": "merangkumnya",
+      "pos": "动词",
+      "mean": "将其总结"
+    }
+  ],
+  "formsNote": "meN- → merangkum；-an → rangkuman（摘要）；di- → dirangkum；-nya 附着 → merangkumnya",
+  "note": "meN- → merangkum，-an → rangkuman，di- → dirangkum。 与 merangkum 同根；UKBI 转述任务核心动作；商务 rangkum hasil rapat 汇总会议要点；rangkuman penting 要点摘要；昨日已收录复合学习键 merangkum-seluruh-gagasan-tanpa-menambah-hal-baru。",
+  "synonyms": [
+    "meringkas（概括）",
+    "menyimpulkan（归纳）",
+    "rekap（汇总）"
+  ],
+  "antonyms": [
+    "menguraikan（详述）",
+    "mengembangkan（展开）"
+  ],
+  "examples": [
+    {
+      "scene": "UKBI备考",
+      "id": "Rangkumlah teks itu dalam satu paragraf pendek.",
+      "cn": "请把那段文本总结成一小段。"
+    },
+    {
+      "scene": "商务沟通",
+      "id": "Sekretaris merangkum poin penting dari diskusi telekonferensi.",
+      "cn": "秘书汇总了电话会议的要点。"
+    },
+    {
+      "scene": "项目管理",
+      "id": "Risiko proyek dirangkum dalam matriks probabilitas-dampak.",
+      "cn": "项目风险汇总在概率-影响矩阵中。"
+    }
+  ],
+  "pos": "动词（根/祈使）/及物",
+  "ipa": "/ˈraŋ.kum/"
+},
   "menangkap": {
     "word": "menangkap",
     "ipa": "/məˈnaŋkap/",
@@ -289577,70 +292523,71 @@ const bitVocabDB = {
     ]
   },
   "keterangan": {
-    "word": "keterangan",
-    "ipa": "/kətəˈraŋan/",
-    "cn": "说明；注释；信息；备注",
-    "en": "information; explanation; note",
-    "root": "terang（明亮；清楚）+ ke-…-an 抽象名词化 → keterangan",
-    "forms": [
-        {
-            "form": "keterangan",
-            "pos": "名",
-            "mean": "说明；备注；信息"
-        },
-        {
-            "form": "menerangkan",
-            "pos": "动",
-            "mean": "解释；说明（= menjelaskan）"
-        },
-        {
-            "form": "diterangkan",
-            "pos": "被动",
-            "mean": "被说明"
-        },
-        {
-            "form": "memberi keterangan",
-            "pos": "动短",
-            "mean": "提供说明；（警方）录口供"
-        },
-        {
-            "form": "keterangan saksi",
-            "pos": "名短",
-            "mean": "证人证言"
-        }
-    ],
-    "formsNote": "ke-…-an 名词化；表格最后一栏 Keterangan = 备注栏（固定用法）。",
-    "note": "库已收字段齐全直接复用（3 例零覆盖 + 新增 1）。表格栏位义、报警/新闻语境 keterangan saksi、KTP 栏目。新闻语域 meminta keterangan（要求回应/表态）为记者会高频。词组 keterangan sisipan（插入语）为其语法应用。",
-    "synonyms": [
-        "penjelasan（说明）",
-        "informasi（信息——借词）"
-    ],
-    "antonyms": [
-        "—"
-    ],
-    "examples": [
-        {
-            "scene": "表格填写",
-            "id": "Di kolom keterangan, tuliskan alamat tempat tinggal.",
-            "cn": "（在备注栏填写居住地址。）"
-        },
-        {
-            "scene": "新闻语境",
-            "id": "Polisi mencatat keterangan lima saksi kejadian.",
-            "cn": "（警方记录了五名事件证人的证言。）"
-        },
-        {
-            "scene": "商务沟通",
-            "id": "Tanpa keterangan lebih lanjut, surat itu ditolak.",
-            "cn": "（没有进一步说明，该函件被拒收。）"
-        },
-        {
-            "scene": "园区",
-            "id": "Setiap insiden wajib dicatat beserta keterangan teknisnya.",
-            "cn": "（每起事件都必须连同技术说明一起记录。）"
-        }
-    ]
-  },
+  "word": "keterangan",
+  "ipa": "/kətəˈraŋan/",
+  "cn": "说明；注释；信息；备注",
+  "en": "information; explanation; note",
+  "root": "terang（明亮；清楚）+ ke-…-an 抽象名词化 → keterangan",
+  "forms": [
+    {
+      "form": "keterangan",
+      "pos": "名",
+      "mean": "说明；备注；信息"
+    },
+    {
+      "form": "menerangkan",
+      "pos": "动",
+      "mean": "解释；说明（= menjelaskan）"
+    },
+    {
+      "form": "diterangkan",
+      "pos": "被动",
+      "mean": "被说明"
+    },
+    {
+      "form": "memberi keterangan",
+      "pos": "动短",
+      "mean": "提供说明；（警方）录口供"
+    },
+    {
+      "form": "keterangan saksi",
+      "pos": "名短",
+      "mean": "证人证言"
+    }
+  ],
+  "formsNote": "ke-…-an 名词化；表格最后一栏 Keterangan = 备注栏（固定用法）。",
+  "note": "库已收字段齐全直接复用（3 例零覆盖 + 新增 1）。表格栏位义、报警/新闻语境 keterangan saksi、KTP 栏目。新闻语域 meminta keterangan（要求回应/表态）为记者会高频。词组 keterangan sisipan（插入语）为其语法应用。",
+  "synonyms": [
+    "penjelasan（说明）",
+    "informasi（信息——借词）"
+  ],
+  "antonyms": [
+    "—"
+  ],
+  "examples": [
+    {
+      "scene": "表格填写",
+      "id": "Di kolom keterangan, tuliskan alamat tempat tinggal.",
+      "cn": "（在备注栏填写居住地址。）"
+    },
+    {
+      "scene": "新闻语境",
+      "id": "Polisi mencatat keterangan lima saksi kejadian.",
+      "cn": "（警方记录了五名事件证人的证言。）"
+    },
+    {
+      "scene": "商务沟通",
+      "id": "Tanpa keterangan lebih lanjut, surat itu ditolak.",
+      "cn": "（没有进一步说明，该函件被拒收。）"
+    },
+    {
+      "scene": "园区",
+      "id": "Setiap insiden wajib dicatat beserta keterangan teknisnya.",
+      "cn": "（每起事件都必须连同技术说明一起记录。）"
+    }
+  ],
+  "pos": "名词"
+},
   "pisah": {
     "word": "pisah",
     "ipa": "/ˈpisah/",
@@ -294724,61 +297671,62 @@ const bitVocabDB = {
     ]
   },
   "rinci": {
-    "word": "rinci",
-    "ipa": "/ˈrin.tʃi/",
-    "cn": "详细的；详尽的",
-    "en": "detailed; elaborate",
-    "root": "rinci（词根）",
-    "forms": [
-      {
-        "form": "rinci",
-        "pos": "形",
-        "mean": "详细的"
-      },
-      {
-        "form": "rincian",
-        "pos": "名",
-        "mean": "明细"
-      },
-      {
-        "form": "merinci",
-        "pos": "动",
-        "mean": "详细说明"
-      },
-      {
-        "form": "secara rinci",
-        "pos": "短语",
-        "mean": "详细地"
-      }
-    ],
-    "formsNote": "-an 名词化：rinci → rincian（明细/细目）；ke-...-an? 不用",
-    "note": "细节题关键词：detail rinci；单据场景 rincian biaya（费用明细）商务高频",
-    "synonyms": [
-      "detail（细节·借词）",
-      "teliti（细致）"
-    ],
-    "antonyms": [
-      "ringkas（简要的）",
-      "umum（笼统的）"
-    ],
-    "examples": [
-      {
-        "scene": "阅读理解",
-        "id": "Soalnya meminta detail rinci dari wacana.",
-        "cn": "（题目要求语篇的详细细节。）"
-      },
-      {
-        "scene": "财务商务",
-        "id": "Minta rincian biaya sebelum tanda tangan kontrak.",
-        "cn": "（签字前要费用明细。）"
-      },
-      {
-        "scene": "工作汇报",
-        "id": "Laporkan kemajuan proyek secara rinci.",
-        "cn": "（详细汇报项目进展。）"
-      }
-    ]
-  },
+  "word": "rinci",
+  "ipa": "/ˈrin.tʃi/",
+  "cn": "详细的；详尽的",
+  "en": "detailed; elaborate",
+  "root": "rinci（词根）",
+  "forms": [
+    {
+      "form": "rinci",
+      "pos": "形",
+      "mean": "详细的"
+    },
+    {
+      "form": "rincian",
+      "pos": "名",
+      "mean": "明细"
+    },
+    {
+      "form": "merinci",
+      "pos": "动",
+      "mean": "详细说明"
+    },
+    {
+      "form": "secara rinci",
+      "pos": "短语",
+      "mean": "详细地"
+    }
+  ],
+  "formsNote": "-an 名词化：rinci → rincian（明细/细目）；ke-...-an? 不用",
+  "note": "细节题关键词：detail rinci；单据场景 rincian biaya（费用明细）商务高频",
+  "synonyms": [
+    "detail（细节·借词）",
+    "teliti（细致）"
+  ],
+  "antonyms": [
+    "ringkas（简要的）",
+    "umum（笼统的）"
+  ],
+  "examples": [
+    {
+      "scene": "阅读理解",
+      "id": "Soalnya meminta detail rinci dari wacana.",
+      "cn": "（题目要求语篇的详细细节。）"
+    },
+    {
+      "scene": "财务商务",
+      "id": "Minta rincian biaya sebelum tanda tangan kontrak.",
+      "cn": "（签字前要费用明细。）"
+    },
+    {
+      "scene": "工作汇报",
+      "id": "Laporkan kemajuan proyek secara rinci.",
+      "cn": "（详细汇报项目进展。）"
+    }
+  ],
+  "pos": "形容词"
+},
   "rimpang": {
     "word": "rimpang",
     "cn": "根茎；根状茎",
@@ -315419,7 +318367,1130 @@ const bitVocabDB = {
     "note": "harus/wajib/diwajibkan 为义务信号词；明示信息题常考义务归属方",
     "_src": "c6",
     "tag": "ukbi_membaca"
-  }
+  },
+  "menyetir": {
+  "word": "menyetir",
+  "pos": "及物动词",
+  "ipa": "/mə.ˈɲa.tir/",
+  "cn": "驾驶；开车",
+  "en": "to drive (a vehicle)",
+  "root": "setir（方向盘；驾驶·荷兰语 stuur 借词）+ meN-（遇 s 同化为 meny-）→ menyetir",
+  "forms": [
+    {
+      "form": "setir",
+      "pos": "名词",
+      "mean": "方向盘"
+    },
+    {
+      "form": "menyetir",
+      "pos": "及物动词",
+      "mean": "驾驶（词条词）"
+    },
+    {
+      "form": "disetir",
+      "pos": "被动",
+      "mean": "被驾驶"
+    },
+    {
+      "form": "kemudi",
+      "pos": "名词",
+      "mean": "舵；操控（本土同义词）"
+    }
+  ],
+  "formsNote": "setir（借词名词）→ menyetir（meN- 同化 s→ny）；disetir（di- 被动）；本土对应词 kemudi",
+  "note": "menyetir mobil/motor 开车/骑摩托；园区语境 menyetir forklift 驾驶叉车需持 sertifikat；「menyetir alur bisnis」比喻操盘业务走向",
+  "synonyms": [
+    "mengemudi（驾驶——正式）",
+    "mengendarai（驾驶/骑乘——通用）"
+  ],
+  "antonyms": [
+    "berhenti（停下）",
+    "berjalan kaki（步行——对举）"
+  ],
+  "examples": [
+    {
+      "scene": "日常",
+      "id": "Dia belajar menyetir di sekolah mengemudi minggu lalu.",
+      "cn": "（他上周在驾校学开车。）"
+    },
+    {
+      "scene": "园区安全",
+      "id": "Hanya operator bersertifikat yang boleh menyetir forklift di area gudang.",
+      "cn": "（只有持证操作员才能在库区驾驶叉车。）"
+    },
+    {
+      "scene": "商务出行",
+      "id": "Sopir perusahaan menyetir dengan hati-hati di jalan tambang.",
+      "cn": "（公司司机在矿区道路上谨慎驾驶。）"
+    }
+  ]
+},
+  "wastafel": {
+  "word": "wastafel",
+  "pos": "名词",
+  "ipa": "/was.ta.ˈfɛl/",
+  "cn": "洗手池；洗漱台",
+  "en": "washbasin; sink",
+  "root": "荷兰语 wastafel 借词（was=洗 + tafel=台），无本土词缀派生",
+  "forms": [
+    {
+      "form": "wastafel",
+      "pos": "名词",
+      "mean": "洗手池（词条词）"
+    },
+    {
+      "form": "wastafel dapur",
+      "pos": "词组",
+      "mean": "厨房水槽"
+    },
+    {
+      "form": "wastafel kamar mandi",
+      "pos": "词组",
+      "mean": "卫生间洗手台"
+    },
+    {
+      "form": "keran wastafel",
+      "pos": "词组",
+      "mean": "洗手池龙头"
+    }
+  ],
+  "formsNote": "借词无 meN-/di-/pe- 派生；搭配域固定（卫浴/厨房）",
+  "note": "宿舍/办公室高频：wastafel cuci tangan 洗手池；air keran wastafel 龙头水（课文原句 buka keran 语境）；keran 为荷兰语 kraan 借词",
+  "synonyms": [
+    "bak cuci（水槽——更通用）"
+  ],
+  "antonyms": [
+    "—"
+  ],
+  "examples": [
+    {
+      "scene": "日常",
+      "id": "Air keran wastafel mengalir deras setelah pipa diperbaiki.",
+      "cn": "（水管修好后洗手池水流很大。）"
+    },
+    {
+      "scene": "园区宿舍",
+      "id": "Setiap kamar asrama dilengkapi wastafel dan shower.",
+      "cn": "（每间宿舍都配有洗手池和淋浴。）"
+    },
+    {
+      "scene": "卫生规范",
+      "id": "Cuci tangan di wastafel sebelum masuk ruang produksi.",
+      "cn": "（进生产车间前要在洗手池洗手。）"
+    }
+  ]
+},
+  "alir": {
+  "word": "alir",
+  "pos": "动词（词根）",
+  "ipa": "/ˈa.lir/",
+  "cn": "流（词根义：流动）",
+  "en": "to flow (root)",
+  "root": "alir（根词·本义\"流动\"）；与 alur（槽沟→路径）同源关系 [待核实]",
+  "forms": [
+    {
+      "form": "alir",
+      "pos": "词根",
+      "mean": "流动（词根）"
+    },
+    {
+      "form": "mengalir",
+      "pos": "不及物动",
+      "mean": "流动；顺畅进行"
+    },
+    {
+      "form": "mengalirkan",
+      "pos": "及物动",
+      "mean": "使流动；疏导"
+    },
+    {
+      "form": "aliran",
+      "pos": "名词",
+      "mean": "流动；流派；电流"
+    }
+  ],
+  "formsNote": "alir → mengalir（meN- 无同化）→ mengalirkan（-kan 使动）；aliran（-an 名词化）",
+  "note": "课文原句：buka keran, air mengalir keluar 打开龙头水流出来；比喻义「思路/讨论顺畅进行」：gagasan mengalir bebas",
+  "synonyms": [
+    "mengucur（流淌——液体连续流出）"
+  ],
+  "antonyms": [
+    "tersumbat（堵塞）",
+    "menggenang（淤积）"
+  ],
+  "examples": [
+    {
+      "scene": "课文原句",
+      "id": "Buka keran, air mengalir keluar.",
+      "cn": "（打开水龙头，水流出来。）"
+    },
+    {
+      "scene": "比喻（讨论）",
+      "id": "Diskusi berjalan lancar, gagasan mengalir bebas.",
+      "cn": "（讨论很顺利，想法自由流动。）"
+    },
+    {
+      "scene": "园区环保",
+      "id": "Limbah cair dialirkan ke IPAL untuk diolah.",
+      "cn": "（废水被导入污水处理厂处理。）"
+    }
+  ]
+},
+  "mengenali": {
+  "word": "mengenali",
+  "pos": "及物动词",
+  "ipa": "/mə.ɡə.ˈna.li/",
+  "cn": "识别出；认清",
+  "en": "to recognize; to identify",
+  "root": "kenal（认识·词根）→ mengenal（认识）→ mengenali（彻底认清·meN-…-i）",
+  "forms": [
+    {
+      "form": "kenal",
+      "pos": "词根/形",
+      "mean": "认识；熟悉"
+    },
+    {
+      "form": "mengenal",
+      "pos": "及物动",
+      "mean": "认识"
+    },
+    {
+      "form": "mengenali",
+      "pos": "及物动",
+      "mean": "识别出；认清（词条词）"
+    },
+    {
+      "form": "dikenal",
+      "pos": "被动",
+      "mean": "被认识；闻名"
+    },
+    {
+      "form": "dikenali",
+      "pos": "被动",
+      "mean": "被识别出"
+    },
+    {
+      "form": "pengenalan",
+      "pos": "名词",
+      "mean": "认识；识别（peN-…-an）"
+    }
+  ],
+  "formsNote": "kenal → mengenal（meN-）→ mengenali（-i 彻底化）；dikenal/dikenali 被动；pengenalan 名词化",
+  "note": "UKBI 读前策略：mengenali jenis teks/teks persuasi 识别文本类型；园区：mengenali tanda bahaya 识别危险标识",
+  "synonyms": [
+    "mengidentifikasi（识别——正式借词）",
+    "mengetahui（知道）"
+  ],
+  "antonyms": [
+    "mengabaikan（无视）",
+    "melewatkan（错过）"
+  ],
+  "examples": [
+    {
+      "scene": "阅读策略",
+      "id": "Langkah pertama mengenali teks adalah membaca judul dan ilustrasi.",
+      "cn": "（识别文本的第一步是读标题和插图。）"
+    },
+    {
+      "scene": "园区安全",
+      "id": "Operator harus mengenali tanda bahaya sebelum memulai pekerjaan.",
+      "cn": "（开工前操作员必须识别危险标识。）"
+    },
+    {
+      "scene": "技术系统",
+      "id": "Sistem alarm membantu mengenali kebocoran gas lebih cepat.",
+      "cn": "（警报系统帮助更快识别气体泄漏。）"
+    }
+  ]
+},
+  "muncrat": {
+  "word": "muncrat",
+  "pos": "不及物动词（词根）",
+  "ipa": "/ˈmun.tʃrat/",
+  "cn": "（液体）喷出；涌出",
+  "en": "to spurt; to gush",
+  "root": "muncrat（根词·KBBI 立目，拟声根）[与 muncul 的语源关联待核实]",
+  "forms": [
+    {
+      "form": "muncrat",
+      "pos": "不及物动",
+      "mean": "喷出；涌出（词条词）"
+    },
+    {
+      "form": "memuncrat",
+      "pos": "不及物动",
+      "mean": "喷涌而出（meN-）"
+    },
+    {
+      "form": "memuncratkan",
+      "pos": "及物动",
+      "mean": "使喷出（meN-…-kan）"
+    }
+  ],
+  "formsNote": "muncrat → memuncrat（meN-）→ memuncratkan（meN-…-kan）",
+  "note": "液体喷射义：air/darah/minyak muncrat；比喻「点子喷涌」ide muncrat saat brainstorming；勿与 muncul（出现/显现）混——muncul 表\"显现\"，muncrat 表\"喷射\"",
+  "synonyms": [
+    "memancar（喷射）",
+    "menyembur（喷涌）"
+  ],
+  "antonyms": [
+    "mengalir tenang（平静流淌）",
+    "tersumbat（堵住）"
+  ],
+  "examples": [
+    {
+      "scene": "日常",
+      "id": "Air muncrat dari pipa yang pecah di dapur.",
+      "cn": "（厨房破管的水喷了出来。）"
+    },
+    {
+      "scene": "园区安全",
+      "id": "Minyak panas muncrat dari tangki dan melukai tangan pekerja.",
+      "cn": "（热油从罐中喷出烫伤了工人的手。）"
+    },
+    {
+      "scene": "比喻",
+      "id": "Ide-ide baru muncrat saat sesi brainstorming.",
+      "cn": "（头脑风暴环节新点子喷涌而出。）"
+    }
+  ]
+},
+  "atur": {
+  "word": "atur",
+  "pos": "动词（词根）",
+  "ipa": "/ˈa.tur/",
+  "cn": "安排；调节（词根）",
+  "en": "to arrange; to regulate (root)",
+  "root": "atur（根词·本义\"排列、调节\"）",
+  "forms": [
+    {
+      "form": "atur",
+      "pos": "词根",
+      "mean": "安排；调节"
+    },
+    {
+      "form": "mengatur",
+      "pos": "及物动",
+      "mean": "安排；调节；管理（meN-）"
+    },
+    {
+      "form": "aturan",
+      "pos": "名词",
+      "mean": "规则；条例（-an）"
+    },
+    {
+      "form": "diatur",
+      "pos": "被动",
+      "mean": "被安排；被规定"
+    },
+    {
+      "form": "pengatur",
+      "pos": "名词",
+      "mean": "调节者；调节器（peN-）"
+    },
+    {
+      "form": "pengaturan",
+      "pos": "名词",
+      "mean": "管理；调节；安排（peN-…-an）"
+    },
+    {
+      "form": "teratur",
+      "pos": "形容词",
+      "mean": "有规律的；整齐的（ter- 状态）"
+    }
+  ],
+  "formsNote": "atur → mengatur（meN-）→ aturan（-an）→ diatur（di-）→ pengatur/pengaturan（peN-/peN-…-an）→ teratur（ter- 状态化）",
+  "note": "高频动词族：mengatur jadwal 排日程、aturan perusahaan 公司规章、pengaturan lalu lintas 交通调度、rapi dan teratur 整齐有序",
+  "synonyms": [
+    "mengelola（管理）",
+    "menata（整理——侧重摆放）",
+    "menjadwalkan（排期）"
+  ],
+  "antonyms": [
+    "mengacaukan（弄乱）",
+    "menyimpang（偏离）"
+  ],
+  "examples": [
+    {
+      "scene": "办公日常",
+      "id": "Sekretaris mengatur jadwal rapat minggu depan.",
+      "cn": "（秘书安排下周会议日程。）"
+    },
+    {
+      "scene": "园区运营",
+      "id": "Pengaturan lalu lintas di pelabuhan harus ketat.",
+      "cn": "（港口的交通调度必须严格。）"
+    },
+    {
+      "scene": "制度语境",
+      "id": "Jam kerja fleksibel diatur dalam peraturan perusahaan.",
+      "cn": "（弹性工作时间在公司规章中有规定。）"
+    },
+    {
+      "scene": "变形应用",
+      "id": "Semua dokumen tersusun rapi dan teratur.",
+      "cn": "（所有文件整齐有序。）"
+    }
+  ]
+},
+  "mengemukakan": {
+  "word": "mengemukakan",
+  "pos": "及物动词",
+  "ipa": "/mə.ɡə.ˈmu.kan/",
+  "cn": "提出；阐述（观点、论据）",
+  "en": "to state; to put forward (ideas/arguments)",
+  "root": "muka（面/脸·词根）→ ke muka（向前→摆到台前）+ meN-（遇 k 同化为 meng-）+ -kan（使动）→ mengemukakan",
+  "forms": [
+    {
+      "form": "muka",
+      "pos": "名词",
+      "mean": "脸；面；表面"
+    },
+    {
+      "form": "kemuka",
+      "pos": "副词/形",
+      "mean": "向前的；显著的"
+    },
+    {
+      "form": "mengemukakan",
+      "pos": "及物动",
+      "mean": "提出；阐述（词条词）"
+    },
+    {
+      "form": "dikemukakan",
+      "pos": "被动",
+      "mean": "被提出（di-）"
+    }
+  ],
+  "formsNote": "muka → ke muka → mengemukakan（meN- + -kan 使动\"摆到台前\"）；dikemukakan 被动",
+  "note": "正式/学术语域：mengemukakan pendapat/alasan/argumen 提出意见/理由/论据；与 menyampaikan 近义：mengemukakan 重\"提出供讨论\"，menyampaikan 重\"转达到位\"",
+  "synonyms": [
+    "mengajukan（提交/提出）",
+    "menyampaikan（传达）",
+    "menyatakan（声明）"
+  ],
+  "antonyms": [
+    "menahan（压住不提）",
+    "menyembunyikan（隐瞒）"
+  ],
+  "examples": [
+    {
+      "scene": "文本分析",
+      "id": "Penulis mengemukakan alasan penolakan di paragraf terakhir.",
+      "cn": "（作者在末段阐述拒绝的理由。）"
+    },
+    {
+      "scene": "商务谈判",
+      "id": "Pihak investor mengemukakan tiga syarat tambahan.",
+      "cn": "（投资方提出三项附加条件。）"
+    },
+    {
+      "scene": "园区协调会",
+      "id": "Dalam rapat koordinasi, tiap departemen mengemukakan masalahnya masing-masing.",
+      "cn": "（协调会上，各部门各自提出自己的问题。）"
+    },
+    {
+      "scene": "被动应用",
+      "id": "Sejumlah keberatan dikemukakan oleh serikat pekerja.",
+      "cn": "（工会提出了若干异议。）"
+    }
+  ]
+},
+  "menyuarakan": {
+  "word": "menyuarakan",
+  "pos": "及物动词",
+  "ipa": "/mə.ˈɲwa.ra.kan/",
+  "cn": "发出声音；表达（诉求、意见）",
+  "en": "to voice; to express (opinions/aspirations)",
+  "root": "suara（声音·词根）+ ber- → bersuara（发声）+ meN-（遇 s 同化为 meny-）+ -kan → menyuarakan",
+  "forms": [
+    {
+      "form": "suara",
+      "pos": "名词",
+      "mean": "声音"
+    },
+    {
+      "form": "bersuara",
+      "pos": "不及物动",
+      "mean": "发声；发表意见（ber-）"
+    },
+    {
+      "form": "menyuarakan",
+      "pos": "及物动",
+      "mean": "表达；喊出（词条词）"
+    },
+    {
+      "form": "disuarakan",
+      "pos": "被动",
+      "mean": "被表达（di-）"
+    }
+  ],
+  "formsNote": "suara → bersuara（ber- 不及物）→ menyuarakan（meN-…-kan 及物使动）；disuarakan 被动",
+  "note": "社会/职场语域：menyuarakan aspirasi/keluhan 表达诉求/抱怨；辨析 bersuara=发声状态，menyuarakan=表达出来",
+  "synonyms": [
+    "mengungkapkan（表达）",
+    "melontarkan（抛出——观点）"
+  ],
+  "antonyms": [
+    "diam（沉默）",
+    "mendiamkan（使沉默）"
+  ],
+  "examples": [
+    {
+      "scene": "社区诉求",
+      "id": "Warga menyuarakan kebutuhan rumah sakit daerah.",
+      "cn": "（居民表达了地区医院的需求。）"
+    },
+    {
+      "scene": "职场沟通",
+      "id": "Karyawan menyuarakan usulan perbaikan fasilitas melalui survei.",
+      "cn": "（员工通过调查表达了改善设施的诉求。）"
+    },
+    {
+      "scene": "变形应用",
+      "id": "Serikat pekerja bersuara lantang soal keselamatan kerja.",
+      "cn": "（工会在安全问题上发声响亮。）"
+    }
+  ]
+},
+  "menanganinya": {
+  "word": "menanganinya",
+  "pos": "及物动词+代词",
+  "ipa": "/mə.ˈna.ŋa.ni.nja/",
+  "cn": "处理它；应对它（menangani + -nya）",
+  "en": "to handle it; to deal with it",
+  "root": "tangan（手·词根）→ menangani（处理·meN-…-i）+ 附着代词 -nya（它）",
+  "forms": [
+    {
+      "form": "tangan",
+      "pos": "名词",
+      "mean": "手"
+    },
+    {
+      "form": "menangani",
+      "pos": "及物动",
+      "mean": "处理；应对（meN-…-i）"
+    },
+    {
+      "form": "menanganinya",
+      "pos": "及物动+代词",
+      "mean": "处理它（词条词）"
+    },
+    {
+      "form": "ditangani",
+      "pos": "被动",
+      "mean": "被处理"
+    },
+    {
+      "form": "penanganan",
+      "pos": "名词",
+      "mean": "处理（peN-…-an）"
+    }
+  ],
+  "formsNote": "tangan → menangani（meN- + -i\"用手对付\"）→ menanganinya（-nya 回指）；ditangani/penanganan 被动与名词化",
+  "note": "-nya 附着代词条：回指前文提到的问题/事务；与 mengatasinya 近义：menangani 重\"处置过程\"，mengatasi 重\"克服结果\"",
+  "synonyms": [
+    "mengatasinya（克服它）",
+    "mengurusnya（办理它）"
+  ],
+  "antonyms": [
+    "mengabaikannya（无视它）",
+    "menghindarinya（回避它）"
+  ],
+  "examples": [
+    {
+      "scene": "文本分析",
+      "id": "Paragraf berikut menanganinya dengan menguraikan solusi.",
+      "cn": "（下一段通过阐述解决方案来处理它。）"
+    },
+    {
+      "scene": "园区维修",
+      "id": "Kebocoran kecil itu bisa kita tangani sendiri tanpa memanggil kontraktor.",
+      "cn": "（那个小泄漏我们自己就能处理，不用叫承包商。）"
+    },
+    {
+      "scene": "变形应用",
+      "id": "Penanganan insiden harus cepat dan tepat.",
+      "cn": "（事故处理必须又快又准。）"
+    }
+  ]
+},
+  "coblos": {
+  "word": "coblos",
+  "pos": "动词（词根）",
+  "ipa": "/ˈtʃo.blos/",
+  "cn": "戳；刺穿；（选举中）投票",
+  "en": "to pierce; to punch; to vote",
+  "root": "coblos（根词·KBBI 立目\"tusuk\"·语源待核实——疑爪哇语通道）",
+  "forms": [
+    {
+      "form": "coblos",
+      "pos": "词根",
+      "mean": "戳；刺穿（词条词）"
+    },
+    {
+      "form": "mencoblos",
+      "pos": "及物动",
+      "mean": "戳穿；（选举）投票（meN-）"
+    },
+    {
+      "form": "pencoblos",
+      "pos": "名词",
+      "mean": "投票人；戳具（peN-）"
+    },
+    {
+      "form": "pencoblosan",
+      "pos": "名词",
+      "mean": "投票过程（peN-…-an）"
+    }
+  ],
+  "formsNote": "coblos → mencoblos（meN-）→ pencoblos/pencoblosan（peN-/peN-…-an）",
+  "note": "选举语域高频：mencoblos gambar calon 戳选候选人图像；口语 coblos aja = pilih saja 直接选",
+  "synonyms": [
+    "menusuk（刺）",
+    "memilih（选举——通用）"
+  ],
+  "antonyms": [
+    "golput（弃权不投——俚语）"
+  ],
+  "examples": [
+    {
+      "scene": "选举",
+      "id": "Warga mencoblos gambar calon pilihannya di bilik suara.",
+      "cn": "（选民在投票间戳选所选候选人的图像。）"
+    },
+    {
+      "scene": "课堂练习",
+      "id": "Untuk soal pilihan ganda, coblos satu jawaban yang paling tepat.",
+      "cn": "（选择题请选出最恰当的一项。）"
+    },
+    {
+      "scene": "口语",
+      "id": "Coblos aja yang kamu suka, jangan ragu-ragu.",
+      "cn": "（喜欢哪个就选哪个，别犹豫。）"
+    },
+    {
+      "scene": "新闻",
+      "id": "Pencoblosan ulang dilakukan di beberapa TPS karena ditemukan kecurangan.",
+      "cn": "（因发现舞弊，部分投票站重新投票。）"
+    }
+  ]
+},
+  "rajin": {
+  "word": "rajin",
+  "pos": "形容词",
+  "ipa": "/ra.ˈdʒin/",
+  "cn": "勤奋的；用功的",
+  "en": "diligent; hardworking",
+  "root": "rajin（根词·本族词，保守不拆）",
+  "forms": [
+    {
+      "form": "rajin",
+      "pos": "形容词",
+      "mean": "勤奋的（词条词）"
+    },
+    {
+      "form": "kerajinan",
+      "pos": "名词",
+      "mean": "勤奋；手工艺（ke-…-an；kerajinan tangan 手工艺品）"
+    },
+    {
+      "form": "rajin-rajin",
+      "pos": "短语",
+      "mean": "加把劲（重叠强调）"
+    }
+  ],
+  "formsNote": "rajin → kerajinan（ke-…-an 名词化）；重叠 rajin-rajin 表劝勉",
+  "note": "kerajinan 两义：①勤奋（ke-…-an 抽象义）；②手工艺（kerajinan tangan 手工艺品——印尼文化高频）；劝语 rajin-rajin!",
+  "synonyms": [
+    "tekun（刻苦）",
+    "giat（积极）",
+    "ulem（勤恳——爪哇语借词）"
+  ],
+  "antonyms": [
+    "malas（懒惰）",
+    "pemalas（懒汉）"
+  ],
+  "examples": [
+    {
+      "scene": "学习习惯",
+      "id": "Dia rajin mengulang kosakata setiap pagi sebelum bekerja.",
+      "cn": "（他每天上班前坚持复习单词。）"
+    },
+    {
+      "scene": "职场表现",
+      "id": "Karyawan rajin mencatat setiap insiden kecil di lapangan.",
+      "cn": "（勤快的员工会记录现场每个小异常。）"
+    },
+    {
+      "scene": "变形应用",
+      "id": "Kerajinan adalah kunci keberhasilan belajar bahasa.",
+      "cn": "（勤奋是语言学习成功的关键。）"
+    }
+  ]
+},
+  "menyetir alur bisnis": {
+  "word": "menyetir alur bisnis",
+  "pos": "动词词组（比喻）",
+  "ipa": "/mə.ˈɲa.tir ˈa.lur ˈbis.nis/",
+  "cn": "主导业务走向；操盘业务脉络",
+  "en": "to steer the course of business (figurative)",
+  "root": "menyetir（驾驶）+ alur（脉络/走向）+ bisnis（业务·借词）——比喻义：像驾驶一样把控业务方向",
+  "forms": [
+    {
+      "form": "menyetir alur bisnis",
+      "pos": "词组",
+      "mean": "操盘业务走向（词条词）"
+    }
+  ],
+  "formsNote": "比喻性动宾短语；alur 词条已注「alur bisnis」搭配域",
+  "note": "现代商务口语形象表达；正式场合可用 mengarahkan bisnis / mengendalikan arah bisnis",
+  "synonyms": [
+    "mengarahkan bisnis（引导业务）",
+    "mengendalikan arah bisnis（把控业务方向）"
+  ],
+  "antonyms": [
+    "kehilangan kendali atas bisnis（失去对业务的掌控）"
+  ],
+  "examples": [
+    {
+      "scene": "商务演讲",
+      "id": "Dengan data pasar terkini, kita bisa menyetir alur bisnis ke arah yang lebih menguntungkan.",
+      "cn": "（借助最新市场数据，我们可以把业务导向更有利的方向。）"
+    },
+    {
+      "scene": "管理团队",
+      "id": "Manajer senior bertugas menyetir alur bisnis saat pasar bergejolak.",
+      "cn": "（市场动荡期由资深经理操盘业务走向。）"
+    },
+    {
+      "scene": "商务惯用语",
+      "id": "Sebagai direktur, dia terbiasa menyetir alur bisnis lewat rapat mingguan.",
+      "cn": "（作为总监，他习惯在周例会上把控业务走向。）"
+    }
+  ]
+},
+  "buka keran air mengalir keluar": {
+  "word": "buka keran air mengalir keluar",
+  "pos": "动词词组（流程描述）",
+  "ipa": "/ˈbu.ka ˈkə.ran ˈa.ir mə.ŋa.ˈlir kə.ˈlu.ar/",
+  "cn": "打开水龙头，水就流出来",
+  "en": "open the tap and water flows out",
+  "root": "buka（打开）+ keran（水龙头·荷兰语 kraan 借词）+ air（水）+ mengalir（流出·alir）+ keluar（出来）",
+  "forms": [
+    {
+      "form": "buka keran",
+      "pos": "词组",
+      "mean": "打开龙头"
+    },
+    {
+      "form": "air mengalir keluar",
+      "pos": "词组",
+      "mean": "水流出来"
+    }
+  ],
+  "formsNote": "因果链最小范例：动作 buka → 结果 air mengalir",
+  "note": "课文流程描述句；可作 sebab akibat（因果）教学的最简范例",
+  "synonyms": [
+    "buka kran, air mengucur（kran 为 keran 异体拼写）"
+  ],
+  "antonyms": [
+    "tutup keran, air berhenti（关上龙头，水停止）"
+  ],
+  "examples": [
+    {
+      "scene": "日常",
+      "id": "Anak itu senang bereksperimen: buka keran, air mengalir keluar; tutup keran, air berhenti.",
+      "cn": "（那孩子喜欢做实验：打开龙头水流出来，关上龙头水就停。）"
+    },
+    {
+      "scene": "因果教学",
+      "id": "Beginilah contoh sebab akibat sederhana: buka keran, air mengalir keluar.",
+      "cn": "（这就是最简单的因果例子：开龙头，水流出来。）"
+    },
+    {
+      "scene": "逻辑启蒙",
+      "id": "Anak kecil pun paham logika itu: buka keran, air mengalir keluar.",
+      "cn": "（小孩子都懂这个逻辑：开龙头，水就流出来。）"
+    }
+  ]
+},
+  "sebab akibat": {
+  "word": "sebab akibat",
+  "pos": "名词词组",
+  "ipa": "/sə.ˈbab ˈa.ki.bat/",
+  "cn": "因果（关系）",
+  "en": "cause and effect",
+  "root": "sebab（原因·本族词）+ akibat（结果·阿拉伯语借词经荷兰语）——并列复合名词",
+  "forms": [
+    {
+      "form": "sebab",
+      "pos": "名词/连词",
+      "mean": "原因；因为"
+    },
+    {
+      "form": "akibat",
+      "pos": "名词",
+      "mean": "结果"
+    },
+    {
+      "form": "sebab akibat",
+      "pos": "词组",
+      "mean": "因果关系（词条词）"
+    },
+    {
+      "form": "hubungan sebab akibat",
+      "pos": "词组",
+      "mean": "因果关系"
+    }
+  ],
+  "formsNote": "sebab 可作连词（= karena）；akibatnya 单独作过渡副词\"结果\"",
+  "note": "文本结构高频：teks disusun dengan pola sebab akibat 因果结构行文；akibatnya 单独作过渡副词",
+  "synonyms": [
+    "kausalitas（因果性——学术借词）",
+    "hubungan sebab akibat（因果关系）"
+  ],
+  "antonyms": [
+    "—"
+  ],
+  "examples": [
+    {
+      "scene": "阅读学习",
+      "id": "Teks ilmiah sering disusun dengan pola sebab akibat.",
+      "cn": "（科普文常按因果结构展开。）"
+    },
+    {
+      "scene": "园区物流",
+      "id": "Keterlambatan kapal menjadi sebab, kenaikan biaya demurrage menjadi akibat.",
+      "cn": "（船期延误是因，滞期费上涨是果。）"
+    },
+    {
+      "scene": "园区安全",
+      "id": "Hujan deras menjadi sebab, genangan di area tambang menjadi akibat.",
+      "cn": "（暴雨是因，矿区积水是果。）"
+    }
+  ]
+},
+  "terjadi tabrakan": {
+  "word": "terjadi tabrakan",
+  "pos": "动词词组",
+  "ipa": "/tər.ˈdʒa.di ta.ˈbra.kan/",
+  "cn": "发生碰撞",
+  "en": "a collision occurs",
+  "root": "terjadi（发生）+ tabrakan（碰撞·tabrak + -an）",
+  "forms": [
+    {
+      "form": "terjadi",
+      "pos": "不及物动",
+      "mean": "发生"
+    },
+    {
+      "form": "tabrakan",
+      "pos": "名词",
+      "mean": "碰撞（-an）"
+    },
+    {
+      "form": "terjadi tabrakan",
+      "pos": "词组",
+      "mean": "发生碰撞（词条词）"
+    }
+  ],
+  "formsNote": "terjadi + 名词：事件表述框架；tabrakan 词族 menabrak/ditabrak 库已收（9-16 批次）",
+  "note": "事件叙述起步句：terjadi tabrakan/kebakaran/kebocoran…",
+  "synonyms": [
+    "ada tabrakan（有碰撞——口语）",
+    "benturan terjadi（发生撞击——倒装）"
+  ],
+  "antonyms": [
+    "—"
+  ],
+  "examples": [
+    {
+      "scene": "日常",
+      "id": "Tabrakan terjadi di persimpangan tanpa lampu lalu lintas.",
+      "cn": "（无信号灯路口发生了相撞。）"
+    },
+    {
+      "scene": "园区安全",
+      "id": "Jika prosedur operasi dilanggar, bisa terjadi tabrakan antar alat berat.",
+      "cn": "（若违反操作规程，重型设备之间可能发生碰撞。）"
+    },
+    {
+      "scene": "新闻报道",
+      "id": "Di tikungan tajam itu pernah terjadi tabrakan beruntun tiga kendaraan.",
+      "cn": "（那个急弯处曾发生三车连环相撞。）"
+    }
+  ]
+},
+  "usulan itu": {
+  "word": "usulan itu",
+  "pos": "名词词组（回指）",
+  "ipa": "/ˈu.su.lan ˈi.tu/",
+  "cn": "那个提案；该建议",
+  "en": "that proposal; the said suggestion",
+  "root": "usulan（提案·usul + -an）+ itu（指示代词\"那/该\"）——段落衔接回指范例",
+  "forms": [
+    {
+      "form": "usulan",
+      "pos": "名词",
+      "mean": "提案（-an）"
+    },
+    {
+      "form": "usul",
+      "pos": "词根",
+      "mean": "建议；提议"
+    },
+    {
+      "form": "usulan itu",
+      "pos": "词组",
+      "mean": "那个提案（词条词）"
+    }
+  ],
+  "formsNote": "usul → mengusulkan（meN-…-kan）→ usulan（-an）；itu 为指示限定词，构成回指短语",
+  "note": "本课核心范例：\"usulan itu\" menghubungkan paragraf yang mengusul dengan paragraf yang menilai 连接提议段与评价段",
+  "synonyms": [
+    "proposal itu（该提案——借词）",
+    "gagasan itu（那个想法）"
+  ],
+  "antonyms": [
+    "—"
+  ],
+  "examples": [
+    {
+      "scene": "课文语境",
+      "id": "\"Usulan itu\" menghubungkan paragraf yang mengusul dengan paragraf yang menilai.",
+      "cn": "（「该提案」连接提议段与评价段。）"
+    },
+    {
+      "scene": "商务",
+      "id": "Manajer menolak usulan itu tanpa penjelasan apa pun.",
+      "cn": "（经理没有任何解释就否决了那个提案。）"
+    },
+    {
+      "scene": "项目复盘",
+      "id": "Usulan itu diterima setelah direvisi dua kali.",
+      "cn": "（那个提案修改两次后获得采纳。）"
+    }
+  ]
+},
+  "coblos aja": {
+  "word": "coblos aja",
+  "pos": "动词词组（口语）",
+  "ipa": "/ˈtʃo.blos ˈa.dʒa/",
+  "cn": "直接选/戳就行",
+  "en": "just pick/punch it (colloquial)",
+  "root": "coblos（选/戳）+ aja（= saja，口语\"就/罢了\"）",
+  "forms": [
+    {
+      "form": "coblos aja",
+      "pos": "词组",
+      "mean": "直接选就行（词条词）"
+    },
+    {
+      "form": "coblos saja",
+      "pos": "词组",
+      "mean": "正式拼写变体"
+    }
+  ],
+  "formsNote": "aja 为 saja 的口语缩略，句尾随意语标记",
+  "note": "口语高频劝语：coblos aja = pilih saja；正式写作用 saja",
+  "synonyms": [
+    "pilih aja（就选）",
+    "langsung pilih（直接选）"
+  ],
+  "antonyms": [
+    "jangan dipilih（别选）"
+  ],
+  "examples": [
+    {
+      "scene": "日常",
+      "id": "Bingung pilih menu? Coblos aja yang paling murah.",
+      "cn": "（不知道选什么？直接点最便宜的。）"
+    },
+    {
+      "scene": "选举",
+      "id": "Calonnya cuma dua, coblos aja sesuai hati nurani.",
+      "cn": "（候选只有两个，凭良心选就行。）"
+    },
+    {
+      "scene": "应试场景",
+      "id": "Nomor lima ragu-ragu? Coblos aja dulu, nanti diperiksa lagi.",
+      "cn": "（第五题拿不准？先选上，回头再检查。）"
+    }
+  ]
+},
+  "unsur yang dirujuk": {
+  "word": "unsur yang dirujuk",
+  "pos": "名词词组（语法术语）",
+  "ipa": "/ˈun.sur jaŋ di.ˈru.dʒuk/",
+  "cn": "被指涉的要素；所指成分",
+  "en": "the element being referred to",
+  "root": "unsur（要素）+ yang（关系代词\"…的\"）+ di-（被动）+ rujuk（指向·词根）→ dirujuk",
+  "forms": [
+    {
+      "form": "unsur",
+      "pos": "名词",
+      "mean": "要素"
+    },
+    {
+      "form": "rujuk",
+      "pos": "词根",
+      "mean": "指向；参考"
+    },
+    {
+      "form": "rujukan",
+      "pos": "名词",
+      "mean": "参考；指代（-an）"
+    },
+    {
+      "form": "dirujuk",
+      "pos": "被动",
+      "mean": "被指涉的"
+    },
+    {
+      "form": "unsur yang dirujuk",
+      "pos": "词组",
+      "mean": "所指成分（词条词）"
+    }
+  ],
+  "formsNote": "rujuk → merujuk（meN-）→ rujukan（-an）→ dirujuk（di- 被动）",
+  "note": "文本衔接考点：kata ganti/kata tunjuk 的 unsur yang dirujuk 常在前一段出现；与句型词条 rujukan 联动",
+  "synonyms": [
+    "hal yang ditunjuk（所指之事）",
+    "acuan（所指）"
+  ],
+  "antonyms": [
+    "—"
+  ],
+  "examples": [
+    {
+      "scene": "阅读答题",
+      "id": "Cari unsur yang dirujuk kata ganti \"itu\" sebelum menjawab soal.",
+      "cn": "（答题前先找代词\"itu\"所指的对象。）"
+    },
+    {
+      "scene": "文本分析",
+      "id": "Unsur yang dirujuk biasanya muncul di paragraf sebelumnya.",
+      "cn": "（被指涉的要素通常出现在前一段。）"
+    },
+    {
+      "scene": "考试指令",
+      "id": "Soal nomor satu menanyakan unsur yang dirujuk pada paragraf kedua.",
+      "cn": "（第一题考查第二段中被指涉的要素。）"
+    }
+  ]
+},
+  "urutan yang baik": {
+  "word": "urutan yang baik",
+  "pos": "名词词组",
+  "ipa": "/ˈu.ru.tan jaŋ ˈba.ɪk/",
+  "cn": "合理的顺序",
+  "en": "a good order/sequence",
+  "root": "urutan（顺序·urut + -an）+ yang（关系代词）+ baik（好的）",
+  "forms": [
+    {
+      "form": "urut",
+      "pos": "词根/动",
+      "mean": "排顺序"
+    },
+    {
+      "form": "urutan",
+      "pos": "名词",
+      "mean": "顺序（-an）"
+    },
+    {
+      "form": "mengurutkan",
+      "pos": "及物动",
+      "mean": "排序（meN-…-kan）"
+    },
+    {
+      "form": "urutan yang baik",
+      "pos": "词组",
+      "mean": "合理的顺序（词条词）"
+    }
+  ],
+  "formsNote": "urut → mengurutkan（meN-…-kan）→ urutan（-an）；文本语域=段落/论述顺序",
+  "note": "写作语域：menyusun paragraf dalam urutan yang baik 按合理顺序组织段落；与 runtut（连贯）联动",
+  "synonyms": [
+    "susunan yang logis（合乎逻辑的安排）",
+    "runtut（连贯）"
+  ],
+  "antonyms": [
+    "urutan yang kacau（混乱的顺序）"
+  ],
+  "examples": [
+    {
+      "scene": "写作",
+      "id": "Paragraf disusun dalam urutan yang baik: masalah, penyebab, lalu solusi.",
+      "cn": "（段落按\"问题—原因—方案\"的合理顺序展开。）"
+    },
+    {
+      "scene": "会议主持",
+      "id": "MC menjaga urutan yang baik dalam setiap sesi rapat.",
+      "cn": "（主持人把控每场会议的合理议程顺序。）"
+    },
+    {
+      "scene": "工程建设",
+      "id": "Pabrik dibangun dalam urutan yang baik: pondasi, struktur, lalu pemasangan mesin.",
+      "cn": "（工厂按合理顺序建设：地基、结构、然后设备安装。）"
+    }
+  ]
+},
+  "Periksa rujukan yang menjembatani paragraf, misalnya \"usulan itu\" menghubungkan paragraf yang mengusul dengan paragraf yang menilai.": {
+  "word": "Periksa rujukan yang menjembatani paragraf, misalnya \"usulan itu\" menghubungkan paragraf yang mengusul dengan paragraf yang menilai.",
+  "pos": "句型（祈使句）",
+  "ipa": "/pə.ˈrik.sa ˈru.dʒu.kan jaŋ dʒəm.ˈba.ta.ni ˈpa.ra.ɡraf mis.ˈal.ŋa ˈu.su.lan ˈi.tu məŋ.ˈhu.buŋ.kan ˈpa.ra.ɡraf jaŋ məŋ.ˈu.sul dɛŋ.ˈan ˈpa.ra.ɡraf jaŋ mə.ˈni.lai/",
+  "cn": "检查承接段落的指代成分，例如\"usulan itu\"连接提出倡议的段落与作出评价的段落。",
+  "en": "Check the reference that bridges paragraphs, e.g. \"usulan itu\" connects the proposing paragraph with the evaluating one.",
+  "root": "Periksa（检查·periksa 祈使式）+ rujukan（指代·rujuk + -an）+ yang（关系代词）+ menjembatani（衔接·jembatan + meN-…-i\"搭桥\"）+ paragraf（段落·借词）+ misalnya（例如）+ menghubungkan（连接·hubung + meN-…-kan）",
+  "forms": [
+    {
+      "form": "periksa",
+      "pos": "动词",
+      "mean": "检查（词根 periksa）"
+    },
+    {
+      "form": "rujukan",
+      "pos": "名词",
+      "mean": "指代；参考"
+    },
+    {
+      "form": "menjembatani",
+      "pos": "及物动",
+      "mean": "衔接；架起桥梁（比喻）"
+    },
+    {
+      "form": "menghubungkan",
+      "pos": "及物动",
+      "mean": "连接"
+    }
+  ],
+  "formsNote": "句型骨架：Periksa + 名词 + yang + 动词（工具），misalnya + 具体例子——教学指令句式",
+  "note": "本课 Day4 核心句型：段际关系检查动作之一——查指代 rujukan；menjembatani 与 jembatan（桥）同源，比喻\"衔接两段\"",
+  "synonyms": [
+    "—"
+  ],
+  "antonyms": [
+    "—"
+  ],
+  "examples": [
+    {
+      "scene": "课文原句",
+      "id": "Periksa rujukan yang menjembatani paragraf, misalnya \"usulan itu\" menghubungkan paragraf yang mengusul dengan paragraf yang menilai.",
+      "cn": "（检查承接段落的指代成分，例如\"usulan itu\"连接提议段与评价段。）"
+    },
+    {
+      "scene": "句型变体",
+      "id": "Periksa kembali rujukan yang menjembatani kalimat, misalnya \"masalah itu\" mengaitkan keluhan dengan solusinya.",
+      "cn": "（再检查承接句子的指代，例如\"该问题\"把抱怨与解决方案联系起来。）"
+    },
+    {
+      "scene": "句型应用",
+      "id": "Periksa kata penghubung yang menyatukan paragraf, misalnya \"selain itu\" menambahkan argumen pendukung.",
+      "cn": "（检查连接段落的衔接词，例如\"此外\"用于补充支撑论据。）"
+    }
+  ]
+}
 
 };
 
@@ -316865,8 +320936,9 @@ function verDashHtml(vc){
     +'</div></div>';
 }
 function renderVersion(c){
-  var _vh=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.61.8 / Versi</span></div>
+  var _vh=`<div class="card"><div class="card-header"><h2>📜 版本迭代记录 / Riwayat Versi</h2><span class="badge">V4.61.9 / Versi</span></div>
     <div style="padding:16px;">
+<div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.9 (2026-12-25)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📝 <strong>12-25 每日笔记（BIT 初稿 → BIO 终审定稿，C6 Day4 文本结构与段际关系·补 12-24 的课）</strong>：用户清单 35 项全收录——bitVocabDB 新建 20 条（menyetir/wastafel/alir/mengenali/muncrat/atur/mengemukakan/menyuarakan/menanganinya/coblos/rajin + 6 词组键 + 3 词组键 + 句型键）＋补缺 14 条（saling/peran/alur/rangkum/tanda/tanpa/muncul/kontrol/menyampaikan/lanjut/urus/sempit/keterangan/rinci 补 pos/ipa/forms/formsNote/antonyms，peran 例句 scene-id 错位修复）；复用 1（tanggapan 库已收）。⚠️ 质量红线：BIO 机验 fix 块零覆盖；句型键内嵌双引号改节点注入；9 条例组/句型例句 2→3 补齐（audit WARN 清零）；R1–R4 对账表括号推理勘误（动作判断零错误）。✅ RCO V4.61.8 挂账销项：12-22 日记 17 条 5 字段简版 → 全字段机械回填。</div></div>
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.2 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📝 <strong>12-20 日报笔记（BIT 初稿 → BIO 终审定稿）</strong>：用户 12-20 学习清单（Kaidah 标点/句法主题）25 条全收录——新建 11 条（mengajar/macam/lembab/rancangan/populer + 词组 salah sapa/tanda kutip/tanda petik/tanda setrip/kata serapan + 句型"lalu buka topik…melalui daftar isi"）；修复 6 条：sapa/saling/favorit/hangat 例句 scene-id 互换畸形还原补至 3 例，spasi 补 ipa/formsNote，kata ganti terikat 补 pos/ipa；复用 8 条（tanda koma 等，库已收）。⚠️ 注入里程碑：BIT 实测纠错任务书查重基线（任务书称 22 新建，实测 14 已在库，防住 13 个重复键）；BIO 终审定稿并重建 fix 块为零覆盖口径（库原样+授权字段）；注入中发现并处置库内 kata ganti terikat 旧重复词条（格式漂移），手术全程逐出现处回验。</div></div>
 <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.61.1 (2026-12-21)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>排课模块五连修（用户使用中反馈）</strong>：① 默认时段按星期自动——周一至周五 20:00-22:00、周六周日 10:00-17:00（抽屉新建/日历同步/换日期自动跟随）；② 讲师名册全量可见——授课/代课下拉不再过滤管理员与停用人员（带标注），用户名被占用时提示直接点名占用人；③ 整页印中双语——页签/KPI/表单/状态/出勤/按钮全部双标，课程主题按课程族自动补印尼语行（Hari N · Keterampilan Membaca 等），老师（印尼人）可直接使用；④ 月历格子主题换行显示（原单行截断看不清），空格子显示"无排课/Kosong"占位；⑤ 下拉菜单配色根治——补定义 --panel 变量 + select 强制深色底白字 + 去原生外观（原白底浅灰字不可读）。</div></div>
       <div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.14 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>排课表 V2 · 页内交互编辑</strong>：编辑模式下直接添加排课/点改老师/状态出勤点击循环/替班备注/删行 · 本地草稿(localStorage) + 「导出给Leo」归档双保险 · 老师「只看我的」保留 · 放弃飞书多维表格迁移（app权限墙+机房IP风控双重封锁）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.15 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🔧 <strong>修复排课表入口失效</strong>：主页📅卡片 hash 格式与路由解析不一致（#/schedule→/schedule 落入主页兜底），改 #schedule · 该 bug 自 V4.58.13 起存在（RCO 线上审核 UX 自查项"入口可达性"漏检，已补）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.16 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">📅 <strong>补排课表入口：CA 进阶课页头部右侧新增「📅 排课表」按钮</strong>（按用户原始需求"CA 进阶课右侧"补齐；此前仅主页卡片可达）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.58.17 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🔧 <strong>修复「✏️编辑模式」按钮无反应</strong>：按钮 onclick 改为 schedToggleEdit() 辅助函数（原 attr 内嵌三元拼接在 Chrome 实际编译产物中异常）· 无头浏览器 3 连击实测通过</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,0.08);border-left:3px solid var(--success);border-radius:8px"><div style="font-size:15px;font-weight:700;color:var(--success);margin-bottom:6px">V4.59.0 (2026-12-20)</div><div style="font-size:13px;color:var(--text-dim);line-height:1.7">🔄 <strong>排课模块 V3 全面重做</strong>：周视图卡片式课表 + 点击卡片弹出抽屉编辑表单（日期/时段/主题/内容/讲师下拉+手写/代课/状态/出勤/备注/确认）+ 讲师名册 CRUD + 出勤统计表 + 变更日志留痕 + JSON 备份导出/导入 + 身份切换（管理员/讲师视角）。全部改为 addEventListener 事件绑定，生成 HTML 零内联 onclick（根治 V4.58.17 按钮失效类问题）</div></div><div style="margin-bottom:14px;padding:14px;background:rgba(34,197,94,.10);border-radius:10px;border-left:3px solid var(--success)">
